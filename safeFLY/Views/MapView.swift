@@ -43,7 +43,6 @@ struct MapView: View {
         switch selectedMapStyle {
         case 1: return .hybrid
         case 2: return .imagery
-        default: return .standard
         }
     }
 
