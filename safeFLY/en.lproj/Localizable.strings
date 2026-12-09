@@ -13,21 +13,19 @@
 "Standard" = "Standard";
 "Hybrid" = "Hybrid";
 "Satellite" = "Satellite";
-"%d overlapping zones" = "%d overlapping zones";
 "Map Style" = "Map Style";
 "Map" = "Map";
 "Weather" = "Weather";
-"No Restrictions" = "No Restrictions";
+"No Restrictions" = "No restrictions";
 "Flight allowed" = "Flight allowed";
-"Zone Information" = "Zone Information";
 "Checking zone information..." = "Checking zone information...";
-"FLIGHT_PERMITTED" = "Flight Permitted";
-"PERMITTED_UNDER_CONDITIONS" = "Permitted Under Conditions";
-"FLIGHT_PROHIBITED" = "Flight Prohibited";
+"FLIGHT_PERMITTED" = "Flight allowed";
+"PERMITTED_UNDER_CONDITIONS" = "Allowed with conditions";
+"FLIGHT_PROHIBITED" = "Flight prohibited";
 "ALTITUDE_UP_TO" = "Up to %@";
 "ALTITUDE_FROM" = "From %@";
 
-"FLIGHT_ALLOWED" = "Flight allowed";
+"FLIGHT_ALLOWED" = "The zones here allow drone flights.";
 
 "AERODROME_CONDITIONAL" = "Flight allowed if operated in 'special' category OR with consent from air traffic control, flight management, or aerodrome/helipad operator";
 "AIRPORT_PROHIBITED" = "Flight prohibited - Airport zone. Only allowed if operated in 'special' category with appropriate risk assessment";
@@ -45,19 +43,18 @@
 "NATIONAL_PARK_CONDITIONS" = "Flight allowed with nature authority consent OR if regional regulations permit. Altitude exceptions do NOT apply";
 "QUERY_FAILED" = "Query failed: %@";
 
-"ZONE_RESULT_CLEAR_MESSAGE" = "No restrictions were found in the checked provider data for this location.";
-"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Restrictions or conditions apply at this location. Review the matched zone facts below.";
-"ZONE_RESULT_PROHIBITED_MESSAGE" = "One or more matched zone facts prohibit flight at this location.";
-"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Assessment Not Available";
-"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Enable at least one map layer to assess this location.";
-"ZONE_RESULT_UNAVAILABLE_TITLE" = "Assessment Unavailable";
-"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "No DIPUL restriction data is available for this location.";
-"ZONE_RESULT_NO_DATA_MESSAGE" = "No provider data was available to assess this location.";
-"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "The provider returned data that could not be assessed.";
-"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "The restriction query could not be completed.";
-"ZONE_RESULT_OFFLINE_CLEAR_TITLE" = "Clear (Offline Data)";
-"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Based on local offline data, no airspace restrictions were found at this coordinate. However, offline data may be incomplete or outdated, and real-time updates are currently unavailable. You are solely responsible for ensuring the safety and compliance of your flight; please proceed with caution.";
-"Offline Data" = "Offline Data";
+"ZONE_RESULT_CLEAR_MESSAGE" = "No zones found at this spot. The general drone rules still apply.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "You can fly here if you meet the conditions of the zones below.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "At least one zone here prohibits drone flights.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "No layers enabled";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Turn on at least one map layer in Settings to check this spot.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Couldn't check this spot";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY has no zone data for this area.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "No zone data was available for this spot.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "The data source sent a response safeFLY couldn't read.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Check your connection and try again.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "No zones found in your offline data. It may be incomplete or out of date, so you remain responsible for checking the rules before you fly.";
+"Offline Data" = "Offline data";
 "Download Visible Map" = "Download Visible Map";
 "ZONE_FEATURE_ALTITUDE" = "Altitude";
 "ZONE_FEATURE_LEGAL_REFERENCE" = "Legal Reference";
@@ -147,11 +144,8 @@
 /* Weather - View */
 "Support the Developer" = "Support the Developer";
 "Unknown Location" = "Unknown Location";
-"Fetching Forecast..." = "Fetching Forecast...";
-"Getting the latest drone flight conditions for this area." = "Getting the latest drone flight conditions for this area.";
 "No Weather Data" = "No Weather Data";
 "Move the map to see weather conditions" = "Move the map to see weather conditions";
-"Unable to fetch weather." = "Unable to fetch weather.";
 
 /* Weather - Section Headers */
 "Hourly Forecast" = "Hourly Forecast";
@@ -197,27 +191,6 @@
 "Extreme" = "Extreme";
 
 /* Weather - Flight Advisories */
-"Dangerous wind speed: %.1f m/s" = "Dangerous wind speed: %.1f m/s";
-"High wind speed: %.1f m/s" = "High wind speed: %.1f m/s";
-"Dangerous gusts: %.1f m/s" = "Dangerous gusts: %.1f m/s";
-"Strong gusts: %.1f m/s" = "Strong gusts: %.1f m/s";
-"Very poor visibility: %.1f km" = "Very poor visibility: %.1f km";
-"Limited visibility: %.1f km" = "Limited visibility: %.1f km";
-"Heavy precipitation" = "Heavy precipitation";
-"Active precipitation" = "Active precipitation";
-"Very high precipitation risk (%d%%) in the next hour" = "Very high precipitation risk (%d%%) in the next hour";
-"Precipitation risk (%d%%) in the next hour" = "Precipitation risk (%d%%) in the next hour";
-"Snow precipitation - avoid flying" = "Snow precipitation - avoid flying";
-"Snow precipitation present" = "Snow precipitation present";
-"Thunderstorm activity - DO NOT FLY" = "Thunderstorm activity - DO NOT FLY";
-"Freezing rain - avoid flying" = "Freezing rain - avoid flying";
-"Fog present" = "Fog present";
-"Drizzle present" = "Drizzle present";
-"Rain or showers present" = "Rain or showers present";
-"Snow or snow showers present" = "Snow or snow showers present";
-"Very cold - battery performance affected" = "Very cold - battery performance affected";
-"Very hot - equipment may overheat" = "Very hot - equipment may overheat";
-"Nighttime - ensure proper lighting and permissions" = "Nighttime - ensure proper lighting and permissions";
 
 /* Weather - Wind Profile */
 "Wind Profile (AGL)" = "Wind Profile (AGL)";
@@ -354,16 +327,10 @@
 "Available" = "Available";
 "Degraded" = "Degraded";
 "Unavailable" = "Unavailable";
-"Show More" = "Show More";
-"Show Less" = "Show Less";
 "ZONE_FEATURE_DRONE_CLASS_RULE" = "Rule for your drone class";
 "ZONE_FEATURE_TIME_WINDOW" = "Time window";
 
 /* Service Errors */
-"Invalid request URL" = "Invalid request URL";
-"Request failed" = "Request failed";
-"No current weather in response" = "No current weather in response";
-"Decoding failed: %@" = "Decoding failed: %@";
 "Invalid DIPUL URL" = "Invalid DIPUL URL";
 "DIPUL request failed (HTTP %d)" = "DIPUL request failed (HTTP %d)";
 "DIPUL decoding: %@" = "DIPUL decoding: %@";
@@ -553,3 +520,77 @@
 "Find a town, address, or landmark to move the map there." = "Find a town, address, or landmark to move the map there.";
 "Couldn't open that place" = "Couldn't open that place";
 "Try again or pick another result." = "Try again or pick another result.";
+
+/* Weather - Flight verdict redesign */
+"Good to fly" = "Good to fly";
+"Fly with caution" = "Fly with caution";
+"Not recommended" = "Not recommended";
+"No good window in the next 24 hours" = "No good window in the next 24 hours";
+"Updated %@" = "Updated %@";
+"Wind at %ld m" = "Wind at %ld m";
+"Wind" = "Wind";
+"Gusts" = "Gusts";
+"Visibility" = "Visibility";
+"Next 24 hours" = "Next 24 hours";
+"Now" = "Now";
+"Wind by altitude" = "Wind by altitude";
+"Caution from %@ m/s" = "Caution from %@ m/s";
+"Not recommended from %@ m/s" = "Not recommended from %@ m/s";
+"Today" = "Today";
+"Try Again" = "Try Again";
+"Local time: %@" = "Local time: %@";
+"TILE_SUNSET" = "Sunset";
+"TILE_SUNRISE %@" = "Sunrise %@";
+"TILE_MAX_GUST" = "Max gust";
+"TILE_RAIN" = "Rain";
+"TILE_RAIN_CHANCE %@" = "%@ chance";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Clouds";
+
+/* Weather - flight factors and copy */
+"Wind too strong: %@ m/s at %ld m" = "Wind too strong: %@ m/s at %ld m";
+"Strong wind: %@ m/s at %ld m" = "Strong wind: %@ m/s at %ld m";
+"Gusts too strong: %@ m/s" = "Gusts too strong: %@ m/s";
+"Strong gusts: %@ m/s" = "Strong gusts: %@ m/s";
+"Poor visibility: %@ km" = "Poor visibility: %@ km";
+"Reduced visibility: %@ km" = "Reduced visibility: %@ km";
+"Heavy rain: %@ mm/h" = "Heavy rain: %@ mm/h";
+"Rain: %@ mm/h" = "Rain: %@ mm/h";
+"Heavy snow" = "Heavy snow";
+"Thunderstorms: do not fly" = "Thunderstorms: do not fly";
+"Freezing rain: risk of icing" = "Freezing rain: risk of icing";
+"Rain showers" = "Rain showers";
+"Rain likely within the hour (%@)" = "Rain likely within the hour (%@)";
+"Chance of rain within the hour: %@" = "Chance of rain within the hour: %@";
+"Chance of rain: %@" = "Chance of rain: %@";
+"Very cold: batteries drain faster" = "Very cold: batteries drain faster";
+"Very hot: risk of overheating" = "Very hot: risk of overheating";
+"Dark: check lighting and night rules" = "Dark: check lighting and night rules";
+"%@ tomorrow" = "%@ tomorrow";
+"Until %@" = "Until %@";
+"For the next 24 hours" = "For the next 24 hours";
+"Good to fly from %@" = "Good to fly from %@";
+"Improves at %@" = "Improves at %@";
+"Watch out for" = "Watch out for";
+"Rain chance" = "Rain chance";
+"H:%@ L:%@" = "H:%@ L:%@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings.";
+
+/* Zone sheet */
+"Geozones found" = "Geozones found";
+"Checking this spot…" = "Checking this spot…";
+
+/* Weather errors and coordinate menu */
+"You're offline" = "You're offline";
+"Weather unavailable" = "Weather unavailable";
+"Connect to the internet to load the forecast." = "Connect to the internet to load the forecast.";
+"The weather service took too long to answer. Try again in a moment." = "The weather service took too long to answer. Try again in a moment.";
+"The weather service is busy right now. Try again in a minute." = "The weather service is busy right now. Try again in a minute.";
+"The weather service is having problems. Try again later." = "The weather service is having problems. Try again later.";
+"The weather service sent data safeFLY couldn't read." = "The weather service sent data safeFLY couldn't read.";
+"Forecast from %@" = "Forecast from %@";
+"Loading forecast" = "Loading forecast";
+"Open in Apple Maps" = "Open in Apple Maps";
+"Open in Google Maps" = "Open in Google Maps";
+"Copy Coordinates" = "Copy Coordinates";
+"Opens the spot in a maps app or copies its coordinates" = "Opens the spot in a maps app or copies its coordinates";

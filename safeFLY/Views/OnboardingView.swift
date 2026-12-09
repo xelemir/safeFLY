@@ -177,7 +177,7 @@ struct OnboardingView: View {
                     HStack(spacing: 8) {
                         ForEach(0..<activeSteps.count, id: \.self) { idx in
                             Circle()
-                                .fill(idx == currentPage ? Color.blue : Color.white.opacity(0.35))
+                                .fill(idx == currentPage ? Color.accentColor : Color.white.opacity(0.35))
                                 .frame(width: 8, height: 8)
                                 .scaleEffect(idx == currentPage ? 1.2 : 1.0)
                         }
@@ -227,7 +227,7 @@ struct OnboardingView: View {
                             }) {
                                 Text(NSLocalizedString("ONBOARDING.BUTTON.GET_STARTED", comment: "Get Started button"))
                             }
-                            .buttonStyle(PremiumButtonStyle(backgroundColor: .blue))
+                            .buttonStyle(PremiumButtonStyle(backgroundColor: .accentColor))
                         } else if step.type == .location {
                             if locationManager.authorizationStatus == .notDetermined {
                                 Button(action: {
@@ -238,14 +238,14 @@ struct OnboardingView: View {
                                         Text(NSLocalizedString("ONBOARDING.BUTTON.ACTIVATE_LOCATION", comment: "Activate Location button"))
                                     }
                                 }
-                                .buttonStyle(PremiumButtonStyle(backgroundColor: .blue))
+                                .buttonStyle(PremiumButtonStyle(backgroundColor: .accentColor))
                             } else {
                                 Button(action: {
                                     nextPage()
                                 }) {
                                     Text(NSLocalizedString("ONBOARDING.BUTTON.CONTINUE", comment: "Continue button"))
                                 }
-                                .buttonStyle(PremiumButtonStyle(backgroundColor: .blue))
+                                .buttonStyle(PremiumButtonStyle(backgroundColor: .accentColor))
                             }
                         } else if step.type == .ready {
                             Button(action: {
@@ -253,14 +253,14 @@ struct OnboardingView: View {
                             }) {
                                 Text(NSLocalizedString("ONBOARDING.BUTTON.SAFE_FLIGHT", comment: "Safe Flight button"))
                             }
-                            .buttonStyle(PremiumButtonStyle(backgroundColor: .blue))
+                            .buttonStyle(PremiumButtonStyle(backgroundColor: .accentColor))
                         } else {
                             Button(action: {
                                 nextPage()
                             }) {
                                 Text(NSLocalizedString("ONBOARDING.BUTTON.CONTINUE", comment: "Continue button"))
                             }
-                            .buttonStyle(PremiumButtonStyle(backgroundColor: .blue))
+                            .buttonStyle(PremiumButtonStyle(backgroundColor: .accentColor))
                         }
                     }
                     .id("guide-buttons-\(activeSteps[currentPage].id)")

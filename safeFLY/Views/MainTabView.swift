@@ -161,6 +161,8 @@ struct MainTabView: View {
     @StateObject private var searchManager = SearchManager()
     @StateObject private var providersStore = ProvidersStore(registrations: BuiltInProviders.all)
     @StateObject private var offlineMapStore = OfflineMapStore()
+    // Owned here so the forecast survives tab switches and can refresh on foregrounding.
+    @StateObject private var weather = WeatherViewModel()
     @State private var search: String = ""
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @Environment(\.colorScheme) private var colorScheme
@@ -210,6 +212,7 @@ struct MainTabView: View {
         .environmentObject(droneSettings)
         .environmentObject(providersStore)
         .environmentObject(offlineMapStore)
+        .environmentObject(weather)
         // Entry point for safefly:// links (the App Store in-app event card links here).
         // Every link lands on the map, where the geozones and offline maps live; the scheme
         // is registered in Info.plist under CFBundleURLTypes.
@@ -219,7 +222,19 @@ struct MainTabView: View {
         }
         // Keep place search scoped to the countries that actually have a provider turned on,
         // so every enabled country is searchable (and newly enabled ones become so instantly).
-        .onAppear { searchManager.updateEnabledCountries(enabledCountryIDs) }
+        .onAppear {
+            searchManager.updateEnabledCountries(enabledCountryIDs)
+            weather.droneClass = droneSettings.droneClass
+            updateWeatherIfNeeded()
+        }
+        // Weather follows the map centre, fetched only while the weather tab is open.
+        .onChange(of: droneSettings.lastCameraLatitude) { _, _ in updateWeatherIfNeeded() }
+        .onChange(of: droneSettings.lastCameraLongitude) { _, _ in updateWeatherIfNeeded() }
+        .onChange(of: droneSettings.activeTab) { _, _ in updateWeatherIfNeeded() }
+        .onChange(of: droneSettings.droneClass) { _, newValue in weather.droneClass = newValue }
+        #if DEBUG
+        .task { await ScreenshotMode.run(droneSettings: droneSettings, weather: weather) }
+        #endif
         .onChange(of: providersStore.enabledProviderIDs) { _, _ in
             searchManager.updateEnabledCountries(enabledCountryIDs)
         }
@@ -231,6 +246,7 @@ struct MainTabView: View {
                 // Silently keep downloaded offline datasets (NL, AT) up to date, at most
                 // once a day per provider. Fully in the background; invisible to the user.
                 providersStore.refreshDownloadableDatasetsInBackground()
+                weather.refreshIfStale()
             }
         }
     }
@@ -241,6 +257,14 @@ struct MainTabView: View {
         Set(ProviderCountries.all
             .filter { country in country.providerIDs.contains { providersStore.isProviderActive($0) } }
             .map(\.id))
+    }
+
+    private func updateWeatherIfNeeded() {
+        guard droneSettings.activeTab == 1 else { return }
+        weather.update(for: CLLocationCoordinate2D(
+            latitude: droneSettings.lastCameraLatitude,
+            longitude: droneSettings.lastCameraLongitude
+        ))
     }
 
     private var searchTabContent: some View {

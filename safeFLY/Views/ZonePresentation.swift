@@ -214,7 +214,9 @@ enum ZonePresentation {
 
     private static func formatted(limit: AltitudeLimit?) -> String? {
         guard let limit else { return nil }
-        return [formattedAltitudeValue(limit.value), limit.unit, limit.reference ?? ""]
+        // Some sources send the metre unit in capitals ("305 M AGL"); the SI symbol is "m".
+        let unit = limit.unit == "M" ? "m" : limit.unit
+        return [formattedAltitudeValue(limit.value), unit, limit.reference ?? ""]
             .filter { !$0.isEmpty }
             .joined(separator: " ")
     }

@@ -68,28 +68,74 @@ struct WeatherResponse: Codable {
     }
 
     let daily: Daily?
+
+    // Open-Meteo is queried with `timezone=auto`, so every timestamp above is a local
+    // wall-clock time at the forecast location, without an offset. These say which zone
+    // that is; parse and display the timestamps in `timeZone`, not the device's zone.
+    var timezoneIdentifier: String? = nil
+    var utcOffsetSeconds: Int? = nil
+
+    var timeZone: TimeZone {
+        timezoneIdentifier.flatMap(TimeZone.init(identifier:))
+            ?? utcOffsetSeconds.flatMap(TimeZone.init(secondsFromGMT:))
+            ?? .current
+    }
 }
 
 final class WeatherService {
-    enum WeatherError: Error, LocalizedError {
-        case invalidURL
-        case requestFailed
-        case missingCurrentWeather
-        case decodingFailed(String)
+    /// What went wrong with Open-Meteo, in terms the weather screen can explain to a pilot.
+    /// Cancellation is never mapped to one of these: callers see `CancellationError` and
+    /// simply ignore it.
+    enum WeatherError: Error, LocalizedError, Equatable {
+        case offline
+        case timedOut
+        /// HTTP 429: Open-Meteo's free tier limits requests per minute and per day.
+        case rateLimited
+        /// HTTP 5xx: the service itself is down or overloaded.
+        case serviceUnavailable
+        /// A 4xx other than 429, or a body we couldn't decode. Open-Meteo puts its own
+        /// explanation in a JSON `reason` field, kept here for debugging.
+        case badResponse(reason: String?)
 
-        var errorDescription: String? {
+        /// Worth one quiet retry before telling the user.
+        var isTransient: Bool {
             switch self {
-            case .invalidURL:
-                return NSLocalizedString("Invalid request URL", comment: "Weather service invalid URL error")
-            case .requestFailed:
-                return NSLocalizedString("Request failed", comment: "Weather service request failed error")
-            case .missingCurrentWeather:
-                return NSLocalizedString("No current weather in response", comment: "Weather service missing current weather error")
-            case .decodingFailed(let msg):
-                return String.localizedStringWithFormat(
-                    NSLocalizedString("Decoding failed: %@", comment: "Weather service decoding failed error"),
-                    msg
-                )
+            case .timedOut, .serviceUnavailable: return true
+            case .offline, .rateLimited, .badResponse: return false
+            }
+        }
+
+        var errorDescription: String? { message }
+
+        var title: String {
+            switch self {
+            case .offline:
+                return NSLocalizedString("You're offline", comment: "Weather error title: no internet connection")
+            case .timedOut, .rateLimited, .serviceUnavailable, .badResponse:
+                return NSLocalizedString("Weather unavailable", comment: "Weather error title: the weather service failed")
+            }
+        }
+
+        var message: String {
+            switch self {
+            case .offline:
+                return NSLocalizedString("Connect to the internet to load the forecast.", comment: "Weather error: no internet connection")
+            case .timedOut:
+                return NSLocalizedString("The weather service took too long to answer. Try again in a moment.", comment: "Weather error: request timed out")
+            case .rateLimited:
+                return NSLocalizedString("The weather service is busy right now. Try again in a minute.", comment: "Weather error: HTTP 429 from Open-Meteo")
+            case .serviceUnavailable:
+                return NSLocalizedString("The weather service is having problems. Try again later.", comment: "Weather error: HTTP 5xx from Open-Meteo")
+            case .badResponse:
+                return NSLocalizedString("The weather service sent data safeFLY couldn't read.", comment: "Weather error: unexpected response from Open-Meteo")
+            }
+        }
+
+        var symbol: String {
+            switch self {
+            case .offline: return "wifi.slash"
+            case .timedOut: return "hourglass"
+            case .rateLimited, .serviceUnavailable, .badResponse: return "cloud.slash"
             }
         }
     }
@@ -112,30 +158,69 @@ final class WeatherService {
             URLQueryItem(name: "forecast_days", value: "2")
         ]
         
-        guard let url = components.url else { throw WeatherError.invalidURL }
-        
+        guard let url = components.url else { throw WeatherError.badResponse(reason: "Invalid URL") }
+
+        do {
+            return try await fetch(url)
+        } catch let error as WeatherError where error.isTransient {
+            // One quiet retry for a timeout or a 5xx: both are often gone a second later.
+            try await Task.sleep(nanoseconds: 1_500_000_000)
+            return try await fetch(url)
+        }
+    }
+
+    private static func fetch(_ url: URL) async throws -> WeatherResponse {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.timeoutInterval = 10
 
-        let (data, response) = try await URLSession.shared.data(for: request)
-        guard let http = response as? HTTPURLResponse, (200...299).contains(http.statusCode) else {
-            throw WeatherError.requestFailed
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch let error as URLError {
+            switch error.code {
+            case .cancelled:
+                throw CancellationError()
+            case .notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .internationalRoamingOff:
+                throw WeatherError.offline
+            case .timedOut:
+                throw WeatherError.timedOut
+            case .cannotFindHost, .cannotConnectToHost, .dnsLookupFailed, .badServerResponse:
+                throw WeatherError.serviceUnavailable
+            default:
+                throw WeatherError.badResponse(reason: error.localizedDescription)
+            }
+        }
+
+        guard let http = response as? HTTPURLResponse else {
+            throw WeatherError.badResponse(reason: "Not an HTTP response")
+        }
+        switch http.statusCode {
+        case 200...299:
+            break
+        case 429:
+            throw WeatherError.rateLimited
+        case 500...599:
+            throw WeatherError.serviceUnavailable
+        default:
+            let reason = (try? JSONDecoder().decode(OpenMeteoErrorBody.self, from: data))?.reason
+            throw WeatherError.badResponse(reason: reason ?? "HTTP \(http.statusCode)")
         }
 
         // Decode Open-Meteo response
         let decoder = JSONDecoder()
         // Don't use automatic snake_case conversion - Open-Meteo uses mixed formats
-        
+
         let openMeteoResp: OpenMeteoResponse
         do {
             openMeteoResp = try decoder.decode(OpenMeteoResponse.self, from: data)
         } catch {
-            throw WeatherError.decodingFailed(error.localizedDescription)
+            throw WeatherError.badResponse(reason: error.localizedDescription)
         }
 
         guard let current = openMeteoResp.current else {
-            throw WeatherError.missingCurrentWeather
+            throw WeatherError.badResponse(reason: "No current weather in response")
         }
 
         // Map Open-Meteo response to our WeatherResponse model
@@ -209,16 +294,28 @@ final class WeatherService {
             )
         }
 
-        return WeatherResponse(currentWeather: currentWeather, hourly: hourly, daily: daily)
+        return WeatherResponse(
+            currentWeather: currentWeather,
+            hourly: hourly,
+            daily: daily,
+            timezoneIdentifier: openMeteoResp.timezone,
+            utcOffsetSeconds: openMeteoResp.utc_offset_seconds
+        )
     }
 }
 
 // MARK: - Open-Meteo Response Models
 
+/// Open-Meteo's error body, e.g. `{"error": true, "reason": "Cannot initialize ..."}`.
+private struct OpenMeteoErrorBody: Decodable {
+    let reason: String?
+}
+
 private struct OpenMeteoResponse: Codable {
     let latitude: Double?
     let longitude: Double?
     let timezone: String?
+    let utc_offset_seconds: Int?
     let current: OpenMeteoCurrent?
     let hourly: OpenMeteoHourly?
     let daily: OpenMeteoDaily?

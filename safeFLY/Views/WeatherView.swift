@@ -2,8 +2,10 @@
 //  WeatherView.swift
 //  safeFLY
 //
-//  Enhanced weather view with drone-specific flight advisories
-//  Shows precipitation probability, visibility, and comprehensive flight conditions
+//  Drone-first weather: the screen answers "can I fly, and when?" before anything else.
+//  The verdict leads, a scrubbable 24 h flight window shows when conditions change, the
+//  DIPUL wind ladder shows wind by altitude for the selected hour, and the general weather
+//  details follow below.
 //
 
 import SwiftUI
@@ -11,543 +13,1189 @@ import Combine
 import CoreLocation
 import MapKit
 
-struct WeatherView: View {
-    @EnvironmentObject var droneSettings: DroneSettings
-    @Environment(\.colorScheme) var colorScheme
-    @StateObject private var viewModel = WeatherViewModel()
-    
-    var body: some View {
-        ZStack {
-            if viewModel.isLoading {
-                loadingView
+// MARK: - Flight assessment model
+
+/// Overall verdict for a moment in time. Ordered by severity so the worst factor wins.
+enum FlightCondition: Int, Comparable {
+    case good, marginal, poor
+
+    static func < (lhs: FlightCondition, rhs: FlightCondition) -> Bool { lhs.rawValue < rhs.rawValue }
+
+    var title: String {
+        switch self {
+        case .good: return NSLocalizedString("Good to fly", comment: "Flight verdict: good conditions")
+        case .marginal: return NSLocalizedString("Fly with caution", comment: "Flight verdict: marginal conditions")
+        case .poor: return NSLocalizedString("Not recommended", comment: "Flight verdict: poor conditions")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .good: return "checkmark.circle.fill"
+        case .marginal: return "exclamationmark.triangle.fill"
+        case .poor: return "xmark.octagon.fill"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .good: return .green
+        case .marginal: return .orange
+        case .poor: return .red
+        }
+    }
+}
+
+/// Wind and gust limits per drone class. Light drones are pushed around much earlier than
+/// heavy ones, so a single fixed limit would be too strict for a C2 and too lax for a C0.
+struct FlightLimits {
+    let windCaution: Double
+    let windNoFly: Double
+    let gustCaution: Double
+    let gustNoFly: Double
+
+    static func forClass(_ droneClass: DroneClass) -> FlightLimits {
+        switch droneClass {
+        case .c0: return FlightLimits(windCaution: 7, windNoFly: 10, gustCaution: 9, gustNoFly: 13)
+        case .c1: return FlightLimits(windCaution: 8, windNoFly: 12, gustCaution: 10, gustNoFly: 15)
+        case .c2: return FlightLimits(windCaution: 10, windNoFly: 14, gustCaution: 12, gustNoFly: 17)
+        case .c3, .c4: return FlightLimits(windCaution: 11, windNoFly: 15, gustCaution: 13, gustNoFly: 18)
+        }
+    }
+
+    func windLevel(_ speed: Double) -> FlightCondition {
+        speed >= windNoFly ? .poor : speed >= windCaution ? .marginal : .good
+    }
+
+    func gustLevel(_ speed: Double) -> FlightCondition {
+        speed >= gustNoFly ? .poor : speed >= gustCaution ? .marginal : .good
+    }
+
+    static func visibilityLevel(_ meters: Double) -> FlightCondition {
+        meters < 3000 ? .poor : meters < 5000 ? .marginal : .good
+    }
+}
+
+struct FlightInputs {
+    var wind: Double
+    /// Height above ground the wind value applies to: 100 m with DIPUL data, 10 m otherwise.
+    var windHeight: Int
+    var gust: Double
+    var visibility: Double
+    var rain: Double
+    var snow: Double
+    var precipChance: Int
+    var precipChanceIsNextHour: Bool
+    var weathercode: Int
+    var temperature: Double
+    var isNight: Bool
+}
+
+struct FlightFactor: Hashable {
+    let level: FlightCondition
+    let symbol: String
+    let text: String
+}
+
+struct FlightAssessment {
+    let condition: FlightCondition
+    /// Everything that pulled the verdict down, most severe first.
+    let factors: [FlightFactor]
+
+    static func evaluate(_ i: FlightInputs, limits: FlightLimits) -> FlightAssessment {
+        var factors: [FlightFactor] = []
+        func add(_ level: FlightCondition, _ symbol: String, _ text: String) {
+            factors.append(FlightFactor(level: level, symbol: symbol, text: text))
+        }
+
+        let wind = WeatherFormat.speed(i.wind)
+        switch limits.windLevel(i.wind) {
+        case .poor:
+            add(.poor, "wind", String(format: NSLocalizedString("Wind too strong: %@ m/s at %ld m", comment: "Flight factor: wind above the no-fly limit, at a height above ground"), wind, i.windHeight))
+        case .marginal:
+            add(.marginal, "wind", String(format: NSLocalizedString("Strong wind: %@ m/s at %ld m", comment: "Flight factor: wind above the caution limit, at a height above ground"), wind, i.windHeight))
+        case .good: break
+        }
+
+        let gust = WeatherFormat.speed(i.gust)
+        switch limits.gustLevel(i.gust) {
+        case .poor:
+            add(.poor, "wind", String(format: NSLocalizedString("Gusts too strong: %@ m/s", comment: "Flight factor: gusts above the no-fly limit"), gust))
+        case .marginal:
+            add(.marginal, "wind", String(format: NSLocalizedString("Strong gusts: %@ m/s", comment: "Flight factor: gusts above the caution limit"), gust))
+        case .good: break
+        }
+
+        let visibility = WeatherFormat.visibility(i.visibility)
+        switch FlightLimits.visibilityLevel(i.visibility) {
+        case .poor:
+            add(.poor, "eye.slash.fill", String(format: NSLocalizedString("Poor visibility: %@ km", comment: "Flight factor: visibility below 3 km"), visibility))
+        case .marginal:
+            add(.marginal, "eye.slash.fill", String(format: NSLocalizedString("Reduced visibility: %@ km", comment: "Flight factor: visibility below 5 km"), visibility))
+        case .good: break
+        }
+
+        // Measured precipitation first; the weather code only adds a line when it names
+        // something the amounts don't already cover, so rain never shows up twice.
+        let rainAmount = i.rain.formatted(.number.precision(.fractionLength(1)))
+        if i.rain > 2.0 {
+            add(.poor, "cloud.heavyrain.fill", String(format: NSLocalizedString("Heavy rain: %@ mm/h", comment: "Flight factor: heavy rain with its rate"), rainAmount))
+        } else if i.rain > 0.5 {
+            add(.marginal, "cloud.rain.fill", String(format: NSLocalizedString("Rain: %@ mm/h", comment: "Flight factor: rain with its rate"), rainAmount))
+        }
+
+        if i.snow > 1.0 {
+            add(.poor, "snowflake", NSLocalizedString("Heavy snow", comment: "Flight factor: heavy snowfall"))
+        } else if i.snow > 0.1 {
+            add(.marginal, "snowflake", NSLocalizedString("Snow", comment: "Flight factor: snowfall"))
+        }
+
+        let hasRain = i.rain > 0.5
+        let hasSnow = i.snow > 0.1
+        switch i.weathercode {
+        case 95, 96, 99:
+            add(.poor, "cloud.bolt.rain.fill", NSLocalizedString("Thunderstorms: do not fly", comment: "Flight factor: thunderstorm"))
+        case 66, 67:
+            add(.poor, "thermometer.snowflake", NSLocalizedString("Freezing rain: risk of icing", comment: "Flight factor: freezing rain"))
+        case 45, 48:
+            add(.marginal, "cloud.fog.fill", NSLocalizedString("Fog", comment: "Flight factor: fog"))
+        case 51, 53, 55, 56, 57:
+            if !hasRain { add(.marginal, "cloud.drizzle.fill", NSLocalizedString("Drizzle", comment: "Flight factor: drizzle")) }
+        case 61, 63, 65, 80, 81, 82:
+            if !hasRain { add(.marginal, "cloud.rain.fill", NSLocalizedString("Rain showers", comment: "Flight factor: rain or showers from the weather code")) }
+        case 71, 73, 75, 85, 86:
+            if !hasSnow { add(.marginal, "cloud.snow.fill", NSLocalizedString("Snow", comment: "Flight factor: snowfall")) }
+        default:
+            break
+        }
+
+        if i.precipChance > 20 {
+            let level: FlightCondition = i.precipChance > 50 ? .poor : .marginal
+            let chance = WeatherFormat.percent(i.precipChance)
+            let text: String
+            if i.precipChanceIsNextHour {
+                text = level == .poor
+                    ? String(format: NSLocalizedString("Rain likely within the hour (%@)", comment: "Flight factor: high chance of rain in the next hour"), chance)
+                    : String(format: NSLocalizedString("Chance of rain within the hour: %@", comment: "Flight factor: some chance of rain in the next hour"), chance)
             } else {
-                Form {
-                    if let weather = viewModel.currentWeather {
-                        // Compact header with location, flight assessment, and current conditions
-                        headerCard(weather)
-                        
-                        // Hourly forecast - horizontal scroll
-                        if !viewModel.hourlyForecasts.isEmpty {
-                            hourlyForecastSection
-                        }
+                text = String(format: NSLocalizedString("Chance of rain: %@", comment: "Flight factor: chance of rain in a forecast hour"), chance)
+            }
+            add(level, "umbrella.fill", text)
+        }
 
-                        // Wind at multiple AGL heights (DIPUL only)
-                        if viewModel.dipulAvailable && !viewModel.windProfile.isEmpty {
-                            windProfileSection
-                        }
+        if i.temperature < -10 {
+            add(.marginal, "thermometer.snowflake", NSLocalizedString("Very cold: batteries drain faster", comment: "Flight factor: cold temperature"))
+        } else if i.temperature > 40 {
+            add(.marginal, "thermometer.sun.fill", NSLocalizedString("Very hot: risk of overheating", comment: "Flight factor: hot temperature"))
+        }
 
-                        // Additional info in compact rows
-                        additionalInfoSection
-                        
-                    } else if let error = viewModel.errorMessage {
-                        errorView(error)
-                    } else {
-                        emptyStateView
+        if i.isNight {
+            add(.marginal, "moon.stars.fill", NSLocalizedString("Dark: check lighting and night rules", comment: "Flight factor: flying after dark"))
+        }
+
+        // Stable sort: poor factors first, original order within a level.
+        let sorted = factors.enumerated()
+            .sorted { $0.element.level != $1.element.level ? $0.element.level > $1.element.level : $0.offset < $1.offset }
+            .map(\.element)
+        return FlightAssessment(condition: sorted.first?.level ?? .good, factors: sorted)
+    }
+}
+
+// MARK: - Clock
+
+/// "Now" for the weather screen. Debug builds can pin it for the App Store screenshot mode.
+enum WeatherClock {
+    #if DEBUG
+    static var override: Date?
+    static var now: Date { override ?? Date() }
+    #else
+    static var now: Date { Date() }
+    #endif
+}
+
+// MARK: - Formatting
+
+enum WeatherFormat {
+    static func speed(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(1)))
+    }
+
+    static func temperature(_ value: Double) -> String {
+        "\(Int(value.rounded()))°"
+    }
+
+    static func percent(_ value: Int) -> String {
+        (Double(value) / 100).formatted(.percent.precision(.fractionLength(0)))
+    }
+
+    // Forecast times are always shown in the forecast location's time zone: a pilot looking
+    // at Finland from Germany wants Finnish clock times, the ones that apply where they fly.
+
+    static func time(_ date: Date, in timeZone: TimeZone) -> String {
+        date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, timeZone: timeZone))
+    }
+
+    static func hour(_ date: Date, in timeZone: TimeZone) -> String {
+        date.formatted(Date.FormatStyle(timeZone: timeZone).hour())
+    }
+
+    /// Time of day for use inside a sentence ("Until 3:00 AM tomorrow"). The forecast spans
+    /// 24 hours, so anything not today is tomorrow; the weekday is only a fallback.
+    static func dayTime(_ date: Date, in timeZone: TimeZone) -> String {
+        var calendar = Calendar.current
+        calendar.timeZone = timeZone
+        let now = WeatherClock.now
+        if calendar.isDate(date, inSameDayAs: now) {
+            return time(date, in: timeZone)
+        }
+        if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(date, inSameDayAs: tomorrow) {
+            return String(format: NSLocalizedString("%@ tomorrow", comment: "A clock time on the next day, e.g. '3:00 AM tomorrow'"), time(date, in: timeZone))
+        }
+        return date.formatted(Date.FormatStyle(timeZone: timeZone).weekday(.abbreviated).hour().minute())
+    }
+
+    /// `dayTime` for a heading: starts with a capital ("Morgen 03:00").
+    static func dayTimeTitle(_ date: Date, in timeZone: TimeZone) -> String {
+        let text = dayTime(date, in: timeZone)
+        return text.prefix(1).localizedUppercase + text.dropFirst()
+    }
+
+    /// Short zone name such as "EET" or "GMT+2".
+    static func zoneName(_ timeZone: TimeZone) -> String {
+        Date().formatted(Date.FormatStyle(timeZone: timeZone).timeZone(.specificName(.short)))
+    }
+
+    /// Keeps "7,0 m/s" on one line: a no-break space before the unit and word joiners
+    /// around the slash, which is otherwise a line-break opportunity.
+    static func unbreakableUnits(_ text: String) -> String {
+        text.replacingOccurrences(of: " m/s", with: "\u{00A0}m\u{2060}/\u{2060}s")
+    }
+
+    static func visibility(_ meters: Double) -> String {
+        let km = meters / 1000
+        return km >= 10
+            ? km.formatted(.number.precision(.fractionLength(0)))
+            : km.formatted(.number.precision(.fractionLength(1)))
+    }
+}
+
+// MARK: - View
+
+struct WeatherView: View {
+    @EnvironmentObject private var viewModel: WeatherViewModel
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var selectedHour = 0
+
+    private var timeZone: TimeZone { viewModel.timeZone }
+
+    var body: some View {
+        content
+            .navigationTitle(NSLocalizedString("Weather", comment: "Weather navigation title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if viewModel.isLoading && viewModel.currentWeather != nil {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        ProgressView()
                     }
                 }
-                .refreshable {
-                    await viewModel.refresh()
+            }
+            .onChange(of: viewModel.fetchedAt) { _, _ in
+                selectedHour = 0
+            }
+            #if DEBUG
+            .onAppear {
+                if let hour = ScreenshotMode.selectedHour { selectedHour = hour }
+            }
+            #endif
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let weather = viewModel.currentWeather {
+            forecast(weather)
+        } else if viewModel.isLoading {
+            WeatherSkeletonView()
+        } else if let error = viewModel.loadError {
+            errorView(error)
+        } else {
+            emptyStateView
+        }
+    }
+
+    private func forecast(_ weather: WeatherResponse) -> some View {
+        let current = viewModel.currentAssessment
+        let hours = viewModel.hourAssessments
+        let selection = min(selectedHour, max(hours.count - 1, 0))
+
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 32) {
+                if let refreshError = viewModel.refreshError {
+                    staleBanner(refreshError)
+                }
+
+                hero(weather, assessment: current, hours: hours)
+
+                if !current.factors.isEmpty {
+                    factorsSection(current.factors)
+                }
+
+                if hours.count > 1 {
+                    flightWindowSection(hours, selection: selection)
+                }
+
+                if viewModel.dipulAvailable {
+                    windLadderSection(hours, selection: selection)
+                }
+
+                todaySection(weather)
+
+                footer
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 40)
+            // Attached to the content so it scrolls away with the hero; it reaches up under
+            // the navigation bar and into the pull-to-refresh overscroll.
+            .background(alignment: .top) {
+                VerdictWash(color: current.condition.color)
+            }
+        }
+        #if DEBUG
+        .defaultScrollAnchor(ScreenshotMode.weatherScrollAnchor)
+        #endif
+        .background(Color(.systemGroupedBackground))
+        .refreshable {
+            await viewModel.refresh()
+        }
+    }
+
+    // MARK: Hero
+
+    private func hero(_ weather: WeatherResponse, assessment: FlightAssessment, hours: [WeatherViewModel.HourAssessment]) -> some View {
+        VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .center) {
+                    Text(viewModel.locationName ?? NSLocalizedString("Unknown Location", comment: "Unknown location placeholder"))
+                        .font(.headline)
+                        .lineLimit(2)
+                    Spacer(minLength: 12)
+                    currentConditionsBadge(weather)
+                }
+
+                VerdictTitle(text: assessment.condition.title) {
+                    Image(systemName: assessment.condition.symbol)
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, assessment.condition.color)
+                }
+                .contentTransition(.opacity)
+                .padding(.top, 8)
+
+                if let summary = viewModel.windowSummary(hours) {
+                    Text(summary)
+                        .font(.title3)
+                        .foregroundStyle(.secondary)
                 }
             }
-        }
-        .navigationTitle(NSLocalizedString("Weather", comment: "Weather navigation title"))
-        .navigationBarTitleDisplayMode(.inline)
-        .onAppear {
-            viewModel.update(for: CLLocationCoordinate2D(
-                latitude: droneSettings.lastCameraLatitude,
-                longitude: droneSettings.lastCameraLongitude
-            ))
-        }
-        .onChange(of: droneSettings.lastCameraLatitude) { _, _ in
-            viewModel.update(for: CLLocationCoordinate2D(
-                latitude: droneSettings.lastCameraLatitude,
-                longitude: droneSettings.lastCameraLongitude
-            ))
-        }
-        .onChange(of: droneSettings.lastCameraLongitude) { _, _ in
-            viewModel.update(for: CLLocationCoordinate2D(
-                latitude: droneSettings.lastCameraLatitude,
-                longitude: droneSettings.lastCameraLongitude
-            ))
+
+            keyMetrics
         }
     }
 
-    // MARK: - Header Card (Compact)
-
-    private func headerCard(_ weather: WeatherResponse) -> some View {
-        Section {
-            VStack(alignment: .leading, spacing: 18) {
-                Text(viewModel.locationName ?? NSLocalizedString("Unknown Location", comment: "Unknown location placeholder"))
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-
-                currentWeatherRow(weather)
-
-                Divider()
-
-                flightAssessmentView
-            }
-            .padding(.vertical, 8)
-        }
-    }
-
-    private func currentWeatherRow(_ weather: WeatherResponse) -> some View {
-        let weatherIcon = viewModel.weatherIcon(
+    private func currentConditionsBadge(_ weather: WeatherResponse) -> some View {
+        let icon = viewModel.weatherIcon(
             weathercode: weather.currentWeather.weathercode,
             isNight: viewModel.isCurrentlyNight(),
             colorScheme: colorScheme
         )
-        let displayTemp = viewModel.dipulWeather?.current?.temperatureCelsius
-            ?? weather.currentWeather.temperature
+        let temperature = viewModel.dipulWeather?.current?.temperatureCelsius ?? weather.currentWeather.temperature
+        let description = viewModel.conditionDescription(for: weather.currentWeather.weathercode)
 
-        return HStack(alignment: .center, spacing: 16) {
-            Image(systemName: weatherIcon.symbol)
-                .symbolRenderingMode(.palette)
-                .font(.system(size: 56))
-                .foregroundStyle(weatherIcon.colors[0], weatherIcon.colors.count > 1 ? weatherIcon.colors[1] : .clear, weatherIcon.colors.count > 2 ? weatherIcon.colors[2] : .clear)
-                .shadow(color: weatherIcon.colors[0].opacity(0.3), radius: 10)
-                .frame(width: 72)
+        return HStack(spacing: 8) {
+            weatherSymbol(icon)
+                .font(.title3)
+            Text(WeatherFormat.temperature(temperature))
+                .font(.system(.title3, design: .rounded, weight: .semibold))
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(description), \(WeatherFormat.temperature(temperature))")
+    }
 
-            VStack(alignment: .leading, spacing: 4) {
-                Text(String(format: "%.0f°", displayTemp))
-                    .font(.system(size: 40, weight: .light))
-                    .foregroundStyle(.primary)
+    private var keyMetrics: some View {
+        let limits = viewModel.limits
+        let wind = viewModel.currentWind
+        let gust = viewModel.currentGust
+        let visibility = viewModel.visibility
 
-                Text(viewModel.conditionDescription(for: weather.currentWeather.weathercode))
-                    .font(.subheadline)
+        return HStack(alignment: .top, spacing: 0) {
+            if let wind {
+                metric(
+                    title: String(format: NSLocalizedString("Wind at %ld m", comment: "Wind speed at a height above ground"), wind.heightMeters),
+                    value: WeatherFormat.speed(wind.speed),
+                    unit: "m/s",
+                    level: limits.windLevel(wind.speed),
+                    arrowDegrees: wind.direction,
+                    accessibilityNote: viewModel.windDirectionText(deg: wind.direction)
+                )
+                Divider()
+            }
+
+            metric(
+                title: NSLocalizedString("Gusts", comment: "Wind gusts metric"),
+                value: gust.map { WeatherFormat.speed($0) } ?? "–",
+                unit: "m/s",
+                level: gust.map(limits.gustLevel) ?? .good
+            )
+
+            Divider()
+
+            metric(
+                title: NSLocalizedString("Visibility", comment: "Visibility metric"),
+                value: visibility.map { WeatherFormat.visibility($0) } ?? "–",
+                unit: "km",
+                level: visibility.map { FlightLimits.visibilityLevel($0) } ?? .good
+            )
+        }
+        .padding(.vertical, 18)
+        .cardBackground()
+    }
+
+    private func metric(title: String, value: String, unit: String, level: FlightCondition, arrowDegrees: Double? = nil, accessibilityNote: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 4) {
+                Text(title)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                if level != .good {
+                    Image(systemName: level.symbol)
+                        .foregroundStyle(level.color)
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+
+            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                Text(value)
+                    .font(.system(.title2, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                Text(unit)
+                    .font(.footnote)
                     .foregroundStyle(.secondary)
-
-                if let feels = weather.currentWeather.apparentTemperature {
-                    Text(String(format: NSLocalizedString("Feels like %@", comment: "Feels like temperature"), String(format: "%.0f°", feels)))
+                if let arrowDegrees {
+                    windArrow(arrowDegrees)
                         .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .padding(.leading, 2)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(accessibilityNote ?? "")
+    }
+
+    // MARK: Factors
+
+    private func factorsSection(_ factors: [FlightFactor]) -> some View {
+        section(title: NSLocalizedString("Watch out for", comment: "Section listing the factors behind the flight verdict")) {
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(factors.enumerated()), id: \.offset) { index, factor in
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Image(systemName: factor.symbol)
+                            .foregroundStyle(factor.level.color)
+                            .frame(width: 24)
+                        Text(WeatherFormat.unbreakableUnits(factor.text))
+                            .font(.subheadline)
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.vertical, 14)
+
+                    if index < factors.count - 1 {
+                        Divider().padding(.leading, 36)
+                    }
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.vertical, 2)
+            .cardBackground()
+        }
+    }
+
+    // MARK: Flight window
+
+    private func flightWindowSection(_ hours: [WeatherViewModel.HourAssessment], selection: Int) -> some View {
+        // Only mention the zone when it differs from the phone's, e.g. Finland seen from Germany.
+        let zoneNote = viewModel.isForeignTimeZone
+            ? String(format: NSLocalizedString("Local time: %@", comment: "Forecast times are in this time zone"), WeatherFormat.zoneName(timeZone))
+            : nil
+
+        return section(title: NSLocalizedString("Next 24 hours", comment: "Flight window section title"), trailing: zoneNote) {
+            VStack(alignment: .leading, spacing: 24) {
+                FlightWindowBand(hours: hours, timeZone: timeZone, selection: $selectedHour)
+                hourDetail(hours[selection], isNow: selection == 0)
+            }
+            .padding(20)
+            .cardBackground()
+        }
+    }
+
+    private func hourDetail(_ hour: WeatherViewModel.HourAssessment, isNow: Bool) -> some View {
+        let forecast = hour.forecast
+        let icon = viewModel.weatherIcon(
+            weathercode: forecast.weathercode,
+            cloudcover: forecast.cloudcover,
+            isNight: viewModel.isNightTime(at: forecast.time),
+            colorScheme: colorScheme
+        )
+        let wind = forecast.wind100mSpeed ?? forecast.windspeed
+        let windTitle = forecast.wind100mSpeed != nil
+            ? String(format: NSLocalizedString("Wind at %ld m", comment: "Wind speed at a height above ground"), 100)
+            : NSLocalizedString("Wind", comment: "Wind metric")
+        let condition = hour.assessment.condition
+
+        return VStack(alignment: .leading, spacing: 16) {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(isNow ? NSLocalizedString("Now", comment: "The current hour") : WeatherFormat.dayTimeTitle(forecast.time, in: timeZone))
+                        .font(.headline)
+                        .contentTransition(.numericText())
+                    Text(condition.title)
+                        .font(.subheadline)
+                        .foregroundStyle(condition == .good ? Color.secondary : condition.color)
+                }
+                Spacer()
+                HStack(spacing: 8) {
+                    weatherSymbol(icon)
+                        .font(.title3)
+                    Text(forecast.temperature.map { WeatherFormat.temperature($0) } ?? "–")
+                        .font(.system(.title3, design: .rounded, weight: .semibold))
+                        .monospacedDigit()
+                }
+            }
+
+            HStack(alignment: .top, spacing: 0) {
+                hourStat(windTitle, value: wind.map { "\(WeatherFormat.speed($0)) m/s" } ?? "–")
+                hourStat(NSLocalizedString("Gusts", comment: "Wind gusts metric"), value: forecast.windgust.map { "\(WeatherFormat.speed($0)) m/s" } ?? "–")
+                hourStat(NSLocalizedString("Rain chance", comment: "Probability of precipitation in a forecast hour"), value: forecast.precipProbability.map { WeatherFormat.percent($0) } ?? "–")
+            }
+
+            // For later hours, name the main reason behind the colour. "Now" already lists
+            // every factor in the section above.
+            if !isNow, let factor = hour.assessment.factors.first {
+                Label {
+                    Text(WeatherFormat.unbreakableUnits(factor.text))
+                } icon: {
+                    Image(systemName: factor.symbol)
+                        .foregroundStyle(factor.level.color)
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: hour.id)
+    }
+
+    private func hourStat(_ title: String, value: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Text(value)
+                .font(.subheadline.weight(.semibold))
+                .monospacedDigit()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Wind ladder
+
+    @ViewBuilder
+    private func windLadderSection(_ hours: [WeatherViewModel.HourAssessment], selection: Int) -> some View {
+        let date: Date? = selection == 0 || !hours.indices.contains(selection) ? nil : hours[selection].forecast.time
+        let profile = viewModel.windProfile(at: date).sorted { $0.heightMeters > $1.heightMeters }
+
+        if !profile.isEmpty {
+            let limits = viewModel.limits
+            let scale = max(limits.windNoFly * 1.25, (profile.map(\.speed).max() ?? 0) * 1.1)
+            let trailing = date.map { WeatherFormat.dayTimeTitle($0, in: timeZone) } ?? NSLocalizedString("Now", comment: "The current hour")
+            let caution = legendItem(color: .orange, text: String(format: NSLocalizedString("Caution from %@ m/s", comment: "Wind caution limit legend"), WeatherFormat.speed(limits.windCaution)))
+            let noFly = legendItem(color: .red, text: String(format: NSLocalizedString("Not recommended from %@ m/s", comment: "Wind no-fly limit legend"), WeatherFormat.speed(limits.windNoFly)))
+
+            section(title: NSLocalizedString("Wind by altitude", comment: "Wind profile section title"), trailing: trailing) {
+                VStack(alignment: .leading, spacing: 20) {
+                    ForEach(profile, id: \.heightMeters) { wind in
+                        WindLadderRow(
+                            wind: wind,
+                            limits: limits,
+                            scale: scale,
+                            directionText: viewModel.windDirectionText(deg: wind.directionDegrees)
+                        )
+                    }
+
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 16) { caution; noFly }
+                        VStack(alignment: .leading, spacing: 6) { caution; noFly }
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .padding(.top, 4)
+                }
+                .padding(20)
+                .cardBackground()
+            }
+        }
+    }
+
+    private func legendItem(color: Color, text: String) -> some View {
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 1)
+                .fill(color)
+                .frame(width: 2, height: 12)
+            Text(WeatherFormat.unbreakableUnits(text))
+                .fixedSize()
+        }
+    }
+
+    // MARK: Today
+
+    private struct DetailTile: Identifiable {
+        var id: String { title }
+        let icon: String
+        let iconColor: Color
+        let title: String
+        let value: String
+        var unit: String? = nil
+        var note: String? = nil
+        var level: FlightCondition = .good
+    }
+
+    // Kept to what matters for a flight: temperature (batteries), daylight, the day's worst
+    // gust, rain, cloud and QNH.
+    private func todayTiles(_ weather: WeatherResponse) -> [DetailTile] {
+        var tiles: [DetailTile] = []
+
+        let temperature = viewModel.dipulWeather?.current?.temperatureCelsius ?? weather.currentWeather.temperature
+        var temperatureNote: String?
+        if let high = viewModel.dailyHigh, let low = viewModel.dailyLow {
+            temperatureNote = String(format: NSLocalizedString("H:%@ L:%@", comment: "Today's high and low temperature, short"), WeatherFormat.temperature(high), WeatherFormat.temperature(low))
+        }
+        tiles.append(DetailTile(icon: "thermometer.medium", iconColor: .orange, title: NSLocalizedString("TILE_TEMPERATURE", comment: "Short temperature tile title"), value: WeatherFormat.temperature(temperature), note: temperatureNote))
+
+        if let sunset = viewModel.sunset {
+            tiles.append(DetailTile(
+                icon: "sunset.fill",
+                iconColor: .orange,
+                title: NSLocalizedString("TILE_SUNSET", comment: "Short sunset tile title"),
+                value: sunset,
+                note: viewModel.sunrise.map { String(format: NSLocalizedString("TILE_SUNRISE %@", comment: "Short sunrise note"), $0) }
+            ))
+        }
+
+        if let gust = viewModel.dailyMaxGust {
+            tiles.append(DetailTile(
+                icon: "wind",
+                iconColor: .teal,
+                title: NSLocalizedString("TILE_MAX_GUST", comment: "Short max gust tile title"),
+                value: WeatherFormat.speed(gust),
+                unit: "m/s",
+                level: viewModel.limits.gustLevel(gust)
+            ))
+        }
+
+        if let precipitation = viewModel.precipitationDay {
+            tiles.append(DetailTile(
+                icon: "cloud.rain.fill",
+                iconColor: .blue,
+                title: NSLocalizedString("TILE_RAIN", comment: "Short rain tile title"),
+                value: precipitation.formatted(.number.precision(.fractionLength(1))),
+                unit: "mm",
+                note: viewModel.precipitationProbMax.map { String(format: NSLocalizedString("TILE_RAIN_CHANCE %@", comment: "Short precipitation probability note"), WeatherFormat.percent($0)) }
+            ))
+        }
+
+        if let cloud = viewModel.cloudCover {
+            tiles.append(DetailTile(icon: "cloud.fill", iconColor: .gray, title: NSLocalizedString("TILE_CLOUDS", comment: "Short cloud cover tile title"), value: WeatherFormat.percent(cloud)))
+        }
+
+        if let qnh = viewModel.qnh {
+            tiles.append(DetailTile(icon: "gauge.with.needle.fill", iconColor: .indigo, title: "QNH", value: "\(Int(qnh.rounded()))", unit: "hPa"))
+        }
+
+        return tiles
+    }
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private func todaySection(_ weather: WeatherResponse) -> some View {
+        let tiles = todayTiles(weather)
+        // Three small tiles per row; two once the text gets large enough to need the room.
+        let columnCount = dynamicTypeSize >= .xLarge ? 2 : 3
+
+        let rows = stride(from: 0, to: tiles.count, by: columnCount).map { Array(tiles[$0..<min($0 + columnCount, tiles.count)]) }
+
+        // A Grid rather than a LazyVGrid so every tile in a row takes the row's full height.
+        return section(title: NSLocalizedString("Today", comment: "Today's weather details section title")) {
+            Grid(horizontalSpacing: 10, verticalSpacing: 10) {
+                ForEach(rows, id: \.first?.id) { row in
+                    GridRow {
+                        ForEach(row) { tile in
+                            detailTile(tile)
+                        }
+                        ForEach(row.count..<columnCount, id: \.self) { _ in
+                            Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func detailTile(_ tile: DetailTile) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            // Fixed-width icon so every title starts at the same x and is set at the same size.
+            HStack(spacing: 4) {
+                Image(systemName: tile.icon)
+                    .symbolRenderingMode(.hierarchical)
+                    .foregroundStyle(tile.iconColor)
+                    .imageScale(.small)
+                    .frame(width: 16)
+                Text(tile.title)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            .font(.caption.weight(.medium))
+            .padding(.bottom, 10)
+
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(tile.value)
+                    .font(.system(.title2, design: .rounded, weight: .semibold))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                if let unit = tile.unit {
+                    Text(unit)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                if tile.level != .good {
+                    Image(systemName: tile.level.symbol)
+                        .font(.caption)
+                        .foregroundStyle(tile.level.color)
+                        .padding(.leading, 2)
+                }
+            }
+
+            Text(tile.note ?? " ")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .padding(.top, 2)
+                .accessibilityHidden(tile.note == nil)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityElement(children: .combine)
+    }
+
+    // MARK: Footer
+
+    private var footer: some View {
+        let limits = viewModel.limits
+        return VStack(alignment: .leading, spacing: 10) {
+            Text(WeatherFormat.unbreakableUnits(String(
+                format: NSLocalizedString("Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings.", comment: "Explains how the flight verdict is calculated"),
+                viewModel.droneClass.rawValue,
+                WeatherFormat.speed(limits.windCaution),
+                WeatherFormat.speed(limits.windNoFly)
+            )))
+            .fixedSize(horizontal: false, vertical: true)
+
+            if let fetchedAt = viewModel.fetchedAt {
+                Text(String(format: NSLocalizedString("Updated %@", comment: "Time the forecast was fetched"), WeatherFormat.time(fetchedAt, in: .current)))
+            }
+
+            Link(destination: URL(string: "https://open-meteo.com")!) {
+                Text(NSLocalizedString("Weather data by Open-Meteo.com", comment: "Open-Meteo attribution"))
+                    .multilineTextAlignment(.leading)
+            }
+            if viewModel.dipulAvailable {
+                Link(destination: URL(string: "https://www.dipul.de/homepage/en/help/instruction-for-weather-service/")!) {
+                    Text(NSLocalizedString("Wind profile data by DIPUL/DFS (ICON-D2)", comment: "DIPUL attribution"))
+                        .multilineTextAlignment(.leading)
+                }
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .multilineTextAlignment(.leading)
+        .padding(.horizontal, 4)
+    }
+
+    // MARK: Building blocks
+
+    private func section<Content: View>(title: String, trailing: String? = nil, @ViewBuilder content: () -> Content) -> some View {
+        VerdictSection(title: title, trailing: trailing, content: content)
+    }
+
+    private func weatherSymbol(_ icon: WeatherViewModel.WeatherIcon) -> some View {
+        Image(systemName: icon.symbol)
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(
+                icon.colors[0],
+                icon.colors.count > 1 ? icon.colors[1] : .clear,
+                icon.colors.count > 2 ? icon.colors[2] : .clear
+            )
+    }
+
+    /// Arrow pointing the way the wind blows (downwind), as in most weather apps.
+    private func windArrow(_ fromDegrees: Double) -> some View {
+        Image(systemName: "location.north.fill")
+            .rotationEffect(.degrees(fromDegrees + 180))
+            .accessibilityHidden(true)
+    }
+
+    // MARK: State views
+
+    private func errorView(_ error: WeatherService.WeatherError) -> some View {
+        ContentUnavailableView {
+            Label(error.title, systemImage: error.symbol)
+        } description: {
+            Text(error.message)
+        } actions: {
+            Button(NSLocalizedString("Try Again", comment: "Retry loading the weather")) {
+                viewModel.retry()
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .background(Color(.systemGroupedBackground))
+    }
+
+    /// A refresh failed, but the forecast below is still for this place: say how old it is
+    /// instead of throwing it away.
+    private func staleBanner(_ error: WeatherService.WeatherError) -> some View {
+        HStack(alignment: .center, spacing: 12) {
+            Image(systemName: error.symbol)
+                .font(.title3)
+                .foregroundStyle(.orange)
+                .frame(width: 28)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(error.title)
+                    .font(.subheadline.weight(.semibold))
+                if let fetchedAt = viewModel.fetchedAt {
+                    Text(String(format: NSLocalizedString("Forecast from %@", comment: "A refresh failed; the forecast on screen is from this time"), WeatherFormat.time(fetchedAt, in: .current)))
+                        .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
             }
 
             Spacer(minLength: 8)
 
-            rainChipView(for: weather)
-        }
-    }
-
-    @ViewBuilder
-    private func rainChipView(for weather: WeatherResponse) -> some View {
-        if let rain = viewModel.dipulWeather?.current?.rainMmPerHour, rain > 0.01 {
-            rainChip(icon: "cloud.rain.fill", iconColors: [.gray, .blue], value: String(format: "%.1f", rain), unit: "mm/h")
-        } else if let precipProb = weather.currentWeather.precipitationProbability, precipProb > 0 {
-            rainChip(icon: "cloud.rain.fill", iconColors: [.gray, .blue], value: "\(precipProb)", unit: "%")
-        }
-    }
-
-    private func rainChip(icon: String, iconColors: [Color], value: String, unit: String) -> some View {
-        VStack(alignment: .trailing, spacing: 4) {
-            Image(systemName: icon)
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(iconColors[0], iconColors.count > 1 ? iconColors[1] : iconColors[0])
-                .font(.title3)
-            HStack(alignment: .firstTextBaseline, spacing: 2) {
-                Text(value)
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-                Text(unit)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
+            Button(NSLocalizedString("Try Again", comment: "Retry loading the weather")) {
+                viewModel.retry()
             }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
         }
+        .padding(14)
+        .cardBackground()
+        .accessibilityElement(children: .contain)
     }
 
-    // MARK: - Flight Assessment (merged into header card)
-
-    private var flightAssessmentView: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                Image(systemName: viewModel.flightConditionIcon)
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(.white, viewModel.flightConditionColor)
-                    .font(.title2)
-
-                Text(viewModel.flightConditionText)
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
-
-                Spacer()
-            }
-
-            if !viewModel.flightAdvisories.isEmpty {
-                VStack(alignment: .leading, spacing: 6) {
-                    ForEach(viewModel.flightAdvisories, id: \.self) { advisory in
-                        HStack(alignment: .firstTextBaseline, spacing: 8) {
-                            Text("•")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-
-                            Text(advisory)
-                                .font(.caption)
-                                .foregroundStyle(.primary)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // MARK: - Wind Profile Section (DIPUL)
-
-    private var windProfileSection: some View {
-        Section {
-            ForEach(viewModel.windProfile, id: \.heightMeters) { wind in
-                HStack(spacing: 12) {
-                    Text("\(wind.heightMeters) m")
-                        .font(.caption)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
-                        .background(windColor(wind.speed).opacity(0.8))
-                        .clipShape(RoundedRectangle(cornerRadius: 6))
-                        .frame(width: 58, alignment: .center)
-
-                    VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 6) {
-                            Text(String(format: "%.1f m/s", wind.speed))
-                                .font(.subheadline)
-                                .fontWeight(.medium)
-                                .foregroundStyle(windColor(wind.speed))
-                            Text(viewModel.windDirectionText(deg: wind.directionDegrees))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        if let gust = wind.gust {
-                            Text(String(format: NSLocalizedString("Gust: %.1f m/s", comment: "Wind gust label"), gust))
-                                .font(.caption2)
-                                .foregroundStyle(.orange)
-                        }
-                    }
-
-                    Spacer()
-
-                    // Arrow pointing in the direction the wind is coming FROM
-                    Image(systemName: "arrow.up")
-                        .font(.body)
-                        .rotationEffect(.degrees(wind.directionDegrees))
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.vertical, 4)
-            }
-        } header: {
-            Text(NSLocalizedString("Wind Profile (AGL)", comment: "Wind profile section header"))
-        }
-    }
-
-    private func windColor(_ speed: Double) -> Color {
-        switch speed {
-        case ..<5:   return .green
-        case 5..<8:  return .yellow
-        case 8..<12: return .orange
-        default:     return .red
-        }
-    }
-
-    // MARK: - Hourly Forecast (Compact)
-    
-    private var hourlyForecastSection: some View {
-        Section {
-            VStack(alignment: .leading) {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(Array(viewModel.hourlyForecasts.enumerated()), id: \.element.id) { index, item in
-                            compactHourlyCard(item)
-                                .padding(.leading, index == 0 ? 0 : 6)
-                                .padding(.trailing, index == viewModel.hourlyForecasts.count - 1 ? 0 : 6)
-                                .padding(.vertical, 12)
-                        }
-                    }
-                }
-            }
-        } header: {
-            Text(NSLocalizedString("Hourly Forecast", comment: "Hourly forecast section header"))
-        }
-    }
-    
-    private func compactHourlyCard(_ item: WeatherViewModel.HourlyForecast) -> some View {
-        let weatherIcon = viewModel.weatherIcon(
-            weathercode: item.weathercode,
-            cloudcover: item.cloudcover,
-            isNight: viewModel.isNightTime(at: item.time),
-            colorScheme: colorScheme
-        )
-        
-        return VStack(spacing: 6) {
-            Text(hourFormatter.string(from: item.time))
-                .font(.caption)
-                .fontWeight(.medium)
-            
-            Image(systemName: weatherIcon.symbol)
-                .symbolRenderingMode(.palette)
-                .font(.title3)
-                .foregroundStyle(weatherIcon.colors[0], weatherIcon.colors.count > 1 ? weatherIcon.colors[1] : .clear, weatherIcon.colors.count > 2 ? weatherIcon.colors[2] : .clear)
-                .frame(height: 24)
-            
-            Text(String(format: "%.0f°", item.temperature ?? 0.0))
-                .font(.subheadline)
-                .fontWeight(.semibold)
-                        
-            // Precipitation probability
-            HStack(spacing: 3) {
-                Image(systemName: "drop.fill")
-                    .font(.caption2)
-                Text("\(item.precipProbability ?? 0) %")
-                    .font(.caption2)
-            }
-            .foregroundStyle(
-                (item.precipProbability ?? 0) > 0 ? .blue : .secondary
-            )
-
-            // Wind at the assessed altitude: DIPUL 100 m AGL when available, otherwise 10 m.
-            let displayWind = item.wind100mSpeed ?? item.windspeed ?? 0.0
-            HStack(spacing: 3) {
-                Image(systemName: "wind")
-                    .font(.caption2)
-                Text(String(format: "%.0f m/s", displayWind))
-                    .font(.caption2)
-            }
-            .foregroundStyle(
-                displayWind >= 10 ? .orange : .secondary
-            )
-
-        }
-    }
-    
-    // MARK: - Additional Info (Compact rows)
-    
-    private var additionalInfoSection: some View {
-        Section {
-            VStack(alignment: .leading) {
-                if let high = viewModel.dailyHigh, let low = viewModel.dailyLow {
-                    infoRow(
-                        icon: "thermometer.medium",
-                        label: NSLocalizedString("Temperature", comment: "Temperature label"),
-                        value: String(format: "%.0f° / %.0f°", high, low),
-                        colors: [.red, .orange]
-                    )
-                }
-
-                if let sunrise = viewModel.sunrise, let sunset = viewModel.sunset {
-                    infoRow(
-                        icon: "sun.horizon.fill",
-                        label: NSLocalizedString("Sun", comment: "Sun label"),
-                        value: "\(sunrise) - \(sunset)",
-                        colors: [.yellow, .orange]
-                    )
-                }
-
-                if let qnh = viewModel.qnh {
-                    infoRow(
-                        icon: "gauge.with.needle",
-                        label: NSLocalizedString("Pressure (QNH)", comment: "Pressure QNH label"),
-                        value: String(format: "%.0f hPa", qnh),
-                        colors: [.blue, .gray.opacity(0.7)]
-                    )
-                }
-
-                if let cloud = viewModel.cloudCover {
-                    infoRow(
-                        icon: "cloud.fill",
-                        label: NSLocalizedString("Cloud Cover", comment: "Cloud cover label"),
-                        value: String(format: "%d%%", cloud),
-                        colors: [.gray.opacity(0.85), .cyan.opacity(0.55)]
-                    )
-                }
-
-                if let dewpoint = viewModel.dewpoint {
-                    infoRow(
-                        icon: "humidity.fill",
-                        label: NSLocalizedString("Dew Point", comment: "Dew point label"),
-                        value: String(format: "%.1f°", dewpoint),
-                        colors: [.cyan, .blue.opacity(0.85)]
-                    )
-                }
-
-                if let gust = viewModel.dailyMaxGust {
-                    infoRow(
-                        icon: "wind",
-                        label: NSLocalizedString("Max Gust", comment: "Max gust label"),
-                        value: String(format: "%.1f m/s", gust),
-                        colors: [gust > 10 ? .orange : .cyan, gust > 10 ? .red.opacity(0.8) : .blue.opacity(0.7)]
-                    )
-                }
-
-                if let precip = viewModel.precipitationDay, precip > 0 {
-                    infoRow(
-                        icon: "cloud.rain.fill",
-                        label: NSLocalizedString("Precipitation", comment: "Precipitation label"),
-                        value: String(format: "%.1f mm", precip),
-                        colors: [.gray, .blue]
-                    )
-                }
-
-                if let precipProb = viewModel.precipitationProbMax, precipProb > 0 {
-                    infoRow(
-                        icon: "umbrella.fill",
-                        label: NSLocalizedString("Rain Chance", comment: "Rain chance label"),
-                        value: "\(precipProb) %",
-                        colors: [.blue, .cyan]
-                    )
-                }
-
-                if let uv = viewModel.uvIndex {
-                    infoRow(
-                        icon: "sun.max.fill",
-                        label: NSLocalizedString("UV Index", comment: "UV index label"),
-                        value: String(format: "%.0f - %@", uv, uvLevel(uv)),
-                        colors: [.yellow, .orange.opacity(0.9)]
-                    )
-                }
-            }
-        } header: {
-            Text(NSLocalizedString("Detailed Information", comment: "Detailed information section header"))
-        } footer: {
-            VStack(alignment: .leading, spacing: 4) {
-                Link(destination: URL(string: "https://open-meteo.com")!) {
-                    Text(NSLocalizedString("Weather data by Open-Meteo.com", comment: "Open-Meteo attribution"))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                if viewModel.dipulAvailable {
-                    Link(destination: URL(string: "https://www.dipul.de/homepage/en/help/instruction-for-weather-service/")!) {
-                        Text(NSLocalizedString("Wind profile data by DIPUL/DFS (ICON-D2)", comment: "DIPUL attribution"))
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            }
-        }
-    }
-    
-    private func infoRow(icon: String, label: String, value: String, colors: [Color]) -> some View {
-        let primary = colors.first ?? .secondary
-        let secondary = colors.count > 1 ? colors[1] : primary
-        let tertiary = colors.count > 2 ? colors[2] : secondary
-
-        return HStack(spacing: 12) {
-            Image(systemName: icon)
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(primary, secondary, tertiary)
-                .font(.title3)
-                .frame(width: 32)
-
-            Text(label)
-                .font(.subheadline)
-                .foregroundStyle(.primary)
-
-            Spacer()
-
-            Text(value)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-        }
-        .padding(.vertical, 10)
-    }
-    
-    // MARK: - State Views
-    
-    private var loadingView: some View {
-        VStack(spacing: 24) {
-            Spacer()
-            
-            ZStack {
-                Circle()
-                    .fill(Color.blue.opacity(0.1))
-                    .frame(width: 100, height: 100)
-                
-                Image(systemName: "cloud.sun.fill")
-                    .symbolRenderingMode(.palette)
-                    .foregroundStyle(.white, .yellow)
-                    .font(.system(size: 56))
-                    .shadow(radius: 4)
-            }
-            .padding(.bottom, 8)
-            
-            VStack(spacing: 12) {
-                ProgressView()
-                    .controlSize(.regular)
-                
-                Text(NSLocalizedString("Fetching Forecast...", comment: "Loading weather data title"))
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                
-                Text(NSLocalizedString("Getting the latest drone flight conditions for this area.", comment: "Loading description"))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 40)
-            }
-            
-            Spacer()
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(uiColor: .systemGroupedBackground))
-    }
-    
-    private func errorView(_ message: String) -> some View {
-        VStack(spacing: 16) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(.orange)
-            
-            Text(message)
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-    }
-    
     private var emptyStateView: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "cloud.sun.fill")
-                .font(.system(size: 50))
-                .foregroundStyle(
-                    .linearGradient(
-                        colors: [.yellow, .orange],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                )
-            
-            Text(NSLocalizedString("No Weather Data", comment: "No weather data title"))
-                .font(.headline)
-            
+        ContentUnavailableView {
+            Label(NSLocalizedString("No Weather Data", comment: "No weather data title"), systemImage: "cloud.sun")
+        } description: {
             Text(NSLocalizedString("Move the map to see weather conditions", comment: "Move map instruction"))
-                .font(.subheadline)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-                .padding(.horizontal, 40)
         }
-        .frame(maxWidth: .infinity)
+        .background(Color(.systemGroupedBackground))
     }
-    
-    // MARK: - Helpers
-    
-    private var hourFormatter: DateFormatter = {
-        let f = DateFormatter()
-        f.dateFormat = "HH:mm"
-        return f
-    }()
-    
-    private func uvLevel(_ index: Double) -> String {
-        switch index {
-        case 0..<3: return NSLocalizedString("Low", comment: "UV level low")
-        case 3..<6: return NSLocalizedString("Moderate", comment: "UV level moderate")
-        case 6..<8: return NSLocalizedString("High", comment: "UV level high")
-        case 8..<11: return NSLocalizedString("Very High", comment: "UV level very high")
-        default: return NSLocalizedString("Extreme", comment: "UV level extreme")
+}
+
+// MARK: - Skeleton
+
+/// Placeholder while the first forecast loads. It mirrors the real layout block for block
+/// (hero, key metrics, 24 h band, wind ladder) so nothing jumps when the data arrives.
+private struct WeatherSkeletonView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var dimmed = false
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 32) {
+                hero
+                metricsCard
+                section(titleWidth: 150) { bandCard }
+                section(titleWidth: 170) { ladderCard }
+            }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 40)
+            .opacity(dimmed ? 0.55 : 1)
         }
+        .scrollDisabled(true)
+        .background(Color(.systemGroupedBackground))
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) {
+                dimmed = true
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(NSLocalizedString("Loading forecast", comment: "Accessibility label of the weather loading placeholder"))
+    }
+
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: 28) {
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    SkeletonBlock(width: 190, height: 18)
+                    Spacer()
+                    SkeletonBlock(width: 64, height: 22)
+                }
+                HStack(spacing: 12) {
+                    SkeletonBlock(width: 38, height: 38, cornerRadius: 19)
+                    SkeletonBlock(width: 220, height: 34, cornerRadius: 8)
+                }
+                .padding(.top, 8)
+                SkeletonBlock(width: 150, height: 20)
+            }
+        }
+    }
+
+    private var metricsCard: some View {
+        HStack(alignment: .top, spacing: 0) {
+            ForEach(0..<3, id: \.self) { _ in
+                VStack(alignment: .leading, spacing: 10) {
+                    SkeletonBlock(width: 72, height: 12)
+                    SkeletonBlock(width: 56, height: 24)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 14)
+            }
+        }
+        .padding(.vertical, 18)
+        .cardBackground()
+    }
+
+    private func section<Content: View>(titleWidth: CGFloat, @ViewBuilder content: () -> Content) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SkeletonBlock(width: titleWidth, height: 20)
+                .padding(.horizontal, 4)
+            content()
+        }
+    }
+
+    private var bandCard: some View {
+        VStack(alignment: .leading, spacing: 24) {
+            HStack(spacing: 2) {
+                ForEach(0..<24, id: \.self) { _ in
+                    SkeletonBlock(height: 28, cornerRadius: 3)
+                }
+            }
+            HStack(spacing: 0) {
+                ForEach(0..<3, id: \.self) { _ in
+                    VStack(alignment: .leading, spacing: 8) {
+                        SkeletonBlock(width: 64, height: 11)
+                        SkeletonBlock(width: 52, height: 16)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+        .padding(20)
+        .cardBackground()
+    }
+
+    private var ladderCard: some View {
+        VStack(spacing: 20) {
+            ForEach(0..<4, id: \.self) { _ in
+                HStack(spacing: 12) {
+                    SkeletonBlock(width: 44, height: 14)
+                    SkeletonBlock(height: 12, cornerRadius: 6)
+                    SkeletonBlock(width: 52, height: 14)
+                }
+            }
+        }
+        .padding(20)
+        .cardBackground()
+    }
+}
+
+// MARK: - Flight window band
+
+/// 24 segments, one per hour, coloured by verdict. Touch or drag to scrub through the hours;
+/// the selection drives the hour detail and the wind ladder below.
+private struct FlightWindowBand: View {
+    let hours: [WeatherViewModel.HourAssessment]
+    let timeZone: TimeZone
+    @Binding var selection: Int
+
+    private let spacing: CGFloat = 2
+    private let barHeight: CGFloat = 28
+    private let selectedHeight: CGFloat = 40
+
+    private var clampedSelection: Int {
+        min(max(selection, 0), max(hours.count - 1, 0))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            GeometryReader { geo in
+                let count = max(hours.count, 1)
+                let segment = max((geo.size.width - spacing * CGFloat(count - 1)) / CGFloat(count), 1)
+
+                HStack(alignment: .center, spacing: spacing) {
+                    ForEach(hours.indices, id: \.self) { index in
+                        let isSelected = index == clampedSelection
+                        RoundedRectangle(cornerRadius: 3, style: .continuous)
+                            .fill(hours[index].assessment.condition.color.opacity(isSelected ? 1 : 0.72))
+                            .frame(width: segment, height: isSelected ? selectedHeight : barHeight)
+                    }
+                }
+                .frame(width: geo.size.width, height: selectedHeight)
+                .contentShape(Rectangle())
+                .simultaneousGesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { value in
+                            let index = Int(value.location.x / (segment + spacing))
+                            let clamped = min(max(index, 0), hours.count - 1)
+                            if clamped != selection { selection = clamped }
+                        }
+                )
+            }
+            .frame(height: selectedHeight)
+            .animation(.spring(response: 0.25, dampingFraction: 0.8), value: clampedSelection)
+            .sensoryFeedback(.selection, trigger: clampedSelection)
+
+            ticks
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(NSLocalizedString("Next 24 hours", comment: "Flight window section title"))
+        .accessibilityValue(accessibilityValue)
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: selection = min(clampedSelection + 1, hours.count - 1)
+            case .decrement: selection = max(clampedSelection - 1, 0)
+            @unknown default: break
+            }
+        }
+    }
+
+    private var ticks: some View {
+        GeometryReader { geo in
+            let step = geo.size.width / CGFloat(max(hours.count, 1))
+            let labelWidth: CGFloat = 80
+            ZStack(alignment: .topLeading) {
+                // "Now" starts at the card's leading edge; the others are centred under their
+                // hour. None is placed in the last few segments, where it would run past the card.
+                ForEach(Array(stride(from: 0, to: max(hours.count - 3, 1), by: 6)), id: \.self) { index in
+                    if index == 0 {
+                        tickLabel(NSLocalizedString("Now", comment: "The current hour"))
+                    } else {
+                        tickLabel(WeatherFormat.hour(hours[index].forecast.time, in: timeZone))
+                            .frame(width: labelWidth)
+                            .offset(x: step * (CGFloat(index) + 0.5) - labelWidth / 2)
+                    }
+                }
+            }
+        }
+        .frame(height: 16)
+    }
+
+    private func tickLabel(_ text: String) -> some View {
+        Text(text)
+            .font(.caption)
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+            .fixedSize()
+    }
+
+    private var accessibilityValue: String {
+        guard hours.indices.contains(clampedSelection) else { return "" }
+        let hour = hours[clampedSelection]
+        let time = clampedSelection == 0
+            ? NSLocalizedString("Now", comment: "The current hour")
+            : WeatherFormat.dayTimeTitle(hour.forecast.time, in: timeZone)
+        return "\(time), \(hour.assessment.condition.title)"
+    }
+}
+
+// MARK: - Wind ladder row
+
+private struct WindLadderRow: View {
+    let wind: DIPULWeatherData.WindAtHeight
+    let limits: FlightLimits
+    let scale: Double
+    let directionText: String
+
+    var body: some View {
+        let level = limits.windLevel(wind.speed)
+
+        HStack(spacing: 12) {
+            Text("\(wind.heightMeters) m")
+                .font(.subheadline)
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+                .frame(width: 52, alignment: .trailing)
+
+            GeometryReader { geo in
+                let width = geo.size.width
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Color(.tertiarySystemFill))
+                    Capsule()
+                        .fill(level.color)
+                        .frame(width: max(10, width * min(wind.speed / scale, 1)))
+                    limitTick(at: width * limits.windCaution / scale, color: .orange)
+                    limitTick(at: width * limits.windNoFly / scale, color: .red)
+                }
+                .frame(height: geo.size.height)
+            }
+            .frame(height: 12)
+
+            HStack(alignment: .firstTextBaseline, spacing: 2) {
+                Text(WeatherFormat.speed(wind.speed))
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                Text("m/s")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+            }
+            .fixedSize()
+            .frame(minWidth: 56, alignment: .trailing)
+
+            Image(systemName: "location.north.fill")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .rotationEffect(.degrees(wind.directionDegrees + 180))
+                .frame(width: 16)
+        }
+        .animation(.easeOut(duration: 0.25), value: wind.speed)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(wind.heightMeters) m")
+        .accessibilityValue("\(WeatherFormat.speed(wind.speed)) m/s, \(directionText)")
+    }
+
+    private func limitTick(at x: CGFloat, color: Color) -> some View {
+        RoundedRectangle(cornerRadius: 1)
+            .fill(color)
+            .frame(width: 2, height: 18)
+            .offset(x: x - 1)
     }
 }
 
 // MARK: - ViewModel
 
+/// Shared between the weather tab and the map's weather chip; owned by MainTabView.
 @MainActor
 final class WeatherViewModel: ObservableObject {
     @Published var currentWeather: WeatherResponse?
@@ -559,66 +1207,180 @@ final class WeatherViewModel: ObservableObject {
     @Published var cloudCover: Int?
     @Published var dewpoint: Double?
     @Published var visibility: Double?
-    @Published var currentPrecipitationProbability: Int?
     @Published var isLoading: Bool = false
-    @Published var errorMessage: String?
-    @Published var timeText: String = ""
-    
+    /// Why there is no forecast to show at all.
+    @Published private(set) var loadError: WeatherService.WeatherError?
+    /// A refresh failed, but the forecast already on screen is for the same place and stays.
+    @Published private(set) var refreshError: WeatherService.WeatherError?
+    @Published var fetchedAt: Date?
+    @Published private(set) var hourlyForecasts: [HourlyForecast] = []
+    @Published var droneClass: DroneClass = .c1
+
+    @Published var dailyHigh: Double?
+    @Published var dailyLow: Double?
+    @Published var sunrise: String?
+    @Published var sunset: String?
+    @Published var uvIndex: Double?
+    @Published var precipitationDay: Double?
+    @Published var precipitationProbMax: Int?
+    @Published var dailyMaxGust: Double?
+
+    // Absolute sunrise/sunset instants for each forecast day, used for day/night per hour.
+    private var sunriseTimes: [Date] = []
+    private var sunsetTimes: [Date] = []
+
+    /// The forecast location's time zone. Open-Meteo returns local wall-clock times there,
+    /// so parsing them in the device's zone would shift every time, e.g. by an hour for
+    /// Finland viewed from Germany.
+    var timeZone: TimeZone { currentWeather?.timeZone ?? .current }
+
+    var isForeignTimeZone: Bool {
+        timeZone.secondsFromGMT() != TimeZone.current.secondsFromGMT()
+    }
+
+    private var locationCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        return calendar
+    }
+
+    /// Parser for Open-Meteo's "yyyy-MM-dd'T'HH:mm" local timestamps.
+    private var localTimestampParser: DateFormatter {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.timeZone = timeZone
+        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        return formatter
+    }
+
     private let geocoder = ReverseGeocoder()
     private var lastCoordinate: CLLocationCoordinate2D?
+    /// Where the forecast on screen is for. Only set by a successful fetch.
     private var lastFetchedCoordinate: CLLocationCoordinate2D?
     private var fetchTask: Task<Void, Never>?
-    
-    func update(for coordinate: CLLocationCoordinate2D) {
-        // Only trigger auto-fetch if location changed significantly (> 2km) to prevent jitter reloading
-        if let last = lastFetchedCoordinate {
-            let loc1 = CLLocation(latitude: last.latitude, longitude: last.longitude)
-            let loc2 = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-            if loc1.distance(from: loc2) < 2000 {
-                lastCoordinate = coordinate // Allow manual retry to pick up this small change
-                return
-            }
+    /// Bumped by every fetch; a fetch only writes its result while it is still the newest.
+    private var generation = 0
+
+    #if DEBUG
+    /// Set by the screenshot mode so live fetches never replace the demo forecast.
+    var isShowingFixture = false
+
+    func apply(fixture weather: WeatherResponse, dipul: DIPULWeatherData?, locationName: String) {
+        isShowingFixture = true
+        fetchTask?.cancel()
+        currentWeather = weather
+        dipulWeather = dipul
+        self.locationName = locationName
+        hourlyForecasts = buildHourlyForecasts()
+        updateCurrentDetails()
+        fetchedAt = WeatherClock.now
+        loadError = nil
+        refreshError = nil
+        isLoading = false
+    }
+
+    /// Screenshot and design checks for the failure states.
+    func apply(fixtureError error: WeatherService.WeatherError, keepingForecast: Bool) {
+        isShowingFixture = true
+        fetchTask?.cancel()
+        if keepingForecast {
+            refreshError = error
+        } else {
+            currentWeather = nil
+            loadError = error
         }
-        
+        isLoading = false
+    }
+
+    func applyLoadingFixture() {
+        isShowingFixture = true
+        fetchTask?.cancel()
+        currentWeather = nil
+        loadError = nil
+        isLoading = true
+    }
+    #endif
+
+    func update(for coordinate: CLLocationCoordinate2D) {
+        #if DEBUG
+        if isShowingFixture { return }
+        #endif
+        // Only trigger auto-fetch if location changed significantly (> 2km) to prevent jitter
+        // reloading. lastFetchedCoordinate is only set by a successful fetch, so after a
+        // failure moving the map tries again.
+        if isSameSpot(lastFetchedCoordinate, coordinate) {
+            lastCoordinate = coordinate // Allow manual retry to pick up this small change
+            return
+        }
+
         lastCoordinate = coordinate
         fetchTask?.cancel()
-        
-        // Show loading immediately if we have no data yet, so the nice loading
-        // screen appears directly instead of briefly flashing the empty state.
+
+        // Show loading immediately if we have no data yet, so the loading screen appears
+        // directly instead of briefly flashing the empty state.
         if currentWeather == nil {
             isLoading = true
         }
-        
+
         fetchTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: 500_000_000)
             guard !Task.isCancelled else { return }
             await fetchWeatherAndLocation()
         }
     }
-    
+
     func retry() {
+        #if DEBUG
+        if isShowingFixture { return }
+        #endif
         guard lastCoordinate != nil else { return }
-        fetchTask?.cancel()
-        fetchTask = Task { @MainActor in
-            await fetchWeatherAndLocation()
-        }
+        startFetch(isRefresh: false)
     }
-    
+
+    /// Pull to refresh. The fetch runs in its own task rather than in the `refreshable`
+    /// one: SwiftUI cancels that task when the gesture is interrupted or the view updates
+    /// mid-refresh, which used to abort the request and throw the forecast away.
     func refresh() async {
+        #if DEBUG
+        if isShowingFixture { return }
+        #endif
         guard lastCoordinate != nil else { return }
-        fetchTask?.cancel()
-        await fetchWeatherAndLocation(isRefresh: true)
+        await startFetch(isRefresh: true).value
     }
-    
+
+    /// Re-fetches when the data is older than `maxAge`, e.g. when the app returns to the foreground.
+    func refreshIfStale(maxAge: TimeInterval = 30 * 60) {
+        guard let fetchedAt, WeatherClock.now.timeIntervalSince(fetchedAt) > maxAge else { return }
+        retry()
+    }
+
+    @discardableResult
+    private func startFetch(isRefresh: Bool) -> Task<Void, Never> {
+        fetchTask?.cancel()
+        let task = Task { @MainActor in
+            await fetchWeatherAndLocation(isRefresh: isRefresh)
+        }
+        fetchTask = task
+        return task
+    }
+
+    private func isSameSpot(_ a: CLLocationCoordinate2D?, _ b: CLLocationCoordinate2D) -> Bool {
+        guard let a else { return false }
+        return CLLocation(latitude: a.latitude, longitude: a.longitude)
+            .distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude)) < 2000
+    }
+
     private func fetchWeatherAndLocation(isRefresh: Bool = false) async {
         guard let coordinate = lastCoordinate else { return }
-        lastFetchedCoordinate = coordinate
-        
+        generation += 1
+        let request = generation
+        let showsSamePlace = currentWeather != nil && isSameSpot(lastFetchedCoordinate, coordinate)
+
+        // A pull to refresh has its own spinner; anything else shows the toolbar spinner
+        // (or the skeleton when there is nothing on screen yet).
         if !isRefresh {
             isLoading = true
         }
-        
-        errorMessage = nil
 
         // Start DIPUL drone-weather fetch concurrently with Open-Meteo (best-effort, no failure on error)
         let dipulTask = Task { () -> DIPULWeatherData? in
@@ -629,26 +1391,57 @@ final class WeatherViewModel: ObservableObject {
         do {
             async let weather = WeatherService.fetchCurrentWeather(for: coordinate)
             async let name = geocoder.placename(for: coordinate)
-            let (w, n) = try await (weather, name)
+            let w = try await weather
+            let n = await name
+            let dipul = await dipulTask.value
+            // A newer fetch (the map moved, or another refresh) owns the screen now.
+            guard request == generation else { return }
+
             self.currentWeather = w
-            self.locationName = n
-            self.timeText = formattedTime(for: w.currentWeather.time)
-            self.dipulWeather = await dipulTask.value
+            // Geocoding is best effort and rate-limited by Apple: on the same spot, keep the
+            // name we had rather than dropping to "Unknown Location".
+            if let n {
+                self.locationName = n
+            } else if !showsSamePlace {
+                self.locationName = nil
+            }
+            self.dipulWeather = dipul
+            self.hourlyForecasts = buildHourlyForecasts()
             self.updateCurrentDetails()
-            self.errorMessage = nil
-        } catch let err as WeatherService.WeatherError {
-            self.errorMessage = err.localizedDescription
-            self.currentWeather = nil
+            self.fetchedAt = WeatherClock.now
+            self.lastFetchedCoordinate = coordinate
+            self.loadError = nil
+            self.refreshError = nil
+        } catch is CancellationError {
+            // Superseded or cancelled: whoever replaced this fetch updates the screen.
             dipulTask.cancel()
+            return
         } catch {
-            self.errorMessage = NSLocalizedString("Unable to fetch weather.", comment: "Weather fetch error")
-            self.currentWeather = nil
             dipulTask.cancel()
+            guard request == generation else { return }
+            let failure = error as? WeatherService.WeatherError ?? .badResponse(reason: error.localizedDescription)
+
+            if showsSamePlace {
+                // Keep the forecast on screen and say it couldn't be updated. Re-slice the
+                // hours so "Now" still means now, not the hour of the last good fetch.
+                self.refreshError = failure
+                self.hourlyForecasts = buildHourlyForecasts()
+            } else {
+                // The forecast on screen (if any) is for somewhere else: never show it as
+                // if it were for here.
+                self.currentWeather = nil
+                self.dipulWeather = nil
+                self.hourlyForecasts = []
+                self.loadError = failure
+                self.refreshError = nil
+            }
         }
-        
-        isLoading = false
+
+        if request == generation {
+            isLoading = false
+        }
     }
-    
+
     func conditionDescription(for code: Int) -> String {
         switch code {
         case 0: return NSLocalizedString("Clear", comment: "Weather condition")
@@ -667,27 +1460,15 @@ final class WeatherViewModel: ObservableObject {
         default: return NSLocalizedString("Unknown", comment: "Unknown weather condition")
         }
     }
-    
+
     func windDirectionText(deg: Double) -> String {
         let keys = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"]
         let idx = Int((deg + 22.5) / 45.0) & 7
         return NSLocalizedString(keys[idx], comment: "Wind direction")
     }
-    
-    private func formattedTime(for timeStr: String) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
-        if let date = formatter.date(from: timeStr) {
-            let fmt = DateFormatter()
-            fmt.dateStyle = .medium
-            fmt.timeStyle = .short
-            return fmt.string(from: date)
-        }
-        return timeStr
-    }
-    
-    // MARK: - Hourly Forecast helpers
-    
+
+    // MARK: - Hourly forecast
+
     struct HourlyForecast: Identifiable {
         var id: String { timeString }
         let timeString: String
@@ -709,67 +1490,62 @@ final class WeatherViewModel: ObservableObject {
         let wind100mSpeed: Double?
         let wind100mDirection: Double?
         let dipulRain: Double?
+        let dipulSnow: Double?
     }
-    
-    var hourlyForecasts: [HourlyForecast] {
+
+    struct HourAssessment: Identifiable {
+        var id: String { forecast.id }
+        let forecast: HourlyForecast
+        let assessment: FlightAssessment
+    }
+
+    private func buildHourlyForecasts() -> [HourlyForecast] {
         guard let h = currentWeather?.hourly, !h.time.isEmpty else { return [] }
-        
+
         var results: [HourlyForecast] = []
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        let formatter = localTimestampParser
         for (index, timeStr) in h.time.enumerated() {
             let dt = formatter.date(from: timeStr) ?? Date()
-            let temp = h.temperature2m?.element(at: index)
-            let precip = h.precipitation?.element(at: index)
-            let prob = h.precipitationProbability?.element(at: index)
-            let wsp = h.windspeed10m?.element(at: index)
-            let wdir = h.winddirection10m?.element(at: index)
-            let gust = h.windgusts10m?.element(at: index)
-            let pres = h.pressureMsl?.element(at: index)
-            let cc = h.cloudcover?.element(at: index)
-            let humid = h.relativeHumidity2m?.element(at: index)
-            let app = h.apparentTemperature?.element(at: index)
-            let vis = h.visibility?.element(at: index)
-            let dew = h.dewpoint2m?.element(at: index)
-            let wcode = h.weathercode?.element(at: index)
 
-            // Match nearest DIPUL forecast to this hour slot (DIPUL timestamps are on full hours)
-            let dipulSlot = dipulWeather?.forecasts.min(by: {
-                abs($0.timestamp.timeIntervalSince(dt)) < abs($1.timestamp.timeIntervalSince(dt))
-            })
+            // Match the DIPUL forecast for this hour slot (DIPUL timestamps are on full hours).
+            // Only within half an hour, so slots past the end of DIPUL's range don't borrow
+            // the last available hour.
+            let dipulSlot = dipulWeather?.forecasts
+                .min(by: { abs($0.timestamp.timeIntervalSince(dt)) < abs($1.timestamp.timeIntervalSince(dt)) })
+                .flatMap { abs($0.timestamp.timeIntervalSince(dt)) <= 1800 ? $0 : nil }
 
             results.append(HourlyForecast(
                 timeString: timeStr,
                 time: dt,
-                temperature: dipulSlot?.temperatureCelsius ?? temp,
-                precipitation: precip,
-                precipProbability: prob,
-                windspeed: dipulSlot?.wind10m?.speed ?? wsp,
-                winddirection: dipulSlot?.wind10m?.directionDegrees ?? wdir,
-                humidity: humid,
-                apparentTemperature: app,
-                windgust: dipulSlot?.wind10m?.gust ?? gust,
-                pressure: pres,
-                cloudcover: cc,
-                visibility: vis,
-                dewpoint: dew,
-                weathercode: wcode,
+                temperature: dipulSlot?.temperatureCelsius ?? h.temperature2m?.element(at: index),
+                precipitation: h.precipitation?.element(at: index),
+                precipProbability: h.precipitationProbability?.element(at: index),
+                windspeed: dipulSlot?.wind10m?.speed ?? h.windspeed10m?.element(at: index),
+                winddirection: dipulSlot?.wind10m?.directionDegrees ?? h.winddirection10m?.element(at: index),
+                humidity: h.relativeHumidity2m?.element(at: index),
+                apparentTemperature: h.apparentTemperature?.element(at: index),
+                windgust: dipulSlot?.wind10m?.gust ?? h.windgusts10m?.element(at: index),
+                pressure: h.pressureMsl?.element(at: index),
+                cloudcover: h.cloudcover?.element(at: index),
+                visibility: h.visibility?.element(at: index),
+                dewpoint: h.dewpoint2m?.element(at: index),
+                weathercode: h.weathercode?.element(at: index),
                 wind100mSpeed: dipulSlot?.wind100m?.speed,
                 wind100mDirection: dipulSlot?.wind100m?.directionDegrees,
-                dipulRain: dipulSlot?.rainMmPerHour
+                dipulRain: dipulSlot?.rainMmPerHour,
+                dipulSnow: dipulSlot?.snowCmPerHour
             ))
         }
-        let now = Date()
-        let currentHour = Calendar.current.dateInterval(of: .hour, for: now)?.start ?? now
-        return results.filter { $0.time >= currentHour && $0.time < now.addingTimeInterval(24 * 3600) }
+        let now = WeatherClock.now
+        let currentHour = locationCalendar.dateInterval(of: .hour, for: now)?.start ?? now
+        return Array(results.filter { $0.time >= currentHour }.prefix(24))
     }
-    
+
     private var currentIndex: Int? {
         guard let current = currentWeather?.currentWeather.time,
               let times = currentWeather?.hourly?.time else { return nil }
         if let idx = times.firstIndex(of: current) { return idx }
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
+        let formatter = localTimestampParser
         guard let currentDate = formatter.date(from: current) else { return nil }
         var nearestIndex: Int? = nil
         var nearestInterval: TimeInterval = Double.greatestFiniteMagnitude
@@ -784,17 +1560,36 @@ final class WeatherViewModel: ObservableObject {
         }
         return nearestIndex
     }
-    
-    /// Wind at multiple AGL heights from the current DIPUL forecast slot.
-    var windProfile: [DIPULWeatherData.WindAtHeight] {
-        dipulWeather?.current?.winds ?? []
-    }
+
+    // MARK: - Wind
 
     var dipulAvailable: Bool { dipulWeather != nil }
 
+    /// Wind at multiple AGL heights for the DIPUL slot nearest to `date` (nil = now).
+    func windProfile(at date: Date? = nil) -> [DIPULWeatherData.WindAtHeight] {
+        guard let forecasts = dipulWeather?.forecasts, !forecasts.isEmpty else { return [] }
+        guard let date else { return dipulWeather?.current?.winds ?? [] }
+        let slot = forecasts.min { abs($0.timestamp.timeIntervalSince(date)) < abs($1.timestamp.timeIntervalSince(date)) }
+        return slot?.winds ?? []
+    }
+
+    /// Wind at the most representative height for drone ops: DIPUL 100 m AGL when available,
+    /// then DIPUL 10 m, then Open-Meteo 10 m.
+    var currentWind: (speed: Double, direction: Double, heightMeters: Int)? {
+        if let w = dipulWeather?.current?.wind100m { return (w.speed, w.directionDegrees, 100) }
+        if let w = dipulWeather?.current?.wind10m { return (w.speed, w.directionDegrees, 10) }
+        guard let current = currentWeather?.currentWeather else { return nil }
+        return (current.windspeed, current.winddirection, 10)
+    }
+
+    var currentGust: Double? {
+        dipulWeather?.current?.wind10m?.gust ?? windGust ?? currentWeather?.currentWeather.windgusts
+    }
+
+    // MARK: - Details
+
     private func updateCurrentDetails() {
         currentHumidity = nil
-        currentPrecipitationProbability = nil
         qnh = nil
         cloudCover = nil
         dewpoint = nil
@@ -804,8 +1599,8 @@ final class WeatherViewModel: ObservableObject {
         dailyLow = nil
         sunrise = nil
         sunset = nil
-        sunriseTime = nil
-        sunsetTime = nil
+        sunriseTimes = []
+        sunsetTimes = []
         uvIndex = nil
         precipitationDay = nil
         precipitationProbMax = nil
@@ -813,112 +1608,68 @@ final class WeatherViewModel: ObservableObject {
 
         guard let idx = currentIndex, let h = currentWeather?.hourly else { return }
         self.currentHumidity = h.relativeHumidity2m?.element(at: idx)
-        self.currentPrecipitationProbability = h.precipitationProbability?.element(at: idx)
         if let p = h.pressureMsl?.element(at: idx) { self.qnh = p }
         if let cc = h.cloudcover?.element(at: idx) { self.cloudCover = cc }
         if let dew = h.dewpoint2m?.element(at: idx) { self.dewpoint = dew }
         if let vis = h.visibility?.element(at: idx) { self.visibility = vis }
-        
+
         if let gust = currentWeather?.currentWeather.windgusts { self.windGust = gust }
         else if let g = h.windgusts10m?.element(at: idx) { self.windGust = g }
 
-        // Prefer DIPUL data where available – ICON-D2 is higher resolution and aviation-grade
+        // Prefer DIPUL data where available: ICON-D2 is higher resolution and aviation-grade
         if let dipulCurrent = dipulWeather?.current {
-            if let dipulQNH   = dipulCurrent.qnhHPa                { self.qnh         = dipulQNH }
-            if let cloud       = dipulCurrent.totalCloudCoverPercent { self.cloudCover  = Int(cloud.rounded()) }
-            if let humid       = dipulCurrent.humidityPercent        { self.currentHumidity = Int(humid.rounded()) }
-            if let gust        = dipulCurrent.wind10m?.gust          { self.windGust    = gust }
+            if let dipulQNH = dipulCurrent.qnhHPa { self.qnh = dipulQNH }
+            if let cloud = dipulCurrent.totalCloudCoverPercent { self.cloudCover = Int(cloud.rounded()) }
+            if let humid = dipulCurrent.humidityPercent { self.currentHumidity = Int(humid.rounded()) }
+            if let gust = dipulCurrent.wind10m?.gust { self.windGust = gust }
         }
 
         if let d = currentWeather?.daily {
             self.dailyHigh = d.temperature2mMax?.first
             self.dailyLow = d.temperature2mMin?.first
-            
-            let formatter = DateFormatter()
-            formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
-            
-            if let sr = d.sunrise?.first { 
-                self.sunrise = formatTimeOnly(sr)
-                self.sunriseTime = formatter.date(from: sr)
-            }
-            if let ss = d.sunset?.first { 
-                self.sunset = formatTimeOnly(ss)
-                self.sunsetTime = formatter.date(from: ss)
-            }
-            
+
+            let formatter = localTimestampParser
+            self.sunriseTimes = (d.sunrise ?? []).compactMap(formatter.date(from:))
+            self.sunsetTimes = (d.sunset ?? []).compactMap(formatter.date(from:))
+            self.sunrise = sunriseTimes.first.map { WeatherFormat.time($0, in: timeZone) }
+            self.sunset = sunsetTimes.first.map { WeatherFormat.time($0, in: timeZone) }
+
             self.uvIndex = d.uvIndexMax?.first
             self.precipitationDay = d.precipitationSum?.first
             self.precipitationProbMax = d.precipitationProbabilityMax?.first
             if let g = d.windgusts10mMax?.first { self.dailyMaxGust = g }
         }
     }
-    
-    private func formatTimeOnly(_ isoString: String) -> String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd'T'HH:mm"
-        if let dt = formatter.date(from: isoString) {
-            let outputFormatter = DateFormatter()
-            outputFormatter.timeStyle = .short
-            outputFormatter.dateStyle = .none
-            return outputFormatter.string(from: dt)
-        }
-        return isoString
-    }
-    
-    @Published var dailyHigh: Double?
-    @Published var dailyLow: Double?
-    @Published var sunrise: String?
-    @Published var sunset: String?
-    @Published var uvIndex: Double?
-    @Published var precipitationDay: Double?
-    @Published var precipitationProbMax: Int?
-    @Published var dailyMaxGust: Double?
-    
-    private var sunriseTime: Date?
-    private var sunsetTime: Date?
-    
-    // MARK: - Unified Day/Night Detection
-    
+
+    // MARK: - Day/night
+
+    /// Night at the location: before that day's sunrise or after its sunset, both compared
+    /// as absolute instants so the device's own time zone plays no part.
     func isNightTime(at date: Date) -> Bool {
-        guard let sunrise = sunriseTime, let sunset = sunsetTime else {
-            // Fallback: simple hour-based check
-            let hour = Calendar.current.component(.hour, from: date)
-            return hour >= 18 || hour < 6
+        let calendar = locationCalendar
+        for (sunrise, sunset) in zip(sunriseTimes, sunsetTimes) where calendar.isDate(sunrise, inSameDayAs: date) {
+            return date < sunrise || date >= sunset
         }
-
-        let cal = Calendar.current
-        let nowComps = cal.dateComponents([.hour, .minute], from: date)
-        let sunriseComps = cal.dateComponents([.hour, .minute], from: sunrise)
-        let sunsetComps = cal.dateComponents([.hour, .minute], from: sunset)
-
-        guard
-            let nowH = nowComps.hour, let nowM = nowComps.minute,
-            let srH = sunriseComps.hour, let srM = sunriseComps.minute,
-            let ssH = sunsetComps.hour, let ssM = sunsetComps.minute
-        else { return false }
-
-        let nowMinutes = nowH * 60 + nowM
-        let sunriseMinutes = srH * 60 + srM
-        let sunsetMinutes = ssH * 60 + ssM
-
-        return nowMinutes < sunriseMinutes || nowMinutes >= sunsetMinutes
+        // Fallback: simple hour-based check in the location's local time
+        let hour = calendar.component(.hour, from: date)
+        return hour >= 18 || hour < 6
     }
-    
+
     func isCurrentlyNight() -> Bool {
         if let isDay = currentWeather?.currentWeather.isDay {
             return isDay == 0
         }
-        return isNightTime(at: Date())
+        return isNightTime(at: WeatherClock.now)
     }
-    
-    // MARK: - Unified Weather Icon Logic
-    
+
+    // MARK: - Weather icon
+
     struct WeatherIcon {
         let symbol: String
         // Colors for multicolor symbols: Primary, Secondary, Tertiary
         let colors: [Color]
     }
-    
+
     /// Returns the appropriate SF Symbol and colors for weather conditions
     /// - Parameters:
     ///   - weathercode: WMO weather code (optional - takes priority)
@@ -928,265 +1679,134 @@ final class WeatherViewModel: ObservableObject {
     func weatherIcon(weathercode: Int? = nil, cloudcover: Int? = nil, isNight: Bool, colorScheme: ColorScheme) -> WeatherIcon {
         let snowColor: Color = colorScheme == .dark ? .white : .gray
 
-        // Priority 1: Weather code (specific conditions)
         if let code = weathercode {
             switch code {
-            // Fog
             case 45, 48:
                 return WeatherIcon(symbol: "cloud.fog.fill", colors: [.gray, .white.opacity(0.8)])
-            
-            // Drizzle
             case 51, 53, 55, 56, 57:
                 return WeatherIcon(symbol: "cloud.drizzle.fill", colors: [.gray, .cyan])
-            
-            // Rain
             case 61, 63, 65, 66, 67:
                 return WeatherIcon(symbol: "cloud.rain.fill", colors: [.gray, .blue])
-            
-            // Snow
             case 71, 73, 75, 77:
                 return WeatherIcon(symbol: "cloud.snow.fill", colors: [.gray, snowColor])
-            
-            // Rain showers (Sun/Cloud rain) - Using multicolor symbols that typically have sun+cloud+rain
             case 80, 81, 82:
-                if isNight {
-                    // cloud.moon.rain.fill: Cloud, Moon, Rain
-                    return WeatherIcon(symbol: "cloud.moon.rain.fill", colors: [.gray, .indigo, .blue])
-                } else {
-                    // cloud.sun.rain.fill: Cloud, Sun, Rain or similar mapping. 
-                    // Providing 3 colors usually maps to the layers.
-                    return WeatherIcon(symbol: "cloud.sun.rain.fill", colors: [.gray, .yellow, .blue])
-                }
-            
-            // Snow showers
+                return isNight
+                    ? WeatherIcon(symbol: "cloud.moon.rain.fill", colors: [.gray, .indigo, .blue])
+                    : WeatherIcon(symbol: "cloud.sun.rain.fill", colors: [.gray, .yellow, .blue])
             case 85, 86:
                 return WeatherIcon(symbol: "cloud.snow.fill", colors: [.gray, snowColor])
-            
-            // Thunderstorm
             case 95, 96, 99:
                 return WeatherIcon(symbol: "cloud.bolt.rain.fill", colors: [.gray, .blue])
-            
-            // Clear or mainly clear
             case 0, 1:
-                if isNight {
-                    return WeatherIcon(symbol: "moon.stars.fill", colors: [.indigo, .white])
-                } else {
-                    return WeatherIcon(symbol: "sun.max.fill", colors: [.yellow, .orange])
-                }
-            
-            // Partly cloudy
+                return isNight
+                    ? WeatherIcon(symbol: "moon.stars.fill", colors: [.indigo, .white])
+                    : WeatherIcon(symbol: "sun.max.fill", colors: [.yellow, .orange])
             case 2:
-                if isNight {
-                    return WeatherIcon(symbol: "cloud.moon.fill", colors: [.gray, .indigo])
-                } else {
-                    return WeatherIcon(symbol: "cloud.sun.fill", colors: [.gray, .yellow])
-                }
-            
-            // Overcast
+                return isNight
+                    ? WeatherIcon(symbol: "cloud.moon.fill", colors: [.gray, .indigo])
+                    : WeatherIcon(symbol: "cloud.sun.fill", colors: [.gray, .yellow])
             case 3:
                 return WeatherIcon(symbol: "cloud.fill", colors: [.gray, .gray.opacity(0.6)])
-            
             default:
                 break
             }
         }
-        
-        // Priority 2: Cloud cover (general conditions)
+
         if let cloud = cloudcover {
             switch cloud {
             case 0..<20:
-                if isNight {
-                    return WeatherIcon(symbol: "moon.stars.fill", colors: [.indigo, .white])
-                } else {
-                    return WeatherIcon(symbol: "sun.max.fill", colors: [.yellow, .orange])
-                }
+                return isNight
+                    ? WeatherIcon(symbol: "moon.stars.fill", colors: [.indigo, .white])
+                    : WeatherIcon(symbol: "sun.max.fill", colors: [.yellow, .orange])
             case 20..<60:
-                if isNight {
-                    return WeatherIcon(symbol: "cloud.moon.fill", colors: [.gray, .indigo])
-                } else {
-                    return WeatherIcon(symbol: "cloud.sun.fill", colors: [.gray, .yellow])
-                }
+                return isNight
+                    ? WeatherIcon(symbol: "cloud.moon.fill", colors: [.gray, .indigo])
+                    : WeatherIcon(symbol: "cloud.sun.fill", colors: [.gray, .yellow])
             default:
                 return WeatherIcon(symbol: "cloud.fill", colors: [.gray, .gray.opacity(0.6)])
             }
         }
-        
-        // Fallback: default clear icon
-        if isNight {
-            return WeatherIcon(symbol: "moon.stars.fill", colors: [.indigo, .white])
-        } else {
-            return WeatherIcon(symbol: "sun.max.fill", colors: [.yellow, .orange])
-        }
-    }
-    
-    // MARK: - Flight Conditions Assessment
-    
-    var flightConditionIcon: String {
-        let assessment = flightConditionAssessment()
-        switch assessment {
-        case .good: return "checkmark.circle.fill"
-        case .marginal: return "exclamationmark.triangle.fill"
-        case .poor: return "xmark.circle.fill"
-        }
-    }
-    
-    var flightConditionColor: Color {
-        let assessment = flightConditionAssessment()
-        switch assessment {
-        case .good: return .green
-        case .marginal: return .orange
-        case .poor: return .red
-        }
-    }
-    
-    var flightConditionText: String {
-        let assessment = flightConditionAssessment()
-        switch assessment {
-        case .good: return NSLocalizedString("Optimal flight conditions", comment: "Flight condition good")
-        case .marginal: return NSLocalizedString("Limited - exercise caution", comment: "Flight condition marginal")
-        case .poor: return NSLocalizedString("Flight not recommended", comment: "Flight condition poor")
-        }
-    }
-    
-    enum FlightCondition {
-        case good, marginal, poor
-    }
-    
-    private func flightConditionAssessment() -> FlightCondition {
-        guard let weather = currentWeather else { return .poor }
 
-        // Use DIPUL wind at 100 m AGL when available – most representative altitude for drone ops.
-        // Fall back through 10 m DIPUL → Open-Meteo 10 m.
-        let windspeed = dipulWeather?.current?.wind100m?.speed
-            ?? dipulWeather?.current?.wind10m?.speed
-            ?? weather.currentWeather.windspeed
-        let gust = dipulWeather?.current?.wind10m?.gust
-            ?? windGust
-            ?? weather.currentWeather.windgusts
-            ?? 0
-        let visibility = self.visibility ?? 10000
-        let precipitation = dipulWeather?.current?.rainMmPerHour
-            ?? weather.currentWeather.precipitation
-            ?? 0
-        let snowPrecipitation = dipulWeather?.current?.snowCmPerHour ?? 0
-        let upcomingPrecipitationProbability = self.upcomingPrecipitationProbability ?? 0
-        let weathercode = weather.currentWeather.weathercode
-
-        // Poor conditions
-        if windspeed >= 12 { return .poor }
-        if gust >= 15 { return .poor }
-        if visibility < 3000 { return .poor }
-        if precipitation > 2.0 { return .poor }
-        if snowPrecipitation > 1.0 { return .poor }
-        if upcomingPrecipitationProbability > 50 { return .poor }
-        if [95, 96, 99].contains(weathercode) { return .poor } // Thunderstorms
-        if [66, 67].contains(weathercode) { return .poor }     // Freezing rain
-
-        // Marginal conditions
-        if windspeed >= 8 { return .marginal }
-        if gust >= 10 { return .marginal }
-        if visibility < 5000 { return .marginal }
-        if precipitation > 0.5 { return .marginal }
-        if snowPrecipitation > 0.1 { return .marginal }
-        if upcomingPrecipitationProbability > 20 { return .marginal }
-
-        // Marginal Weather Codes: Rain, Snow, Showers, Fog, Drizzle
-        if [45, 48, 51, 53, 55, 56, 57, 61, 63, 65, 71, 73, 75, 80, 81, 82, 85, 86].contains(weathercode) { return .marginal }
-
-        let temp = dipulWeather?.current?.temperatureCelsius ?? weather.currentWeather.temperature
-        if temp < -10 || temp > 40 { return .marginal }
-
-        if isCurrentlyNight() { return .marginal }
-
-        return .good
-    }
-    
-    var flightAdvisories: [String] {
-        var advisories: [String] = []
-        guard let weather = currentWeather else { return advisories }
-
-        let windspeed = dipulWeather?.current?.wind100m?.speed
-            ?? dipulWeather?.current?.wind10m?.speed
-            ?? weather.currentWeather.windspeed
-        let gust = dipulWeather?.current?.wind10m?.gust
-            ?? windGust
-            ?? weather.currentWeather.windgusts
-            ?? 0
-        let visibility = self.visibility ?? 10000
-        let precipitation = dipulWeather?.current?.rainMmPerHour
-            ?? weather.currentWeather.precipitation
-            ?? 0
-        let snowPrecipitation = dipulWeather?.current?.snowCmPerHour ?? 0
-        let upcomingPrecipitationProbability = self.upcomingPrecipitationProbability ?? 0
-        let weathercode = weather.currentWeather.weathercode
-        let heightNote = dipulWeather != nil ? " @100m AGL" : ""
-
-        if windspeed >= 12 {
-            advisories.append(String(format: NSLocalizedString("Dangerous wind speed: %.1f m/s", comment: "Dangerous wind advisory"), windspeed) + heightNote)
-        } else if windspeed >= 8 {
-            advisories.append(String(format: NSLocalizedString("High wind speed: %.1f m/s", comment: "High wind advisory"), windspeed) + heightNote)
-        }
-
-        if gust >= 15 {
-            advisories.append(String(format: NSLocalizedString("Dangerous gusts: %.1f m/s", comment: "Dangerous gust advisory"), gust))
-        } else if gust >= 10 {
-            advisories.append(String(format: NSLocalizedString("Strong gusts: %.1f m/s", comment: "Strong gust advisory"), gust))
-        }
-
-        if visibility < 3000 {
-            advisories.append(String(format: NSLocalizedString("Very poor visibility: %.1f km", comment: "Very poor visibility advisory"), visibility / 1000))
-        } else if visibility < 5000 {
-            advisories.append(String(format: NSLocalizedString("Limited visibility: %.1f km", comment: "Limited visibility advisory"), visibility / 1000))
-        }
-
-        if precipitation > 2.0 {
-            advisories.append(NSLocalizedString("Heavy precipitation", comment: "Heavy precipitation advisory"))
-        } else if precipitation > 0.5 {
-            advisories.append(NSLocalizedString("Active precipitation", comment: "Active precipitation advisory"))
-        }
-
-        if upcomingPrecipitationProbability > 50 {
-            advisories.append(String(format: NSLocalizedString("Very high precipitation risk (%d%%) in the next hour", comment: "Very high precipitation risk advisory"), upcomingPrecipitationProbability))
-        } else if upcomingPrecipitationProbability > 20 {
-            advisories.append(String(format: NSLocalizedString("Precipitation risk (%d%%) in the next hour", comment: "Precipitation risk advisory"), upcomingPrecipitationProbability))
-        }
-
-        if snowPrecipitation > 1.0 {
-            advisories.append(NSLocalizedString("Snow precipitation - avoid flying", comment: "Snow advisory"))
-        } else if snowPrecipitation > 0.1 {
-            advisories.append(NSLocalizedString("Snow precipitation present", comment: "Snow present advisory"))
-        }
-
-        if [95, 96, 99].contains(weathercode) {
-            advisories.append(NSLocalizedString("Thunderstorm activity - DO NOT FLY", comment: "Thunderstorm advisory"))
-        } else if [66, 67].contains(weathercode) {
-            advisories.append(NSLocalizedString("Freezing rain - avoid flying", comment: "Freezing rain advisory"))
-        } else if [45, 48].contains(weathercode) {
-            advisories.append(NSLocalizedString("Fog present", comment: "Fog advisory"))
-        } else if [51, 53, 55, 56, 57].contains(weathercode) {
-            advisories.append(NSLocalizedString("Drizzle present", comment: "Drizzle advisory"))
-        } else if [61, 63, 65, 80, 81, 82].contains(weathercode) {
-            advisories.append(NSLocalizedString("Rain or showers present", comment: "Rain or showers advisory"))
-        } else if [71, 73, 75, 85, 86].contains(weathercode) {
-            advisories.append(NSLocalizedString("Snow or snow showers present", comment: "Snow weather code advisory"))
-        }
-
-        let temp = dipulWeather?.current?.temperatureCelsius ?? weather.currentWeather.temperature
-        if temp < -10 {
-            advisories.append(NSLocalizedString("Very cold - battery performance affected", comment: "Cold temperature advisory"))
-        } else if temp > 40 {
-            advisories.append(NSLocalizedString("Very hot - equipment may overheat", comment: "Hot temperature advisory"))
-        }
-
-        if isCurrentlyNight() {
-            advisories.append(NSLocalizedString("Nighttime - ensure proper lighting and permissions", comment: "Night flight advisory"))
-        }
-
-        return advisories
+        return isNight
+            ? WeatherIcon(symbol: "moon.stars.fill", colors: [.indigo, .white])
+            : WeatherIcon(symbol: "sun.max.fill", colors: [.yellow, .orange])
     }
 
-    private var upcomingPrecipitationProbability: Int? {
-        hourlyForecasts.first(where: { $0.time > Date() })?.precipProbability
+    // MARK: - Flight assessment
+
+    var limits: FlightLimits { FlightLimits.forClass(droneClass) }
+
+    private var currentInputs: FlightInputs? {
+        guard let weather = currentWeather, let wind = currentWind else { return nil }
+        let dipulCurrent = dipulWeather?.current
+        return FlightInputs(
+            wind: wind.speed,
+            windHeight: wind.heightMeters,
+            gust: currentGust ?? 0,
+            visibility: visibility ?? 10000,
+            rain: dipulCurrent?.rainMmPerHour ?? weather.currentWeather.precipitation ?? 0,
+            snow: dipulCurrent?.snowCmPerHour ?? 0,
+            precipChance: hourlyForecasts.first(where: { $0.time > WeatherClock.now })?.precipProbability ?? 0,
+            precipChanceIsNextHour: true,
+            weathercode: weather.currentWeather.weathercode,
+            temperature: dipulCurrent?.temperatureCelsius ?? weather.currentWeather.temperature,
+            isNight: isCurrentlyNight()
+        )
+    }
+
+    private func inputs(for hour: HourlyForecast) -> FlightInputs {
+        FlightInputs(
+            wind: hour.wind100mSpeed ?? hour.windspeed ?? 0,
+            windHeight: hour.wind100mSpeed != nil ? 100 : 10,
+            gust: hour.windgust ?? 0,
+            visibility: hour.visibility ?? 10000,
+            rain: hour.dipulRain ?? hour.precipitation ?? 0,
+            snow: hour.dipulSnow ?? 0,
+            precipChance: hour.precipProbability ?? 0,
+            precipChanceIsNextHour: false,
+            weathercode: hour.weathercode ?? 0,
+            temperature: hour.temperature ?? 15,
+            isNight: isNightTime(at: hour.time)
+        )
+    }
+
+    var currentAssessment: FlightAssessment {
+        guard let inputs = currentInputs else { return FlightAssessment(condition: .poor, factors: []) }
+        return FlightAssessment.evaluate(inputs, limits: limits)
+    }
+
+    /// One assessment per forecast hour. The first slot is "now" and uses the current
+    /// conditions, so the band never contradicts the verdict above it.
+    var hourAssessments: [HourAssessment] {
+        let current = currentAssessment
+        return hourlyForecasts.enumerated().map { index, hour in
+            HourAssessment(
+                forecast: hour,
+                assessment: index == 0 ? current : FlightAssessment.evaluate(inputs(for: hour), limits: limits)
+            )
+        }
+    }
+
+    /// One line on when conditions change, e.g. "Good until 16:00" or "Good from 09:00".
+    func windowSummary(_ hours: [HourAssessment]) -> String? {
+        guard hours.count > 1 else { return nil }
+        let now = hours[0].assessment.condition
+
+        // Read as a continuation of the verdict above it: "Good to fly / Until 6:00 PM".
+        if now == .good {
+            if let change = hours.first(where: { $0.assessment.condition != .good }) {
+                return String(format: NSLocalizedString("Until %@", comment: "Under the 'Good to fly' verdict: conditions stay good until a time"), WeatherFormat.dayTime(change.forecast.time, in: timeZone))
+            }
+            return NSLocalizedString("For the next 24 hours", comment: "Under the 'Good to fly' verdict: good for the whole forecast")
+        }
+
+        if let good = hours.first(where: { $0.assessment.condition == .good }) {
+            return String(format: NSLocalizedString("Good to fly from %@", comment: "Flight window: good from a time"), WeatherFormat.dayTime(good.forecast.time, in: timeZone))
+        }
+        if let better = hours.first(where: { $0.assessment.condition < now }) {
+            return String(format: NSLocalizedString("Improves at %@", comment: "Flight window: conditions get better at a time"), WeatherFormat.dayTime(better.forecast.time, in: timeZone))
+        }
+        return NSLocalizedString("No good window in the next 24 hours", comment: "Flight window: no good hours")
     }
 }
 
@@ -1199,6 +1819,9 @@ extension Array {
 // MARK: - Preview
 
 #Preview {
-    WeatherView()
-        .environmentObject(DroneSettings())
+    NavigationStack {
+        WeatherView()
+    }
+    .environmentObject(DroneSettings())
+    .environmentObject(WeatherViewModel())
 }

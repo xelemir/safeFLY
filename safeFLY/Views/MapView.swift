@@ -43,6 +43,7 @@ struct MapView: View {
         switch selectedMapStyle {
         case 1: return .hybrid
         case 2: return .imagery
+        default: return .standard
         }
     }
 
@@ -415,15 +416,12 @@ struct MapView: View {
     }
     
     private var zoneInfoSheet: some View {
+        // Closed by swiping it down; the marker and query result are cleared as it goes.
         ZoneInfoSheet(
             result: providersStore.zoneQueryResult,
             coordinate: tappedLocation,
             droneClass: droneSettings.droneClass
-        ) {
-            // Setting this false dismisses the sheet, which triggers handleSheetDismiss
-            // (the sheet's onDismiss) where the marker and query result are cleared.
-            showZoneInfo = false
-        }
+        )
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
         .background(
@@ -494,6 +492,10 @@ struct MapView: View {
     private func handleViewAppear() {
         guard isInitialLoad else { return }
         isInitialLoad = false
+
+        #if DEBUG
+        if ScreenshotMode.opensSettings { showSettings = true }
+        #endif
         
         let useStuttgart = !hasCompletedOnboarding
         let startLatitude = useStuttgart ? 48.7758 : droneSettings.lastCameraLatitude
@@ -783,11 +785,14 @@ struct MapView: View {
 
 // MARK: - Zone Info Sheet
 
+/// The sheet shown after tapping the map. Built like the weather tab: the verdict leads on a
+/// wash of its colour, the zones behind it follow as cards, the fine print sits at the bottom.
 struct ZoneInfoSheet: View {
     let result: ZoneQueryResult?
     let coordinate: CLLocationCoordinate2D?
     let droneClass: DroneClass
-    let onDismiss: () -> Void
+
+    @Environment(\.openURL) private var openURL
 
     // Static rules-over-housing footnote for the countries that publish no residential geometry,
     // written for the pilot's own drone class. It matters most exactly when the verdict is
@@ -797,186 +802,241 @@ struct ZoneInfoSheet: View {
         return ResidentialRuleNotes.note(for: MapCoordinate(coordinate), droneClass: droneClass)
     }
 
+    /// The zones that decide the verdict come first, then the usual category order.
     private var sortedFeatures: [ZoneFeature] {
-        guard case .matches(let features, _) = result else {
-            return []
-        }
-
+        guard case .matches(let features, _) = result else { return [] }
         return features.sorted { lhs, rhs in
+            if lhs.restrictionLevel.severityRank != rhs.restrictionLevel.severityRank {
+                return lhs.restrictionLevel.severityRank > rhs.restrictionLevel.severityRank
+            }
             if lhs.category.displayPriority != rhs.category.displayPriority {
                 return lhs.category.displayPriority < rhs.category.displayPriority
             }
-
             return lhs.id < rhs.id
         }
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if let result {
-                        resultContent(result)
-                    } else {
-                        ProgressView("Checking zone information...")
-                            .frame(maxWidth: .infinity)
-                            .padding()
+        ScrollView {
+            VStack(alignment: .leading, spacing: 36) {
+                if let result {
+                    hero(ZoneQueryPresentation.header(for: result))
+
+                    if !sortedFeatures.isEmpty {
+                        zonesSection
                     }
-                }
-                .padding()
-            }
-            .navigationTitle("Zone Information")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        onDismiss()
-                    } label: {
-                        Image(systemName: "xmark")
-                            .foregroundStyle(.secondary)
+
+                    if showsResidentialNote(for: result), let residentialNote {
+                        footnote(residentialNote)
                     }
+                } else {
+                    loadingView
                 }
             }
-        }
-    }
-
-    @ViewBuilder
-    private func resultContent(_ result: ZoneQueryResult) -> some View {
-        switch result {
-        case .clear:
-            resultHeader(for: result)
-            residentialNoteView
-        case .nonAssessment, .unavailable:
-            // No usable answer was produced, so a footnote about it would be noise.
-            resultHeader(for: result)
-        case .matches:
-            resultHeader(for: result)
-            zonesListView
-            residentialNoteView
-        }
-    }
-
-    @ViewBuilder
-    private var residentialNoteView: some View {
-        if let residentialNote {
-            Text(residentialNote)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                // Matches ZoneFeatureRow's own horizontal inset so the footnote's text edges
-                // line up with the zone text above it rather than sitting flush to the sheet.
-                .padding(.horizontal, 16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    private func resultHeader(for result: ZoneQueryResult) -> some View {
-        let presentation = ZoneQueryPresentation.header(for: result)
-        let showsZoneCount: Bool = {
-            if case .matches = result, sortedFeatures.count > 1 {
-                return true
+            .padding(.horizontal, 20)
+            .padding(.top, 32)
+            .padding(.bottom, 40)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(alignment: .top) {
+                VerdictWash(color: result.map { ZoneQueryPresentation.header(for: $0).color } ?? .clear)
             }
-            return false
-        }()
+        }
+        // No navigation bar and no close button: the sheet is dismissed by swiping it down,
+        // so the verdict gets the full width and the top of the medium detent.
+        .background(Color(.systemGroupedBackground))
+    }
 
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: showsZoneCount ? .top : .center, spacing: 16) {
-                ZStack {
-                    Circle()
-                        .fill(presentation.color)
-                        .frame(width: 44, height: 44)
+    // MARK: Hero
 
-                    Image(systemName: presentation.iconName)
-                        .font(.system(size: 20, weight: .bold))
-                        .foregroundStyle(.white)
-                }
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(presentation.title)
-                        .font(.system(.headline, design: .rounded))
-                        .fontWeight(.bold)
-                        .foregroundStyle(.primary)
-
-                    if let subtitle = presentation.subtitle {
-                        Text(subtitle)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    } else if showsZoneCount {
-                        Text(String.localizedStringWithFormat(NSLocalizedString("%d overlapping zones", comment: "Number of overlapping zones in the zone header"), sortedFeatures.count))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                Spacer(minLength: 0)
+    private func hero(_ presentation: ZoneResultHeaderPresentation) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            VerdictTitle(text: presentation.title) {
+                verdictSymbol(presentation)
             }
 
             if let message = presentation.message {
                 Text(message)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
             }
+
+            metaLines(presentation)
+                .font(.footnote)
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
         }
-        .padding(20)
-        .background(Color(uiColor: .secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 20))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .strokeBorder(presentation.color.opacity(0.3), lineWidth: 1)
-        )
+        .contentTransition(.opacity)
     }
 
-    private var zonesListView: some View {
-        VStack(spacing: 0) {
-            // Positional identity: overlapping zones can share the same content-derived
-            // feature.id, and a shared identity would make each row's expand state apply
-            // to all of them. The list is a static snapshot, so the index is stable.
-            ForEach(Array(sortedFeatures.enumerated()), id: \.offset) { index, feature in
-                ZoneFeatureRow(feature: feature)
+    /// The verdict glyphs match the weather tab: a white mark on a filled badge. Glyphs
+    /// without a filled badge form (connection errors and the like) are tinted instead.
+    @ViewBuilder
+    private func verdictSymbol(_ presentation: ZoneResultHeaderPresentation) -> some View {
+        let badge: String? = switch presentation.iconName {
+        case "checkmark": "checkmark.circle.fill"
+        case "xmark": "xmark.octagon.fill"
+        case "exclamationmark.triangle.fill": "exclamationmark.triangle.fill"
+        default: nil
+        }
 
-                if index < sortedFeatures.count - 1 {
-                    Divider()
+        if let badge {
+            Image(systemName: badge)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, presentation.color)
+        } else {
+            Image(systemName: presentation.iconName)
+                .foregroundStyle(presentation.color)
+        }
+    }
+
+    /// The tapped coordinates, which open a menu to show the spot in another maps app or copy
+    /// it, and below them a note when the answer comes from offline data.
+    @ViewBuilder
+    private func metaLines(_ presentation: ZoneResultHeaderPresentation) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let coordinate {
+                coordinateMenu(coordinate)
+            }
+            if let subtitle = presentation.subtitle {
+                Text(subtitle)
+            }
+        }
+    }
+
+    private func coordinateMenu(_ coordinate: CLLocationCoordinate2D) -> some View {
+        Menu {
+            Button {
+                openInAppleMaps(coordinate)
+            } label: {
+                Label(NSLocalizedString("Open in Apple Maps", comment: "Coordinate menu: show the tapped spot in Apple Maps"), systemImage: "map")
+            }
+            Button {
+                if let url = Self.googleMapsURL(coordinate) { openURL(url) }
+            } label: {
+                Label(NSLocalizedString("Open in Google Maps", comment: "Coordinate menu: show the tapped spot in Google Maps"), systemImage: "globe")
+            }
+            Divider()
+            Button {
+                UIPasteboard.general.string = Self.decimal(coordinate)
+            } label: {
+                Label(NSLocalizedString("Copy Coordinates", comment: "Coordinate menu: copy the tapped spot's coordinates"), systemImage: "doc.on.doc")
+            }
+        } label: {
+            Text(Self.formatted(coordinate))
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityHint(NSLocalizedString("Opens the spot in a maps app or copies its coordinates", comment: "Accessibility hint of the coordinate menu"))
+    }
+
+    private func openInAppleMaps(_ coordinate: CLLocationCoordinate2D) {
+        let mapItem: MKMapItem
+        if #available(iOS 26.0, *) {
+            mapItem = MKMapItem(location: CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude), address: nil)
+        } else {
+            mapItem = MKMapItem(placemark: MKPlacemark(coordinate: coordinate))
+        }
+        mapItem.name = Self.formatted(coordinate)
+        mapItem.openInMaps()
+    }
+
+    /// Google's universal link: opens the Google Maps app when it is installed, the website
+    /// otherwise, so no URL scheme has to be declared.
+    private static func googleMapsURL(_ coordinate: CLLocationCoordinate2D) -> URL? {
+        var components = URLComponents(string: "https://www.google.com/maps/search/")
+        components?.queryItems = [
+            URLQueryItem(name: "api", value: "1"),
+            URLQueryItem(name: "query", value: decimal(coordinate)),
+        ]
+        return components?.url
+    }
+
+    /// Plain decimal degrees with a dot, the form other apps and websites accept.
+    private static func decimal(_ coordinate: CLLocationCoordinate2D) -> String {
+        String(format: "%.5f, %.5f", locale: Locale(identifier: "en_US_POSIX"), coordinate.latitude, coordinate.longitude)
+    }
+
+    private static func formatted(_ coordinate: CLLocationCoordinate2D) -> String {
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(5))
+        let lat = "\(abs(coordinate.latitude).formatted(style))° \(coordinate.latitude >= 0 ? "N" : "S")"
+        let lon = "\(abs(coordinate.longitude).formatted(style))° \(coordinate.longitude >= 0 ? "E" : "W")"
+        return "\(lat), \(lon)"
+    }
+
+    // MARK: Zones
+
+    private var zonesSection: some View {
+        VerdictSection(title: NSLocalizedString("Geozones found", comment: "Section listing the geozones at the tapped location")) {
+            VStack(spacing: 14) {
+                // Positional identity: overlapping zones can share the same content-derived
+                // feature.id, and a shared identity would mix up their state. The list is a
+                // static snapshot, so the index is stable.
+                ForEach(Array(sortedFeatures.enumerated()), id: \.offset) { _, feature in
+                    ZoneCard(feature: feature)
                 }
             }
         }
     }
+
+    // MARK: Footnote and states
+
+    private func showsResidentialNote(for result: ZoneQueryResult) -> Bool {
+        switch result {
+        case .clear, .matches: return true
+        // No usable answer was produced, so a footnote about it would be noise.
+        case .nonAssessment, .unavailable: return false
+        }
+    }
+
+    private func footnote(_ text: String) -> some View {
+        Label {
+            Text(text)
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "info.circle")
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .padding(.horizontal, 4)
+    }
+
+    private var loadingView: some View {
+        HStack(spacing: 12) {
+            ProgressView()
+            Text(NSLocalizedString("Checking this spot…", comment: "Loading state of the zone sheet"))
+                .font(.headline)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 40)
+    }
 }
 
-// MARK: - Zone Feature Row
+// MARK: - Zone Card
 
-struct ZoneFeatureRow: View {
+/// One geozone at the tapped spot. The verdict lives once, in the sheet's header (the most
+/// restrictive zone wins), so a card only says what the zone is and what it requires.
+struct ZoneCard: View {
     let feature: ZoneFeature
-    @State private var areDetailsExpanded = false
 
-    // Each provider's normalizer already localizes the known advisory strings, so the row
+    // Each provider's normalizer already localizes the known advisory strings, so the card
     // simply shows the source-declared text.
     private var restrictionText: String? {
         ZonePresentation.explanation(for: feature)?.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    // Supplementary information belongs in the expandable section: it does not change the
-    // primary restriction shown on the tile. This includes class-dependent residential advice
-    // and temporary-restriction validity windows.
+    // Class-dependent residential advice or a temporary restriction's time window: always
+    // already localized, shown de-emphasized beneath the restriction.
     private var supplementaryInfo: String? {
-        feature.supplementaryNote?.trimmingCharacters(in: .whitespacesAndNewlines)
-    }
-
-    private var supplementaryInfoLabel: String {
-        switch feature.category {
-        case .temporaryRestrictionActive, .temporaryRestrictionInactive:
-            return NSLocalizedString("ZONE_FEATURE_TIME_WINDOW", comment: "Temporary restriction time window label")
-        default:
-            return NSLocalizedString("ZONE_FEATURE_DRONE_CLASS_RULE", comment: "Drone-class-specific rule label")
-        }
+        guard let note = feature.supplementaryNote?.trimmingCharacters(in: .whitespacesAndNewlines), !note.isEmpty else { return nil }
+        return note
     }
 
     private var isTemporaryRestriction: Bool {
         switch feature.category {
-        case .temporaryRestrictionActive, .temporaryRestrictionInactive:
-            return true
-        default:
-            return false
+        case .temporaryRestrictionActive, .temporaryRestrictionInactive: return true
+        default: return false
         }
     }
 
@@ -984,49 +1044,56 @@ struct ZoneFeatureRow: View {
         ZonePresentation.formattedAltitude(for: feature)
     }
 
-    private var hasDetails: Bool {
-        altitudeText != nil || feature.legalReference != nil || supplementaryInfo != nil
-    }
-
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            topRow
+        VStack(alignment: .leading, spacing: 16) {
+            header
 
             if let restrictionText {
                 Text(restrictionText)
                     .font(.subheadline)
-                    .foregroundStyle(.primary)
+                    .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            if hasDetails {
-                detailsSection
+            if let supplementaryInfo {
+                Label {
+                    Text(supplementaryInfo)
+                        .fixedSize(horizontal: false, vertical: true)
+                } icon: {
+                    Image(systemName: isTemporaryRestriction ? "clock" : "person.badge.shield.checkmark")
+                }
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityLabel(isTemporaryRestriction
+                    ? NSLocalizedString("ZONE_FEATURE_TIME_WINDOW", comment: "Temporary restriction time window label")
+                    : NSLocalizedString("ZONE_FEATURE_DRONE_CLASS_RULE", comment: "Drone-class-specific rule label"))
+                .accessibilityValue(supplementaryInfo)
+            }
+
+            if altitudeText != nil || feature.legalReference != nil {
+                facts
             }
         }
-        .padding(.vertical, 16)
-        .padding(.horizontal, 16)
+        .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .cardBackground()
     }
 
-    private var topRow: some View {
+    private var header: some View {
         let tint = ZonePresentation.tintColor(for: feature.category)
 
-        return HStack(alignment: .center, spacing: 12) {
-            ZStack {
-                Circle()
-                    .fill(tint.opacity(0.15))
-                    .frame(width: 40, height: 40)
+        return HStack(alignment: .center, spacing: 14) {
+            Image(systemName: ZonePresentation.iconName(for: feature.category))
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(tint)
+                .frame(width: 40, height: 40)
+                .background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .accessibilityHidden(true)
 
-                Image(systemName: ZonePresentation.iconName(for: feature.category))
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(tint)
-            }
-
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(ZonePresentation.title(for: feature))
-                    .font(.system(.headline, design: .rounded))
-                    .fontWeight(.bold)
-                    .lineLimit(2)
+                    .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if let subtitle = ZonePresentation.subtitle(for: feature) {
                     Text(subtitle)
@@ -1037,57 +1104,36 @@ struct ZoneFeatureRow: View {
             }
             Spacer(minLength: 0)
         }
+        .accessibilityElement(children: .combine)
     }
 
-    private var detailsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Button {
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    areDetailsExpanded.toggle()
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Text(
-                        areDetailsExpanded
-                            ? NSLocalizedString("Show Less", comment: "Collapse zone details")
-                            : NSLocalizedString("Show More", comment: "Expand zone details")
-                    )
-
-                    Image(systemName: areDetailsExpanded ? "chevron.up" : "chevron.down")
-                        .font(.caption.weight(.semibold))
-                }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+    /// Altitude band and legal basis: short facts, set small at the bottom of the card.
+    private var facts: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let altitudeText {
+                Label(altitudeText, systemImage: "arrow.up.and.down")
+                    .accessibilityLabel(NSLocalizedString("ZONE_FEATURE_ALTITUDE", comment: "Altitude label"))
+                    .accessibilityValue(altitudeText)
             }
-            .buttonStyle(.plain)
 
-            if areDetailsExpanded {
-                if let altitudeText {
-                    DetailRow(
-                        label: NSLocalizedString("ZONE_FEATURE_ALTITUDE", comment: "Altitude label"),
-                        value: altitudeText,
-                        icon: "arrow.up.and.down"
-                    )
+            if let legalReference = feature.legalReference {
+                Group {
+                    if let url = feature.legalReferenceURL {
+                        Link(destination: url) {
+                            Label(legalReference, systemImage: "book.closed")
+                                .multilineTextAlignment(.leading)
+                        }
+                    } else {
+                        Label(legalReference, systemImage: "book.closed")
+                    }
                 }
-
-                if let legalReference = feature.legalReference {
-                    DetailRow(
-                        label: NSLocalizedString("ZONE_FEATURE_LEGAL_REFERENCE", comment: "Legal reference label"),
-                        value: legalReference,
-                        icon: "book.pages",
-                        valueURL: feature.legalReferenceURL
-                    )
-                }
-
-                if let supplementaryInfo {
-                    DetailRow(
-                        label: supplementaryInfoLabel,
-                        value: supplementaryInfo,
-                        icon: isTemporaryRestriction ? "clock" : "airplane"
-                    )
-                }
+                .accessibilityLabel(NSLocalizedString("ZONE_FEATURE_LEGAL_REFERENCE", comment: "Legal reference label"))
+                .accessibilityValue(legalReference)
             }
         }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .padding(.top, 2)
     }
 }
 
@@ -1101,40 +1147,6 @@ private func color(hex: String, opacity: Double) -> Color {
     let green = Double((value & 0x00FF00) >> 8) / 255
     let blue = Double(value & 0x0000FF) / 255
     return Color(.sRGB, red: red, green: green, blue: blue, opacity: opacity)
-}
-
-// MARK: - Detail Row
-
-struct DetailRow: View {
-    let label: String
-    let value: String
-    var icon: String?
-    var valueURL: URL? = nil
-    
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 4) {
-                if let icon = icon {
-                    Image(systemName: icon)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Text(label)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            if let valueURL {
-                Link(value, destination: valueURL)
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
-            } else {
-                Text(value)
-                    .font(.subheadline)
-                    .foregroundStyle(.primary)
-            }
-        }
-        .padding(.vertical, 4)
-    }
 }
 
 // MARK: - Preview
