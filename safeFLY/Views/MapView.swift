@@ -33,7 +33,7 @@ struct MapView: View {
     @State private var updateTask: Task<Void, Never>?
     @State private var isInitialLoad = true
     @State private var hasCompletedInitialSetup = false
-    @State private var showSettings = false
+    @State private var showSearch = false
     @State private var showDownloadSheet = false
     @State private var downloadAreaName = ""
     @EnvironmentObject var offlineMapStore: OfflineMapStore
@@ -166,8 +166,11 @@ struct MapView: View {
                     providersStore.clearZoneQueryResult()
                 }
             }
-            .sheet(isPresented: $showSettings) {
-                SettingsView()
+            // Place search lives here, on the map it moves: a sheet from the top bar.
+            .sheet(isPresented: $showSearch) {
+                SearchSheet()
+                    .presentationDetents([.large])
+                    .dsSheetStyle()
             }
             .onChange(of: providersStore.configurationRevision) { _, _ in
                 refreshOverlay()
@@ -363,15 +366,15 @@ struct MapView: View {
             Spacer()
             if #available(iOS 26.0, *) {
                 Text("Zoom in to see geozones")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.dsCaption.weight(.medium))
+                    .foregroundStyle(DS.Palette.secondaryInk)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .glassEffect()
             } else {
                 Text("Zoom in to see geozones")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .font(.dsCaption.weight(.medium))
+                    .foregroundStyle(DS.Palette.secondaryInk)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
@@ -396,14 +399,14 @@ struct MapView: View {
                 if #available(iOS 26.0, *) {
                     Text(providerAttributionText)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(DS.Palette.secondaryInk)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .glassEffect()
                 } else {
                     Text(providerAttributionText)
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(DS.Palette.secondaryInk)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
                         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
@@ -418,23 +421,30 @@ struct MapView: View {
     private var zoneInfoSheet: some View {
         // Closed by swiping it down; the marker and query result are cleared as it goes.
         ZoneInfoSheet(
-            result: providersStore.zoneQueryResult,
+            result: sheetResult,
             coordinate: tappedLocation,
             droneClass: droneSettings.droneClass
         )
         .presentationDetents([.medium, .large])
-        .presentationDragIndicator(.visible)
+        .dsSheetStyle()
         .background(
             // Swipe-to-dismiss is interactive: SwiftUI only flips `showZoneInfo` (and runs
             // onDismiss) once the slide-out animation finishes, so clearing the marker there
-            // makes it linger. presentationControllerWillDismiss fires the moment the swipe
-            // is committed, so the pin clears in step with the gesture.
+            // makes it linger. The detector fires the moment the swipe is released and
+            // committed, so the pin clears in step with the gesture.
             SheetInteractiveDismissDetector {
                 tappedLocation = nil
             }
         )
     }
     
+    private var sheetResult: ZoneQueryResult? {
+        #if DEBUG
+        if ScreenshotMode.holdsSheetLoading { return nil }
+        #endif
+        return providersStore.zoneQueryResult
+    }
+
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
@@ -449,11 +459,13 @@ struct MapView: View {
             } label: {
                 Image(systemName: "map")
             }
+            .sensoryFeedback(.selection, trigger: selectedMapStyle)
         }
 
 
         ToolbarItem(placement: .topBarTrailing) {
             Button {
+                Haptics.tap()
                 if selectedMapStyle == 3 {
                     centerOnUser = true
                 } else {
@@ -466,10 +478,12 @@ struct MapView: View {
 
         ToolbarItem(placement: .topBarTrailing) {
             Button {
-                showSettings = true
+                Haptics.tap()
+                showSearch = true
             } label: {
-                Image(systemName: "gear")
+                Image(systemName: "magnifyingglass")
             }
+            .accessibilityLabel(Text("Search"))
         }
     }
     
@@ -494,7 +508,7 @@ struct MapView: View {
         isInitialLoad = false
 
         #if DEBUG
-        if ScreenshotMode.opensSettings { showSettings = true }
+        if ScreenshotMode.searchQuery != nil { showSearch = true }
         #endif
         
         let useStuttgart = !hasCompletedOnboarding
@@ -697,8 +711,9 @@ struct MapView: View {
                         ProgressView(value: download.progress)
                             .frame(maxWidth: 120)
                         Text("\(Int(download.progress * 100))%")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(.dsCaption.weight(.medium))
+                            .monospacedDigit()
+                            .foregroundStyle(DS.Palette.secondaryInk)
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
@@ -708,8 +723,9 @@ struct MapView: View {
                         ProgressView(value: download.progress)
                             .frame(maxWidth: 120)
                         Text("\(Int(download.progress * 100))%")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(.dsCaption.weight(.medium))
+                            .monospacedDigit()
+                            .foregroundStyle(DS.Palette.secondaryInk)
                     }
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
@@ -721,21 +737,20 @@ struct MapView: View {
             VStack {
                 Spacer()
                 Button {
+                    Haptics.tap()
                     downloadAreaName = ""
                     showDownloadSheet = true
                 } label: {
                     if #available(iOS 26.0, *) {
                         Text(NSLocalizedString("Download Visible Map", comment: "Download map area centered button"))
-                            .font(.caption)
-                            .fontWeight(.medium)
+                            .font(.dsCaption.weight(.medium))
                             .foregroundStyle(.primary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
                             .glassEffect()
                     } else {
                         Text(NSLocalizedString("Download Visible Map", comment: "Download map area centered button"))
-                            .font(.caption)
-                            .fontWeight(.medium)
+                            .font(.dsCaption.weight(.medium))
                             .foregroundStyle(.primary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 8)
@@ -785,8 +800,8 @@ struct MapView: View {
 
 // MARK: - Zone Info Sheet
 
-/// The sheet shown after tapping the map. Built like the weather tab: the verdict leads on a
-/// wash of its colour, the zones behind it follow as cards, the fine print sits at the bottom.
+/// The sheet shown after tapping the map. Built like the weather tab: the verdict leads, the
+/// zones behind it follow as cards, the fine print sits at the bottom.
 struct ZoneInfoSheet: View {
     let result: ZoneQueryResult?
     let coordinate: CLLocationCoordinate2D?
@@ -794,18 +809,39 @@ struct ZoneInfoSheet: View {
 
     @Environment(\.openURL) private var openURL
 
+    // The map clears its tapped location as soon as a swipe-down is committed, while the sheet
+    // is still sliding out. Holding the last one keeps the content from collapsing on the way.
+    @State private var heldCoordinate: CLLocationCoordinate2D?
+
+    private var shownCoordinate: CLLocationCoordinate2D? {
+        coordinate ?? heldCoordinate
+    }
+
+    /// Equatable stand-in for `coordinate`, to watch it for changes.
+    private var coordinateKey: MapCoordinate? {
+        coordinate.map { MapCoordinate($0) }
+    }
+
     // Static rules-over-housing footnote for the countries that publish no residential geometry,
     // written for the pilot's own drone class. It matters most exactly when the verdict is
     // "clear": no data does not mean no rule.
     private var residentialNote: String? {
-        guard let coordinate else { return nil }
+        guard let coordinate = shownCoordinate else { return nil }
         return ResidentialRuleNotes.note(for: MapCoordinate(coordinate), droneClass: droneClass)
+    }
+
+    /// The zones as the pilot sees them: one card per distinct zone. Providers sometimes list
+    /// the same site more than once (a Natura 2000 area in both its bird and habitat datasets,
+    /// a zone split into several polygons), and those would show as identical cards.
+    private static func distinctFeatures(_ features: [ZoneFeature]) -> [ZoneFeature] {
+        var seen = Set<ZoneCardKey>()
+        return features.filter { seen.insert(ZoneCardKey(feature: $0)).inserted }
     }
 
     /// The zones that decide the verdict come first, then the usual category order.
     private var sortedFeatures: [ZoneFeature] {
         guard case .matches(let features, _) = result else { return [] }
-        return features.sorted { lhs, rhs in
+        return Self.distinctFeatures(features).sorted { lhs, rhs in
             if lhs.restrictionLevel.severityRank != rhs.restrictionLevel.severityRank {
                 return lhs.restrictionLevel.severityRank > rhs.restrictionLevel.severityRank
             }
@@ -818,90 +854,126 @@ struct ZoneInfoSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 36) {
+            VStack(alignment: .leading, spacing: DS.Space.section) {
                 if let result {
-                    hero(ZoneQueryPresentation.header(for: result))
+                    hero(ZoneQueryPresentation.header(for: result), result: result)
 
-                    if !sortedFeatures.isEmpty {
-                        zonesSection
-                    }
-
-                    if showsResidentialNote(for: result), let residentialNote {
-                        footnote(residentialNote)
+                    let note = showsResidentialNote(for: result) ? residentialNote : nil
+                    if !sortedFeatures.isEmpty || note != nil {
+                        notesSection(residentialNote: note)
                     }
                 } else {
                     loadingView
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 32)
+            .padding(.horizontal, DS.Space.gutter)
+            .padding(.top, 28)
             .padding(.bottom, 40)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(alignment: .top) {
-                VerdictWash(color: result.map { ZoneQueryPresentation.header(for: $0).color } ?? .clear)
-            }
         }
         // No navigation bar and no close button: the sheet is dismissed by swiping it down,
         // so the verdict gets the full width and the top of the medium detent.
-        .background(Color(.systemGroupedBackground))
+        .background(DS.Palette.canvas)
+        .onChange(of: coordinateKey, initial: true) {
+            if let coordinate { heldCoordinate = coordinate }
+        }
+        // The verdict can be felt as well as seen: a success, warning or error tap the moment
+        // the answer for a spot arrives.
+        .sensoryFeedback(trigger: verdictHapticKey) { _, _ in verdictHaptic }
     }
 
     // MARK: Hero
 
-    private func hero(_ presentation: ZoneResultHeaderPresentation) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            VerdictTitle(text: presentation.title) {
-                verdictSymbol(presentation)
+    /// The verdict over how many zones are here, then the badge with the tapped coordinates.
+    /// For a real answer the zone cards below say what applies, so no explanation repeats it
+    /// here; the states without an answer keep theirs, as it is the only text saying why.
+    private func hero(_ presentation: ZoneResultHeaderPresentation, result: ZoneQueryResult) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            DisplayTitle(title: presentation.title, detail: zoneCountLine(result))
+
+            HStack(spacing: 8) {
+                badge(presentation)
+                if let coordinate = shownCoordinate {
+                    coordinateMenu(coordinate)
+                        .font(.dsLabel.weight(.medium))
+                        .lineLimit(1)
+                }
             }
 
-            if let message = presentation.message {
+            // "Offline data": the answer comes from a downloaded dataset.
+            if let subtitle = presentation.subtitle {
+                InfoNote(text: subtitle, symbol: "arrow.down.circle")
+            }
+
+            if let message = presentation.message, !isAnswer(result) {
                 Text(message)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+                    .font(.dsBody)
+                    .foregroundStyle(DS.Palette.secondaryInk)
                     .fixedSize(horizontal: false, vertical: true)
             }
-
-            metaLines(presentation)
-                .font(.footnote)
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .padding(.top, 4)
         }
         .contentTransition(.opacity)
     }
 
-    /// The verdict glyphs match the weather tab: a white mark on a filled badge. Glyphs
-    /// without a filled badge form (connection errors and the like) are tinted instead.
-    @ViewBuilder
-    private func verdictSymbol(_ presentation: ZoneResultHeaderPresentation) -> some View {
-        let badge: String? = switch presentation.iconName {
-        case "checkmark": "checkmark.circle.fill"
-        case "xmark": "xmark.octagon.fill"
-        case "exclamationmark.triangle.fill": "exclamationmark.triangle.fill"
-        default: nil
-        }
+    /// Changes once per spot and answer, so the haptic plays once when the result arrives.
+    private var verdictHapticKey: String {
+        guard let result, let shownCoordinate else { return "" }
+        return "\(shownCoordinate.latitude),\(shownCoordinate.longitude)|\(verdictHapticName(result))"
+    }
 
-        if let badge {
-            Image(systemName: badge)
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(.white, presentation.color)
-        } else {
-            Image(systemName: presentation.iconName)
-                .foregroundStyle(presentation.color)
+    private var verdictHaptic: SensoryFeedback? {
+        guard let result else { return nil }
+        switch result {
+        case .clear: return .success
+        case .matches(_, let assessment):
+            switch assessment {
+            case .allowed: return .success
+            case .conditional: return .warning
+            case .prohibited: return .error
+            }
+        case .nonAssessment, .unavailable: return .impact(weight: .light)
         }
     }
 
-    /// The tapped coordinates, which open a menu to show the spot in another maps app or copy
-    /// it, and below them a note when the answer comes from offline data.
-    @ViewBuilder
-    private func metaLines(_ presentation: ZoneResultHeaderPresentation) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let coordinate {
-                coordinateMenu(coordinate)
-            }
-            if let subtitle = presentation.subtitle {
-                Text(subtitle)
-            }
+    private func verdictHapticName(_ result: ZoneQueryResult) -> String {
+        switch result {
+        case .clear: return "clear"
+        case .matches(_, let assessment): return "matches-\(assessment)"
+        case .nonAssessment: return "none"
+        case .unavailable: return "unavailable"
+        }
+    }
+
+    private func isAnswer(_ result: ZoneQueryResult) -> Bool {
+        switch result {
+        case .clear, .matches: return true
+        case .nonAssessment, .unavailable: return false
+        }
+    }
+
+    /// The filled badge for the three verdicts; other states keep their own glyph, tinted.
+    private func badge(_ presentation: ZoneResultHeaderPresentation) -> VerdictBadge {
+        switch presentation.iconName {
+        case "checkmark": VerdictBadge(symbol: "checkmark.circle.fill", color: presentation.color)
+        case "xmark": VerdictBadge(symbol: "xmark.octagon.fill", color: presentation.color)
+        case "exclamationmark.triangle.fill": VerdictBadge(symbol: "exclamationmark.triangle.fill", color: presentation.color)
+        default: VerdictBadge(symbol: presentation.iconName, color: presentation.color, filled: false)
+        }
+    }
+
+    /// The secondary title line: how many zones the verdict is made of. Only for real answers.
+    private func zoneCountLine(_ result: ZoneQueryResult) -> String? {
+        switch result {
+        case .clear:
+            return NSLocalizedString("ZONE_COUNT_NONE", comment: "Second title line of a clear result: no geozones at the tapped spot")
+        case .matches(let features, _):
+            // Counts the cards below, so duplicates folded together count once.
+            let count = Self.distinctFeatures(features).count
+            return count == 1
+                ? NSLocalizedString("ZONE_COUNT_ONE", comment: "Second title line: one geozone at the tapped spot")
+                : String(format: NSLocalizedString("ZONE_COUNT_MANY %ld", comment: "Second title line: several geozones at the tapped spot"), count)
+        case .nonAssessment, .unavailable:
+            return nil
         }
     }
 
@@ -920,12 +992,14 @@ struct ZoneInfoSheet: View {
             Divider()
             Button {
                 UIPasteboard.general.string = Self.decimal(coordinate)
+                Haptics.success()
             } label: {
                 Label(NSLocalizedString("Copy Coordinates", comment: "Coordinate menu: copy the tapped spot's coordinates"), systemImage: "doc.on.doc")
             }
         } label: {
             Text(Self.formatted(coordinate))
-                .foregroundStyle(.secondary)
+                .monospacedDigit()
+                .foregroundStyle(DS.Palette.secondaryInk)
         }
         .accessibilityHint(NSLocalizedString("Opens the spot in a maps app or copies its coordinates", comment: "Accessibility hint of the coordinate menu"))
     }
@@ -966,14 +1040,24 @@ struct ZoneInfoSheet: View {
 
     // MARK: Zones
 
-    private var zonesSection: some View {
-        VerdictSection(title: NSLocalizedString("Geozones found", comment: "Section listing the geozones at the tapped location")) {
-            VStack(spacing: 14) {
+    /// Everything that applies here: the zones first, then the rules over housing for the
+    /// countries that publish no residential geometry, as a card of the same kind.
+    private func notesSection(residentialNote: String?) -> some View {
+        DSSection(title: NSLocalizedString("ZONES_SECTION_TITLE", comment: "Section of the zone sheet listing the geozones and rules that apply at the tapped spot")) {
+            VStack(spacing: DS.Space.stack) {
                 // Positional identity: overlapping zones can share the same content-derived
                 // feature.id, and a shared identity would mix up their state. The list is a
                 // static snapshot, so the index is stable.
                 ForEach(Array(sortedFeatures.enumerated()), id: \.offset) { _, feature in
                     ZoneCard(feature: feature)
+                }
+
+                if let residentialNote {
+                    NoteCard(
+                        symbol: "house",
+                        title: NSLocalizedString("RESIDENTIAL_CARD_TITLE", comment: "Title of the card explaining the rules over residential areas"),
+                        text: residentialNote
+                    )
                 }
             }
         }
@@ -989,27 +1073,56 @@ struct ZoneInfoSheet: View {
         }
     }
 
-    private func footnote(_ text: String) -> some View {
-        Label {
-            Text(text)
-                .fixedSize(horizontal: false, vertical: true)
-        } icon: {
-            Image(systemName: "info.circle")
-        }
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-        .padding(.horizontal, 4)
-    }
-
+    /// The sheet's shape while the spot is checked: title lines, the badge row (with the real
+    /// coordinates, known already) and one zone card, so the answer lands without a jump.
     private var loadingView: some View {
-        HStack(spacing: 12) {
-            ProgressView()
-            Text(NSLocalizedString("Checking this spot…", comment: "Loading state of the zone sheet"))
-                .font(.headline)
-                .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: DS.Space.section) {
+            VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 8) {
+                    SkeletonBlock(width: 250, height: 32, cornerRadius: 8)
+                    SkeletonBlock(width: 140, height: 32, cornerRadius: 8)
+                }
+                .skeletonPulse()
+
+                HStack(spacing: 10) {
+                    SkeletonBlock(width: 22, height: 22, cornerRadius: 11)
+                        .skeletonPulse()
+                    if let shownCoordinate {
+                        Text(Self.formatted(shownCoordinate))
+                            .font(.dsLabel.weight(.medium))
+                            .monospacedDigit()
+                            .foregroundStyle(DS.Palette.secondaryInk)
+                    }
+                }
+            }
+
+            VStack(alignment: .leading, spacing: DS.Space.stack) {
+                SkeletonBlock(width: 120, height: 20)
+                    .padding(.horizontal, 4)
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack(spacing: 14) {
+                        SkeletonBlock(width: 40, height: 40, cornerRadius: DS.Radius.icon)
+                        VStack(alignment: .leading, spacing: 6) {
+                            SkeletonBlock(width: 150, height: 15)
+                            SkeletonBlock(width: 190, height: 12)
+                        }
+                    }
+                    VStack(alignment: .leading, spacing: 7) {
+                        SkeletonBlock(height: 12)
+                        SkeletonBlock(height: 12)
+                        SkeletonBlock(width: 180, height: 12)
+                    }
+                    Divider()
+                    SkeletonBlock(width: 130, height: 12)
+                }
+                .padding(DS.Space.card)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .dsCard()
+            }
+            .skeletonPulse()
         }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 40)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(NSLocalizedString("Checking this spot…", comment: "Loading state of the zone sheet"))
     }
 }
 
@@ -1017,6 +1130,30 @@ struct ZoneInfoSheet: View {
 
 /// One geozone at the tapped spot. The verdict lives once, in the sheet's header (the most
 /// restrictive zone wins), so a card only says what the zone is and what it requires.
+/// Everything a `ZoneCard` shows. Two features with the same key render as the same card, so
+/// the sheet keeps only one of them.
+private struct ZoneCardKey: Hashable {
+    let category: ZoneCategory
+    let level: FlightAssessmentOutcome
+    let title: String
+    let subtitle: String?
+    let text: String?
+    let note: String?
+    let altitude: String?
+    let legalReference: String?
+
+    init(feature: ZoneFeature) {
+        category = feature.category
+        level = feature.restrictionLevel
+        title = ZonePresentation.title(for: feature)
+        subtitle = ZonePresentation.subtitle(for: feature)
+        text = ZonePresentation.explanation(for: feature)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        note = feature.supplementaryNote?.trimmingCharacters(in: .whitespacesAndNewlines)
+        altitude = ZonePresentation.formattedAltitude(for: feature)
+        legalReference = feature.legalReference
+    }
+}
+
 struct ZoneCard: View {
     let feature: ZoneFeature
 
@@ -1045,60 +1182,52 @@ struct ZoneCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 14) {
             header
 
             if let restrictionText {
                 Text(restrictionText)
-                    .font(.subheadline)
-                    .lineSpacing(2)
+                    .font(.dsBody)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             if let supplementaryInfo {
-                Label {
-                    Text(supplementaryInfo)
-                        .fixedSize(horizontal: false, vertical: true)
-                } icon: {
-                    Image(systemName: isTemporaryRestriction ? "clock" : "person.badge.shield.checkmark")
-                }
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(isTemporaryRestriction
-                    ? NSLocalizedString("ZONE_FEATURE_TIME_WINDOW", comment: "Temporary restriction time window label")
-                    : NSLocalizedString("ZONE_FEATURE_DRONE_CLASS_RULE", comment: "Drone-class-specific rule label"))
-                .accessibilityValue(supplementaryInfo)
+                InfoNote(text: supplementaryInfo, symbol: isTemporaryRestriction ? "clock" : "person.badge.shield.checkmark")
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(isTemporaryRestriction
+                        ? NSLocalizedString("ZONE_FEATURE_TIME_WINDOW", comment: "Temporary restriction time window label")
+                        : NSLocalizedString("ZONE_FEATURE_DRONE_CLASS_RULE", comment: "Drone-class-specific rule label"))
+                    .accessibilityValue(supplementaryInfo)
             }
 
             if altitudeText != nil || feature.legalReference != nil {
+                Divider()
                 facts
             }
         }
-        .padding(20)
+        .padding(DS.Space.card)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .cardBackground()
+        .dsCard()
     }
 
+    /// The icon takes the colour of this zone's own verdict, so a card reads the same way as
+    /// the header above it.
     private var header: some View {
-        let tint = ZonePresentation.tintColor(for: feature.category)
+        HStack(alignment: .center, spacing: 14) {
+            IconTile(
+                symbol: ZonePresentation.iconName(for: feature.category),
+                tint: feature.restrictionLevel.color
+            )
 
-        return HStack(alignment: .center, spacing: 14) {
-            Image(systemName: ZonePresentation.iconName(for: feature.category))
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(tint)
-                .frame(width: 40, height: 40)
-                .background(tint.opacity(0.14), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(ZonePresentation.title(for: feature))
-                    .font(.headline)
+                    .font(.dsCardTitle)
                     .fixedSize(horizontal: false, vertical: true)
 
                 if let subtitle = ZonePresentation.subtitle(for: feature) {
                     Text(subtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .font(.dsLabel)
+                        .foregroundStyle(DS.Palette.secondaryInk)
                         .lineLimit(2)
                 }
             }
@@ -1107,11 +1236,13 @@ struct ZoneCard: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Altitude band and legal basis: short facts, set small at the bottom of the card.
+    /// Altitude band and legal basis: short facts at the bottom of the card. A legal basis that
+    /// links to its source looks like the other facts; links take no colour of their own.
     private var facts: some View {
         VStack(alignment: .leading, spacing: 8) {
             if let altitudeText {
                 Label(altitudeText, systemImage: "arrow.up.and.down")
+                    .foregroundStyle(DS.Palette.secondaryInk)
                     .accessibilityLabel(NSLocalizedString("ZONE_FEATURE_ALTITUDE", comment: "Altitude label"))
                     .accessibilityValue(altitudeText)
             }
@@ -1123,17 +1254,49 @@ struct ZoneCard: View {
                             Label(legalReference, systemImage: "book.closed")
                                 .multilineTextAlignment(.leading)
                         }
+                        .foregroundStyle(DS.Palette.secondaryInk)
                     } else {
                         Label(legalReference, systemImage: "book.closed")
+                            .foregroundStyle(DS.Palette.secondaryInk)
                     }
                 }
                 .accessibilityLabel(NSLocalizedString("ZONE_FEATURE_LEGAL_REFERENCE", comment: "Legal reference label"))
                 .accessibilityValue(legalReference)
             }
         }
-        .font(.footnote)
-        .foregroundStyle(.secondary)
-        .padding(.top, 2)
+        .font(.dsCaption)
+    }
+}
+
+// MARK: - Note Card
+
+/// A rule that applies at the spot without being a zone (what you may do over housing). Built
+/// like a zone card, with a neutral icon because it carries no verdict of its own.
+struct NoteCard: View {
+    let symbol: String
+    let title: String
+    let text: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 14) {
+                IconTile(symbol: symbol, tint: DS.Palette.secondaryInk)
+                Text(title)
+                    .font(.dsCardTitle)
+                    .foregroundStyle(DS.Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 0)
+            }
+
+            Text(text)
+                .font(.dsBody)
+                .foregroundStyle(DS.Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(DS.Space.card)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .dsCard()
     }
 }
 
@@ -1197,9 +1360,22 @@ private struct SheetInteractiveDismissDetector: UIViewControllerRepresentable {
             self.onWillDismiss = onWillDismiss
         }
 
+        // UIKit sends this as soon as a swipe-down starts, also when the finger lifts early and
+        // the sheet springs back (overscrolling the content at the top does exactly that).
+        // Clearing state here would strip the coordinate from a sheet that stays open, so wait
+        // for the interaction to end and act only if the dismissal went through.
         func presentationControllerWillDismiss(_ presentationController: UIPresentationController) {
-            onWillDismiss()
             forwardee?.presentationControllerWillDismiss?(presentationController)
+
+            guard let transition = presentationController.presentedViewController.transitionCoordinator,
+                  transition.isInteractive else {
+                onWillDismiss()
+                return
+            }
+            transition.notifyWhenInteractionChanges { [weak self] context in
+                guard !context.isCancelled else { return }
+                self?.onWillDismiss()
+            }
         }
 
         // Forward every other delegate call to SwiftUI's original delegate so the sheet's

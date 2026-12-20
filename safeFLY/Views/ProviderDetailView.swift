@@ -54,18 +54,41 @@ struct ProviderDetailView: View {
         providerSession.provider.id == DIPULOfflineProvider.providerID
     }
 
+    private var isEnabled: Bool {
+        providersStore.isProviderEnabled(providerSession.provider.id)
+    }
+
+    private var enabledBinding: Binding<Bool> {
+        Binding(
+            get: { providersStore.isProviderEnabled(providerSession.provider.id) },
+            set: { providersStore.setProviderEnabled(providerSession.provider.id, isEnabled: $0) }
+        )
+    }
+
+    /// The second title line: the provider's state in one or two words.
+    private var titleDetail: String {
+        if providerSession.provider.downloadURL != nil, !providerSession.packageSnapshot.isDownloaded {
+            return ProviderAvailabilityStatus.downloadRequired.displayTitle
+        }
+        return isEnabled
+            ? providerSession.statusSnapshot.providerStatus.displayTitle
+            : NSLocalizedString("Disabled", comment: "Provider disabled status")
+    }
+
     var body: some View {
-        Form {
+        SheetPage(title: providerSession.provider.displayName, detail: titleDetail) {
             enablementSection
 
-            let isEnabled = providersStore.isProviderEnabled(providerSession.provider.id)
             let isDownloaded = providerSession.provider.downloadURL == nil || providerSession.packageSnapshot.isDownloaded
             if isDownloaded, isEnabled {
                 statusSection
                 datasetSectionsView
 
                 if isDIPULOffline {
-                    offlineContentsSection
+                    textGroup(
+                        NSLocalizedString("Offline Package Contents", comment: "Offline DIPUL package contents section title"),
+                        NSLocalizedString("DIPUL_OFFLINE_CONTENTS", comment: "Offline DIPUL package: what it covers")
+                    )
                 }
 
                 if !providerSession.provider.referenceLinks.isEmpty {
@@ -74,11 +97,12 @@ struct ProviderDetailView: View {
 
                 // Offline providers gate the rest of the page behind a download; keeping the
                 // notice here means it appears only once their data is available.
-                disclaimerSection
+                textGroup(
+                    NSLocalizedString("Legal Notice", comment: "Provider legal disclaimer section title"),
+                    NSLocalizedString("PROVIDER_LEGAL_DISCLAIMER", comment: "Legal disclaimer shown on every provider settings page")
+                )
             }
         }
-        .navigationTitle(providerSession.provider.displayName)
-        .navigationBarTitleDisplayMode(.inline)
         .onChange(of: providerSession.selectedDatasetIDs) { _, _ in
             providersStore.markConfigurationChanged()
         }
@@ -97,204 +121,195 @@ struct ProviderDetailView: View {
         .onAppear {
             providerSession.refreshPackageSnapshot()
         }
-    }
-
-    private var enablementSection: some View {
-        Section {
-            if let _ = providerSession.provider.downloadURL {
-                if providerSession.packageSnapshot.isDownloaded {
-                    let isEnabled = providersStore.isProviderEnabled(providerSession.provider.id)
-                    Toggle(
-                        NSLocalizedString("Enable Provider", comment: "Provider enable toggle label"),
-                        isOn: Binding(
-                            get: { providersStore.isProviderEnabled(providerSession.provider.id) },
-                            set: { providersStore.setProviderEnabled(providerSession.provider.id, isEnabled: $0) }
-                        )
-                    )
-
-                    // Size sits above the destructive action: it describes the package the
-                    // delete button acts on, and it keeps "Delete" as the last row of the group.
-                    if let packageSizeText {
-                        HStack {
-                            Text(NSLocalizedString("Data Package Size", comment: "On-disk size of the downloaded data package"))
-                            Spacer()
-                            Text(packageSizeText).foregroundStyle(.secondary)
-                        }
-                    }
-
-                    if isEnabled {
-                        Button(role: .destructive) {
-                            providerSession.deletePackage()
-                            providersStore.setProviderEnabled(providerSession.provider.id, isEnabled: false)
-                            Task {
-                                // Re-probe so the badge returns to .downloadRequired now the
-                                // package is gone, rather than lingering on .available.
-                                await providersStore.refreshStatus(for: providerSession.provider.id)
-                                providersStore.markConfigurationChanged()
-                            }
-                        } label: {
-                            Text(NSLocalizedString("Delete Data Package", comment: "Button to delete package"))
-                        }
-                    }
-                } else {
-                    Button {
-                        downloadOfflineData()
-                    } label: {
-                        if isDownloading {
-                            HStack {
-                                ProgressView()
-                                Text(NSLocalizedString("Downloading Data...", comment: "Downloading in progress"))
-                            }
-                        } else {
-                            Text(NSLocalizedString("Download Data Package", comment: "Button to download package"))
-                        }
-                    }
-                    .disabled(isDownloading)
-                }
-            } else {
-                Toggle(
-                    NSLocalizedString("Enable Provider", comment: "Provider enable toggle label"),
-                    isOn: Binding(
-                        get: { providersStore.isProviderEnabled(providerSession.provider.id) },
-                        set: { providersStore.setProviderEnabled(providerSession.provider.id, isEnabled: $0) }
-                    )
-                )
-            }
-        } footer: {
-            if let _ = providerSession.provider.downloadURL {
-                if providerSession.packageSnapshot.isDownloaded {
-                    if providersStore.isProviderEnabled(providerSession.provider.id) {
-                        Text(NSLocalizedString("Offline data package downloaded and ready. You can enable or disable the provider.", comment: "Offline data package ready"))
-                    } else {
-                        Text(NSLocalizedString("Enable this provider to show status and dataset options.", comment: "Provider disabled footer prompting enablement"))
-                    }
-                } else {
-                    Text(NSLocalizedString("Download this provider's data package to view restrictions. The package will be updated automatically when new data is available.", comment: "Offline data download required"))
-                }
-            } else {
-                if providersStore.isProviderEnabled(providerSession.provider.id) {
-                    Text(NSLocalizedString("Disabled providers do not participate in map rendering or location queries.", comment: "Provider enablement footer"))
-                } else {
-                    Text(NSLocalizedString("Enable this provider to show status and dataset options.", comment: "Provider disabled footer prompting enablement"))
-                }
-            }
+        // A finished download or status check is felt: success, or an error tap when the
+        // download failed.
+        .sensoryFeedback(trigger: isDownloading) { wasDownloading, isDownloading in
+            guard wasDownloading, !isDownloading else { return nil }
+            return downloadError == nil ? .success : .error
+        }
+        .sensoryFeedback(.success, trigger: isRefreshingStatus) { wasRefreshing, isRefreshing in
+            wasRefreshing && !isRefreshing
         }
     }
 
-    private var statusSection: some View {
-        Section {
-            Label(providerSession.statusSnapshot.providerStatus.displayTitle, systemImage: providerSession.statusSnapshot.providerStatus.symbolName)
-                .foregroundStyle(providerSession.statusSnapshot.providerStatus.color)
+    // MARK: Enablement
 
-            if providerSession.provider.downloadURL == nil {
+    private var enablementFooter: String {
+        if providerSession.provider.downloadURL != nil {
+            if providerSession.packageSnapshot.isDownloaded {
+                return isEnabled
+                    ? NSLocalizedString("Offline data package downloaded and ready. You can enable or disable the provider.", comment: "Offline data package ready")
+                    : NSLocalizedString("Enable this provider to show status and dataset options.", comment: "Provider disabled footer prompting enablement")
+            }
+            return NSLocalizedString("Download this provider's data package to view restrictions. The package will be updated automatically when new data is available.", comment: "Offline data download required")
+        }
+        return isEnabled
+            ? NSLocalizedString("Disabled providers do not participate in map rendering or location queries.", comment: "Provider enablement footer")
+            : NSLocalizedString("Enable this provider to show status and dataset options.", comment: "Provider disabled footer prompting enablement")
+    }
+
+    @ViewBuilder
+    private var enablementSection: some View {
+        let toggleTitle = NSLocalizedString("Enable Provider", comment: "Provider enable toggle label")
+
+        if providerSession.provider.downloadURL != nil, !providerSession.packageSnapshot.isDownloaded {
+            // Nothing to switch on yet: the package comes first.
+            VStack(alignment: .leading, spacing: 10) {
                 Button {
-                    refreshStatus()
-                } label: {
-                    if isRefreshingStatus {
-                        HStack(spacing: 8) {
-                            ProgressView()
-                            Text(NSLocalizedString("Refreshing Status...", comment: "Provider status refresh in progress"))
-                        }
-                    } else {
-                        Text(NSLocalizedString("Refresh Provider Status", comment: "Refresh provider status button"))
-                    }
-                }
-                .disabled(isRefreshingStatus)
-            } else {
-                Button {
+                    Haptics.tap()
                     downloadOfflineData()
                 } label: {
                     if isDownloading {
-                        HStack(spacing: 8) {
-                            ProgressView()
-                            Text(NSLocalizedString("Updating Data...", comment: "Offline data package update in progress"))
+                        HStack(spacing: 10) {
+                            ProgressView().tint(DS.Palette.canvas)
+                            Text(NSLocalizedString("Downloading Data...", comment: "Downloading in progress"))
                         }
                     } else {
-                        Text(NSLocalizedString("Update Now", comment: "Update now button for offline data package"))
+                        Label(NSLocalizedString("Download Data Package", comment: "Button to download package"), systemImage: "arrow.down")
                     }
                 }
+                .buttonStyle(.pill)
                 .disabled(isDownloading)
+
+                SheetNote(text: enablementFooter)
             }
-        } header: {
-            Text(NSLocalizedString("Provider Status", comment: "Provider status section title"))
-        } footer: {
-            if providerSession.provider.downloadURL == nil {
-                if let refreshedAt = providerSession.statusSnapshot.refreshedAt {
-                    Text(
-                        String.localizedStringWithFormat(
-                            NSLocalizedString("Last refreshed on %@.", comment: "Provider status last refreshed footer"),
-                            refreshedAt.formatted(date: .abbreviated, time: .shortened)
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                CardGroup {
+                    // The switch says it all; no explanation underneath.
+                    SettingsToggle(title: toggleTitle, isOn: enabledBinding)
+
+                    // Size sits above the destructive action: it describes the package the
+                    // delete button acts on.
+                    if providerSession.provider.downloadURL != nil, let packageSizeText {
+                        ValueRow(
+                            title: NSLocalizedString("Data Package Size", comment: "On-disk size of the downloaded data package"),
+                            value: packageSizeText
                         )
-                    )
-                } else {
-                    Text(NSLocalizedString("Provider status has not been refreshed yet.", comment: "Provider status not refreshed footer"))
+                    }
                 }
-            } else {
-                if let lastUpdated = providerSession.packageSnapshot.lastUpdated {
-                    Text(
-                        String.localizedStringWithFormat(
-                            NSLocalizedString("Data Package last updated at %@.", comment: "Offline data package last updated footer"),
-                            lastUpdated.formatted(date: .abbreviated, time: .shortened)
-                        )
-                    )
-                } else {
-                    Text(NSLocalizedString("Data Package has not been downloaded yet.", comment: "Offline data package not downloaded footer"))
+
+                if providerSession.provider.downloadURL != nil, isEnabled {
+                    Button(role: .destructive) {
+                        Haptics.impact()
+                        providerSession.deletePackage()
+                        providersStore.setProviderEnabled(providerSession.provider.id, isEnabled: false)
+                        Task {
+                            // Re-probe so the badge returns to .downloadRequired now the
+                            // package is gone, rather than lingering on .available.
+                            await providersStore.refreshStatus(for: providerSession.provider.id)
+                            providersStore.markConfigurationChanged()
+                        }
+                    } label: {
+                        Label(NSLocalizedString("Delete Data Package", comment: "Button to delete package"), systemImage: "trash")
+                    }
+                    .buttonStyle(.pill(DS.Palette.card, DS.Verdict.stop))
                 }
             }
         }
     }
+
+    // MARK: Status
+
+    private var statusFooter: String {
+        if providerSession.provider.downloadURL == nil {
+            if let refreshedAt = providerSession.statusSnapshot.refreshedAt {
+                return String.localizedStringWithFormat(
+                    NSLocalizedString("PROVIDER_STATUS_UPDATED %@", comment: "Provider status row: when the status or data package was last updated, one short line"),
+                    Self.shortStamp(refreshedAt)
+                )
+            }
+            return NSLocalizedString("Provider status has not been refreshed yet.", comment: "Provider status not refreshed footer")
+        }
+        if let lastUpdated = providerSession.packageSnapshot.lastUpdated {
+            return String.localizedStringWithFormat(
+                NSLocalizedString("PROVIDER_STATUS_UPDATED %@", comment: "Provider status row: when the data package was last updated, one short line"),
+                Self.shortStamp(lastUpdated)
+            )
+        }
+        return NSLocalizedString("Data Package has not been downloaded yet.", comment: "Offline data package not downloaded footer")
+    }
+
+    /// "18.12., 20:11": short enough for the status row's single line.
+    private static func shortStamp(_ date: Date) -> String {
+        date.formatted(.dateTime.day().month(.twoDigits).hour().minute())
+    }
+
+    private var statusSection: some View {
+        let status = providerSession.statusSnapshot.providerStatus
+        let isOnline = providerSession.provider.downloadURL == nil
+        let busy = isOnline ? isRefreshingStatus : isDownloading
+
+        return VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: NSLocalizedString("Provider Status", comment: "Provider status section title"))
+            CardGroup {
+                Button {
+                    isOnline ? refreshStatus() : downloadOfflineData()
+                } label: {
+                    SettingsRow(title: status.displayTitle, detail: statusFooter) {
+                        RowSymbol(name: status.symbolName, color: status.color)
+                    } trailing: {
+                        if busy {
+                            ProgressView()
+                        } else {
+                            RowChevron(symbol: "arrow.clockwise")
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .disabled(busy)
+                .accessibilityHint(isOnline
+                    ? NSLocalizedString("Refresh Provider Status", comment: "Refresh provider status button")
+                    : NSLocalizedString("Update Now", comment: "Update now button for offline data package"))
+            }
+        }
+    }
+
+    // MARK: Datasets
 
     @ViewBuilder
     private var datasetSectionsView: some View {
         let sections = datasetSections
 
         ForEach(Array(sections.enumerated()), id: \.element.id) { index, section in
-            Section {
-                ForEach(section.datasets) { dataset in
-                    ProviderDatasetToggleRow(providerSession: providerSession, dataset: dataset)
+            VStack(alignment: .leading, spacing: 10) {
+                SheetGroupTitle(text: section.title ?? NSLocalizedString("Provider Datasets", comment: "Provider datasets section title"))
+                CardGroup {
+                    ForEach(section.datasets) { dataset in
+                        ProviderDatasetToggleRow(providerSession: providerSession, dataset: dataset)
+                    }
                 }
-            } header: {
-                Text(section.title ?? NSLocalizedString("Provider Datasets", comment: "Provider datasets section title"))
-            } footer: {
                 if index == sections.count - 1 {
-                    Text(NSLocalizedString("Dataset selection remains editable even when a dataset is temporarily unavailable.", comment: "Provider datasets section footer"))
+                    SheetNote(text: NSLocalizedString("Dataset selection remains editable even when a dataset is temporarily unavailable.", comment: "Provider datasets section footer"))
                 }
             }
         }
     }
 
-    // Makes the flight-critical-only scope of the offline package explicit, and points users to
-    // the online DIPUL provider for the bulk layers that were stripped out to keep it small.
-    private var offlineContentsSection: some View {
-        Section {
-            Text(NSLocalizedString("DIPUL_OFFLINE_CONTENTS", comment: "Offline DIPUL package: what it covers"))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        } header: {
-            Text(NSLocalizedString("Offline Package Contents", comment: "Offline DIPUL package contents section title"))
-        }
-    }
+    // MARK: Text and links
 
-    private var disclaimerSection: some View {
-        Section {
-            Text(NSLocalizedString("PROVIDER_LEGAL_DISCLAIMER", comment: "Legal disclaimer shown on every provider settings page"))
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.vertical, 4)
-        } header: {
-            Text(NSLocalizedString("Legal Notice", comment: "Provider legal disclaimer section title"))
+    private func textGroup(_ title: String, _ text: String) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: title)
+            SheetNote(text: text)
         }
     }
 
     private var referencesSection: some View {
-        Section {
-            ForEach(providerSession.provider.referenceLinks) { link in
-                Link(link.title, destination: link.url)
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: NSLocalizedString("Provider References", comment: "Provider references section title"))
+            CardGroup {
+                ForEach(providerSession.provider.referenceLinks) { link in
+                    Link(destination: link.url) {
+                        SettingsRow(title: link.title) {
+                            RowSymbol(name: "book.closed")
+                        } trailing: {
+                            RowChevron(symbol: "arrow.up.right")
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
             }
-        } header: {
-            Text(NSLocalizedString("Provider References", comment: "Provider references section title"))
         }
     }
 
@@ -355,22 +370,15 @@ private struct ProviderDatasetToggleRow: View {
     }
 
     var body: some View {
-        Toggle(
+        SettingsToggle(
+            title: dataset.presentation.title,
+            detail: statusCaption,
+            detailDot: statusCaption == nil ? nil : status.color,
             isOn: Binding(
                 get: { providerSession.selectedDatasetIDs.contains(dataset.id) },
                 set: { providerSession.setDatasetSelected(dataset.id, isSelected: $0) }
             )
-        ) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(dataset.presentation.title)
-
-                if let statusCaption {
-                    Text(statusCaption)
-                        .font(.caption)
-                        .foregroundStyle(status.color)
-                }
-            }
-        }
+        )
     }
 }
 
@@ -379,17 +387,13 @@ struct ProviderSummaryRow: View {
     let isEnabled: Bool
 
     var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(summaryColor)
-                .frame(width: 10, height: 10)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(providerSession.provider.displayName)
-                Text(summaryTitle)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+        SettingsRow(title: providerSession.provider.displayName, detail: summaryTitle) {
+            RowSymbol(
+                name: providerSession.provider.downloadURL == nil ? "antenna.radiowaves.left.and.right" : "arrow.down.circle",
+                color: isEnabled ? DS.Palette.ink : DS.Palette.muted
+            )
+        } trailing: {
+            StatusDotChevron(color: summaryColor)
         }
     }
 
@@ -406,7 +410,7 @@ struct ProviderSummaryRow: View {
             return providerSession.statusSnapshot.providerStatus.color
         }
 
-        return .secondary
+        return DS.Palette.muted
     }
 }
 
@@ -444,15 +448,15 @@ extension ProviderAvailabilityStatus {
     var color: Color {
         switch self {
         case .unknown:
-            return .secondary
+            return DS.Palette.muted
         case .available:
-            return .green
+            return DS.Verdict.good
         case .degraded:
-            return .orange
+            return DS.Verdict.caution
         case .unavailable:
-            return .red
+            return DS.Verdict.stop
         case .downloadRequired:
-            return .orange
+            return DS.Verdict.caution
         }
     }
 }

@@ -31,6 +31,16 @@ enum BuiltInProviders {
         // carrying its own nature reserves, so it needs no EU nature backfill.
         ProviderRegistration(provider: NorwayProvider(), normalizer: NorwayZoneNormalizer()),
         ProviderRegistration(provider: SwedenProvider(), normalizer: SwedenZoneNormalizer()),
+        // Estonia, Iceland and Slovenia carry their own nature drone zones; Bulgaria, Ireland,
+        // Latvia, Romania and Slovakia are backfilled by the EU layer below.
+        ProviderRegistration(provider: EstoniaProvider(), normalizer: EstoniaZoneNormalizer()),
+        ProviderRegistration(provider: IcelandProvider(), normalizer: IcelandZoneNormalizer()),
+        ProviderRegistration(provider: SloveniaProvider(), normalizer: SloveniaZoneNormalizer()),
+        ProviderRegistration(provider: BulgariaProvider(), normalizer: BulgariaZoneNormalizer()),
+        ProviderRegistration(provider: IrelandProvider(), normalizer: IrelandZoneNormalizer()),
+        ProviderRegistration(provider: LatviaProvider(), normalizer: LatviaZoneNormalizer()),
+        ProviderRegistration(provider: RomaniaProvider(), normalizer: RomaniaZoneNormalizer()),
+        ProviderRegistration(provider: SlovakiaProvider(), normalizer: SlovakiaZoneNormalizer()),
         // The countries whose national feed carries no nature reserves, grouped at the bottom,
         // with the EU nature-reserve layer that backfills them placed last of all.
         ProviderRegistration(provider: AustriaProvider(), normalizer: AustriaZoneNormalizer()),
@@ -40,7 +50,12 @@ enum BuiltInProviders {
         ProviderRegistration(provider: ProtectedAreasProvider.austria(), normalizer: ProtectedAreasZoneNormalizer()),
         ProviderRegistration(provider: ProtectedAreasProvider.belgium(), normalizer: ProtectedAreasZoneNormalizer()),
         ProviderRegistration(provider: ProtectedAreasProvider.netherlands(), normalizer: ProtectedAreasZoneNormalizer()),
-        ProviderRegistration(provider: ProtectedAreasProvider.sweden(), normalizer: ProtectedAreasZoneNormalizer())
+        ProviderRegistration(provider: ProtectedAreasProvider.sweden(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.ireland(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.bulgaria(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.slovakia(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.romania(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.latvia(), normalizer: ProtectedAreasZoneNormalizer())
     ]
 }
 

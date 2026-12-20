@@ -7,7 +7,7 @@
 **safeFLY** is the essential iOS map companion for drone pilots in Germany:
 real-time air traffic control zones, nature reserves, wind profiles, offline
 maps, and instant flight checks, built on **official DFS mapping data**. Optional
-providers extend zone coverage to nine neighbouring countries. Completely free
+providers extend zone coverage to 18 more European countries. Completely free
 and open source.
 
 [![App Store version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fitunes.apple.com%2Flookup%3Fid%3D6755426394%26country%3Dde&query=%24.results%5B0%5D.version&label=App%20Store&prefix=v&logo=apple&color=0D96F6)](https://apps.apple.com/de/app/safefly/id6755426394)
@@ -15,7 +15,7 @@ and open source.
 ![Platform](https://img.shields.io/badge/Platform-iOS%2018%2B-lightgrey?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift&logoColor=white)
 
-<img src="media/app_screenshot1.png" alt="safeFLY drone map showing geozones around Stuttgart" width="300">
+<img src="media/readme-hero.jpg" alt="safeFLY: Where can I fly? One look tells you. Official geozones from 19 countries, shown on the map around Stuttgart" width="760">
 
 🌐 [gruettecloud.com/safeFLY](https://gruettecloud.com/safeFLY) &nbsp;·&nbsp; 🍏 [App Store](https://apps.apple.com/de/app/safefly/id6755426394)
 
@@ -46,8 +46,9 @@ to check that location. Toggle the layers you care about:
 
 ### 🇪🇺 Coverage beyond Germany
 Germany (DIPUL / DFS) is the core. You can additionally enable official
-drone-zone providers for **Austria, Belgium, Denmark, Finland, France,
-Luxembourg, the Netherlands, Sweden and Switzerland** in Settings, each pulling
+drone-zone providers for **Austria, Belgium, Bulgaria, Denmark, Estonia,
+Finland, France, Iceland, Ireland, Latvia, Luxembourg, the Netherlands, Norway,
+Romania, Slovakia, Slovenia, Sweden and Switzerland** in Settings, each pulling
 from that country's own aviation authority. A coverage layer dims areas without
 data, with a lighter shade for providers you haven't switched on yet, so
 availability is clear at a glance.
@@ -79,7 +80,7 @@ Store your **drone class** (C0–C4) and **operator ID** for quick reference,
 plus onboarding to get set up fast.
 
 ### 🌍 Localization
-Fully available in **English** and **German**.
+Fully available in **English**, **German** and **French**.
 
 ## Data sources
 
@@ -90,14 +91,23 @@ safeFLY only queries public endpoints; it does not redistribute their data.
 | **DIPUL** (Digitale Plattform Unbemannte Luftfahrt) | Germany 🇩🇪 | geozones |
 | **Austro Control** (Dronespace) | Austria 🇦🇹 | geozones |
 | **skeyes / BCAA** (DroneGuide) | Belgium 🇧🇪 | geozones |
+| **CAA Bulgaria** (ГД ГВА) | Bulgaria 🇧🇬 | geozones |
 | **Trafikstyrelsen** | Denmark 🇩🇰 | geozones |
+| **Transpordiamet / EANS** | Estonia 🇪🇪 | geozones |
 | **Traficom / Flyk** (Droneinfo) | Finland 🇫🇮 | geozones |
 | **DGAC / Géoportail** | France 🇫🇷 | geozones |
+| **Samgöngustofa / Náttúrufræðistofnun** (CC BY 4.0) | Iceland 🇮🇸 | geozones |
+| **Irish Aviation Authority** | Ireland 🇮🇪 | geozones |
+| **Latvijas gaisa satiksme (LGS)** | Latvia 🇱🇻 | geozones |
 | **DAC** (Direction de l'Aviation Civile) | Luxembourg 🇱🇺 | geozones |
 | **Rijksoverheid / LVNL** | Netherlands 🇳🇱 | geozones |
+| **Luftfartstilsynet** (dronesoner.no) | Norway 🇳🇴 | geozones |
+| **ROMATSA** | Romania 🇷🇴 | geozones, UAS NOTAMs |
+| **Dopravný úrad** | Slovakia 🇸🇰 | geozones |
+| **CAA Slovenia** (Javna agencija za civilno letalstvo) | Slovenia 🇸🇮 | geozones, built-up areas |
 | **LFV / Transportstyrelsen** (Drönarkartan) | Sweden 🇸🇪 | geozones |
 | **FOCA (BAZL) / swisstopo** | Switzerland 🇨🇭 | geozones |
-| **EEA** (Natura 2000) | AT · LU · NL · SE | nature reserves |
+| **EEA** (Natura 2000) | AT · BE · BG · IE · LV · NL · RO · SE · SK | nature reserves |
 | **OpenFreeMap** (Liberty style) | Global | offline base map tiles |
 | **DFS Deutsche Flugsicherung** | Germany 🇩🇪 | aeronautical weather (UTM service, ICON-D2) |
 | **Open-Meteo** ([open-meteo.com](https://open-meteo.com)) | Global | general weather forecast |
@@ -142,4 +152,6 @@ If safeFLY is useful to you, you can support its development:
 Licensed under the [Apache License 2.0](LICENSE).
 
 Icons are from [Google Material Symbols](https://fonts.google.com/icons),
-also licensed under Apache 2.0. See [NOTICE](NOTICE) for attributions.
+also licensed under Apache 2.0. The drone icon is "Drone" from
+[Font-GIS](https://github.com/Viglino/font-gis) by Jean-Marc Viglino, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [NOTICE](NOTICE) for attributions.

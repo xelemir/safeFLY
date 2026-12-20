@@ -47,6 +47,12 @@ struct WeatherResponse: Codable {
         let visibility: [Double]?
         let dewpoint2m: [Double]?
         let weathercode: [Int]?
+        /// Wind above ground beyond 10 m, for the wind-by-height ladder where DIPUL has no
+        /// profile. In m/s like every other speed here.
+        var windspeed80m: [Double]? = nil
+        var winddirection80m: [Double]? = nil
+        var windspeed120m: [Double]? = nil
+        var winddirection120m: [Double]? = nil
     }
 
     let hourly: Hourly?
@@ -135,7 +141,7 @@ final class WeatherService {
             switch self {
             case .offline: return "wifi.slash"
             case .timedOut: return "hourglass"
-            case .rateLimited, .serviceUnavailable, .badResponse: return "cloud.slash"
+            case .rateLimited, .serviceUnavailable, .badResponse: return "exclamationmark.icloud"
             }
         }
     }
@@ -152,7 +158,7 @@ final class WeatherService {
             URLQueryItem(name: "latitude", value: String(coordinate.latitude)),
             URLQueryItem(name: "longitude", value: String(coordinate.longitude)),
             URLQueryItem(name: "current", value: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,precipitation_probability,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m,visibility"),
-            URLQueryItem(name: "hourly", value: "temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,precipitation_probability,weather_code,pressure_msl,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m"),
+            URLQueryItem(name: "hourly", value: "temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,precipitation,precipitation_probability,weather_code,pressure_msl,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,wind_speed_80m,wind_direction_80m,wind_speed_120m,wind_direction_120m"),
             URLQueryItem(name: "daily", value: "weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,pressure_msl_mean,cloud_cover_mean"),
             URLQueryItem(name: "timezone", value: "auto"),
             URLQueryItem(name: "forecast_days", value: "2")
@@ -266,7 +272,11 @@ final class WeatherService {
                 cloudcoverHigh: h.cloud_cover_high,
                 visibility: h.visibility,
                 dewpoint2m: h.dew_point_2m,
-                weathercode: h.weather_code
+                weathercode: h.weather_code,
+                windspeed80m: h.wind_speed_80m?.map { $0 / 3.6 },
+                winddirection80m: h.wind_direction_80m,
+                windspeed120m: h.wind_speed_120m?.map { $0 / 3.6 },
+                winddirection120m: h.wind_direction_120m
             )
         }
 
@@ -356,6 +366,10 @@ private struct OpenMeteoHourly: Codable {
     let wind_speed_10m: [Double]?
     let wind_direction_10m: [Double]?
     let wind_gusts_10m: [Double]?
+    let wind_speed_80m: [Double]?
+    let wind_direction_80m: [Double]?
+    let wind_speed_120m: [Double]?
+    let wind_direction_120m: [Double]?
 }
 
 private struct OpenMeteoDaily: Codable {

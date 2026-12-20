@@ -11,9 +11,12 @@ struct SettingsView: View {
     @EnvironmentObject var droneSettings: DroneSettings
     @EnvironmentObject var providersStore: ProvidersStore
     @EnvironmentObject private var offlineMapStore: OfflineMapStore
-    @Environment(\.dismiss) var dismiss
     @Environment(\.openURL) private var openURL
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    /// Closed with its X: the support card never comes back.
+    @AppStorage("support.cardClosed") private var supportCardClosed = false
+    @State private var showsPassForScreenshot = false
+    @State private var providerForScreenshot: String?
 
     var appVersion: String {
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown"
@@ -36,119 +39,183 @@ struct SettingsView: View {
         )
     }
 
+    private var showsSupportCard: Bool {
+        #if DEBUG
+        // Screenshots show the card only when asked for.
+        if ScreenshotMode.isActive { return ScreenshotMode.forcesSupportCard }
+        #endif
+        return !supportCardClosed
+    }
+
+    private func t(_ key: String, _ comment: String = "") -> String {
+        NSLocalizedString(key, comment: comment)
+    }
+
+    // Its own tab, bottom right. Built like TimeSpent's settings: a display title instead of a
+    // navigation title, the settings grouped on cards.
     var body: some View {
         NavigationStack {
-            Form {
-                Section {
-                    Picker("Drone Class", selection: $droneSettings.droneClass) {
-                        ForEach(DroneClass.allCases, id: \.self) { droneClass in
-                            Text(droneClass.description).tag(droneClass)
-                        }
+            SheetPage(
+                title: t("Settings"),
+                detail: t("SETTINGS_SUBTITLE", "Second title line of the Settings sheet"),
+                topPadding: 0
+            ) {
+                // First thing on the page: safeFLY is free and lives on donations.
+                if showsSupportCard {
+                    SupportCard {
+                        withAnimation(.snappy) { supportCardClosed = true }
                     }
-                    
-                    TextField("UAV e-ID", text: $droneSettings.operatorID)
-                        .textContentType(.none)
-                        .autocapitalization(.allCharacters)
-                } header: {
-                    Text("Drone Information")
-                } footer: {
-                    Text("Save your UAV e-ID (e.g., DEU3otef849kry8h)")
+                    .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
                 }
-
-                Section {
-                    ForEach(ProviderCountries.all) { country in
-                        NavigationLink {
-                            CountrySettingsView(country: country)
-                        } label: {
-                            CountrySummaryRow(
-                                country: country,
-                                status: providersStore.countryStatus(for: country)
-                            )
-                        }
-                    }
-                } header: {
-                    Text(NSLocalizedString("Countries", comment: "Countries section title"))
-                } footer: {
-                    Text(NSLocalizedString(
-                        "Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly.",
-                        comment: "Countries section footer"
-                    ))
-                }
-
-                Section {
-                    NavigationLink {
-                        OfflineMapsSettingsView()
-                    } label: {
-                        HStack {
-                            Text(
-                                NSLocalizedString("Offline Maps", comment: "Offline maps navigation label")
-                            )
-                            Spacer()
-                            if offlineMapStore.totalStorageBytes > 0 {
-                                Text(ByteCountFormatter.string(
-                                    fromByteCount: offlineMapStore.totalStorageBytes,
-                                    countStyle: .file
-                                ))
-                                .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                } header: {
-                    Text(NSLocalizedString("Maps", comment: "Maps section title"))
-                } footer: {
-                    Text(NSLocalizedString("OFFLINE_MAPS_FOOTER", comment: "Offline maps section footer"))
-                }
-
-                Section {
-                    Link("Support the Developer", destination: URL(string: "https://buymeacoffee.com/jan04")!)
-                    Link("App Webpage & Status", destination: URL(string: "https://gruettecloud.com/safeFLY")!)
-                    Link("Contact", destination: URL(string: "mailto:info@gruettecloud.com")!)
-                    Link("GitHub", destination: URL(string: "https://github.com/xelemir/safeFLY")!)
-                } header: {
-                    Text("Resources")
-                }
-                
-                Section {
-                    Button {
-                        hasCompletedOnboarding = false
-                        dismiss()
-                    } label: {
-                        Text("Play App Introduction Again")
-                    }
-                } header: {
-                    Text("App Setup")
-                }
-                
-                Section {
-                    VStack(spacing: 6) {
-                        Text(copyrightText)
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-
-                        Text(versionText)
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                    }
-                    .multilineTextAlignment(.center)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .listRowBackground(Color.clear)
-                    .contentShape(Rectangle())
-                    .onTapGesture {
-                        openURL(URL(string: "https://jan.gruettefien.com")!)
-                    }
+                droneGroup
+                countriesGroup
+                mapsGroup
+                resourcesGroup
+                footer
+            }
+            .navigationDestination(isPresented: $showsPassForScreenshot) { DronePassView() }
+            .navigationDestination(item: $providerForScreenshot) { id in
+                if let session = providersStore.providerSession(for: id) {
+                    ProviderDetailView(providerSession: session)
                 }
             }
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(NSLocalizedString("Done", comment: "")) {
-                        dismiss()
+            #if DEBUG
+            .task {
+                guard ScreenshotMode.opensPass || ScreenshotMode.providerPage != nil else { return }
+                // Pushed once the tab has settled, the way a tap would.
+                try? await Task.sleep(for: .seconds(1.0))
+                if let id = ScreenshotMode.providerPage {
+                    providerForScreenshot = id
+                } else {
+                    showsPassForScreenshot = true
+                }
+            }
+            #endif
+        }
+    }
+
+    // MARK: Groups
+
+    private var droneGroup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: t("Drone Information"))
+            CardGroup {
+                DroneClassMenuRow()
+
+                // The e-ID is edited on the drone pass page, which shows it as a pass.
+                NavigationLink {
+                    DronePassView()
+                } label: {
+                    SettingsRow(
+                        title: t("PASS_TITLE", "Drone pass page title"),
+                        detail: droneSettings.operatorID.isEmpty
+                            ? t("PASS_SETTINGS_SUBTITLE", "Settings row subtitle when no UAV e-ID is saved yet")
+                            : droneSettings.operatorID,
+                        detailColor: droneSettings.operatorID.isEmpty ? DS.Palette.muted : DS.Palette.secondaryInk,
+                        detailFont: droneSettings.operatorID.isEmpty ? .dsLabel : .dsLabel.monospaced()
+                    ) {
+                        RowSymbol(name: "person.text.rectangle")
                     }
                 }
+                .buttonStyle(.plain)
             }
         }
+    }
+
+    private var countriesGroup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: t("Countries", "Countries section title"))
+            CardGroup {
+                ForEach(ProviderCountries.all) { country in
+                    NavigationLink {
+                        CountrySettingsView(country: country)
+                    } label: {
+                        CountrySummaryRow(
+                            country: country,
+                            status: providersStore.countryStatus(for: country)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            SheetNote(text: t(
+                "Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly.",
+                "Countries section footer"
+            ))
+        }
+    }
+
+    private var mapsGroup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: t("Maps", "Maps section title"))
+            CardGroup {
+                NavigationLink {
+                    OfflineMapsSettingsView()
+                } label: {
+                    SettingsRow(
+                        title: t("Offline Maps", "Offline maps navigation label"),
+                        detail: offlineMapStore.totalStorageBytes > 0
+                            ? ByteCountFormatter.string(fromByteCount: offlineMapStore.totalStorageBytes, countStyle: .file)
+                            : nil
+                    ) {
+                        RowSymbol(name: "map")
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+            SheetNote(text: t("OFFLINE_MAPS_FOOTER", "Offline maps section footer"))
+        }
+    }
+
+    private var resourcesGroup: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: t("Resources"))
+            CardGroup {
+                // Stays when the card above is closed, so donating is always one tap away.
+                linkRow(t("Support the Developer"), symbol: "cup.and.saucer", url: SupportLink.url.absoluteString)
+                linkRow(t("App Webpage & Status"), symbol: "globe", url: "https://gruettecloud.com/safeFLY")
+                linkRow(t("Contact"), symbol: "envelope", url: "mailto:info@gruettecloud.com")
+                linkRow("GitHub", symbol: "chevron.left.forwardslash.chevron.right", url: "https://github.com/xelemir/safeFLY")
+                Button {
+                    droneSettings.activeTab = 0
+                    hasCompletedOnboarding = false
+                } label: {
+                    SettingsRow(title: t("Play App Introduction Again")) {
+                        RowSymbol(name: "play")
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func linkRow(_ title: String, symbol: String, url: String) -> some View {
+        Link(destination: URL(string: url)!) {
+            SettingsRow(title: title) {
+                RowSymbol(name: symbol)
+            } trailing: {
+                RowChevron(symbol: "arrow.up.right")
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var footer: some View {
+        Button {
+            openURL(URL(string: "https://jan.gruettefien.com")!)
+        } label: {
+            VStack(spacing: 4) {
+                Text(copyrightText)
+                Text(versionText)
+                    .foregroundStyle(DS.Palette.muted)
+            }
+            .font(.dsCaption)
+            .foregroundStyle(DS.Palette.secondaryInk)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 12)
+        }
+        .buttonStyle(.plain)
     }
 }
 

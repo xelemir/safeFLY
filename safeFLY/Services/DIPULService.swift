@@ -268,16 +268,14 @@ extension MKCoordinateRegion {
         )
     }
 
-    // Biases location search across every country safeFLY ships providers for: Germany,
-    // France, Austria, the Netherlands, Belgium, Luxembourg, Switzerland/Liechtenstein,
-    // Czechia, Denmark, Sweden and Finland.
+    // Biases location search across every country safeFLY ships providers for, from Iceland and
+    // the Azores in the west to Romania and Finland in the east, Madeira in the south and the
+    // North Cape in the north. Results are filtered by country name afterwards, so the box
+    // only has to contain them, not fit them tightly.
     static var supportedCountries: MKCoordinateRegion {
-        // Centre/​span biases search completions toward the covered countries. Widened north
-        // and east so all of Norway, Sweden and Finland (Norway's North Cape reaches ~71.2° N,
-        // and the north-east corner ~31.6° E) fit alongside France's western edge.
         MKCoordinateRegion(
-            center: CLLocationCoordinate2D(latitude: 55.5, longitude: 13.0),
-            span: MKCoordinateSpan(latitudeDelta: 32.0, longitudeDelta: 38.0)
+            center: CLLocationCoordinate2D(latitude: 52.0, longitude: 0.5),
+            span: MKCoordinateSpan(latitudeDelta: 40.0, longitudeDelta: 64.0)
         )
     }
 }

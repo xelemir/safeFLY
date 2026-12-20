@@ -147,35 +147,6 @@ enum ZonePresentation {
         }
     }
 
-    static func tintColor(for category: ZoneCategory) -> Color {
-        switch category {
-        case .airport, .aerodrome, .controlZone, .inlandWaterway, .maritimeWaterway, .shippingInstallation:
-            return .blue
-        case .temporaryRestrictionActive:
-            return .red
-        case .temporaryRestrictionInactive, .modelFlyingField, .industrialInstallation, .recreationalArea:
-            return .orange
-        case .powerPlant, .powerLine, .substation, .militaryInstallation, .securityAuthority:
-            return .gray
-        case .windFarm, .birdSanctuary:
-            return .teal
-        case .motorway, .highway, .railway, .prison, .authority, .diplomaticMission, .internationalOrganization, .restrictedArea:
-            return .secondary
-        case .nationalPark, .natureReserve, .habitatDirectiveSite:
-            return .green
-        case .hospital:
-            return .red
-        case .residentialProperty:
-            return .brown
-        case .populatedArea:
-            return .brown
-        case .policeProperty:
-            return .indigo
-        case .bsl4Facility:
-            return .purple
-        }
-    }
-
     static func formattedAltitude(for feature: ZoneFeature) -> String? {
         // A 0 m lower bound just means "from the ground up" and reads oddly (e.g. "Ab 0.0 m
         // AGL"), so drop it and show only the upper limit, if any.

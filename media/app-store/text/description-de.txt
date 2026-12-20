@@ -1,0 +1,29 @@
+safeFLY zeigt dir, wo du deine Drohne fliegen darfst. Offizielle Geozonen-Daten aus 19 europäischen Ländern, Offline-Karten, Flugwetter und dein Drohnenpass in einer App.
+
+MIT SICHERHEIT FLIEGEN
+Tippe auf einen beliebigen Punkt der Karte und safeFLY erklärt die Regeln, die genau dort gelten: Flugverbotszonen, Höhenbeschränkungen, bedingte Zonen und temporäre Beschränkungen, alle direkt aus den offiziellen Drohnen-Zonendaten des jeweiligen Landes. Zu jeder Zone gibt es die Regel in klaren Worten und die Rechtsgrundlage dazu.
+
+ABDECKUNG
+Belgien, Bulgarien, Dänemark, Deutschland, Estland, Finnland, Frankreich, Irland, Island, Lettland, Luxemburg, Niederlande, Norwegen, Österreich, Rumänien, Schweden, Schweiz, Slowakei und Slowenien. Eine übersichtliche Abdeckungsanzeige graut Gebiete ohne Daten aus, sodass du immer weißt, was du siehst.
+
+FLUGWETTER
+Auf einen Blick sehen, ob gutes Flugwetter ist und bis wann. Wind in 10, 50, 100 und 150 m Höhe, Böen, Sichtweite, Niederschlag, Sonnenauf- und -untergang sowie eine 24-Stunden-Prognose für den richtigen Startmoment.
+
+DEIN DROHNENPASS
+Hab deine UAV e-ID und Drohnenklasse in einem digitalen Pass immer griffbereit. Er wird nur auf deinem Gerät gespeichert und verlässt es nie.
+
+ALLES, WAS PILOT:INNEN BRAUCHEN
+- Offizielle Geozonen, laufend aktualisiert
+- Zonen-Details verständlich erklärt: was erlaubt ist, wie hoch und warum
+- Temporäre Flugverbotszonen, zum Beispiel rund um Veranstaltungen
+- Offline-Karten: Bereiche herunterladen und Zonen ohne Empfang prüfen
+- Offline-Zonenpakete zum Prüfen von Beschränkungen ohne Internet
+- Wind und Wetter in verschiedenen Höhen mit 24-Stunden-Prognose
+- Naturschutz-Overlays, wo Drohnenregeln gelten
+- Schnelle Ortssuche in allen aktivierten Ländern
+- Digitaler Drohnenpass mit deiner UAV e-ID
+
+KOSTENLOS UND OPEN SOURCE
+Alles in safeFLY ist kostenlos: jedes Land, Offline-Karten und Offline-Zonenpakete, ohne Käufe, ohne Werbung und ohne Konto. Der Code von safeFLY ist öffentlich auf GitHub, sodass ihn jeder einsehen, prüfen und dazu beitragen kann.
+
+safeFLY ist ein Informationswerkzeug und keine Rechtsberatung. Der Drohnenpass ist kein amtliches Dokument. Prüfe und befolge vor jedem Flug stets die örtlichen Vorschriften.

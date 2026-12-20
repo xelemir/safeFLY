@@ -30,6 +30,11 @@
 //  the term anywhere, and BEK 2253 of 2020 was repealed by §34 stk. 2. A lot of secondary
 //  drone-blog content still repeats it. Do not reintroduce it.
 //
+//  Slovenia is the third country with real residential data: its CAA publishes the built-up
+//  areas (Uredba 39/24, art. 14), which SloveniaProvider queries live, so it is absent here too.
+//  Latvia gets an addendum for its general duty to avoid overflying people and buildings
+//  (Cabinet Regulation 248, point 2), and Iceland for the EEA basis and its protected-area permit.
+//
 //  Switzerland and Norway each get an addendum because they are not in the EU and the reason the
 //  EU rules still apply there is not obvious (Switzerland via its air transport agreement,
 //  Norway via the EEA agreement).
@@ -53,7 +58,14 @@ enum ResidentialRuleNotes {
         Country(coverage: CountryBoundaries.netherlands, addendumKey: nil),
         Country(coverage: CountryBoundaries.norway, addendumKey: "RESIDENTIAL.INFO.NO"),
         Country(coverage: CountryBoundaries.sweden, addendumKey: nil),
-        Country(coverage: CountryBoundaries.switzerland, addendumKey: "RESIDENTIAL.INFO.CH")
+        Country(coverage: CountryBoundaries.switzerland, addendumKey: "RESIDENTIAL.INFO.CH"),
+        Country(coverage: CountryBoundaries.bulgaria, addendumKey: nil),
+        Country(coverage: CountryBoundaries.estonia, addendumKey: nil),
+        Country(coverage: CountryBoundaries.iceland, addendumKey: "RESIDENTIAL.INFO.IS"),
+        Country(coverage: CountryBoundaries.ireland, addendumKey: nil),
+        Country(coverage: CountryBoundaries.latvia, addendumKey: "RESIDENTIAL.INFO.LV"),
+        Country(coverage: CountryBoundaries.romania, addendumKey: nil),
+        Country(coverage: CountryBoundaries.slovakia, addendumKey: nil)
     ]
 
     // The footnote for a tapped coordinate, or nil outside the countries this applies to

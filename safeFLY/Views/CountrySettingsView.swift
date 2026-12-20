@@ -17,8 +17,8 @@ struct CountrySettingsView: View {
     }
 
     var body: some View {
-        Form {
-            Section {
+        SheetPage(title: country.localizedName, detail: NSLocalizedString("COUNTRY_PAGE_SUBTITLE", comment: "Second title line of a country page: the zone data sources listed on it")) {
+            CardGroup {
                 ForEach(sessions) { session in
                     NavigationLink {
                         ProviderDetailView(providerSession: session)
@@ -28,41 +28,29 @@ struct CountrySettingsView: View {
                             isEnabled: providersStore.isProviderEnabled(session.provider.id)
                         )
                     }
+                    .buttonStyle(.plain)
                 }
-            } header: {
-                Text(NSLocalizedString("Providers", comment: "Providers section title"))
-            } footer: {
-                Text(NSLocalizedString(
-                    "Enable provider explanatory text",
-                    comment: "Country submenu footer explaining that providers can overlap or add data"
-                ))
             }
+            SheetNote(text: NSLocalizedString(
+                "Enable provider explanatory text",
+                comment: "Country submenu footer explaining that providers can overlap or add data"
+            ))
         }
-        .navigationTitle("\(country.flag)  \(country.localizedName)")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 
-// One row in the main settings list, standing in for a whole country. The colored dot and
-// caption roll up the statuses of the country's providers.
+// One row in the settings list, standing in for a whole country: its flag in the icon circle,
+// the providers' rolled-up status as the detail line and a status dot before the chevron.
 struct CountrySummaryRow: View {
     let country: ProviderCountry
     let status: CountryProviderStatus
 
     var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(dotColor)
-                .frame(width: 10, height: 10)
-
+        SettingsRow(title: country.localizedName, detail: caption) {
             Text(country.flag)
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(country.localizedName)
-                Text(caption)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
+                .font(.system(size: 20))
+        } trailing: {
+            StatusDotChevron(color: dotColor)
         }
     }
 
@@ -80,7 +68,21 @@ struct CountrySummaryRow: View {
         case .rollup(let providerStatus):
             return providerStatus.color
         case .off:
-            return .secondary
+            return DS.Palette.muted
+        }
+    }
+}
+
+/// A small status dot in front of the row's chevron.
+struct StatusDotChevron: View {
+    let color: Color
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Circle()
+                .fill(color)
+                .frame(width: 8, height: 8)
+            RowChevron()
         }
     }
 }

@@ -11,8 +11,8 @@ import SwiftUI
 struct safeFLYApp: App {
     var body: some Scene {
         WindowGroup {
+            // Plain SF Pro everywhere, as in TimeSpent: no app-wide rounded design.
             MainTabView()
-                .fontDesign(.rounded)
         }
     }
 }

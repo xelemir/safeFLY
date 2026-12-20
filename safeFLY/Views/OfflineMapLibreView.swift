@@ -409,7 +409,7 @@ struct OfflineMapLibreView: UIViewRepresentable {
                 }
 
                 // Download the image then add/replace the MLNImageSource
-                let task = URLSession.shared.dataTask(with: payload.imageURL) { data, _, error in
+                let task = URLSession.shared.dataTask(with: payload.imageURL) { [weak self] data, _, error in
                     if let data = data, let image = UIImage(data: data), error == nil {
                         Task { @MainActor [weak self] in
                             guard let self, let mapView = self.mapView, let style = mapView.style else { return }
@@ -604,27 +604,5 @@ class SafeFlyUserLocationAnnotationView: MLNUserLocationAnnotationView {
                 sublayer.isHidden = true
             }
         }
-    }
-}
-
-// MARK: - Network Monitor
-
-class NetworkMonitor {
-    static let shared = NetworkMonitor()
-    private let monitor = NWPathMonitor()
-    private let queue = DispatchQueue(label: "NetworkMonitorQueue")
-    private var _isConnected = true
-    
-    var isConnected: Bool {
-        queue.sync { _isConnected }
-    }
-
-    private init() {
-        monitor.pathUpdateHandler = { [weak self] path in
-            self?.queue.async(flags: .barrier) {
-                self?._isConnected = (path.status == .satisfied)
-            }
-        }
-        monitor.start(queue: queue)
     }
 }

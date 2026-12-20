@@ -52,8 +52,23 @@ class SearchManager: NSObject, ObservableObject, MKLocalSearchCompleterDelegate 
         "DK": ["Dänemark", "Denmark", "Danmark"],
         "SE": ["Schweden", "Sweden", "Sverige"],
         "FI": ["Finnland", "Finland", "Suomi", "Åland"],
-        "NO": ["Norwegen", "Norway", "Norge", "Noreg"]
+        "NO": ["Norwegen", "Norway", "Norge", "Noreg"],
+        "IE": ["Irland", "Ireland", "Éire"],
+        "EE": ["Estland", "Estonia", "Eesti"],
+        "BG": ["Bulgarien", "Bulgaria", "България"],
+        "PT": ["Portugal"],
+        "SK": ["Slowakei", "Slovakia", "Slovensko"],
+        "IS": ["Island", "Iceland", "Ísland"],
+        "RO": ["Rumänien", "Romania", "România"],
+        "LV": ["Lettland", "Latvia", "Latvija"],
+        "SI": ["Slowenien", "Slovenia", "Slovenija"]
     ]
+
+    // Indicators that also occur inside places outside the covered country ("Island" in
+    // "Long Island", "Ireland" in "Northern Ireland"), so they only count as a whole
+    // comma-separated part of the subtitle. Everything else stays a substring match, which
+    // German subtitles need ("10115 Berlin").
+    private static let wholeComponentIndicators: Set<String> = ["Island", "Ireland"]
 
     // Countries the search currently accepts results from. Kept in sync with the countries
     // that have at least one enabled provider, so search availability always matches the
@@ -121,8 +136,13 @@ class SearchManager: NSObject, ObservableObject, MKLocalSearchCompleterDelegate 
 
     func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
         let filtered = completer.results.filter { completion in
-            activeIndicators.contains { indicator in
-                completion.subtitle.contains(indicator)
+            let components = completion.subtitle
+                .split(separator: ",")
+                .map { $0.trimmingCharacters(in: .whitespaces) }
+            return activeIndicators.contains { indicator in
+                SearchManager.wholeComponentIndicators.contains(indicator)
+                    ? components.contains(indicator)
+                    : completion.subtitle.contains(indicator)
             }
         }
         suggestions = filtered.prefix(14).enumerated().map { index, completion in
@@ -163,7 +183,6 @@ struct MainTabView: View {
     @StateObject private var offlineMapStore = OfflineMapStore()
     // Owned here so the forecast survives tab switches and can refresh on foregrounding.
     @StateObject private var weather = WeatherViewModel()
-    @State private var search: String = ""
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
@@ -175,9 +194,9 @@ struct MainTabView: View {
                 MapView()
             } label: {
                 if #available(iOS 26, *) {
-                    Label("Fly", systemImage: "airplane.up.right")
+                    Label("Fly", image: "DroneIcon")
                 } else {
-                    Label("Map", systemImage: "map")
+                    Label("Map", image: "DroneIcon")
                 }
             }
 
@@ -189,18 +208,12 @@ struct MainTabView: View {
                 Label("Weather", systemImage: "cloud.sun.fill")
             }
             
-            if #available(iOS 26, *) {
-                Tab(value: 3, role: .search) {
-                    searchTabContent
-                } label: {
-                    Label("Search", systemImage: "magnifyingglass")
-                }
-            } else {
-                Tab(value: 3) {
-                    searchTabContent
-                } label: {
-                    Label("Search", systemImage: "magnifyingglass")
-                }
+            // Settings is a page of its own, bottom right. Search moved to the map's top bar,
+            // where it opens as a sheet (SearchSheet).
+            Tab(value: 2) {
+                SettingsView()
+            } label: {
+                Label("Settings", systemImage: "gear")
             }
             }
             
@@ -213,6 +226,11 @@ struct MainTabView: View {
         .environmentObject(providersStore)
         .environmentObject(offlineMapStore)
         .environmentObject(weather)
+        .environmentObject(searchManager)
+        // A tick when switching tabs, and a success when an offline map finishes downloading
+        // (it may finish while the pilot is elsewhere in the app).
+        .sensoryFeedback(.selection, trigger: droneSettings.activeTab)
+        .sensoryFeedback(.success, trigger: offlineMapStore.completedDownloads)
         // Entry point for safefly:// links (the App Store in-app event card links here).
         // Every link lands on the map, where the geozones and offline maps live; the scheme
         // is registered in Info.plist under CFBundleURLTypes.
@@ -233,7 +251,10 @@ struct MainTabView: View {
         .onChange(of: droneSettings.activeTab) { _, _ in updateWeatherIfNeeded() }
         .onChange(of: droneSettings.droneClass) { _, newValue in weather.droneClass = newValue }
         #if DEBUG
-        .task { await ScreenshotMode.run(droneSettings: droneSettings, weather: weather) }
+        .task {
+            if ScreenshotMode.opensSettings { droneSettings.activeTab = 2 }
+            await ScreenshotMode.run(droneSettings: droneSettings, weather: weather)
+        }
         #endif
         .onChange(of: providersStore.enabledProviderIDs) { _, _ in
             searchManager.updateEnabledCountries(enabledCountryIDs)
@@ -265,131 +286,6 @@ struct MainTabView: View {
             latitude: droneSettings.lastCameraLatitude,
             longitude: droneSettings.lastCameraLongitude
         ))
-    }
-
-    private var searchTabContent: some View {
-        SearchTabView(searchManager: searchManager, search: $search)
-    }
-}
-
-// MARK: - Search tab
-
-private struct SearchTabView: View {
-    @ObservedObject var searchManager: SearchManager
-    @Binding var search: String
-
-    var body: some View {
-        NavigationStack {
-            SearchResultsView(searchManager: searchManager, search: $search)
-                .navigationTitle("Search")
-                .navigationBarTitleDisplayMode(.inline)
-                .searchable(text: $search, prompt: Text("Search location"))
-                .onChange(of: search) { _, newValue in
-                    searchManager.updateQuery(newValue)
-                }
-        }
-    }
-}
-
-// Split out from SearchTabView on purpose: `dismissSearch` only works when it is read by a
-// view *inside* the searchable container. Read from the parent it silently does nothing,
-// which is why the keyboard used to stay up after picking a result.
-private struct SearchResultsView: View {
-    @ObservedObject var searchManager: SearchManager
-    @Binding var search: String
-
-    @EnvironmentObject private var droneSettings: DroneSettings
-    @Environment(\.dismissSearch) private var dismissSearch
-    @State private var resolvingID: SearchSuggestion.ID?
-    @State private var showResolveError = false
-
-    var body: some View {
-        content
-            .alert("Couldn't open that place", isPresented: $showResolveError) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text("Try again or pick another result.")
-            }
-    }
-
-    @ViewBuilder
-    private var content: some View {
-        if !searchManager.suggestions.isEmpty {
-            resultsList
-        } else if searchManager.isLoading {
-            ProgressView()
-                .controlSize(.large)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else if search.isEmpty {
-            ContentUnavailableView {
-                Label("Search location", systemImage: "mappin.and.ellipse")
-            } description: {
-                Text("Find a town, address, or landmark to move the map there.")
-            }
-        } else {
-            ContentUnavailableView.search(text: search)
-        }
-    }
-
-    private var resultsList: some View {
-        List(searchManager.suggestions) { suggestion in
-            Button {
-                select(suggestion)
-            } label: {
-                row(for: suggestion)
-            }
-            .buttonStyle(.plain)
-            // One lookup at a time: the rows stay tappable-looking but inert while a
-            // selection resolves, so a second tap can't race the first.
-            .disabled(resolvingID != nil)
-        }
-        .listStyle(.plain)
-        .scrollDismissesKeyboard(.immediately)
-    }
-
-    private func row(for suggestion: SearchSuggestion) -> some View {
-        HStack(spacing: 12) {
-            Image(systemName: "mappin.circle.fill")
-                .font(.title2)
-                .symbolRenderingMode(.hierarchical)
-                .foregroundStyle(.tint)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(suggestion.title)
-                    .font(.body)
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                if !suggestion.subtitle.isEmpty {
-                    Text(suggestion.subtitle)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-            }
-            Spacer(minLength: 8)
-            if resolvingID == suggestion.id {
-                ProgressView().controlSize(.small)
-            }
-        }
-        .padding(.vertical, 4)
-        .contentShape(Rectangle())
-    }
-
-    private func select(_ suggestion: SearchSuggestion) {
-        guard resolvingID == nil else { return }
-        resolvingID = suggestion.id
-        Task {
-            let coordinate = await searchManager.resolve(suggestion)
-            resolvingID = nil
-            guard let coordinate else {
-                showResolveError = true
-                return
-            }
-            droneSettings.searchedCoordinate = coordinate
-            search = ""
-            searchManager.clear()
-            dismissSearch()
-            droneSettings.activeTab = 0
-        }
     }
 }
 

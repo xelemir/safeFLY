@@ -11,6 +11,11 @@
 //  ~30 national parks as R-areas and none of its ~5,700 naturreservat), so this EEA-attributed
 //  provider covers exactly those four countries.
 //
+//  Ireland, Bulgaria, Slovakia, Romania and Latvia are covered on the same test: none of their aviation feeds carries the nature network (Latvia's
+//  carries 22 sites but misses park-wide rules such as Kemeri's 300 m ban), and each has a real
+//  national rule restricting flights there. Estonia and Slovenia already ship their nature drone
+//  zones, and Iceland is outside Natura 2000, so those three are left out.
+//
 //  Germany, Switzerland, Czechia and Denmark already ship reserves and are excluded to avoid
 //  overlap. Finland and Luxembourg are excluded on the same principle as each other: a missing
 //  reserve layer is only worth backfilling where a restriction is known to exist. Finnish nature
@@ -76,6 +81,11 @@ final class ProtectedAreasProvider: WMSBackedProvider, @unchecked Sendable {
     nonisolated static let belgiumID = "eu-protected-areas-be"
     nonisolated static let netherlandsID = "eu-protected-areas-nl"
     nonisolated static let swedenID = "eu-protected-areas-se"
+    nonisolated static let irelandID = "eu-protected-areas-ie"
+    nonisolated static let bulgariaID = "eu-protected-areas-bg"
+    nonisolated static let slovakiaID = "eu-protected-areas-sk"
+    nonisolated static let romaniaID = "eu-protected-areas-ro"
+    nonisolated static let latviaID = "eu-protected-areas-lv"
 
     // Each country's Natura 2000 advisory, keyed by provider id. Presence in Natura 2000 does
     // not itself ban drones anywhere: the rule is national (or, in Belgium, regional) nature
@@ -84,7 +94,12 @@ final class ProtectedAreasProvider: WMSBackedProvider, @unchecked Sendable {
         austriaID: "EU.NOTE.PROTECTED_AREA.AT",
         belgiumID: "EU.NOTE.PROTECTED_AREA.BE",
         netherlandsID: "EU.NOTE.PROTECTED_AREA.NL",
-        swedenID: "EU.NOTE.PROTECTED_AREA.SE"
+        swedenID: "EU.NOTE.PROTECTED_AREA.SE",
+        irelandID: "EU.NOTE.PROTECTED_AREA.IE",
+        bulgariaID: "EU.NOTE.PROTECTED_AREA.BG",
+        slovakiaID: "EU.NOTE.PROTECTED_AREA.SK",
+        romaniaID: "EU.NOTE.PROTECTED_AREA.RO",
+        latviaID: "EU.NOTE.PROTECTED_AREA.LV"
     ]
 
     nonisolated let id: String
@@ -128,6 +143,21 @@ final class ProtectedAreasProvider: WMSBackedProvider, @unchecked Sendable {
     }
     nonisolated static func sweden() -> ProtectedAreasProvider {
         ProtectedAreasProvider(id: swedenID, country: CountryBoundaries.sweden)
+    }
+    nonisolated static func ireland() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: irelandID, country: CountryBoundaries.ireland)
+    }
+    nonisolated static func bulgaria() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: bulgariaID, country: CountryBoundaries.bulgaria)
+    }
+    nonisolated static func slovakia() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: slovakiaID, country: CountryBoundaries.slovakia)
+    }
+    nonisolated static func romania() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: romaniaID, country: CountryBoundaries.romania)
+    }
+    nonisolated static func latvia() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: latviaID, country: CountryBoundaries.latvia)
     }
 
     nonisolated var displayName: String {

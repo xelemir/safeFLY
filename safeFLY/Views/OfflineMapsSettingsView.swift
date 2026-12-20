@@ -14,8 +14,17 @@ struct OfflineMapsSettingsView: View {
     @State private var packToDelete: OfflineMapPack?
     @State private var showDeleteAlert = false
 
+    private var storageText: String {
+        ByteCountFormatter.string(fromByteCount: offlineMapStore.totalStorageBytes, countStyle: .file)
+    }
+
     var body: some View {
-        Form {
+        SheetPage(
+            title: NSLocalizedString("Offline Maps", comment: "Offline maps settings title"),
+            detail: offlineMapStore.packs.isEmpty
+                ? NSLocalizedString("No Downloaded Areas", comment: "No downloaded areas placeholder")
+                : storageText
+        ) {
             storageSummarySection
 
             if let activeDownload = offlineMapStore.activeDownload {
@@ -24,8 +33,6 @@ struct OfflineMapsSettingsView: View {
 
             downloadedAreasSection
         }
-        .navigationTitle(NSLocalizedString("Offline Maps", comment: "Offline maps settings title"))
-        .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             offlineMapStore.loadPacks()
         }
@@ -38,6 +45,7 @@ struct OfflineMapsSettingsView: View {
             }
             Button(NSLocalizedString("Delete", comment: "Delete button"), role: .destructive) {
                 if let pack = packToDelete {
+                    Haptics.impact()
                     offlineMapStore.deletePack(pack)
                     packToDelete = nil
                 }
@@ -50,106 +58,92 @@ struct OfflineMapsSettingsView: View {
     // MARK: - Sections
 
     private var storageSummarySection: some View {
-        Section {
-            HStack {
-                Text(NSLocalizedString("Storage Used", comment: "Storage used label"))
-                Spacer()
-                Text(ByteCountFormatter.string(
-                    fromByteCount: offlineMapStore.totalStorageBytes,
-                    countStyle: .file
-                ))
-                .foregroundStyle(.secondary)
-            }
-
-            HStack {
-                Text(NSLocalizedString("Downloaded Areas", comment: "Downloaded areas count label"))
-                Spacer()
-                Text("\(offlineMapStore.packs.count)")
-                    .foregroundStyle(.secondary)
-            }
+        CardGroup {
+            ValueRow(title: NSLocalizedString("Storage Used", comment: "Storage used label"), value: storageText)
+            ValueRow(title: NSLocalizedString("Downloaded Areas", comment: "Downloaded areas count label"), value: "\(offlineMapStore.packs.count)")
         }
     }
 
     private func activeDownloadSection(_ download: ActiveDownload) -> some View {
-        Section {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: NSLocalizedString("Active Download", comment: "Active download section header"))
+
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .firstTextBaseline) {
                     Text(download.name)
-                        .font(.headline)
+                        .font(.dsCardTitle)
+                        .foregroundStyle(DS.Palette.ink)
                     Spacer()
-                    Text(NSLocalizedString("Downloading...", comment: "Downloading in progress"))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    Text("\(Int(download.progress * 100))%")
+                        .font(.dsLabel.weight(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(DS.Palette.ink)
                 }
 
                 ProgressView(value: download.progress)
+                    .tint(DS.Palette.ink)
 
-                HStack {
-                    Text("\(download.completedResources) / \(download.expectedResources)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Text("\(Int(download.progress * 100))%")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
+                Text("\(download.completedResources) / \(download.expectedResources)")
+                    .font(.dsCaption)
+                    .monospacedDigit()
+                    .foregroundStyle(DS.Palette.secondaryInk)
             }
+            .padding(DS.Space.card)
+            .dsCard()
 
             Button(role: .destructive) {
+                Haptics.impact()
                 offlineMapStore.cancelActiveDownload()
             } label: {
                 Text(NSLocalizedString("Cancel Download", comment: "Cancel download button"))
             }
-        } header: {
-            Text(NSLocalizedString("Active Download", comment: "Active download section header"))
+            .buttonStyle(.pill(DS.Palette.card, DS.Verdict.stop))
         }
     }
 
     private var downloadedAreasSection: some View {
-        Section {
+        VStack(alignment: .leading, spacing: 10) {
+            SheetGroupTitle(text: NSLocalizedString("Downloaded Areas", comment: "Downloaded areas section header"))
+
             if offlineMapStore.packs.isEmpty {
                 Text(NSLocalizedString("No Downloaded Areas", comment: "No downloaded areas placeholder"))
-                    .foregroundStyle(.secondary)
+                    .font(.dsBody)
+                    .foregroundStyle(DS.Palette.secondaryInk)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(DS.Space.card)
+                    .dsCard()
             } else {
-                ForEach(offlineMapStore.packs) { pack in
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(pack.name)
-                                .font(.body)
-
-                            Text(pack.createdAt.formatted(date: .abbreviated, time: .shortened))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-
-                        Spacer()
-
-                        Text(ByteCountFormatter.string(
-                            fromByteCount: pack.sizeBytes,
-                            countStyle: .file
-                        ))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                    }
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                        Button(role: .destructive) {
-                            packToDelete = pack
-                            showDeleteAlert = true
-                        } label: {
-                            Label(
-                                NSLocalizedString("Delete", comment: "Delete swipe action"),
-                                systemImage: "trash"
-                            )
+                CardGroup {
+                    ForEach(offlineMapStore.packs) { pack in
+                        SettingsRow(
+                            title: pack.name,
+                            // Short date and size: one line, like the provider status.
+                            detail: "\(pack.createdAt.formatted(date: .numeric, time: .omitted)) · \(ByteCountFormatter.string(fromByteCount: pack.sizeBytes, countStyle: .file))",
+                            compact: true
+                        ) {
+                            RowSymbol(name: "map")
+                        } trailing: {
+                            Button {
+                                Haptics.tap()
+                                packToDelete = pack
+                                showDeleteAlert = true
+                            } label: {
+                                Image(systemName: "trash")
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .foregroundStyle(DS.Verdict.stop)
+                                    .frame(width: 40, height: 40)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(NSLocalizedString("Delete", comment: "Delete swipe action"))
                         }
                     }
                 }
             }
-        } header: {
-            Text(NSLocalizedString("Downloaded Areas", comment: "Downloaded areas section header"))
-        } footer: {
-            // Plain informative footnote rather than its own tile: it explains what offline
+
+            // Plain informative note rather than its own card: it explains what offline
             // covers, it is not a setting.
-            Text(NSLocalizedString("OFFLINE_MAPS_INFO_FOOTER", comment: "Offline maps info footer"))
+            SheetNote(text: NSLocalizedString("OFFLINE_MAPS_INFO_FOOTER", comment: "Offline maps info footer"))
         }
     }
 }

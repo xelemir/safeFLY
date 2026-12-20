@@ -266,6 +266,15 @@
 "country.norway" = "Norway";
 "country.sweden" = "Sweden";
 "country.switzerland" = "Switzerland";
+"country.ireland" = "Ireland";
+"country.estonia" = "Estonia";
+"country.bulgaria" = "Bulgaria";
+"country.portugal" = "Portugal";
+"country.slovakia" = "Slovakia";
+"country.iceland" = "Iceland";
+"country.romania" = "Romania";
+"country.latvia" = "Latvia";
+"country.slovenia" = "Slovenia";
 "Refreshing Status..." = "Refreshing Status...";
 "Refresh Provider Status" = "Refresh Provider Status";
 "Provider Status" = "Provider Status";
@@ -527,7 +536,7 @@
 "Not recommended" = "Not recommended";
 "No good window in the next 24 hours" = "No good window in the next 24 hours";
 "Updated %@" = "Updated %@";
-"Wind at %ld m" = "Wind at %ld m";
+"Wind (%ld m)" = "Wind (%ld m)";
 "Wind" = "Wind";
 "Gusts" = "Gusts";
 "Visibility" = "Visibility";
@@ -569,7 +578,7 @@
 "%@ tomorrow" = "%@ tomorrow";
 "Until %@" = "Until %@";
 "For the next 24 hours" = "For the next 24 hours";
-"Good to fly from %@" = "Good to fly from %@";
+"Better from %@" = "Better from %@";
 "Improves at %@" = "Improves at %@";
 "Watch out for" = "Watch out for";
 "Rain chance" = "Rain chance";
@@ -578,6 +587,10 @@
 
 /* Zone sheet */
 "Geozones found" = "Geozones found";
+/* Second title line of the zone sheet: how many geozones the verdict is made of */
+"ZONE_COUNT_NONE" = "0 geozones";
+"ZONE_COUNT_ONE" = "1 geozone";
+"ZONE_COUNT_MANY %ld" = "%ld geozones";
 "Checking this spot…" = "Checking this spot…";
 
 /* Weather errors and coordinate menu */
@@ -594,3 +607,227 @@
 "Open in Google Maps" = "Open in Google Maps";
 "Copy Coordinates" = "Copy Coordinates";
 "Opens the spot in a maps app or copies its coordinates" = "Opens the spot in a maps app or copies its coordinates";
+
+/* Second title line of the Settings sheet */
+"SETTINGS_SUBTITLE" = "Drone & data";
+
+/* Placeholder of the empty UAV e-ID field in Settings */
+"UAV_EID_PLACEHOLDER" = "Tap to edit";
+"PASS_SETTINGS_SUBTITLE" = "Save your UAV e-ID";
+
+/* Zone sheet: section with the geozones and rules at the tapped spot */
+"ZONES_SECTION_TITLE" = "Keep in mind";
+
+/* Zone sheet: title of the card about rules over residential areas */
+"RESIDENTIAL_CARD_TITLE" = "Residential areas";
+
+/* Drone pass: page title and the label printed on the pass */
+"PASS_TITLE" = "Drone pass";
+
+/* Drone pass: shown in place of the e-ID when none is saved */
+"PASS_EMPTY_ID" = "No e-ID yet";
+
+/* Drone pass: drone class label */
+"PASS_CLASS" = "Class";
+
+/* Drone pass: maximum take-off mass label */
+"PASS_WEIGHT" = "Max. mass";
+
+/* Drone pass: hint under the pass */
+"PASS_TILT_HINT" = "Tilt your phone or drag the pass";
+
+/* Drone pass: footnote, the pass is not an official document */
+"PASS_NOTE" = "The pass only shows what you saved here. It is not an official document and does not replace your registration.";
+
+/* Provider status row: when the status or data package was last updated, one short line (e.g. "18.12., 20:11") */
+"PROVIDER_STATUS_UPDATED %@" = "Updated %@";
+
+/* Second title line of a country page: the zone data sources listed on it */
+"COUNTRY_PAGE_SUBTITLE" = "Data sources";
+
+/* Support card title: the app is free */
+"SUPPORT_CARD_TITLE" = "safeFLY is free";
+
+/* Support card text: why a donation helps */
+"SUPPORT_CARD_TEXT" = "No ads, no subscription, open source. Does safeFLY help you fly? Then you can support its development with a small donation.";
+
+/* Support card button that opens the donation page */
+"SUPPORT_CARD_BUTTON" = "Support safeFLY";
+
+/* Support card button that hides the card for a while */
+"SUPPORT_CARD_LATER" = "Not now";
+
+/* Accessibility label of the X that closes the support card for good */
+"SUPPORT_CARD_CLOSE" = "Close";
+
+/* Search page title */
+"SEARCH_TITLE" = "Search";
+
+/* Search page subtitle before typing */
+"SEARCH_SUBTITLE_EMPTY" = "Find a place";
+
+/* Search page subtitle while searching */
+"SEARCH_SUBTITLE_LOADING" = "Searching…";
+
+/* Search page subtitle: nothing found */
+"SEARCH_SUBTITLE_NONE" = "No results";
+
+/* Search page subtitle: one result */
+"SEARCH_COUNT_ONE" = "1 result";
+
+/* Search page subtitle: several results */
+"SEARCH_COUNT_MANY %ld" = "%ld results";
+
+/* Search page note: the countries search covers, as a list */
+"SEARCH_COUNTRIES_NOTE %@" = "Searching in %@. Turn on more countries in Settings.";
+
+/* Search page note when nothing was found; the query */
+"SEARCH_NONE_NOTE %@" = "Nothing found for “%@”. Search covers the countries with a data source turned on in Settings.";
+
+/* Accessibility label of the button that empties the search field */
+"SEARCH_CLEAR" = "Clear search";
+
+/* Note under the e-ID field: it stays on this iPhone */
+"EID_PRIVACY_NOTE" = "Your UAV e-ID is only saved on this iPhone. safeFLY never sees it.";
+
+/* Offline states: weather and search */
+"WEATHER_OFFLINE_CARD_TITLE" = "Still works offline";
+"WEATHER_OFFLINE_CARD_TEXT" = "Geozones from downloaded data packages and your offline maps keep working. The forecast loads by itself once you're back online.";
+"SEARCH_SUBTITLE_OFFLINE" = "No connection";
+"SEARCH_OFFLINE_TITLE" = "You're offline";
+"SEARCH_OFFLINE_TEXT" = "Place search needs an internet connection. You can still move the map yourself and check geozones from downloaded data packages.";
+
+/* Weather: more Today tiles */
+"TILE_NIGHT" = "Night from";
+"TILE_NIGHT_UNTIL %@" = "until %@";
+"TILE_NIGHT_NONE" = "No night";
+"TILE_NIGHT_ALL" = "Dark all day";
+"TILE_CLOUD_BASE %@" = "Base ~%@ m";
+"TILE_HUMIDITY" = "Humidity";
+"TILE_DEWPOINT %@" = "Dew point %@";
+"TILE_UV" = "UV index";
+"UV_LOW" = "Low";
+"UV_MODERATE" = "Moderate";
+"UV_HIGH" = "High";
+"UV_VERY_HIGH" = "Very high";
+"UV_EXTREME" = "Extreme";
+"PRESSURE_RISING" = "Rising";
+"PRESSURE_FALLING" = "Falling";
+"PRESSURE_FALLING_FAST" = "Falling fast";
+"PRESSURE_STEADY" = "Steady";
+
+/* Ireland (IAA) provider */
+/* Ireland (IrelandService.swift) */
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Applies from %1$@ to %2$@ (Irish time).";
+"IE.NOTE.PROHIBITED" = "UAS geographical zone: drone flights are prohibited.";
+"IE.NOTE.REQ_AUTHORISATION" = "UAS geographical zone: conditions apply, and many flights need prior permission from the zone authority.";
+"IE.NOTE.NO_RESTRICTION" = "Information zone: no permission needed, but stay aware of local air traffic.";
+
+/* Ireland: Natura 2000 overlay advisory (ProtectedAreasService, eu-protected-areas-ie) */
+"EU.NOTE.PROTECTED_AREA.IE" = "Natura 2000 site. Ireland has no general drone ban in Natura 2000 sites, but deliberately disturbing protected birds or animals is an offence (Wildlife Acts, S.I. 477/2011), especially in the nesting season. In the national parks, which overlap these sites, recreational drone flying is banned or needs an NPWS permit. Check the site's rules before flying.";
+
+/* Estonia (Transpordiamet / EANS) provider */
+/* Estonia (EE) */
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Flights in this zone need permission from the zone holder. Apply in writing at least five business days before the flight; the contact is shown on the EANS drone map.";
+"EE.NOTE.PROHIBITED" = "Drone flights are prohibited in this zone.";
+"EE.NOTE.INFO" = "Informational zone: open-category flights are possible here, follow the zone's conditions.";
+
+/* Bulgaria (CAA Bulgaria) provider */
+/* Bulgaria (ГД ГВА) provider */
+"CAA Bulgaria" = "CAA Bulgaria";
+"BG.NAME.HAIL" = "Hail-suppression rocket site (%@)";
+"BG.NAME.MOJ" = "Ministry of Justice site (%@)";
+"BG.MSG.PROHIBITED" = "Drone flights are prohibited in this zone.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Drone flights are prohibited in this zone unless the Bulgarian CAA (ГД ГВА) has given you permission.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Drone flights are prohibited in this zone, except those of the organisation that requested the zone.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Drone flights are prohibited unless the organisation that requested the zone gives prior permission. Flights then follow its conditions.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Security zone: drone flights are prohibited from the ground up to %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Drone flights are prohibited from the ground up to %@ m.";
+"BG.MSG.PERMIT" = "Flights in this zone need prior permission from the Bulgarian CAA (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Flights above %@ m in this zone need prior permission from the Bulgarian CAA (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Apply at least %@ working days before the flight.";
+"BG.MSG.LEAD_DAYS" = "Apply at least %@ days before the flight.";
+"BG.MSG.LEAD_ONE_MONTH" = "Apply at least one month before the flight.";
+"BG.MSG.LEAD_MONTHS" = "Apply at least %@ months before the flight.";
+"BG.MSG.NOTIFY_DAYS" = "Notify the zone's contact person of the planned flight %@ days in advance.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Natura 2000 site. Bulgaria's drone zones do not include protected areas. In a nature reserve the Protected Areas Act bans all activities except a few listed ones, and national park directorates can restrict flights by order, so check with the park directorate or the regional environment inspectorate (RIOSV) before flying.";
+
+/* Slovakia (Dopravný úrad) provider */
+/* Slovakia (SK): Dopravný úrad UAS geographical zones */
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Applies only while the airport's control tower (TWR) is open.";
+"SK.TEMP.WINDOW" = "%1$@ to %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Natura 2000 site. In national parks and nature reserves (protection degree 3 to 5), any flight lower than 300 m above the highest obstacle needs prior consent from the nature protection authority (Act 543/2002, § 14 to § 16), and that includes drones. Check the site's protection degree and ask the district office (okresný úrad) before flying.";
+
+/* Iceland (Samgöngustofa) provider */
+/* Iceland (Samgöngustofa) */
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Drone ban zone around an airport. Flying here needs the airport operator's permission (Isavia). Without it you may only fly below the height of the highest obstacles within 50 m of your drone (Regulation 1360/2024, art. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Sensitive public infrastructure. Icelandic law prohibits drone flights within 150 m of it without the permission of its owner or operator (Regulation 1360/2024, art. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Protected area. Drone use here needs a permit from Náttúruverndarstofnun (Nature Conservation Agency). At many sites, such as Gullfoss, Geysir and Skógafoss, permits are only granted for commercial work, so recreational flights are not possible, and at others they are not possible from May to mid-September. In Vatnajökull National Park some areas are closed to drones and others have set flying hours.";
+"RESIDENTIAL.INFO.IS" = "Iceland is not in the EU, but through the EEA agreement it applies Regulation 2019/947 (in force since 29 November 2024 under Regulation 1360/2024), so the same class limits apply. Near homes, Icelandic property, privacy and data protection law also applies. Beyond the map: drone use in any protected area needs a permit from Náttúruverndarstofnun, and Þingvellir National Park only allows flights before 09:00 or after 18:00 in its central area.";
+
+/* Romania (ROMATSA) provider */
+/* Romania (ROMATSA). New keys used by RomaniaService.swift. Reused existing keys:
+   "UAS Geographical Zones", "Temporary Restrictions", "Airspace", "RESTRICTED_ZONE_CHECK". */
+
+/* Provider display name */
+"ROMATSA" = "ROMATSA";
+
+/* Advisory per kind of Romanian UAS zone */
+"RO.NOTE.AIRPORT" = "Airport drone zone. Before flying here, contact the ROMATSA tower using this zone's contact details.";
+"RO.NOTE.CTR" = "Airport control zone (CTR). Open-category flights up to 120 m must be coordinated with the ROMATSA tower beforehand; above 120 m the zone counts as restricted for drones.";
+"RO.NOTE.MIL_CTR" = "Military airfield control zone. Drone flights need the approval of the Romanian Air Force unit named in this zone's contact details.";
+"RO.NOTE.MIL_NOTAM" = "Military training area. While it is activated by NOTAM, drone flights here need authorisation. Check the current NOTAMs (Temporary Restrictions layer) before flying.";
+"RO.NOTE.MAPN" = "Restricted zone of the Ministry of National Defence (MApN). Flying here, and any aerial photography or filming, needs MApN approval: send the request to aerofoto@mapn.ro at least 7 working days ahead.";
+"RO.NOTE.NUCLEAR_PLANT" = "Nuclear power plant. Drone flights are prohibited; only Romanian state aircraft on rescue, medical, air-policing or nuclear emergency missions may enter.";
+"RO.NOTE.NUCLEAR" = "Nuclear facility. Flying here needs the approval of CNCAN, the national nuclear regulator (see this zone's contact details).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Defence industry site. Flying here needs the approval of the Ministry of Economy's defence department (see this zone's contact details).";
+"RO.NOTE.INDUSTRY" = "Industrial site. Flying here needs the operator's consent (see this zone's contact details).";
+"RO.NOTE.AIR_FORCE" = "Military air base zone. Flying here needs the approval of the Romanian Air Force; send the request at least 72 hours before the flight.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Temporary restricted area (NOTAM). While it is active, drone flights are not allowed; only the state and emergency flights named in the NOTAM are exempt.";
+"RO.NOTE.NOTAM" = "Temporary airspace activity (NOTAM): military flights, firing, gliding or other drone operations. Read the NOTAM text and coordinate with ROMATSA before flying here while it is active.";
+
+/* Contact details of a zone, shown under the advisory. %@ = raw contact text from ROMATSA (phone numbers, e-mail addresses). */
+"RO.CONTACT" = "Contact: %@";
+
+/* Validity window of a Romanian NOTAM. %1$@ = start, %2$@ = end, both in Romanian local time. */
+"RO.TEMP.WINDOW" = "%1$@ to %2$@";
+
+/* Natura 2000 overlay for Romania (also listed in integration.md; add once). */
+"EU.NOTE.PROTECTED_AREA.RO" = "Natura 2000 site. Romania has no nationwide drone ban in protected areas, but each national and natural park sets its own rules under OUG 57/2007: Piatra Craiului National Park, for example, requires the park administration's written consent, requested at least 3 days ahead, for drone flights in its strict protection zones. Check the park's regulation or ask its administration before flying.";
+
+/* Latvia (LGS) provider */
+/* Latvia (LGS UAS geographical zones) */
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Drone flights are prohibited in this zone, with no procedure to request authorisation.";
+"LV.NOTE.INFORMATION" = "Information zone: no extra restriction, but take note of the published hazard.";
+/* Shown when a prohibited band starts above ground. %@ = its floor, e.g. "120 m". */
+/* Validity window of a one-off zone, in Riga time. %1$@ = start, %2$@ = end. */
+"LV.TEMP.WINDOW" = "In force %1$@ to %2$@ (Riga time).";
+/* A zone that is not in force yet. %1$@ = start, %2$@ = end, Riga time. */
+"LV.TEMP.UPCOMING" = "Not in force yet. Scheduled for %1$@ to %2$@ (Riga time).";
+/* %@ = daily hours, e.g. "08:00 to 21:00" or "Mon, Tue, Wed, Thu, Fri 00:00 to 23:59". */
+"LV.TEMP.HOURS" = "Applies only during its published hours: %@ (Riga time).";
+"LV.TEMP.OUTSIDE_HOURS" = "Not in force at this hour. It applies only during its published hours: %@ (Riga time).";
+/* Time range inside the hours above. %1$@ = start time, %2$@ = end time. */
+"LV.TEMP.TIME_RANGE" = "%1$@ to %2$@";
+
+/* For the integrator: Natura 2000 overlay advisory and residential footnote addendum */
+"EU.NOTE.PROTECTED_AREA.LV" = "Natura 2000 site. In Latvia every Natura 2000 site is a specially protected nature territory, and many have their own rules on flying: in Ķemeri National Park any flight below 300 m needs written permission from the Nature Conservation Agency, and in other parks and reserves low flights are banned in the strictest zones or seasonally. Only some of these are in the LGS zones, so check the site's rules or ask the Nature Conservation Agency (daba.gov.lv) before flying.";
+"RESIDENTIAL.INFO.LV" = "Latvia adds a general rule: avoid flying over people, vehicles in traffic, animals, buildings and structures as far as possible, and cross other people's property only for the shortest time on the safest route (Cabinet Regulation No. 248 of 2024, point 2).";
+
+/* Slovenia (CAA Slovenia) provider */
+/* Slovenia (SI) */
+"CAA Slovenia" = "CAA Slovenia";
+"SI.DATASET.BUILT_UP" = "Built-up Areas";
+"SI.BUILT_UP.NAME" = "Built-up area";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Built-up areas not checked";
+"SI.NOTE.BUILT_UP" = "Slovenia bans open-category flights over built-up areas (art. 14 of the national drone decree). The only exception: the drone weighs under 1200 g (class C0, C1 or C2, or under 250 g without a class), you stay at or below 50 m above ground, fly by day only, have the consent of the owner or occupier of the land you fly over, and announce the flight to CAA Slovenia at least 12 hours ahead (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovenia bans open-category flights over built-up areas (art. 14 of the national drone decree). The exception for drones under 1200 g does not cover C3 or C4 drones, so here you need the specific category, and the flight must still be announced to CAA Slovenia (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "The CAA Slovenia built-up area layer could not be reached (it is only available online). Open-category flights over buildings and populated structures are banned in Slovenia unless the drone is under 1200 g, stays at or below 50 m, flies by day, has the landowner's consent and the flight is announced 12 hours ahead (uav@caa.si). Check whether you are over a built-up area before flying.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Restricted area, active as published by NOTAM. Check the current NOTAMs and airspace closures from Slovenia Control before flying, and do not fly while the area is active.";
+"SI.NOTE.DANGER_NOTAM" = "Danger area, active as published by NOTAM. Check the current NOTAMs from Slovenia Control before flying.";
+"SI.NOTE.PROHIBITED" = "Flying a drone is prohibited here unless the zone's operator has given prior approval.";

@@ -15,7 +15,15 @@
 //  -SFScreenshotWeatherState s   With -SFScreenshotWeather: loading, offline, service
 //                                (full-screen errors) or stale (failed refresh banner).
 //  -SFScreenshotTap lat,lon      Tap the map there, opening the zone sheet.
-//  -SFScreenshotSettings         Open the Settings sheet over the map.
+//  -SFScreenshotSettings         Open the Settings tab.
+//  -SFScreenshotPass             Open Settings and push the drone pass page.
+//  -SFScreenshotProvider id      Open Settings and push that provider's page (e.g. dipul).
+//  -SFScreenshotSearch text      Open the search sheet with that query ("" for the empty page).
+//  -SFScreenshotSheetLoading     With -SFScreenshotTap: keep the zone sheet in its skeleton.
+//  -SFScreenshotSupport          Show the donation card at the top of Settings.
+//                                Without it, screenshots never show that card.
+//  -SFScreenshotNoDIPUL          With -SFScreenshotWeather: no DIPUL data (Open-Meteo wind profile).
+//  -SFScreenshotOffline          Act as if there were no internet connection (search, weather).
 //
 
 #if DEBUG
@@ -31,7 +39,15 @@ enum ScreenshotMode {
     }
 
     static var showsWeather: Bool { arguments.contains("-SFScreenshotWeather") }
-    static var opensSettings: Bool { arguments.contains("-SFScreenshotSettings") }
+    static var opensSettings: Bool { arguments.contains("-SFScreenshotSettings") || opensPass || providerPage != nil }
+    static var providerPage: String? { value(after: "-SFScreenshotProvider") }
+    static var searchQuery: String? { value(after: "-SFScreenshotSearch") }
+    static var holdsSheetLoading: Bool { arguments.contains("-SFScreenshotSheetLoading") }
+    static var forcesSupportCard: Bool { arguments.contains("-SFScreenshotSupport") }
+    static var forcesOffline: Bool { arguments.contains("-SFScreenshotOffline") }
+    /// Any screenshot flag: keeps one-off prompts out of the pictures.
+    static var isActive: Bool { arguments.contains { $0.hasPrefix("-SFScreenshot") } }
+    static var opensPass: Bool { arguments.contains("-SFScreenshotPass") }
 
     static var weatherScrollAnchor: UnitPoint {
         switch value(after: "-SFScreenshotScroll") {
@@ -120,7 +136,11 @@ enum ScreenshotMode {
             cloudcoverHigh: nil,
             visibility: hours.map { _ in 24_000 },
             dewpoint2m: hours.map { _ in 9 },
-            weathercode: hours.map { code($0 % 24) }
+            weathercode: hours.map { code($0 % 24) },
+            windspeed80m: hours.map { wind10($0 % 24) * 1.5 },
+            winddirection80m: hours.map { _ in 252 },
+            windspeed120m: hours.map { wind10($0 % 24) * 1.7 },
+            winddirection120m: hours.map { _ in 258 }
         )
 
         let days = [midnight, midnight.addingTimeInterval(86_400)]
@@ -189,7 +209,13 @@ enum ScreenshotMode {
         }
         let dipul = DIPULWeatherData(calculationTime: now, latitude: 48.7758, longitude: 9.1829, forecasts: forecasts)
 
-        weather.apply(fixture: response, dipul: dipul, locationName: "Stuttgart, Baden-Württemberg")
+        // -SFScreenshotNoDIPUL: as outside DIPUL's coverage, with Open-Meteo's wind profile.
+        weather.apply(
+            fixture: response,
+            dipul: arguments.contains("-SFScreenshotNoDIPUL") ? nil : dipul,
+            locationName: "Stuttgart, Baden-Württemberg",
+            coordinate: CLLocationCoordinate2D(latitude: 48.7758, longitude: 9.1829)
+        )
     }
 }
 #endif

@@ -110,12 +110,12 @@ struct OnboardingView: View {
                                             return ZonePresentation.title(for: feature)
                                         }()
                                         Text(titleText)
-                                            .font(.system(.headline, design: .rounded))
+                                            .font(.headline)
                                             .fontWeight(.bold)
                                             .foregroundColor(.primary)
                                         if let subtitle = ZonePresentation.subtitle(for: feature) {
                                             Text(subtitle)
-                                                .font(.system(.subheadline, design: .rounded))
+                                                .font(.subheadline)
                                                 .foregroundColor(.secondary)
                                         }
                                     }
@@ -124,7 +124,7 @@ struct OnboardingView: View {
 
                                 if let message = feature.sourceDeclaredRestriction ?? header.message {
                                     Text(message)
-                                    .font(.system(.subheadline, design: .rounded))
+                                    .font(.subheadline)
                                     .foregroundColor(.secondary)
                                     .lineSpacing(3)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -135,7 +135,7 @@ struct OnboardingView: View {
                                         Image(systemName: "book.pages")
                                         Text(legal)
                                     }
-                                    .font(.system(.caption, design: .rounded))
+                                    .font(.caption)
                                     .foregroundColor(.secondary)
                                 }
                             }
@@ -153,7 +153,7 @@ struct OnboardingView: View {
                                 ProgressView()
                                     .tint(.white)
                                 Text(NSLocalizedString("Checking zone information...", comment: ""))
-                                    .font(.system(.subheadline, design: .rounded))
+                                    .font(.subheadline)
                                     .foregroundColor(.primary)
                             }
                             .padding(16)
@@ -188,7 +188,7 @@ struct OnboardingView: View {
                     // Sliding/Crossfading details text matching swipe direction
                     VStack(spacing: 8) {
                         Text(activeSteps[currentPage].title)
-                            .font(.system(.title, design: .rounded))
+                            .font(.title)
                             .fontWeight(.bold)
                             .foregroundColor(.white)
                             .multilineTextAlignment(.center)
@@ -203,7 +203,7 @@ struct OnboardingView: View {
                             .padding(.bottom, 4)
                         
                         Text(activeSteps[currentPage].description)
-                            .font(.system(.body, design: .rounded))
+                            .font(.body)
                             .foregroundColor(.white.opacity(0.8))
                             .multilineTextAlignment(.center)
                             .lineSpacing(4)
@@ -518,7 +518,7 @@ struct PremiumButtonStyle: ButtonStyle {
     
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(.headline, design: .rounded))
+            .font(.headline)
             .foregroundColor(.white)
             .frame(maxWidth: .infinity)
             .frame(height: 52)

@@ -1,0 +1,29 @@
+safeFLY shows you where you're allowed to fly your drone. Official geozone data from 19 European countries, offline maps, flight weather and your drone pass in one app.
+
+FLY WITH CONFIDENCE
+Tap anywhere on the map and safeFLY explains the rules at that exact spot: no-fly zones, altitude limits, conditional areas and temporary restrictions, all drawn directly from each country's official drone-zone data. Every zone comes with its rule in plain language and the legal source behind it.
+
+COVERAGE
+Austria, Belgium, Bulgaria, Denmark, Estonia, Finland, France, Germany, Iceland, Ireland, Latvia, Luxembourg, Netherlands, Norway, Romania, Slovakia, Slovenia, Sweden and Switzerland. A clear coverage overview dims areas without data, so you always know what you're looking at.
+
+FLIGHT WEATHER
+See at a glance whether it's good to fly and until when. Wind at 10, 50, 100 and 150 m, gusts, visibility, precipitation, sunrise and sunset, plus a 24-hour forecast to pick the right moment.
+
+YOUR DRONE PASS
+Keep your UAV e-ID and drone class at hand in a digital pass. It is stored only on your device and never leaves it.
+
+EVERYTHING A PILOT NEEDS
+- Official geozones, continuously updated
+- Zone details in plain language: what's allowed, how high, and why
+- Temporary no-fly zones, for example around events
+- Offline maps: download areas and check zones with no signal
+- Offline zone packages for checking restrictions without internet
+- Wind and weather at multiple altitudes with a 24-hour forecast
+- Nature-reserve overlays where drone restrictions apply
+- Fast location search across all enabled countries
+- Digital drone pass with your UAV e-ID
+
+FREE AND OPEN SOURCE
+Everything in safeFLY is free: every country, offline maps and offline zone packages, with no purchases, no ads and no account. safeFLY's code is public on GitHub, so anyone can view, audit and contribute.
+
+safeFLY is an information tool, not legal advice. The drone pass is not an official document. Always check and follow local regulations before every flight.

@@ -62,6 +62,9 @@ class OfflineMapStore: ObservableObject {
     @Published var packs: [OfflineMapPack] = []
     @Published var totalStorageBytes: Int64 = 0
     @Published var activeDownload: ActiveDownload?
+    /// Counts finished downloads, so the UI can play a success haptic when one completes
+    /// (a cancel or a failure also ends `activeDownload`, so that alone can't tell).
+    @Published private(set) var completedDownloads = 0
 
     private var progressObserver: NSObjectProtocol?
     private var errorObserver: NSObjectProtocol?
@@ -299,6 +302,7 @@ class OfflineMapStore: ObservableObject {
             if pack.state == .complete {
                 activePack = nil
                 activeDownload = nil
+                completedDownloads += 1
             }
         }
 

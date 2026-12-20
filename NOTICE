@@ -4,27 +4,56 @@ Copyright 2026 Jan Grüttefien and safeFLY contributors
 This product includes icons from Google Material Symbols
 (https://fonts.google.com/icons), licensed under the Apache License, Version 2.0.
 
+The drone icon is "Drone" from Font-GIS by Jean-Marc Viglino
+(https://github.com/Viglino/font-gis), licensed under the Creative Commons
+Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).
+Modified: the view box is cropped to the drone.
+
 safeFLY queries the following third-party services at runtime to display drone
 geozones and weather. It does not bundle or redistribute their data. These
 services are not affiliated with this project and retain all rights to their
 respective data, which remains subject to each provider's own terms of use.
 
-Drone geozone data:
-  - Germany — Digitale Plattform Unbemannte Luftfahrt (DIPUL) and DFS Deutsche
-    Flugsicherung GmbH (data: DFS, BKG)
-  - France — Direction générale de l'Aviation civile (DGAC) via Géoportail
+Drone geozone data (19 countries):
+  - Germany: Digitale Plattform Unbemannte Luftfahrt (DIPUL) and DFS Deutsche
+    Flugsicherung GmbH (data: dipul, CC BY-ND 4.0; DFS, BKG)
+  - Austria: Austro Control GmbH (Dronespace)
+  - Belgium: skeyes and the Belgian Civil Aviation Authority (BCAA), DroneGuide
+  - Bulgaria: Directorate General Civil Aviation Administration (CAA Bulgaria,
+    ГД ГВА)
+  - Denmark: Trafikstyrelsen (Danish Civil Aviation and Railway Authority)
+  - Estonia: Transpordiamet (Estonian Transport Administration) and EANS
+  - Finland: Traficom and Flyk (Droneinfo)
+  - France: Direction générale de l'Aviation civile (DGAC) via Géoportail
     (data: DGAC, IGN)
-  - Switzerland — Federal Office of Civil Aviation (FOCA / BAZL) (data: FOCA,
-    swisstopo)
-  - Austria — Austro Control GmbH (Dronespace)
-  - Czech Republic — Řízení letového provozu ČR (ŘLP ČR / ANS CR), DroneMap
-  - Netherlands — Rijksoverheid, LVNL and the Ministry of Infrastructure and
+  - Iceland: Samgöngustofa (Icelandic Transport Authority), served by
+    Náttúrufræðistofnun, licensed CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/)
+  - Ireland: Irish Aviation Authority (IAA)
+  - Latvia: Latvijas gaisa satiksme (LGS)
+  - Luxembourg: Direction de l'Aviation Civile (DAC)
+  - Netherlands: Rijksoverheid, LVNL and the Ministry of Infrastructure and
     Water Management (IenW)
-  - Luxembourg — Direction de l'Aviation Civile (DAC)
-  - Nature reserves (Austria, Luxembourg, Netherlands) — European Environment
-    Agency (EEA), Natura 2000 network
+  - Norway: Luftfartstilsynet (dronesoner.no); the embassies layer is derived
+    from OpenStreetMap data, © OpenStreetMap contributors, licensed under the
+    Open Database License (https://opendatacommons.org/licenses/odbl/)
+  - Romania: ROMATSA (geozones and UAS NOTAMs)
+  - Slovakia: Dopravný úrad (Transport Authority of the Slovak Republic)
+  - Slovenia: Javna agencija za civilno letalstvo Republike Slovenije (CAA
+    Slovenia), geozones and built-up areas
+  - Sweden: LFV and Transportstyrelsen (Drönarkartan), licensed CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/)
+  - Switzerland: Federal Office of Civil Aviation (FOCA / BAZL) (data: FOCA,
+    swisstopo)
+  - Nature reserves (Austria, Belgium, Bulgaria, Ireland, Latvia, Netherlands,
+    Romania, Slovakia, Sweden): European Environment Agency (EEA), Natura 2000
+    network
+
+Offline base map:
+  - OpenFreeMap (https://openfreemap.org), Liberty style; map data
+    © OpenMapTiles, © OpenStreetMap contributors (ODbL)
 
 Weather data:
-  - DFS Deutsche Flugsicherung GmbH — aeronautical weather (UTM weather
+  - DFS Deutsche Flugsicherung GmbH: aeronautical weather (UTM weather
     service, ICON-D2 model)
-  - Open-Meteo (https://open-meteo.com) — general weather forecast
+  - Open-Meteo (https://open-meteo.com): general weather forecast
