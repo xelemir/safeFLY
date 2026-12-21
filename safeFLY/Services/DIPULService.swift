@@ -268,14 +268,14 @@ extension MKCoordinateRegion {
         )
     }
 
-    // Biases location search across every country safeFLY ships providers for, from Iceland and
-    // the Azores in the west to Romania and Finland in the east, Madeira in the south and the
-    // North Cape in the north. Results are filtered by country name afterwards, so the box
-    // only has to contain them, not fit them tightly.
+    // Biases location search across every country safeFLY ships providers for: Iceland and the
+    // Azores in the west, Cyprus in the east, the Canary Islands in the south and the North
+    // Cape in the north (27°N to 72°N, 31.5°W to 35°E). Results are filtered by country name
+    // afterwards, so the box only has to contain them, not fit them tightly.
     static var supportedCountries: MKCoordinateRegion {
         MKCoordinateRegion(
-            center: CLLocationCoordinate2D(latitude: 52.0, longitude: 0.5),
-            span: MKCoordinateSpan(latitudeDelta: 40.0, longitudeDelta: 64.0)
+            center: CLLocationCoordinate2D(latitude: 49.5, longitude: 1.75),
+            span: MKCoordinateSpan(latitudeDelta: 45.0, longitudeDelta: 66.5)
         )
     }
 }

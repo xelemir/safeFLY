@@ -1,0 +1,718 @@
+/* Swedish localization for safeFLY */
+
+"Fly" = "Flyg";
+"Settings" = "Inställningar";
+"Search" = "Sök";
+"Search location" = "Sök plats";
+"No locations found" = "Inga platser hittades";
+"Drone Map" = "Drönarkarta";
+"Zoom in to see geozones" = "Zooma in för att se geozoner";
+"Source geodata: %@" = "Källa för geodata: %@";
+"Source geodata: No enabled providers" = "Källa för geodata: inga aktiva leverantörer";
+"Source geodata: No coverage in this area" = "Källa för geodata: ingen täckning i området";
+"Standard" = "Standard";
+"Hybrid" = "Hybrid";
+"Satellite" = "Satellit";
+"Map Style" = "Kartstil";
+"Map" = "Karta";
+"Weather" = "Väder";
+"No Restrictions" = "Inga begränsningar";
+"Flight allowed" = "Flygning tillåten";
+"Checking zone information..." = "Kontrollerar zoninformation...";
+"FLIGHT_PERMITTED" = "Flygning tillåten";
+"PERMITTED_UNDER_CONDITIONS" = "Tillåten med villkor";
+"FLIGHT_PROHIBITED" = "Flygning förbjuden";
+"ALTITUDE_UP_TO" = "Upp till %@";
+"ALTITUDE_FROM" = "Från %@";
+
+"FLIGHT_ALLOWED" = "Zonerna här tillåter drönarflygning.";
+
+"AERODROME_CONDITIONAL" = "Flygning tillåten i kategorin 'specific' ELLER med medgivande från flygtrafikledningen, flygledningen eller operatören av flygplatsen/helikopterplatsen";
+"AIRPORT_PROHIBITED" = "Flygning förbjuden: flygplatszon. Endast tillåten i kategorin 'specific' med en lämplig riskbedömning";
+"CONTROL_ZONE_CLEARANCE" = "Flygning kräver klarering från flygtrafikledningen";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Flygning tillåten om: den sker i kategorin 'specific' med riskbedömning, ELLER med medgivande från ansvarig, ELLER om höjden < sidoavståndet OCH sidoavståndet > 10 m";
+"WATERWAYS_CONDITIONS" = "Flygning tillåten om: höjd ≥100 m, kortaste vägen, undvik fartyg/anläggningar, ELLER med medgivande från ansvarig";
+"NATURE_AUTHORITY_CONSENT" = "Flygning tillåten med medgivande från naturvårdsmyndigheten, ELLER för andra syften än sport/fritid över 100 m höjd med hänsyn till skyddssyftet";
+"RESIDENTIAL_CONDITIONS" = "Flygning tillåten med fastighetsägarens medgivande, ELLER om drönaren väger ≤0,25 kg utan inspelningsutrustning, ELLER på ≥100 m om det är operativt nödvändigt, integriteten skyddas och endast mellan 06.00 och 22.00";
+"TEMP_NO_FLY_PROHIBITED" = "Tillfällig flygförbudszon: flygning förbjuden under den aktiva perioden";
+"INACTIVE_TEMP_RESTRICTION" = "Inaktiv tillfällig begränsning: gäller inte just nu, men kontrollera aktiveringsperioderna";
+"RESTRICTED_ZONE_CHECK" = "Område med flygrestriktioner: kontrollera de specifika villkoren och vilka tillstånd som krävs";
+"MODEL_FLYING_FIELD_CAUTION" = "Modellflygfält i närheten: var försiktig för att undvika kollisioner, särskilt vid BVLOS-flygning. Samordna med lokala piloter";
+"CONSENT_REQUIRED" = "Flygning tillåten med uttryckligt medgivande från behörig myndighet eller anläggningens operatör";
+"OUTSIDE_OPERATING_HOURS" = "Flygning tillåten utanför öppettider/badtider";
+"NATIONAL_PARK_CONDITIONS" = "Flygning tillåten med medgivande från naturvårdsmyndigheten ELLER om regionala regler tillåter det. Höjdundantag gäller INTE";
+"QUERY_FAILED" = "Förfrågan misslyckades: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Inga zoner hittades här. De allmänna drönarreglerna gäller fortfarande.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Du får flyga här om du uppfyller villkoren för zonerna nedan.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Minst en zon här förbjuder drönarflygning.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Inga lager aktiverade";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Aktivera minst ett kartlager i Inställningar för att kontrollera den här platsen.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Kunde inte kontrollera platsen";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY har inga zondata för det här området.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Det fanns inga zondata för den här platsen.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Datakällan skickade ett svar som safeFLY inte kunde läsa.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Kontrollera anslutningen och försök igen.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Inga zoner hittades i dina offlinedata. De kan vara ofullständiga eller inaktuella, så du är fortfarande själv ansvarig för att kontrollera reglerna innan du flyger.";
+"Offline Data" = "Offlinedata";
+"Download Visible Map" = "Ladda ned synlig karta";
+"ZONE_FEATURE_ALTITUDE" = "Höjd";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Rättslig grund";
+
+"TYPE.FLUGPLATZ" = "Flygplats/helikopterplats";
+"TYPE.FLUGHAFEN" = "Flygplats";
+"TYPE.KONTROLLZONE" = "Kontrollzon";
+"TYPE.ED-R" = "Restriktionsområde";
+"TYPE.WOHNGRUNDSTUECK" = "Bostadsfastighet";
+"TYPE.FREIBAD" = "Utomhusbad/strand";
+"TYPE.INDUSTRIEANLAGE" = "Industrianläggning";
+"TYPE.KRAFTWERK" = "Kraftverk";
+"TYPE.UMSPANNWERK" = "Transformatorstation";
+"TYPE.STROMLEITUNG" = "Kraftledning";
+"TYPE.WINDKRAFTANLAGE" = "Vindkraftpark";
+"TYPE.JVA" = "Fängelse";
+"TYPE.MILITAERANLAGE" = "Militär anläggning";
+"TYPE.LABOR" = "BSL-4-laboratorium";
+"TYPE.BEHORDE" = "Myndighet";
+
+"LAYER.flugplaetze" = "Flygplats/helikopterplats";
+"LAYER.flughaefen" = "Flygplats";
+"LAYER.kontrollzonen" = "Kontrollzon";
+"LAYER.flugbeschraenkungsgebiete" = "Område med flygrestriktioner";
+"LAYER.bundesautobahnen" = "Motorväg";
+"LAYER.bundesstrassen" = "Huvudväg";
+"LAYER.bahnanlagen" = "Järnvägsanläggning";
+"LAYER.binnenwasserstrassen" = "Inre vattenväg";
+"LAYER.seewasserstrassen" = "Farled till sjöss";
+"LAYER.schifffahrtsanlagen" = "Sjöfartsanläggning";
+"LAYER.wohngrundstuecke" = "Bostadsfastighet";
+"LAYER.populated_area" = "Bebyggt område";
+"LAYER.freibaeder" = "Utomhusbad/strand";
+"LAYER.industrieanlagen" = "Industrianläggning";
+"LAYER.kraftwerke" = "Kraftverk";
+"LAYER.umspannwerke" = "Transformatorstation";
+"LAYER.stromleitungen" = "Kraftledning";
+"LAYER.windkraftanlagen" = "Vindkraftpark";
+"LAYER.justizvollzugsanstalten" = "Fängelse/sluten psykiatrisk vård";
+"LAYER.militaerische_anlagen" = "Militär anläggning";
+"LAYER.labore" = "BSL-4-laboratorium";
+"LAYER.behoerden" = "Myndighet";
+"LAYER.diplomatische_vertretungen" = "Diplomatisk/konsulär beskickning";
+"LAYER.internationale_organisationen" = "Internationell organisation";
+"LAYER.polizei" = "Polisens fastighet";
+"LAYER.sicherheitsbehoerden" = "Säkerhetsmyndighet";
+"LAYER.krankenhaeuser" = "Sjukhus";
+"LAYER.nationalparks" = "Nationalpark";
+"LAYER.naturschutzgebiete" = "Naturreservat";
+"LAYER.ffh-gebiete" = "Område enligt habitatdirektivet";
+"LAYER.vogelschutzgebiete" = "Fågelskyddsområde";
+"LAYER.temporaere_betriebseinschraenkungen" = "Tillfällig flygförbudszon";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Inaktiv tillfällig flygförbudszon";
+"LAYER.modellflugplaetze" = "Modellflygfält";
+"Drone Class" = "Drönarklass";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Drönarinformation";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Spara ditt UAV e-ID (t.ex. DEU3otef849kry8h)";
+"Aviation" = "Luftfart";
+"Infrastructure" = "Infrastruktur";
+"Restricted Areas" = "Begränsade områden";
+"Resources" = "Resurser";
+"DFS DIPUL Datasource" = "DFS DIPUL-datakälla";
+"Version" = "Version";
+"Version %@" = "Version %@";
+"App Version %@" = "Appversion %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien och safeFLY-bidragsgivare";
+"About" = "Om";
+"Airports" = "Flygplatser";
+"Aerodromes" = "Flygfält";
+"Control Zones" = "Kontrollzoner";
+"Temporary Restrictions" = "Tillfälliga begränsningar";
+"Expired Temporary Restrictions" = "Utgångna tillfälliga begränsningar";
+"Model Flying Fields" = "Modellflygfält";
+"Motorways" = "Motorvägar";
+"Highways" = "Huvudvägar";
+"Railways" = "Järnvägar";
+"Waterways" = "Vattenvägar";
+"Industrial Facilities" = "Industrianläggningar";
+"Residential Property" = "Bostadsfastigheter";
+"Recreational Areas" = "Rekreationsområden";
+"Government Buildings" = "Myndighetsbyggnader";
+"Nature Reserves" = "Naturreservat";
+
+"Support the Developer" = "Stöd utvecklaren";
+"Unknown Location" = "Okänd plats";
+"No Weather Data" = "Inga väderdata";
+"Move the map to see weather conditions" = "Flytta kartan för att se vädret";
+
+"Hourly Forecast" = "Prognos per timme";
+"Detailed Information" = "Detaljer";
+
+"Temperature" = "Temperatur";
+"Sun" = "Sol";
+"Pressure (QNH)" = "Lufttryck (QNH)";
+"Cloud Cover" = "Molntäcke";
+"Dew Point" = "Daggpunkt";
+"Max Gust" = "Max. byvind";
+"Precipitation" = "Nederbörd";
+"Rain Chance" = "Regnrisk";
+"UV Index" = "UV-index";
+"Feels like %@" = "Känns som %@";
+
+"Optimal flight conditions" = "Optimala flygförhållanden";
+"Limited - exercise caution" = "Begränsade: var försiktig";
+"Flight not recommended" = "Flygning avråds";
+
+"Clear" = "Klart";
+"Mainly clear" = "Mestadels klart";
+"Partly cloudy" = "Halvklart";
+"Overcast" = "Mulet";
+"Fog" = "Dimma";
+"Drizzle" = "Duggregn";
+"Freezing Drizzle" = "Underkylt duggregn";
+"Rain" = "Regn";
+"Freezing Rain" = "Underkylt regn";
+"Snow" = "Snö";
+"Showers" = "Skurar";
+"Snow Showers" = "Snöbyar";
+"Thunderstorm" = "Åska";
+
+"Low" = "Låg";
+"Moderate" = "Måttlig";
+"High" = "Hög";
+"Very High" = "Mycket hög";
+"Extreme" = "Extrem";
+
+"Wind Profile (AGL)" = "Vindprofil (AGL)";
+"Gust: %.1f m/s" = "Byvind: %.1f m/s";
+
+"North" = "Nord";
+"Northeast" = "Nordost";
+"East" = "Ost";
+"Southeast" = "Sydost";
+"South" = "Syd";
+"Southwest" = "Sydväst";
+"West" = "Väst";
+"Northwest" = "Nordväst";
+
+"Weather data by Open-Meteo.com" = "Väderdata från Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Vindprofil från DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Välkommen till safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Den här introduktionen visar de viktigaste luftrumsverktygen i safeFLY. Svep åt vänster eller tryck på 'Kom igång'.";
+"ONBOARDING.AIRSPACE.TITLE" = "Mer information";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Tryck på kartan för att se detaljerad information om geozoner på platsen.";
+"ONBOARDING.LOCATION.TITLE" = "Platsåtkomst";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Tillåt platsåtkomst för att se luftrumsinformationen där du befinner dig.";
+"ONBOARDING.WEATHER.TITLE" = "Väderråd";
+"ONBOARDING.WEATHER.DESCRIPTION" = "På fliken Väder ser du aktuellt väder och vindprognoser på olika höjder.";
+"ONBOARDING.READY.TITLE" = "Redo för start";
+"ONBOARDING.READY.DESCRIPTION" = "Observera att safeFLY inte är juridisk rådgivning och att zoner kan vara ofullständiga eller felaktiga. Du ensam ansvarar för dina flygningar.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Kom igång";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Aktivera plats";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Nu flyger vi!";
+"ONBOARDING.BUTTON.CONTINUE" = "Fortsätt";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Visa introduktionen igen";
+"App Setup" = "Appinställningar";
+"Done" = "Klar";
+"App Webpage & Status" = "Webbplats och status";
+"Contact & Feedback" = "Kontakt och feedback";
+
+"Providers" = "Leverantörer";
+"Enable provider explanatory text" = "Aktivera de leverantörer du behöver. Extra leverantörsdata kan komplettera huvudleverantörens data (t.ex. naturreservat). Vissa leverantörer överlappar eller är delmängder av andra (t.ex. DIPUL och DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Hantera de inbyggda geodataleverantörerna och ställ in deras datamängder.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Olika leverantörer täcker olika länder och ansvarsområden. Aktivera de du behöver där du tänker flyga.";
+
+"Countries" = "Länder";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Välj ett land för att hantera dess leverantörer. Aktivera de du behöver där du tänker flyga.";
+"Off" = "Av";
+"country.germany" = "Tyskland";
+"country.austria" = "Österrike";
+"country.belgium" = "Belgien";
+"country.czech" = "Tjeckien";
+"country.denmark" = "Danmark";
+"country.finland" = "Finland";
+"country.france" = "Frankrike";
+"country.luxembourg" = "Luxemburg";
+"country.netherlands" = "Nederländerna";
+"country.norway" = "Norge";
+"country.sweden" = "Sverige";
+"country.switzerland" = "Schweiz";
+"country.switzerland.page" = "Schweiz och Liechtenstein";
+"country.ireland" = "Irland";
+"country.estonia" = "Estland";
+"country.bulgaria" = "Bulgarien";
+"country.portugal" = "Portugal";
+"country.slovakia" = "Slovakien";
+"country.iceland" = "Island";
+"country.romania" = "Rumänien";
+"country.latvia" = "Lettland";
+"country.slovenia" = "Slovenien";
+"Refreshing Status..." = "Uppdaterar status...";
+"Refresh Provider Status" = "Uppdatera leverantörsstatus";
+"Provider Status" = "Leverantörsstatus";
+"Last refreshed on %@." = "Senast uppdaterad %@.";
+"Provider status has not been refreshed yet." = "Leverantörsstatusen har inte uppdaterats än.";
+"Enable Provider" = "Aktivera leverantör";
+"Disabled providers do not participate in map rendering or location queries." = "Avaktiverade leverantörer visas inte på kartan och används inte när en plats kontrolleras.";
+"Enable this provider to show status and dataset options." = "Aktivera leverantören för att se status och alternativ för datamängder.";
+"Provider Datasets" = "Leverantörens datamängder";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Du kan ändra valet av datamängder även när en datamängd tillfälligt inte är tillgänglig.";
+"Provider References" = "Leverantörens källor";
+"Protected Areas (Europe)" = "Naturreservat";
+"Natura 2000 network (EEA)" = "Natura 2000-nätverket (EEA)";
+"EU.NOTE.PROTECTED_AREA" = "Skyddat område (Natura 2000). Drönarflygning begränsas av nationell naturvårdslagstiftning: oftast krävs tillstånd, och ofta är det förbjudet. Kontrollera de lokala reglerna innan du flyger.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Natura 2000-område. Naturskydd är delstatslag i Österrike, så nio olika regelverk gäller. I nationalparker är drönare i regel helt förbjudna, och i ett Naturschutzgebiet kan det allmänna förbudet mot att störa djurlivet även omfatta en drönare, även där Austro Control inte visar någon zon. Tillstånd ges av delstatens naturvårdsmyndighet, vars böter är skilda från Austro Controls.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Natura 2000-område. I Vallonien är det helt förbjudet att flyga drönare över alla utpekade naturreservat (naturvårdslagen av 12 juli 1973, art. 11, ändrad 2019), med böter på upp till 100 000 EUR. I Flandern är lågflygning över erkända reservat förbjuden (Natuurdecreet art. 35 §2 12°). skeyes publicerar ingetdera, så fråga reservatets förvaltare innan du flyger.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Natura 2000-område. Att flyga drönare här är i princip inte tillåtet, eftersom det kan störa skyddade arter och livsmiljöer. Provinsiella föreskrifter reglerar detaljerna, och ett undantag kräver en ekologisk bedömning och oftast ett tillstånd. Begränsningarna är strängast under häckningssäsongen (ungefär mars till augusti).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Natura 2000-område. Drönarflygning i ett Natura 2000-område kräver tillstånd, och nationalparker är helt stängda för drönare. Vanliga naturreservat har inget generellt förbud: vart och ett har egna föreskrifter, så kontrollera reservatets regler eller fråga länsstyrelsen.";
+
+"RESIDENTIAL.INFO.INTRO" = "Bostadsområden ingår inte i det här landets drönardata. Kontrollera därför om din flygning går över en bostadsfastighet och följ reglerna nedan.";
+"RESIDENTIAL.INFO.C0" = "Din C0-drönare (under 250 g) får flyga över oinvolverade personer, men aldrig över folksamlingar. Inget minsta avstånd till bostäder gäller.";
+"RESIDENTIAL.INFO.C1" = "Din C1-drönare (under 900 g) får aldrig flyga över folksamlingar, och du får inte medvetet flyga över oinvolverade personer. Om det ändå händer, gör det så kort som möjligt. Inget minsta avstånd till bostäder gäller.";
+"RESIDENTIAL.INFO.C2" = "Din C2-drönare (under 4 kg) måste hålla minst 30 m avstånd till oinvolverade personer, eller 5 m i lågfartsläge, och får inte flyga över dem. Det kräver A2-kompetensbeviset.";
+"RESIDENTIAL.INFO.C3C4" = "Din C3- eller C4-drönare (under 25 kg) måste hålla minst 150 m avstånd till bostads-, handels-, industri- och rekreationsområden. Över bebyggelse finns alltså ingen flygning i den öppna kategorin: du behöver ett operativt tillstånd i kategorin specific.";
+"RESIDENTIAL.INFO.DK" = "Danmark har en extra regel. Du får inte flyga över en bebodd privat fastighet, alltså ett hus med inhägnad eller häckomgärdad trädgård eller gård, utan de boendes medgivande, och du måste meddela dem i förväg (§ 19 i drönar-bekendtgørelsen, BEK 1649). Det gäller inte om du passerar på 100 m eller högre och i minst 5 m/s, i rak linje på väg någon annanstans. Överträdelser kan ge böter.";
+"RESIDENTIAL.INFO.CH" = "Schweiz är inte med i EU, men införde förordning 2019/947 oförändrad den 1 januari 2023 genom sitt luftfartsavtal med EU, så samma klassgränser gäller.";
+"RESIDENTIAL.INFO.NO" = "Norge är inte med i EU, men tillämpar genom EES-avtalet förordning 2019/947 fullt ut (sedan 1 januari 2021), så samma klassgränser gäller.";
+
+"Prohibited Zones" = "Förbudszoner";
+"Caution Areas" = "Varningsområden";
+"Controlled Airspace" = "Kontrollerat luftrum";
+"NO.NOTE.AIRPORT" = "Inom 5 km från en flygplats. Drönarflygning kräver tillstånd i förväg från flygtrafikledningen.";
+"NO.NOTE.NSM" = "Område med sensorrestriktioner (NSM). Det är förbjudet att ha med kameror eller andra sensorer utan tillstånd.";
+"NO.NOTE.EMBASSY" = "Utländsk ambassad. Det är förbjudet att flyga över eller nära området.";
+"NO.NOTE.AIRFIELD" = "Flygfält eller landningsplats. Håll utkik efter bemannad trafik och väj för den.";
+"NO.NOTE.CTR" = "Kontrollerat luftrum (CTR/TIZ). Kontakta flygtrafikledningen innan du flyger.";
+"NO.NOTE.RMZ" = "Zon med krav på radio och transponder (RMZ/TMZ), främst för bemannad luftfart.";
+"Nature Reserves (Drone Ban)" = "Naturreservat (drönarförbud)";
+"Nature Reserves (No Ban)" = "Naturreservat (inget förbud)";
+"NO.NOTE.NATURE_BAN" = "Naturreservat med drönarförbud. Flygning är förbjuden enligt områdets skyddsföreskrifter.";
+"NO.NOTE.NATURE" = "Skyddat område utan särskilt drönarförbud, men flygning kan störa djurlivet och kan begränsas av naturvårdslagstiftningen.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "För din C3- eller C4-drönare (under 25 kg): den öppna kategorin A3 kräver minst 150 m horisontellt avstånd till bostads-, handels-, industri- och rekreationsområden. Eftersom avståndet är horisontellt hjälper det inte att flyga högre. Undantaget i §21h för ≥100 m hjälper inte här, så överflygning är inte möjlig i den öppna kategorin på någon höjd och kräver ett tillstånd i kategorin specific.";
+
+"DE.TEMP.WINDOW" = "%1$@ till %2$@";
+
+"Active" = "Aktiv";
+"Disabled" = "Avaktiverad";
+"Unknown" = "Okänd";
+"Available" = "Tillgänglig";
+"Degraded" = "Begränsad";
+"Unavailable" = "Inte tillgänglig";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Regel för din drönarklass";
+"ZONE_FEATURE_TIME_WINDOW" = "Tidsperiod";
+
+"Invalid DIPUL URL" = "Ogiltig DIPUL-URL";
+"DIPUL request failed (HTTP %d)" = "DIPUL-förfrågan misslyckades (HTTP %d)";
+"DIPUL decoding: %@" = "DIPUL-avkodning: %@";
+"No DIPUL weather data available" = "Inga DIPUL-väderdata tillgängliga";
+"Location outside DIPUL coverage (Central Europe only)" = "Platsen ligger utanför DIPUL:s täckning (endast Centraleuropa)";
+"Airspace" = "Luftrum";
+"Restricted Zones" = "Restriktionszoner";
+"Landing Sites" = "Landningsplatser";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Geografiska zoner";
+"Sensitive Facilities" = "Känsliga anläggningar";
+"Offline Package Contents" = "Offlinepaketets innehåll";
+"DIPUL_OFFLINE_CONTENTS" = "Innehåller bara flygkritiska lager: luftrum och känsliga anläggningar. Aktivera onlineleverantören DIPUL för naturområden, trafik, industri och bostadsområden.";
+
+"Translation" = "Översättning";
+"Translate provider notes" = "Översätt leverantörernas anteckningar";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Översätter zonanteckningar på främmande språk (t.ex. nederländska) till ditt språk. Vanliga anteckningar är inbyggda; andra översätts på enheten, vilket kan kräva en engångsnedladdning av språket.";
+
+"Download Required" = "Nedladdning krävs";
+"Delete Data Package" = "Radera datapaket";
+"Downloading Data..." = "Laddar ned data...";
+"Download Data Package" = "Ladda ned datapaket";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Offlinedatapaketet är nedladdat och klart. Du kan aktivera eller avaktivera leverantören.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Ladda ned leverantörens datapaket för att se begränsningar. Paketet uppdateras automatiskt när nya data finns.";
+"Download Failed" = "Nedladdningen misslyckades";
+"Data Package last updated" = "Datapaket senast uppdaterat";
+"Update Now" = "Uppdatera nu";
+"Updating Data..." = "Uppdaterar data...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "Ingen drönarflygning är tillåten i det här området.";
+"NLD.NOTE.MAY_4" = "Drönarflygning är förbjuden den 4 maj (minnesdagen).";
+"NLD.NOTE.MILITARY_ATC" = "Militärt luftrum. Drönarflygning är förbjuden utan uttryckligt godkännande från den militära flygtrafikledningen.";
+"NLD.NOTE.LOW_FLY_30M" = "Lågflygningsrutt. Drönare i kategori A1 eller A2 (under 4 kg) får flyga upp till högst 30 meter. Tyngre A3-drönare är förbjudna.";
+"NLD.NOTE.CTR_NO_OPEN" = "Drönarflygning i den öppna kategorin är förbjuden här. Flygning är bara tillåten med ett särskilt operativt tillstånd.";
+"NLD.NOTE.NO_OPEN" = "Vanlig drönarflygning i den öppna kategorin är förbjuden här.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Geografiska flygrestriktioner (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "UAS-geozoner (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "UAS-geozoner (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Drönarflygning är förbjuden i den här zonen.";
+"BE.NOTE.AUTHORISATION" = "Drönarflygning här kräver tillstånd i förväg.";
+"BE.NOTE.ALLOWED" = "Ingen särskild drönarbegränsning gäller för den här zonen.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Drönarzoner (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Flygsäkerhetskritisk zon: drönarflygning är förbjuden.";
+"DK.NOTE.BLUE" = "Säkerhetskritisk zon: drönarflygning är förbjuden utan tillstånd.";
+"DK.NOTE.ORANGE" = "Uppmärksamhetsområde: kontrollera begränsningarna innan du flyger.";
+"DK.NOTE.NATURE" = "Naturområde: drönarflygning kan vara begränsad; kontrollera lokala regler.";
+"DK.RESTRICTED_PERIOD" = "Begränsningsperiod: %@.";
+"DK.T.HEMS" = "Sjukhusets helikopterplats för ambulansflyg (HEMS): drönarflygning är förbjuden.";
+"DK.T.AIRPORT" = "Flygplatsens säkerhetszon: drönarflygning är förbjuden.";
+"DK.T.SEAPLANE" = "Sjöflygplats: drönarflygning är förbjuden.";
+"DK.T.EMBASSY" = "Ambassad: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.PRISON" = "Fängelse: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.POLICE" = "Polisens fastighet: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.MILITARY" = "Militärt område: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.COURT" = "Domstolsbyggnad: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.PALACE" = "Kungligt slott eller slottsområde: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.INDUSTRY" = "Industriområde med hög risk: drönarflygning är förbjuden utan tillstånd.";
+"DK.T.HELIPAD" = "Helikopterplats i närheten: flyg försiktigt; villkor kan gälla.";
+"DK.T.PARACHUTE" = "Fallskärmshoppningsplats i närheten: flyg försiktigt; villkor kan gälla.";
+"DK.T.GLIDER" = "Segelflygfält i närheten: flyg försiktigt; villkor kan gälla.";
+"DK.T.PRIVATE_AF" = "Privat flygfält i närheten: flyg försiktigt; villkor kan gälla.";
+"DK.T.NATURA_BIRD" = "Natura 2000-fågelskyddsområde: drönarflygning kan vara begränsad.";
+"DK.T.NATURA_HABITAT" = "Natura 2000-habitatområde: drönarflygning kan vara begränsad.";
+"DK.T.CONSERVATION" = "Skyddat naturområde: drönarflygning kan vara begränsad.";
+"DK.T.DRONE_BAN" = "Drönarförbudszon: drönarflygning är inte tillåten.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Flygplatszoner";
+"Military Objects" = "Militära objekt";
+"Protected Areas" = "Skyddade områden";
+"Power Network" = "Elnät";
+"Roads" = "Vägar";
+"Water Sources" = "Vattentäkter";
+"Population Height Zones" = "Höjdzoner för bebyggelse";
+"Nature" = "Natur";
+"Security" = "Säkerhet";
+"Population" = "Befolkning";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Karta över drönarrestriktioner (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Drönarflygning är förbjuden i den här zonen.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Högsta flyghöjd: %@ m över marken.";
+"FRA.NOTE.NOTIFICATION_900G" = "Förhandsanmälan krävs för luftfartyg som väger mer än 900 g.";
+"FRA.NOTE.AGGLOMERATION" = "Flygning över allmän plats i tätort är förbjuden utan prefekturens tillstånd (öppen kategori eller modellflygplan).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Flygplatszon. Drönarflygning är förbjuden av hänsyn till flygsäkerheten.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Flygplatszon. Drönarflygning kräver tillstånd eller samordning i förväg med flygplatsoperatören eller flygtrafikledningen.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Militär anläggning. Drönarflygning är förbjuden utan uttryckligt tillstånd från Luxemburgs armé.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Sjukhusets helikopterplats. Drönarflygning kräver samordning eller anmälan i förväg för att inte störa ambulanshelikoptrar.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Idrottsanläggning/fotbollsarena. Drönarflygning är förbjuden av säkerhetsskäl och för att skydda publiken.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Polisanläggning. Drönarflygning kräver tillstånd i förväg från storhertigdömets polis.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Känslig zon. Drönarflygning kräver tillstånd i förväg från behörig myndighet.";
+
+"Data Package last updated at %@." = "Datapaketet uppdaterades senast %@.";
+"Data Package Size" = "Datapaketets storlek";
+"Data Package has not been downloaded yet." = "Datapaketet har inte laddats ned än.";
+
+"Legal Notice" = "Juridisk information";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY är ingen juridisk rådgivare. Zonerna som visas här kan vara ofullständiga eller felaktiga, och safeFLY kan ha fel. Kontrollera alltid själv gällande lokala regler före varje flygning och följ dem. Du ensam ansvarar för dina flygningar: safeFLY tar inget ansvar för lagbrott eller eventuella skador.";
+"Drone rules (Civil Aviation Authority)" = "Drönarregler (luftfartsmyndigheten)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "UAS-geozoner (Transportstyrelsen)";
+"UAS Geo Zones" = "UAS-geozoner";
+"Airport & Heliport Zones" = "Flygplats- och helikopterplatszoner";
+"Restricted & Danger Areas" = "Restriktions- och riskområden";
+"SE.NOTE.RWY5K" = "Flygplatsens skyddszon (5 km runt banorna). Drönarflygning kräver tillstånd från flygtrafikledningen.";
+"SE.NOTE.HKP1K" = "Helikopterflygplatsens skyddszon (1 km). Drönarflygning kräver tillstånd från helikopterflygplatsens flygtrafiktjänst eller operatör.";
+"SE.NOTE.RSTA" = "Restriktionsområde (AIP). Drönarflygning är förbjuden utan särskilt tillstånd från ansvarig myndighet; det gäller även alla svenska nationalparker.";
+"SE.NOTE.DNGA" = "Riskområde (AIP). Farlig verksamhet kan pågå här under publicerade tider; flyg inte medan området är aktivt.";
+"SE.NOTE.CTR" = "Kontrollzon/trafikinformationszon. Utan klarering får drönare upp till 10 kg här flyga högst 50 m över marken (10 m inom 1 km från en helikopterflygplats); kontakta annars flygtrafiktjänsten.";
+"SE.NOTE.UAS" = "UAS-geozon (Transportstyrelsen). Kontrollera zonens villkor innan du flyger.";
+"SE.NOTE.TEMP" = "Tillfälligt restriktions- eller riskområde (AIP SUP). Området är stängt eller farligt medan det är aktivt; kontrollera giltighetstiden innan du flyger.";
+"SE.TEMP.WINDOW" = "%1$@ till %2$@";
+"SE.NOTE.NOTAM" = "Begränsning med kort varsel (NOTAM). Läs NOTAM-texten innan du flyger.";
+"SE.NOTE.NOTAM.EXTENT" = "Konturen som visas är NOTAM:ens ungefärliga påverkansområde, inte dess exakta gräns. Det exakta området anges i NOTAM-texten.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "UAS-geozoner (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Flyk flygkarta";
+"UAS Geographical Zones" = "UAS-geozoner";
+"FI.NOTE.PROHIBITED" = "UAS-geozon där drönarflygning är förbjuden (t.ex. fängelser, kritisk infrastruktur). Flyg inte här.";
+"FI.NOTE.AUTHORISATION" = "UAS-geozon. Drönarflygning kräver tillstånd från den ansvariga parten (t.ex. flygtrafiktjänsten eller platsens operatör).";
+"FI.NOTE.NO_RESTRICTION" = "Informativ UAS-zon (t.ex. ett modellflygfält). Ingen särskild drönarbegränsning, men var uppmärksam på lokal verksamhet.";
+
+"Offline" = "Offline";
+"Offline Maps" = "Offlinekartor";
+"Maps" = "Kartor";
+"Download Area" = "Ladda ned område";
+"OFFLINE_MAPS_FOOTER" = "Ladda ned kartområden för offlineanvändning. Välj 'Offline' som kartstil för att använda dem.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Nedladdade områden är tillgängliga när enheten är offline. Baskartan använder OpenFreeMap (OpenStreetMap-data). Geozonlager kräver fortfarande internetanslutning.";
+"Area Name" = "Områdets namn";
+"Enter a name for this area" = "Ange ett namn för området";
+"Download" = "Ladda ned";
+"Cancel" = "Avbryt";
+"Delete" = "Radera";
+"Delete Area" = "Radera område";
+"DELETE_AREA_CONFIRMATION" = "Vill du verkligen radera det här offlineområdet? Du kan ladda ned det igen senare.";
+"Downloaded Areas" = "Nedladdade områden";
+"Storage Used" = "Använt lagringsutrymme";
+"No Downloaded Areas" = "Inga nedladdade områden";
+"Downloading..." = "Laddar ned...";
+"Cancel Download" = "Avbryt nedladdning";
+"Active Download" = "Pågående nedladdning";
+"Unnamed Area" = "Namnlöst område";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © OpenStreetMap-bidragsgivare";
+
+"Find a town, address, or landmark to move the map there." = "Sök efter en ort, adress eller sevärdhet för att flytta kartan dit.";
+"Couldn't open that place" = "Platsen kunde inte öppnas";
+"Try again or pick another result." = "Försök igen eller välj ett annat resultat.";
+
+"Good to fly" = "Bra flygväder";
+"Fly with caution" = "Flyg försiktigt";
+"Not recommended" = "Avråds";
+"No good window in the next 24 hours" = "Inget bra tillfälle de närmaste 24 timmarna";
+"Updated %@" = "Uppdaterad %@";
+"Wind (%ld m)" = "Vind (%ld m)";
+"Wind" = "Vind";
+"Gusts" = "Byvind";
+"Visibility" = "Sikt";
+"Next 24 hours" = "Närmaste 24 timmarna";
+"Now" = "Nu";
+"Wind by altitude" = "Vind per höjd";
+"Caution from %@ m/s" = "Försiktighet från %@ m/s";
+"Not recommended from %@ m/s" = "Avråds från %@ m/s";
+"Today" = "I dag";
+"Try Again" = "Försök igen";
+"Local time: %@" = "Lokal tid: %@";
+"TILE_SUNSET" = "Solnedgång";
+"TILE_SUNRISE %@" = "Soluppgång %@";
+"TILE_MAX_GUST" = "Max. byvind";
+"TILE_RAIN" = "Regn";
+"TILE_RAIN_CHANCE %@" = "%@ risk";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Moln";
+
+"Wind too strong: %@ m/s at %ld m" = "För stark vind: %@ m/s på %ld m";
+"Strong wind: %@ m/s at %ld m" = "Stark vind: %@ m/s på %ld m";
+"Gusts too strong: %@ m/s" = "För starka byar: %@ m/s";
+"Strong gusts: %@ m/s" = "Starka byar: %@ m/s";
+"Poor visibility: %@ km" = "Dålig sikt: %@ km";
+"Reduced visibility: %@ km" = "Nedsatt sikt: %@ km";
+"Heavy rain: %@ mm/h" = "Kraftigt regn: %@ mm/h";
+"Rain: %@ mm/h" = "Regn: %@ mm/h";
+"Heavy snow" = "Kraftigt snöfall";
+"Thunderstorms: do not fly" = "Åska: flyg inte";
+"Freezing rain: risk of icing" = "Underkylt regn: risk för isbildning";
+"Rain showers" = "Regnskurar";
+"Rain likely within the hour (%@)" = "Troligen regn inom en timme (%@)";
+"Chance of rain within the hour: %@" = "Risk för regn inom en timme: %@";
+"Chance of rain: %@" = "Risk för regn: %@";
+"Very cold: batteries drain faster" = "Mycket kallt: batterierna laddas ur snabbare";
+"Very hot: risk of overheating" = "Mycket varmt: risk för överhettning";
+"Dark: check lighting and night rules" = "Mörkt: kontrollera belysning och regler för nattflygning";
+"%@ tomorrow" = "i morgon %@";
+"Until %@" = "Till %@";
+"For the next 24 hours" = "De närmaste 24 timmarna";
+"Better from %@" = "Bättre från %@";
+"Improves at %@" = "Bättre från %@";
+"Watch out for" = "Se upp för";
+"Rain chance" = "Regnrisk";
+"H:%@ L:%@" = "H:%@ L:%@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Bedömt för %@-drönare: försiktighet från %@ m/s vind, avråds från %@ m/s. Ändra drönarklass i Inställningar.";
+
+"Geozones found" = "Hittade geozoner";
+"ZONE_COUNT_NONE" = "0 geozoner";
+"ZONE_COUNT_ONE" = "1 geozon";
+"ZONE_COUNT_MANY %ld" = "%ld geozoner";
+"Checking this spot…" = "Kontrollerar platsen…";
+
+"You're offline" = "Du är offline";
+"Weather unavailable" = "Vädret är inte tillgängligt";
+"Connect to the internet to load the forecast." = "Anslut till internet för att läsa in prognosen.";
+"The weather service took too long to answer. Try again in a moment." = "Vädertjänsten tog för lång tid att svara. Försök igen om en stund.";
+"The weather service is busy right now. Try again in a minute." = "Vädertjänsten är upptagen just nu. Försök igen om en minut.";
+"The weather service is having problems. Try again later." = "Vädertjänsten har problem. Försök igen senare.";
+"The weather service sent data safeFLY couldn't read." = "Vädertjänsten skickade data som safeFLY inte kunde läsa.";
+"Forecast from %@" = "Prognos från %@";
+"Loading forecast" = "Läser in prognos";
+"Open in Apple Maps" = "Öppna i Kartor";
+"Open in Google Maps" = "Öppna i Google Maps";
+"Copy Coordinates" = "Kopiera koordinater";
+"Opens the spot in a maps app or copies its coordinates" = "Öppnar platsen i en kartapp eller kopierar dess koordinater";
+
+"SETTINGS_SUBTITLE" = "Drönare och data";
+
+"UAV_EID_PLACEHOLDER" = "Tryck för att redigera";
+"PASS_SETTINGS_SUBTITLE" = "Spara ditt UAV e-ID";
+
+"ZONES_SECTION_TITLE" = "Tänk på";
+
+"RESIDENTIAL_CARD_TITLE" = "Bostadsområden";
+
+"PASS_TITLE" = "Drönarpass";
+"PASS_EMPTY_ID" = "Inget e-ID än";
+"PASS_CLASS" = "Klass";
+"PASS_WEIGHT" = "Max. massa";
+"PASS_TILT_HINT" = "Luta telefonen eller dra i passet";
+"PASS_NOTE" = "Passet visar bara det du har sparat här. Det är inte en officiell handling och ersätter inte din registrering.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Uppdaterad %@";
+"COUNTRY_PAGE_SUBTITLE" = "Datakällor";
+
+"SUPPORT_CARD_TITLE" = "safeFLY är gratis";
+"SUPPORT_CARD_TEXT" = "Ingen reklam, ingen prenumeration, öppen källkod. Hjälper safeFLY dig när du flyger? Då kan du stödja utvecklingen med en liten donation.";
+"SUPPORT_CARD_BUTTON" = "Stöd safeFLY";
+"SUPPORT_CARD_LATER" = "Inte nu";
+"SUPPORT_CARD_CLOSE" = "Stäng";
+
+"SEARCH_TITLE" = "Sök";
+"SEARCH_SUBTITLE_EMPTY" = "Hitta en plats";
+"SEARCH_SUBTITLE_LOADING" = "Söker…";
+"SEARCH_SUBTITLE_NONE" = "Inga resultat";
+"SEARCH_COUNT_ONE" = "1 resultat";
+"SEARCH_COUNT_MANY %ld" = "%ld resultat";
+"SEARCH_COUNTRIES_NOTE %@" = "Söker i %@. Aktivera fler länder i Inställningar.";
+"SEARCH_NONE_NOTE %@" = "Inget hittades för ”%@”. Sökningen omfattar länder med en datakälla aktiverad i Inställningar.";
+"SEARCH_CLEAR" = "Rensa sökning";
+
+"EID_PRIVACY_NOTE" = "Ditt UAV e-ID sparas bara på den här iPhonen. safeFLY ser det aldrig.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Fungerar även offline";
+"WEATHER_OFFLINE_CARD_TEXT" = "Geozoner från nedladdade datapaket och dina offlinekartor fungerar fortfarande. Prognosen läses in av sig själv när du är online igen.";
+"SEARCH_SUBTITLE_OFFLINE" = "Ingen anslutning";
+"SEARCH_OFFLINE_TITLE" = "Du är offline";
+"SEARCH_OFFLINE_TEXT" = "Platssökning kräver internetanslutning. Du kan fortfarande flytta kartan själv och kontrollera geozoner från nedladdade datapaket.";
+
+"TILE_NIGHT" = "Natt från";
+"TILE_NIGHT_UNTIL %@" = "till %@";
+"TILE_NIGHT_NONE" = "Ingen natt";
+"TILE_NIGHT_ALL" = "Mörkt hela dagen";
+"TILE_CLOUD_BASE %@" = "Molnbas ~%@ m";
+"TILE_HUMIDITY" = "Luftfuktighet";
+"TILE_DEWPOINT %@" = "Daggpunkt %@";
+"TILE_UV" = "UV-index";
+"UV_LOW" = "Låg";
+"UV_MODERATE" = "Måttlig";
+"UV_HIGH" = "Hög";
+"UV_VERY_HIGH" = "Mycket hög";
+"UV_EXTREME" = "Extrem";
+"PRESSURE_RISING" = "Stigande";
+"PRESSURE_FALLING" = "Fallande";
+"PRESSURE_FALLING_FAST" = "Snabbt fallande";
+"PRESSURE_STEADY" = "Stabilt";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Gäller från %1$@ till %2$@ (irländsk tid).";
+"IE.NOTE.PROHIBITED" = "UAS-geozon: drönarflygning är förbjuden.";
+"IE.NOTE.REQ_AUTHORISATION" = "UAS-geozon: villkor gäller, och många flygningar kräver tillstånd i förväg från zonens myndighet.";
+"IE.NOTE.NO_RESTRICTION" = "Informationszon: inget tillstånd behövs, men var uppmärksam på lokal flygtrafik.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Natura 2000-område. Irland har inget generellt drönarförbud i Natura 2000-områden, men det är brottsligt att avsiktligt störa skyddade fåglar eller djur (Wildlife Acts, S.I. 477/2011), särskilt under häckningssäsongen. I nationalparkerna, som överlappar dessa områden, är fritidsflygning med drönare förbjuden eller kräver tillstånd från NPWS. Kontrollera områdets regler innan du flyger.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Flygning i den här zonen kräver tillstånd från zonens innehavare. Ansök skriftligen minst fem arbetsdagar före flygningen; kontaktuppgifterna finns på EANS drönarkarta.";
+"EE.NOTE.PROHIBITED" = "Drönarflygning är förbjuden i den här zonen.";
+"EE.NOTE.INFO" = "Informationszon: flygning i den öppna kategorin är möjlig här; följ zonens villkor.";
+
+"CAA Bulgaria" = "CAA Bulgarien";
+"BG.NAME.HAIL" = "Uppskjutningsplats för hagelbekämpningsraketer (%@)";
+"BG.NAME.MOJ" = "Justitieministeriets anläggning (%@)";
+"BG.MSG.PROHIBITED" = "Drönarflygning är förbjuden i den här zonen.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Drönarflygning är förbjuden i den här zonen, om inte Bulgariens luftfartsmyndighet (ГД ГВА) har gett dig tillstånd.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Drönarflygning är förbjuden i den här zonen, utom för den organisation som begärde zonen.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Drönarflygning är förbjuden om inte den organisation som begärde zonen ger tillstånd i förväg. Flygningen följer då dess villkor.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Säkerhetszon: drönarflygning är förbjuden från marken upp till %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Drönarflygning är förbjuden från marken upp till %@ m.";
+"BG.MSG.PERMIT" = "Flygning i den här zonen kräver tillstånd i förväg från Bulgariens luftfartsmyndighet (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Flygning över %@ m i den här zonen kräver tillstånd i förväg från Bulgariens luftfartsmyndighet (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Ansök minst %@ arbetsdagar före flygningen.";
+"BG.MSG.LEAD_DAYS" = "Ansök minst %@ dagar före flygningen.";
+"BG.MSG.LEAD_ONE_MONTH" = "Ansök minst en månad före flygningen.";
+"BG.MSG.LEAD_MONTHS" = "Ansök minst %@ månader före flygningen.";
+"BG.MSG.NOTIFY_DAYS" = "Meddela zonens kontaktperson om den planerade flygningen %@ dagar i förväg.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Natura 2000-område. Bulgariens drönarzoner omfattar inte skyddade områden. I ett naturreservat förbjuder lagen om skyddade områden all verksamhet utom ett fåtal uppräknade, och nationalparkernas direktorat kan begränsa flygning genom beslut, så kontakta parkdirektoratet eller den regionala miljöinspektionen (RIOSV) innan du flyger.";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Gäller bara medan flygplatsens kontrolltorn (TWR) är öppet.";
+"SK.TEMP.WINDOW" = "%1$@ till %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Natura 2000-område. I nationalparker och naturreservat (skyddsgrad 3 till 5) kräver all flygning lägre än 300 m över det högsta hindret förhandsmedgivande från naturvårdsmyndigheten (lag 543/2002, § 14 till § 16), och det gäller även drönare. Kontrollera områdets skyddsgrad och fråga distriktskontoret (okresný úrad) innan du flyger.";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Drönarförbudszon runt en flygplats. Flygning här kräver tillstånd från flygplatsoperatören (Isavia). Utan tillstånd får du bara flyga lägre än de högsta hindren inom 50 m från din drönare (förordning 1360/2024, art. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Känslig samhällsinfrastruktur. Isländsk lag förbjuder drönarflygning inom 150 m från den utan tillstånd från ägaren eller operatören (förordning 1360/2024, art. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Skyddat område. Drönaranvändning här kräver tillstånd från Náttúruverndarstofnun (naturvårdsmyndigheten). På många platser, som Gullfoss, Geysir och Skógafoss, ges tillstånd bara för kommersiellt arbete, så fritidsflygning är inte möjlig, och på andra är det inte möjligt från maj till mitten av september. I Vatnajökull nationalpark är vissa områden stängda för drönare och andra har fasta flygtider.";
+"RESIDENTIAL.INFO.IS" = "Island är inte med i EU, men tillämpar genom EES-avtalet förordning 2019/947 (i kraft sedan 29 november 2024 genom förordning 1360/2024), så samma klassgränser gäller. Nära bostäder gäller även isländsk lag om äganderätt, integritet och dataskydd. Utöver kartan: drönaranvändning i alla skyddade områden kräver tillstånd från Náttúruverndarstofnun, och Þingvellir nationalpark tillåter bara flygning före 09.00 eller efter 18.00 i det centrala området.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Flygplatsens drönarzon. Kontakta ROMATSA-tornet via zonens kontaktuppgifter innan du flyger här.";
+"RO.NOTE.CTR" = "Flygplatsens kontrollzon (CTR). Flygning i den öppna kategorin upp till 120 m måste samordnas med ROMATSA-tornet i förväg; över 120 m räknas zonen som restriktionsområde för drönare.";
+"RO.NOTE.MIL_CTR" = "Kontrollzon vid ett militärt flygfält. Drönarflygning kräver godkännande från den enhet i Rumäniens flygvapen som anges i zonens kontaktuppgifter.";
+"RO.NOTE.MIL_NOTAM" = "Militärt övningsområde. Medan det är aktiverat genom NOTAM kräver drönarflygning här tillstånd. Kontrollera aktuella NOTAM (lagret Tillfälliga begränsningar) innan du flyger.";
+"RO.NOTE.MAPN" = "Restriktionszon under försvarsministeriet (MApN). Flygning här, och all flygfotografering eller filmning, kräver MApN:s godkännande: skicka begäran till aerofoto@mapn.ro minst 7 arbetsdagar i förväg.";
+"RO.NOTE.NUCLEAR_PLANT" = "Kärnkraftverk. Drönarflygning är förbjuden; endast rumänska statsluftfartyg på räddnings-, sjukvårds-, luftpolis- eller kärnteknisk beredskapsuppdrag får flyga in.";
+"RO.NOTE.NUCLEAR" = "Kärnteknisk anläggning. Flygning här kräver godkännande från CNCAN, den nationella tillsynsmyndigheten för kärnteknik (se zonens kontaktuppgifter).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Försvarsindustriell anläggning. Flygning här kräver godkännande från ekonomiministeriets försvarsavdelning (se zonens kontaktuppgifter).";
+"RO.NOTE.INDUSTRY" = "Industrianläggning. Flygning här kräver operatörens medgivande (se zonens kontaktuppgifter).";
+"RO.NOTE.AIR_FORCE" = "Zon vid en militär flygbas. Flygning här kräver godkännande från Rumäniens flygvapen; skicka begäran minst 72 timmar före flygningen.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Tillfälligt restriktionsområde (NOTAM). Medan det är aktivt är drönarflygning inte tillåten; bara de stats- och nödflygningar som anges i NOTAM:en är undantagna.";
+"RO.NOTE.NOTAM" = "Tillfällig aktivitet i luftrummet (NOTAM): militärflygning, skjutning, segelflygning eller andra drönaroperationer. Läs NOTAM-texten och samordna med ROMATSA innan du flyger här medan den är aktiv.";
+
+"RO.CONTACT" = "Kontakt: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ till %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Natura 2000-område. Rumänien har inget rikstäckande drönarförbud i skyddade områden, men varje national- och naturpark har egna regler enligt OUG 57/2007: Piatra Craiului nationalpark kräver till exempel skriftligt medgivande från parkförvaltningen, begärt minst 3 dagar i förväg, för drönarflygning i de strikt skyddade zonerna. Kontrollera parkens regler eller fråga förvaltningen innan du flyger.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Drönarflygning är förbjuden i den här zonen, och det finns inget förfarande för att söka tillstånd.";
+"LV.NOTE.INFORMATION" = "Informationszon: ingen extra begränsning, men var uppmärksam på den publicerade faran.";
+"LV.TEMP.WINDOW" = "Gäller från %1$@ till %2$@ (Riga-tid).";
+"LV.TEMP.UPCOMING" = "Gäller inte än. Planerad från %1$@ till %2$@ (Riga-tid).";
+"LV.TEMP.HOURS" = "Gäller bara under publicerade tider: %@ (Riga-tid).";
+"LV.TEMP.OUTSIDE_HOURS" = "Gäller inte just nu. Den gäller bara under publicerade tider: %@ (Riga-tid).";
+"LV.TEMP.TIME_RANGE" = "%1$@ till %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Natura 2000-område. I Lettland är varje Natura 2000-område ett särskilt skyddat naturområde, och många har egna regler för flygning: i Ķemeri nationalpark kräver all flygning under 300 m skriftligt tillstånd från naturvårdsmyndigheten, och i andra parker och reservat är lågflygning förbjuden i de strängaste zonerna eller under vissa årstider. Bara en del av dessa finns i LGS-zonerna, så kontrollera områdets regler eller fråga naturvårdsmyndigheten (daba.gov.lv) innan du flyger.";
+"RESIDENTIAL.INFO.LV" = "Lettland lägger till en allmän regel: undvik så långt det går att flyga över människor, fordon i trafik, djur, byggnader och konstruktioner, och korsa andras mark bara så kort tid som möjligt längs den säkraste vägen (regeringsförordning nr 248 från 2024, punkt 2).";
+
+"CAA Slovenia" = "CAA Slovenien";
+"SI.DATASET.BUILT_UP" = "Bebyggda områden";
+"SI.BUILT_UP.NAME" = "Bebyggt område";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Bebyggda områden inte kontrollerade";
+"SI.NOTE.BUILT_UP" = "Slovenien förbjuder flygning i den öppna kategorin över bebyggda områden (art. 14 i den nationella drönarförordningen). Enda undantaget: drönaren väger under 1200 g (klass C0, C1 eller C2, eller under 250 g utan klass), du håller dig på högst 50 m över marken, flyger bara dagtid, har medgivande från ägaren eller nyttjaren av marken du flyger över och anmäler flygningen till CAA Slovenien minst 12 timmar i förväg (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovenien förbjuder flygning i den öppna kategorin över bebyggda områden (art. 14 i den nationella drönarförordningen). Undantaget för drönare under 1200 g omfattar inte C3- eller C4-drönare, så här behöver du kategorin specific, och flygningen måste ändå anmälas till CAA Slovenien (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "CAA Sloveniens lager för bebyggda områden gick inte att nå (det finns bara online). Flygning i den öppna kategorin över byggnader och bebodda konstruktioner är förbjuden i Slovenien om inte drönaren väger under 1200 g, håller sig på högst 50 m, flyger dagtid, har markägarens medgivande och flygningen är anmäld 12 timmar i förväg (uav@caa.si). Kontrollera om du är över ett bebyggt område innan du flyger.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Restriktionsområde, aktivt enligt NOTAM. Kontrollera aktuella NOTAM och luftrumsstängningar från Slovenia Control innan du flyger, och flyg inte medan området är aktivt.";
+"SI.NOTE.DANGER_NOTAM" = "Riskområde, aktivt enligt NOTAM. Kontrollera aktuella NOTAM från Slovenia Control innan du flyger.";
+"SI.NOTE.PROHIBITED" = "Det är förbjudet att flyga drönare här om inte zonens operatör har gett godkännande i förväg.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spanien";
+"country.cyprus" = "Cypern";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Cypern";
+"Aerial Photography Zones" = "Zoner för flygfotografering";
+"Railways & Critical Infrastructure" = "Järnvägar och samhällsviktig infrastruktur";
+"CY.MSG.OPERATOR_APPROVAL" = "Drönarflygning här kräver förhandsgodkännande från platsens operatör.";
+"CY.MSG.ACCESS_CONDITIONS" = "Tillträdesvillkoren för den här zonen finns på drones.gov.cy. Kontrollera dem innan du flyger.";
+"CY.MSG.PERMIT" = "Drönarflygning här kräver särskilt tillstånd från ansvarig myndighet: %@.";
+"CY.MSG.COUNTER_UAS" = "Elektroniska antidrönarsystem kan vara aktiva här och kan få en drönare att störta.";
+"RESIDENTIAL.INFO.ES" = "Spanien har en nationell regel för tätorter (kungligt dekret 517/2024): bebyggda områden, inklusive bostads-, handels- och industriområden samt allmänna parker och stränder, räknas som stadsmiljö. Innan du flyger där måste operatören anmäla flygningen till inrikesministeriet minst 5 kalenderdagar i förväg, och att flyga över byggnader, eller närmare dem än minimiavstånden, kräver tillstånd från ägaren eller förvaltaren.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura 2000-område. ENAIRE:s drönarkarta innehåller inga naturområden. I Spaniens nationalparker kräver flygning lägre än 3 000 m över marken uttryckligt tillstånd (nationalparkslagen 30/2014, art. 7.3), och många regionala naturparker förbjuder eller begränsar drönare i sina förvaltningsplaner. Fråga parken eller den regionala miljömyndigheten innan du flyger.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura 2000-område. DCA:s drönarzoner innehåller inga naturområden, och något rikstäckande drönarförbud i skyddade områden kunde inte bekräftas för Cypern. Att störa vilda fåglar, särskilt vid häcknings- och rastplatser, är straffbart, och skogsparker kan ha egna regler, så fråga Department of Environment eller Department of Forests innan du flyger.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Tätbefolkat område (restriktionsområde LKR316, inrättat för säkerhet, integritet och skydd mot buller). Det begränsar flygningar i underkategorierna A1 och A2: kontrollera zonens villkor i DroneMap innan du flyger. Drönare som inte kräver operatörsregistrering är undantagna.";
+"CZ.NOTE.HOP_A3" = "Bebyggt område. Underkategori A3 kräver minst 150 m avstånd till bostads-, handels-, industri- och rekreationsområden, så A3-flygningar är inte möjliga här. Gränsen begränsar inte flygningar i A1 och A2.";

@@ -1,0 +1,4 @@
+/* Dutch InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "We hebben je locatie nodig om geozones en vliegbeperkingen voor je drone in de buurt te tonen.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "We hebben je locatie nodig om geozones en vliegbeperkingen voor je drone in de buurt te tonen.";

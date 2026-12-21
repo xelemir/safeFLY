@@ -1,0 +1,4 @@
+/* Finnish InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Tarvitsemme sijaintisi näyttääksemme lähellä olevat ilmatilavyöhykkeet ja droonisi lentorajoitukset.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Tarvitsemme sijaintisi näyttääksemme lähellä olevat ilmatilavyöhykkeet ja droonisi lentorajoitukset.";

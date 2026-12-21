@@ -17,7 +17,7 @@ struct CountrySettingsView: View {
     }
 
     var body: some View {
-        SheetPage(title: country.localizedName, detail: NSLocalizedString("COUNTRY_PAGE_SUBTITLE", comment: "Second title line of a country page: the zone data sources listed on it")) {
+        SheetPage(title: country.localizedPageTitle, detail: NSLocalizedString("COUNTRY_PAGE_SUBTITLE", comment: "Second title line of a country page: the zone data sources listed on it")) {
             CardGroup {
                 ForEach(sessions) { session in
                     NavigationLink {

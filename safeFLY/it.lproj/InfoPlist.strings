@@ -1,0 +1,4 @@
+/* Italian InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Ci serve la tua posizione per mostrare le geozone e le restrizioni di volo per il tuo drone nelle vicinanze.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Ci serve la tua posizione per mostrare le geozone e le restrizioni di volo per il tuo drone nelle vicinanze.";

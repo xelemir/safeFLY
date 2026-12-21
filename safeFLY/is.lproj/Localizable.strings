@@ -1,0 +1,718 @@
+/* Icelandic localization for safeFLY */
+
+"Fly" = "Flug";
+"Settings" = "Stillingar";
+"Search" = "Leit";
+"Search location" = "Leita að stað";
+"No locations found" = "Engir staðir fundust";
+"Drone Map" = "Drónakort";
+"Zoom in to see geozones" = "Þysjaðu inn til að sjá landsvæði";
+"Source geodata: %@" = "Uppruni landupplýsinga: %@";
+"Source geodata: No enabled providers" = "Uppruni landupplýsinga: engar veitur virkar";
+"Source geodata: No coverage in this area" = "Uppruni landupplýsinga: engin gögn fyrir þetta svæði";
+"Standard" = "Venjulegt";
+"Hybrid" = "Blandað";
+"Satellite" = "Gervihnöttur";
+"Map Style" = "Kortastíll";
+"Map" = "Kort";
+"Weather" = "Veður";
+"No Restrictions" = "Engar takmarkanir";
+"Flight allowed" = "Flug leyft";
+"Checking zone information..." = "Athuga upplýsingar um svæði...";
+"FLIGHT_PERMITTED" = "Flug leyft";
+"PERMITTED_UNDER_CONDITIONS" = "Leyft með skilyrðum";
+"FLIGHT_PROHIBITED" = "Flug bannað";
+"ALTITUDE_UP_TO" = "Upp í %@";
+"ALTITUDE_FROM" = "Frá %@";
+
+"FLIGHT_ALLOWED" = "Svæðin hér leyfa drónaflug.";
+
+"AERODROME_CONDITIONAL" = "Flug leyft í „sérstökum“ flokki EÐA með samþykki flugumferðarstjórnar, flugstjórnar eða rekstraraðila flugvallar/þyrluvallar";
+"AIRPORT_PROHIBITED" = "Flug bannað: flugvallarsvæði. Aðeins leyft í „sérstökum“ flokki með viðeigandi áhættumati";
+"CONTROL_ZONE_CLEARANCE" = "Flug krefst heimildar frá flugumferðarstjórn";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Flug leyft ef: það fer fram í „sérstökum“ flokki með áhættumati, EÐA með samþykki rekstraraðila, EÐA ef hæð < hliðarfjarlægð OG hliðarfjarlægð > 10 m";
+"WATERWAYS_CONDITIONS" = "Flug leyft ef: hæð ≥100 m, stysta leið, skip/mannvirki forðast, EÐA með samþykki rekstraraðila";
+"NATURE_AUTHORITY_CONSENT" = "Flug leyft með samþykki náttúruverndaryfirvalda, EÐA í öðrum tilgangi en íþróttum/tómstundum yfir 100 m hæð að teknu tilliti til verndarmarkmiðs";
+"RESIDENTIAL_CONDITIONS" = "Flug leyft með samþykki eiganda, EÐA ef dróninn er ≤0,25 kg án upptökubúnaðar, EÐA í ≥100 m ef rekstrarlega nauðsynlegt, með virðingu fyrir friðhelgi og aðeins milli 6:00 og 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Tímabundið flugbannssvæði: flug bannað á virku tímabili";
+"INACTIVE_TEMP_RESTRICTION" = "Óvirk tímabundin takmörkun: gildir ekki núna, en athugaðu virknitímabil";
+"RESTRICTED_ZONE_CHECK" = "Haftasvæði: athugaðu sérstök skilyrði og nauðsynlegar heimildir";
+"MODEL_FLYING_FIELD_CAUTION" = "Módelflugvöllur í nágrenninu: farðu varlega til að forðast árekstra, sérstaklega í BVLOS-flugi. Hafðu samráð við flugmenn á staðnum";
+"CONSENT_REQUIRED" = "Flug leyft með skýru samþykki viðkomandi yfirvalds eða rekstraraðila mannvirkis";
+"OUTSIDE_OPERATING_HOURS" = "Flug leyft utan opnunartíma/baðtíma";
+"NATIONAL_PARK_CONDITIONS" = "Flug leyft með samþykki náttúruverndaryfirvalda EÐA ef svæðisbundnar reglur leyfa. Hæðarundanþágur gilda EKKI";
+"QUERY_FAILED" = "Fyrirspurn mistókst: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Engin svæði fundust á þessum stað. Almennar reglur um dróna gilda samt.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Þú mátt fljúga hér ef þú uppfyllir skilyrði svæðanna hér að neðan.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Að minnsta kosti eitt svæði hér bannar drónaflug.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Engin lög virk";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Kveiktu á að minnsta kosti einu kortalagi í Stillingum til að athuga þennan stað.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Ekki tókst að athuga staðinn";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY hefur engin svæðisgögn fyrir þetta svæði.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Engin svæðisgögn voru tiltæk fyrir þennan stað.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Gagnaveitan sendi svar sem safeFLY gat ekki lesið.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Athugaðu tenginguna og reyndu aftur.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Engin svæði fundust í ótengdu gögnunum þínum. Þau geta verið ófullkomin eða úrelt, svo þú berð áfram ábyrgð á að kanna reglurnar fyrir flug.";
+"Offline Data" = "Ótengd gögn";
+"Download Visible Map" = "Sækja sýnilegt kort";
+"ZONE_FEATURE_ALTITUDE" = "Hæð";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Lagagrundvöllur";
+
+"TYPE.FLUGPLATZ" = "Flugvöllur/þyrluvöllur";
+"TYPE.FLUGHAFEN" = "Flugvöllur";
+"TYPE.KONTROLLZONE" = "Flugstjórnarsvið";
+"TYPE.ED-R" = "Haftasvæði";
+"TYPE.WOHNGRUNDSTUECK" = "Íbúðarlóð";
+"TYPE.FREIBAD" = "Útisundlaug/baðströnd";
+"TYPE.INDUSTRIEANLAGE" = "Iðnaðarmannvirki";
+"TYPE.KRAFTWERK" = "Virkjun";
+"TYPE.UMSPANNWERK" = "Tengivirki";
+"TYPE.STROMLEITUNG" = "Raflína";
+"TYPE.WINDKRAFTANLAGE" = "Vindorkuver";
+"TYPE.JVA" = "Fangelsi";
+"TYPE.MILITAERANLAGE" = "Hernaðarmannvirki";
+"TYPE.LABOR" = "BSL-4-rannsóknarstofa";
+"TYPE.BEHORDE" = "Stjórnvald";
+
+"LAYER.flugplaetze" = "Flugvöllur/þyrluvöllur";
+"LAYER.flughaefen" = "Flugvöllur";
+"LAYER.kontrollzonen" = "Flugstjórnarsvið";
+"LAYER.flugbeschraenkungsgebiete" = "Haftasvæði";
+"LAYER.bundesautobahnen" = "Hraðbraut";
+"LAYER.bundesstrassen" = "Stofnvegur";
+"LAYER.bahnanlagen" = "Járnbrautarmannvirki";
+"LAYER.binnenwasserstrassen" = "Skipaleið á vatni";
+"LAYER.seewasserstrassen" = "Siglingaleið á sjó";
+"LAYER.schifffahrtsanlagen" = "Siglingamannvirki";
+"LAYER.wohngrundstuecke" = "Íbúðarlóð";
+"LAYER.populated_area" = "Byggð";
+"LAYER.freibaeder" = "Útisundlaug/baðströnd";
+"LAYER.industrieanlagen" = "Iðnaðarmannvirki";
+"LAYER.kraftwerke" = "Virkjun";
+"LAYER.umspannwerke" = "Tengivirki";
+"LAYER.stromleitungen" = "Raflína";
+"LAYER.windkraftanlagen" = "Vindorkuver";
+"LAYER.justizvollzugsanstalten" = "Fangelsi/öryggisgeðdeild";
+"LAYER.militaerische_anlagen" = "Hernaðarmannvirki";
+"LAYER.labore" = "BSL-4-rannsóknarstofa";
+"LAYER.behoerden" = "Stjórnvald";
+"LAYER.diplomatische_vertretungen" = "Sendiráð/ræðisskrifstofa";
+"LAYER.internationale_organisationen" = "Alþjóðastofnun";
+"LAYER.polizei" = "Lögregluaðstaða";
+"LAYER.sicherheitsbehoerden" = "Öryggisstofnun";
+"LAYER.krankenhaeuser" = "Sjúkrahús";
+"LAYER.nationalparks" = "Þjóðgarður";
+"LAYER.naturschutzgebiete" = "Friðland";
+"LAYER.ffh-gebiete" = "Svæði samkvæmt búsvæðatilskipun";
+"LAYER.vogelschutzgebiete" = "Fuglaverndarsvæði";
+"LAYER.temporaere_betriebseinschraenkungen" = "Tímabundið flugbannssvæði";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Óvirkt tímabundið flugbannssvæði";
+"LAYER.modellflugplaetze" = "Módelflugvöllur";
+"Drone Class" = "Drónaflokkur";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Upplýsingar um dróna";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Vistaðu UAV e-ID-ið þitt (t.d. DEU3otef849kry8h)";
+"Aviation" = "Flug";
+"Infrastructure" = "Innviðir";
+"Restricted Areas" = "Takmörkuð svæði";
+"Resources" = "Upplýsingar";
+"DFS DIPUL Datasource" = "Gagnaveita DFS DIPUL";
+"Version" = "Útgáfa";
+"Version %@" = "Útgáfa %@";
+"App Version %@" = "Útgáfa forrits %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien og þátttakendur í safeFLY";
+"About" = "Um forritið";
+"Airports" = "Flugvellir";
+"Aerodromes" = "Flugvellir og þyrluvellir";
+"Control Zones" = "Flugstjórnarsvið";
+"Temporary Restrictions" = "Tímabundnar takmarkanir";
+"Expired Temporary Restrictions" = "Útrunnar tímabundnar takmarkanir";
+"Model Flying Fields" = "Módelflugvellir";
+"Motorways" = "Hraðbrautir";
+"Highways" = "Stofnvegir";
+"Railways" = "Járnbrautir";
+"Waterways" = "Siglingaleiðir";
+"Industrial Facilities" = "Iðnaðarmannvirki";
+"Residential Property" = "Íbúðarlóðir";
+"Recreational Areas" = "Útivistarsvæði";
+"Government Buildings" = "Stjórnsýslubyggingar";
+"Nature Reserves" = "Friðlönd";
+
+"Support the Developer" = "Styrktu forritarann";
+"Unknown Location" = "Óþekktur staður";
+"No Weather Data" = "Engin veðurgögn";
+"Move the map to see weather conditions" = "Færðu kortið til að sjá veðrið";
+
+"Hourly Forecast" = "Spá eftir klukkustundum";
+"Detailed Information" = "Nánari upplýsingar";
+
+"Temperature" = "Hiti";
+"Sun" = "Sól";
+"Pressure (QNH)" = "Loftþrýstingur (QNH)";
+"Cloud Cover" = "Skýjahula";
+"Dew Point" = "Daggarmark";
+"Max Gust" = "Mesta hviða";
+"Precipitation" = "Úrkoma";
+"Rain Chance" = "Líkur á rigningu";
+"UV Index" = "UV-stuðull";
+"Feels like %@" = "Finnst eins og %@";
+
+"Optimal flight conditions" = "Kjöraðstæður til flugs";
+"Limited - exercise caution" = "Takmarkað: farðu varlega";
+"Flight not recommended" = "Ekki er mælt með flugi";
+
+"Clear" = "Heiðskírt";
+"Mainly clear" = "Að mestu heiðskírt";
+"Partly cloudy" = "Hálfskýjað";
+"Overcast" = "Alskýjað";
+"Fog" = "Þoka";
+"Drizzle" = "Súld";
+"Freezing Drizzle" = "Frostsúld";
+"Rain" = "Rigning";
+"Freezing Rain" = "Frostrigning";
+"Snow" = "Snjókoma";
+"Showers" = "Skúrir";
+"Snow Showers" = "Snjóél";
+"Thunderstorm" = "Þrumuveður";
+
+"Low" = "Lágur";
+"Moderate" = "Miðlungs";
+"High" = "Hár";
+"Very High" = "Mjög hár";
+"Extreme" = "Mjög mikill";
+
+"Wind Profile (AGL)" = "Vindsnið (AGL)";
+"Gust: %.1f m/s" = "Hviða: %.1f m/s";
+
+"North" = "Norður";
+"Northeast" = "Norðaustur";
+"East" = "Austur";
+"Southeast" = "Suðaustur";
+"South" = "Suður";
+"Southwest" = "Suðvestur";
+"West" = "Vestur";
+"Northwest" = "Norðvestur";
+
+"Weather data by Open-Meteo.com" = "Veðurgögn frá Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Vindsnið frá DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Velkomin(n) í safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Þessi kynning sýnir þér mikilvægustu loftrýmistólin í safeFLY. Strjúktu til vinstri eða ýttu á „Byrja“.";
+"ONBOARDING.AIRSPACE.TITLE" = "Nánari upplýsingar";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Ýttu á kortið til að sjá nákvæmar upplýsingar um landsvæði á þeim stað.";
+"ONBOARDING.LOCATION.TITLE" = "Aðgangur að staðsetningu";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Leyfðu aðgang að staðsetningu til að sjá upplýsingar um loftrýmið þar sem þú ert.";
+"ONBOARDING.WEATHER.TITLE" = "Veðurráðleggingar";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Í Veður-flipanum sérðu núverandi veður og vindspár í mismunandi hæð.";
+"ONBOARDING.READY.TITLE" = "Tilbúin(n) í flugtak";
+"ONBOARDING.READY.DESCRIPTION" = "Hafðu í huga að safeFLY veitir ekki lögfræðiráðgjöf og svæðin geta verið ófullkomin eða ónákvæm. Þú berð ein(n) ábyrgð á flugi þínu.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Byrja";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Kveikja á staðsetningu";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Fljúgum!";
+"ONBOARDING.BUTTON.CONTINUE" = "Áfram";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Sýna kynningu aftur";
+"App Setup" = "Uppsetning forrits";
+"Done" = "Lokið";
+"App Webpage & Status" = "Vefsíða og staða";
+"Contact & Feedback" = "Samskipti og ábendingar";
+
+"Providers" = "Veitur";
+"Enable provider explanatory text" = "Kveiktu á þeim veitum sem þú þarft. Viðbótargögn geta bætt við gögn aðalveitunnar (t.d. friðlönd). Sumar veitur skarast eða eru hluti af öðrum (t.d. DIPUL og DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Stjórnaðu innbyggðum landupplýsingaveitum og stilltu gagnasöfn þeirra.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Mismunandi veitur ná yfir mismunandi lönd og verksvið. Kveiktu á þeim sem þú þarft þar sem þú ætlar að fljúga.";
+
+"Countries" = "Lönd";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Veldu land til að stjórna veitum þess. Kveiktu á þeim sem þú þarft þar sem þú ætlar að fljúga.";
+"Off" = "Slökkt";
+"country.germany" = "Þýskaland";
+"country.austria" = "Austurríki";
+"country.belgium" = "Belgía";
+"country.czech" = "Tékkland";
+"country.denmark" = "Danmörk";
+"country.finland" = "Finnland";
+"country.france" = "Frakkland";
+"country.luxembourg" = "Lúxemborg";
+"country.netherlands" = "Holland";
+"country.norway" = "Noregur";
+"country.sweden" = "Svíþjóð";
+"country.switzerland" = "Sviss";
+"country.switzerland.page" = "Sviss og Liechtenstein";
+"country.ireland" = "Írland";
+"country.estonia" = "Eistland";
+"country.bulgaria" = "Búlgaría";
+"country.portugal" = "Portúgal";
+"country.slovakia" = "Slóvakía";
+"country.iceland" = "Ísland";
+"country.romania" = "Rúmenía";
+"country.latvia" = "Lettland";
+"country.slovenia" = "Slóvenía";
+"Refreshing Status..." = "Uppfæri stöðu...";
+"Refresh Provider Status" = "Uppfæra stöðu veitna";
+"Provider Status" = "Staða veitu";
+"Last refreshed on %@." = "Síðast uppfært: %@.";
+"Provider status has not been refreshed yet." = "Staða veitu hefur ekki enn verið uppfærð.";
+"Enable Provider" = "Kveikja á veitu";
+"Disabled providers do not participate in map rendering or location queries." = "Óvirkar veitur birtast ekki á kortinu og eru ekki notaðar við athugun staða.";
+"Enable this provider to show status and dataset options." = "Kveiktu á þessari veitu til að sjá stöðu og valkosti gagnasafna.";
+"Provider Datasets" = "Gagnasöfn veitu";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Þú getur breytt vali á gagnasöfnum jafnvel þótt eitt þeirra sé tímabundið ótiltækt.";
+"Provider References" = "Heimildir veitu";
+"Protected Areas (Europe)" = "Friðlönd";
+"Natura 2000 network (EEA)" = "Natura 2000-netið (EEA)";
+"EU.NOTE.PROTECTED_AREA" = "Verndarsvæði (Natura 2000). Drónaflug er takmarkað af náttúruverndarlögum viðkomandi lands: yfirleitt þarf leyfi og oft er það bannað. Kannaðu staðbundnar reglur fyrir flug.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Natura 2000-svæði. Í Austurríki heyrir náttúruvernd undir sambandslöndin, svo þar gilda níu mismunandi kerfi. Í þjóðgörðum eru drónar almennt alfarið bannaðir og í Naturschutzgebiet getur almennt bann við að trufla dýralíf náð til dróna, jafnvel þar sem Austro Control sýnir ekkert svæði. Leyfi veitir náttúruverndaryfirvald sambandslandsins, og sektir þess eru aðskildar frá sektum Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Natura 2000-svæði. Í Vallóníu er drónaflug yfir hvaða tilnefndu friðlandi sem er alfarið bannað (lög um náttúruvernd frá 12. júlí 1973, 11. gr., með breytingu frá 2019), með sektum allt að 100.000 EUR. Í Flæmingjalandi er lágflug yfir viðurkenndum friðlöndum bannað (Natuurdecreet 35. gr. §2 12°). skeyes birtir hvorugt, svo spyrðu umsjónaraðila friðlandsins fyrir flug.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Natura 2000-svæði. Drónaflug er hér í grundvallaratriðum ekki leyft þar sem það getur truflað verndaðar tegundir og búsvæði. Nánari reglur eru settar af héraðsstjórnum og undanþága krefst vistfræðilegs mats og yfirleitt leyfis. Takmarkanir eru strangastar á varptíma (um það bil mars til ágúst).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Natura 2000-svæði. Drónaflug á Natura 2000-svæði krefst leyfis og þjóðgarðar eru alfarið lokaðir drónum. Venjuleg friðlönd (naturreservat) hafa ekkert almennt bann: hvert þeirra hefur eigin föreskrifter, svo kannaðu reglur friðlandsins eða spyrðu sýsluyfirvöld (länsstyrelsen).";
+
+"RESIDENTIAL.INFO.INTRO" = "Íbúðarsvæði eru ekki hluti af drónagögnum þessa lands. Kannaðu því sjálf(ur) hvort flugið þitt liggur yfir íbúðarlóð og fylgdu reglunum hér að neðan.";
+"RESIDENTIAL.INFO.C0" = "C0-dróninn þinn (undir 250 g) má fljúga yfir óviðkomandi fólki, en aldrei yfir mannfjölda. Engin lágmarksfjarlægð frá húsum er tilgreind.";
+"RESIDENTIAL.INFO.C1" = "C1-dróninn þinn (undir 900 g) má aldrei fljúga yfir mannfjölda og þú mátt ekki fljúga vísvitandi yfir óviðkomandi fólk. Ef það gerist samt skaltu fara yfir eins fljótt og hægt er. Engin lágmarksfjarlægð frá húsum er tilgreind.";
+"RESIDENTIAL.INFO.C2" = "C2-dróninn þinn (undir 4 kg) verður að halda minnst 30 m frá óviðkomandi fólki, eða 5 m í hægum ham, og má ekki fljúga yfir það. Til þess þarftu A2-skírteini fjarflugmanns.";
+"RESIDENTIAL.INFO.C3C4" = "C3- eða C4-dróninn þinn (undir 25 kg) verður að halda minnst 150 m frá íbúðar-, verslunar-, iðnaðar- og útivistarsvæðum. Yfir byggð er því ekkert flug mögulegt í opnum flokki: þú þarft rekstrarleyfi í sérstökum flokki.";
+"RESIDENTIAL.INFO.DK" = "Í Danmörku gildir viðbótarregla. Þú mátt ekki fljúga yfir einkaeign þar sem búið er, þ.e. hús með girtum eða limgerðisafmörkuðum garði eða húsagarði, án samþykkis íbúans, og þú verður að láta hann vita fyrir fram (§ 19 í drone-bekendtgørelse, BEK 1649). Reglan gildir ekki ef þú ferð yfir í 100 m hæð eða meira og á minnst 5 m/s, beint á leið annað. Brot varða sektum.";
+"RESIDENTIAL.INFO.CH" = "Sviss er ekki í ESB en tók upp reglugerð 2019/947 óbreytta 1. janúar 2023 með loftflutningasamningi sínum við ESB, svo sömu flokkamörk gilda.";
+"RESIDENTIAL.INFO.NO" = "Noregur er ekki í ESB en beitir reglugerð 2019/947 að fullu í gegnum EES-samninginn (frá 1. janúar 2021), svo sömu flokkamörk gilda.";
+
+"Prohibited Zones" = "Bannsvæði";
+"Caution Areas" = "Varúðarsvæði";
+"Controlled Airspace" = "Stjórnað loftrými";
+"NO.NOTE.AIRPORT" = "Innan 5 km frá flugvelli. Drónaflug krefst fyrirfram samþykkis flugumferðarstjórnar.";
+"NO.NOTE.NSM" = "Svæði með skynjaratakmörkunum (NSM). Bannað er að hafa myndavélar eða aðra skynjara um borð án leyfis.";
+"NO.NOTE.EMBASSY" = "Erlent sendiráð. Bannað er að fljúga yfir eða nálægt lóðinni.";
+"NO.NOTE.AIRFIELD" = "Flugvöllur eða lendingarstaður. Gættu að mönnuðu flugi og víktu fyrir því.";
+"NO.NOTE.CTR" = "Stjórnað loftrými (CTR/TIZ). Hafðu samband við flugumferðarstjórn fyrir flug.";
+"NO.NOTE.RMZ" = "Svæði með skyldu til fjarskipta og ratsjársvara (RMZ/TMZ), fyrst og fremst fyrir mannað flug.";
+"Nature Reserves (Drone Ban)" = "Friðlönd (drónabann)";
+"Nature Reserves (No Ban)" = "Friðlönd (ekkert bann)";
+"NO.NOTE.NATURE_BAN" = "Friðland með drónabanni. Flug er bannað samkvæmt verndarreglum svæðisins.";
+"NO.NOTE.NATURE" = "Verndarsvæði án sérstaks drónabanns, en flug getur truflað dýralíf og getur verið takmarkað af náttúruverndarlögum.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "Fyrir C3- eða C4-drónann þinn (undir 25 kg): opni flokkurinn A3 krefst minnst 150 m láréttrar fjarlægðar frá íbúðar-, verslunar-, iðnaðar- og útivistarsvæðum. Þar sem fjarlægðin er lárétt hjálpar ekki að fljúga hærra. Undanþágan í §21h fyrir ≥100 m hjálpar ekki hér, svo yfirflug er ekki mögulegt í opnum flokki í neinni hæð og krefst leyfis í sérstökum flokki.";
+
+"DE.TEMP.WINDOW" = "%1$@ - %2$@";
+
+"Active" = "Virk";
+"Disabled" = "Óvirk";
+"Unknown" = "Óþekkt";
+"Available" = "Tiltæk";
+"Degraded" = "Takmörkuð";
+"Unavailable" = "Ótiltæk";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Regla fyrir drónaflokkinn þinn";
+"ZONE_FEATURE_TIME_WINDOW" = "Gildistími";
+
+"Invalid DIPUL URL" = "Ógild DIPUL-slóð";
+"DIPUL request failed (HTTP %d)" = "DIPUL-beiðni mistókst (HTTP %d)";
+"DIPUL decoding: %@" = "DIPUL-afkóðun: %@";
+"No DIPUL weather data available" = "Engin DIPUL-veðurgögn tiltæk";
+"Location outside DIPUL coverage (Central Europe only)" = "Staður utan þjónustusvæðis DIPUL (aðeins Mið-Evrópa)";
+"Airspace" = "Loftrými";
+"Restricted Zones" = "Takmörkuð svæði";
+"Landing Sites" = "Lendingarstaðir";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Landsvæði";
+"Sensitive Facilities" = "Viðkvæm mannvirki";
+"Offline Package Contents" = "Innihald ótengds pakka";
+"DIPUL_OFFLINE_CONTENTS" = "Inniheldur aðeins lög sem skipta sköpum fyrir flug: loftrými og viðkvæm mannvirki. Fyrir náttúru-, samgöngu-, iðnaðar- og íbúðarsvæði skaltu kveikja á DIPUL-netveitunni.";
+
+"Translation" = "Þýðing";
+"Translate provider notes" = "Þýða athugasemdir veitna";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Þýðir athugasemdir við svæði á erlendum málum (t.d. hollensku) yfir á þitt tungumál. Algengar athugasemdir eru innbyggðar; aðrar eru þýddar í tækinu, sem getur krafist þess að tungumál sé sótt einu sinni.";
+
+"Download Required" = "Niðurhal nauðsynlegt";
+"Delete Data Package" = "Eyða gagnapakka";
+"Downloading Data..." = "Sæki gögn...";
+"Download Data Package" = "Sækja gagnapakka";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Ótengdi gagnapakkinn hefur verið sóttur og er tilbúinn. Þú getur kveikt eða slökkt á veitunni.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Sæktu gagnapakka þessarar veitu til að sjá takmarkanir. Pakkinn uppfærist sjálfkrafa þegar ný gögn eru tiltæk.";
+"Download Failed" = "Niðurhal mistókst";
+"Data Package last updated" = "Gagnapakki síðast uppfærður";
+"Update Now" = "Uppfæra núna";
+"Updating Data..." = "Uppfæri gögn...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "Drónaflug er ekki leyft á þessu svæði.";
+"NLD.NOTE.MAY_4" = "Drónaflug er bannað 4. maí (minningardaginn).";
+"NLD.NOTE.MILITARY_ATC" = "Hernaðarloftrými. Drónaflug er bannað án skýlauss samþykkis herflugumferðarstjórnar.";
+"NLD.NOTE.LOW_FLY_30M" = "Lágflugsleið. Drónar í flokki A1 eða A2 (undir 4 kg) mega fljúga í mest 30 metra hæð. Þyngri A3-drónar eru bannaðir.";
+"NLD.NOTE.CTR_NO_OPEN" = "Drónaflug í opnum flokki er bannað hér. Flug er aðeins leyft með sérstöku rekstrarleyfi.";
+"NLD.NOTE.NO_OPEN" = "Venjulegt drónaflug í opnum flokki er bannað hér.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Landfræðilegar flugtakmarkanir (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "Landfræðileg UAS-svæði (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "Landfræðileg UAS-svæði (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Drónaflug er bannað á þessu svæði.";
+"BE.NOTE.AUTHORISATION" = "Drónaflug hér krefst fyrirfram leyfis.";
+"BE.NOTE.ALLOWED" = "Engar sérstakar drónatakmarkanir gilda um þetta svæði.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Drónasvæði (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Svæði sem skiptir sköpum fyrir flugöryggi: drónaflug er bannað.";
+"DK.NOTE.BLUE" = "Svæði sem skiptir sköpum fyrir öryggisgæslu: drónaflug er bannað án leyfis.";
+"DK.NOTE.ORANGE" = "Varúðarsvæði: kannaðu takmarkanir fyrir flug.";
+"DK.NOTE.NATURE" = "Náttúrusvæði: drónaflug getur verið takmarkað; kannaðu staðbundnar reglur.";
+"DK.RESTRICTED_PERIOD" = "Takmörkunartímabil: %@.";
+"DK.T.HEMS" = "Sjúkraþyrluvöllur sjúkrahúss (HEMS): drónaflug er bannað.";
+"DK.T.AIRPORT" = "Öryggissvæði flugvallar: drónaflug er bannað.";
+"DK.T.SEAPLANE" = "Sjóflugvélahöfn: drónaflug er bannað.";
+"DK.T.EMBASSY" = "Sendiráð: drónaflug er bannað án leyfis.";
+"DK.T.PRISON" = "Fangelsi: drónaflug er bannað án leyfis.";
+"DK.T.POLICE" = "Lögregluaðstaða: drónaflug er bannað án leyfis.";
+"DK.T.MILITARY" = "Hernaðarsvæði: drónaflug er bannað án leyfis.";
+"DK.T.COURT" = "Dómhús: drónaflug er bannað án leyfis.";
+"DK.T.PALACE" = "Konungshöll eða landareign hennar: drónaflug er bannað án leyfis.";
+"DK.T.INDUSTRY" = "Áhættusamt iðnaðarsvæði: drónaflug er bannað án leyfis.";
+"DK.T.HELIPAD" = "Þyrluvöllur í nágrenninu: fljúgðu varlega; skilyrði geta gilt.";
+"DK.T.PARACHUTE" = "Fallhlífarstökksvæði í nágrenninu: fljúgðu varlega; skilyrði geta gilt.";
+"DK.T.GLIDER" = "Svifflugvöllur í nágrenninu: fljúgðu varlega; skilyrði geta gilt.";
+"DK.T.PRIVATE_AF" = "Einkaflugvöllur í nágrenninu: fljúgðu varlega; skilyrði geta gilt.";
+"DK.T.NATURA_BIRD" = "Natura 2000-fuglaverndarsvæði: drónaflug getur verið takmarkað.";
+"DK.T.NATURA_HABITAT" = "Natura 2000-búsvæði: drónaflug getur verið takmarkað.";
+"DK.T.CONSERVATION" = "Friðlýst náttúrusvæði: drónaflug getur verið takmarkað.";
+"DK.T.DRONE_BAN" = "Drónabannsvæði: drónaflug er ekki leyft.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Flugvallarsvæði";
+"Military Objects" = "Hernaðarmannvirki";
+"Protected Areas" = "Verndarsvæði";
+"Power Network" = "Raforkukerfi";
+"Roads" = "Vegir";
+"Water Sources" = "Vatnsból";
+"Population Height Zones" = "Hæðarsvæði byggðar";
+"Nature" = "Náttúra";
+"Security" = "Öryggi";
+"Population" = "Byggð";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Kort af drónatakmörkunum (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Drónaflug er bannað á þessu svæði.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Hámarksflughæð: %@ m yfir jörðu.";
+"FRA.NOTE.NOTIFICATION_900G" = "Tilkynna þarf fyrir fram um loftför sem vega meira en 900 g.";
+"FRA.NOTE.AGGLOMERATION" = "Flug yfir almannarými í þéttbýli er bannað án leyfis héraðsstjórnar (préfecture) (opinn flokkur eða flugmódel).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Flugvallarsvæði. Drónaflug er bannað vegna öryggis flugumferðar.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Flugvallarsvæði. Drónaflug krefst fyrirfram leyfis eða samráðs við rekstraraðila flugvallarins eða flugumferðarstjórn.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Hernaðarmannvirki. Drónaflug er bannað án skýlauss leyfis frá her Lúxemborgar.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Þyrlupallur sjúkrahúss. Drónaflug krefst samráðs eða tilkynningar fyrir fram svo það trufli ekki sjúkraþyrlur.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Íþróttasvæði/knattspyrnuvöllur. Drónaflug er bannað vegna öryggis og verndar almennings.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Lögregluaðstaða. Drónaflug krefst fyrirfram leyfis frá lögreglu stórhertogadæmisins.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Viðkvæmt svæði. Drónaflug krefst fyrirfram leyfis frá viðkomandi yfirvaldi.";
+
+"Data Package last updated at %@." = "Gagnapakkinn var síðast uppfærður %@.";
+"Data Package Size" = "Stærð gagnapakka";
+"Data Package has not been downloaded yet." = "Gagnapakkinn hefur ekki enn verið sóttur.";
+
+"Legal Notice" = "Lagalegur fyrirvari";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY veitir ekki lögfræðiráðgjöf. Svæðin sem hér birtast geta verið ófullkomin eða ónákvæm og safeFLY getur haft rangt fyrir sér. Kannaðu alltaf sjálf(ur) gildandi staðbundnar reglur fyrir hvert flug og fylgdu þeim. Þú berð ein(n) ábyrgð á flugi þínu: safeFLY ber enga ábyrgð á lagabrotum eða tjóni sem kann að verða.";
+"Drone rules (Civil Aviation Authority)" = "Reglur um dróna (flugmálayfirvöld)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Drónakort: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "Landfræðileg UAS-svæði (Transportstyrelsen)";
+"UAS Geo Zones" = "UAS-landsvæði";
+"Airport & Heliport Zones" = "Svæði flugvalla og þyrluvalla";
+"Restricted & Danger Areas" = "Hafta- og hættusvæði";
+"SE.NOTE.RWY5K" = "Verndarsvæði flugvallar (5 km umhverfis flugbrautir). Drónaflug krefst samþykkis flugumferðarstjórnar.";
+"SE.NOTE.HKP1K" = "Verndarsvæði þyrluvallar (1 km). Drónaflug krefst samþykkis flugumferðarþjónustu eða rekstraraðila þyrluvallarins.";
+"SE.NOTE.RSTA" = "Haftasvæði (AIP). Drónaflug er bannað án sérstaks leyfis frá ábyrgu yfirvaldi; þetta á við um alla þjóðgarða í Svíþjóð.";
+"SE.NOTE.DNGA" = "Hættusvæði (AIP). Hættuleg starfsemi getur farið fram hér á birtum tímum; fljúgðu ekki meðan svæðið er virkt.";
+"SE.NOTE.CTR" = "Flugstjórnarsvið/upplýsingasvæði flugumferðar. Án heimildar mega drónar allt að 10 kg fljúga hér í mest 50 m hæð yfir jörðu (10 m innan 1 km frá þyrluvelli); annars skaltu hafa samband við flugumferðarþjónustu.";
+"SE.NOTE.UAS" = "Landfræðilegt UAS-svæði (Transportstyrelsen). Kannaðu skilyrði svæðisins fyrir flug.";
+"SE.NOTE.TEMP" = "Tímabundið hafta- eða hættusvæði (AIP SUP). Svæðið er lokað eða hættulegt meðan það er virkt; kannaðu gildistímann fyrir flug.";
+"SE.TEMP.WINDOW" = "%1$@ - %2$@";
+"SE.NOTE.NOTAM" = "Takmörkun með stuttum fyrirvara (NOTAM). Lestu NOTAM-textann fyrir flug.";
+"SE.NOTE.NOTAM.EXTENT" = "Útlínan sem sýnd er er áætlað áhrifasvæði NOTAM, ekki nákvæm mörk þess. Nákvæmt svæði kemur fram í NOTAM-textanum.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "Landfræðileg UAS-svæði (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Flyk-flugkort";
+"UAS Geographical Zones" = "Landfræðileg UAS-svæði";
+"FI.NOTE.PROHIBITED" = "Landfræðilegt UAS-svæði þar sem drónaflug er bannað (t.d. fangelsi, mikilvægir innviðir). Fljúgðu ekki hér.";
+"FI.NOTE.AUTHORISATION" = "Landfræðilegt UAS-svæði. Drónaflug krefst heimildar eða leyfis ábyrgðaraðila (t.d. flugleiðsöguþjónustu eða rekstraraðila staðarins).";
+"FI.NOTE.NO_RESTRICTION" = "UAS-upplýsingasvæði (t.d. módelflugvöllur). Engar sérstakar drónatakmarkanir, en gættu að starfsemi á staðnum.";
+
+"Offline" = "Ótengt";
+"Offline Maps" = "Ótengd kort";
+"Maps" = "Kort";
+"Download Area" = "Sækja svæði";
+"OFFLINE_MAPS_FOOTER" = "Sæktu kortasvæði til notkunar án nettengingar. Veldu „Ótengt“ sem kortastíl til að nota þau.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Sótt svæði eru tiltæk þegar tækið er ótengt. Grunnkortið notar OpenFreeMap (OpenStreetMap-gögn). Landsvæðalög þurfa samt nettengingu.";
+"Area Name" = "Heiti svæðis";
+"Enter a name for this area" = "Sláðu inn heiti á þessu svæði";
+"Download" = "Sækja";
+"Cancel" = "Hætta við";
+"Delete" = "Eyða";
+"Delete Area" = "Eyða svæði";
+"DELETE_AREA_CONFIRMATION" = "Viltu örugglega eyða þessu ótengda svæði? Þú getur sótt það aftur síðar.";
+"Downloaded Areas" = "Sótt svæði";
+"Storage Used" = "Notað geymslurými";
+"No Downloaded Areas" = "Engin sótt svæði";
+"Downloading..." = "Sæki...";
+"Cancel Download" = "Hætta við niðurhal";
+"Active Download" = "Niðurhal í gangi";
+"Unnamed Area" = "Ónefnt svæði";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © þátttakendur í OpenStreetMap";
+
+"Find a town, address, or landmark to move the map there." = "Leitaðu að bæ, heimilisfangi eða kennileiti til að færa kortið þangað.";
+"Couldn't open that place" = "Ekki tókst að opna þennan stað";
+"Try again or pick another result." = "Reyndu aftur eða veldu aðra niðurstöðu.";
+
+"Good to fly" = "Gott flugveður";
+"Fly with caution" = "Fljúgðu varlega";
+"Not recommended" = "Ekki mælt með";
+"No good window in the next 24 hours" = "Ekkert gott tímabil næsta sólarhring";
+"Updated %@" = "Uppfært %@";
+"Wind (%ld m)" = "Vindur (%ld m)";
+"Wind" = "Vindur";
+"Gusts" = "Hviður";
+"Visibility" = "Skyggni";
+"Next 24 hours" = "Næsti sólarhringur";
+"Now" = "Núna";
+"Wind by altitude" = "Vindur eftir hæð";
+"Caution from %@ m/s" = "Varúð frá %@ m/s";
+"Not recommended from %@ m/s" = "Ekki mælt með frá %@ m/s";
+"Today" = "Í dag";
+"Try Again" = "Reyna aftur";
+"Local time: %@" = "Staðartími: %@";
+"TILE_SUNSET" = "Sólsetur";
+"TILE_SUNRISE %@" = "Sólarupprás %@";
+"TILE_MAX_GUST" = "Mesta hviða";
+"TILE_RAIN" = "Rigning";
+"TILE_RAIN_CHANCE %@" = "Líkur %@";
+"TILE_TEMPERATURE" = "Hiti";
+"TILE_CLOUDS" = "Ský";
+
+"Wind too strong: %@ m/s at %ld m" = "Of mikill vindur: %@ m/s í %ld m";
+"Strong wind: %@ m/s at %ld m" = "Hvass vindur: %@ m/s í %ld m";
+"Gusts too strong: %@ m/s" = "Of sterkar hviður: %@ m/s";
+"Strong gusts: %@ m/s" = "Sterkar hviður: %@ m/s";
+"Poor visibility: %@ km" = "Lélegt skyggni: %@ km";
+"Reduced visibility: %@ km" = "Takmarkað skyggni: %@ km";
+"Heavy rain: %@ mm/h" = "Mikil rigning: %@ mm/klst.";
+"Rain: %@ mm/h" = "Rigning: %@ mm/klst.";
+"Heavy snow" = "Mikil snjókoma";
+"Thunderstorms: do not fly" = "Þrumuveður: ekki fljúga";
+"Freezing rain: risk of icing" = "Frostrigning: hætta á ísingu";
+"Rain showers" = "Skúrir";
+"Rain likely within the hour (%@)" = "Líklega rigning innan klukkustundar (%@)";
+"Chance of rain within the hour: %@" = "Líkur á rigningu innan klukkustundar: %@";
+"Chance of rain: %@" = "Líkur á rigningu: %@";
+"Very cold: batteries drain faster" = "Mjög kalt: rafhlöður tæmast hraðar";
+"Very hot: risk of overheating" = "Mjög heitt: hætta á ofhitnun";
+"Dark: check lighting and night rules" = "Myrkur: athugaðu ljós og reglur um næturflug";
+"%@ tomorrow" = "kl. %@ á morgun";
+"Until %@" = "Til %@";
+"For the next 24 hours" = "Næsta sólarhring";
+"Better from %@" = "Betra frá %@";
+"Improves at %@" = "Batnar frá %@";
+"Watch out for" = "Varastu";
+"Rain chance" = "Líkur á rigningu";
+"H:%@ L:%@" = "H:%@ L:%@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Metið fyrir %@-dróna: varúð frá %@ m/s vindi, ekki mælt með frá %@ m/s. Breyttu drónaflokknum í Stillingum.";
+
+"Geozones found" = "Landsvæði fundust";
+"ZONE_COUNT_NONE" = "0 landsvæði";
+"ZONE_COUNT_ONE" = "1 landsvæði";
+"ZONE_COUNT_MANY %ld" = "Landsvæði: %ld";
+"Checking this spot…" = "Athuga þennan stað…";
+
+"You're offline" = "Þú ert ótengd(ur)";
+"Weather unavailable" = "Veður ekki tiltækt";
+"Connect to the internet to load the forecast." = "Tengstu netinu til að hlaða spánni.";
+"The weather service took too long to answer. Try again in a moment." = "Veðurþjónustan var of lengi að svara. Reyndu aftur eftir smástund.";
+"The weather service is busy right now. Try again in a minute." = "Veðurþjónustan er upptekin núna. Reyndu aftur eftir mínútu.";
+"The weather service is having problems. Try again later." = "Vandamál eru hjá veðurþjónustunni. Reyndu aftur síðar.";
+"The weather service sent data safeFLY couldn't read." = "Veðurþjónustan sendi gögn sem safeFLY gat ekki lesið.";
+"Forecast from %@" = "Spá frá %@";
+"Loading forecast" = "Hleð spá";
+"Open in Apple Maps" = "Opna í Kortum";
+"Open in Google Maps" = "Opna í Google Maps";
+"Copy Coordinates" = "Afrita hnit";
+"Opens the spot in a maps app or copies its coordinates" = "Opnar staðinn í kortaforriti eða afritar hnit hans";
+
+"SETTINGS_SUBTITLE" = "Dróni og gögn";
+
+"UAV_EID_PLACEHOLDER" = "Ýttu til að breyta";
+"PASS_SETTINGS_SUBTITLE" = "Vistaðu UAV e-ID-ið þitt";
+
+"ZONES_SECTION_TITLE" = "Gott að vita";
+
+"RESIDENTIAL_CARD_TITLE" = "Íbúðarsvæði";
+
+"PASS_TITLE" = "Drónapassi";
+"PASS_EMPTY_ID" = "Ekkert e-ID enn";
+"PASS_CLASS" = "Flokkur";
+"PASS_WEIGHT" = "Hámarksþyngd";
+"PASS_TILT_HINT" = "Hallaðu símanum eða dragðu passann";
+"PASS_NOTE" = "Passinn sýnir aðeins það sem þú vistaðir hér. Hann er ekki opinbert skjal og kemur ekki í stað skráningar þinnar.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Uppfært %@";
+"COUNTRY_PAGE_SUBTITLE" = "Gagnaveitur";
+
+"SUPPORT_CARD_TITLE" = "safeFLY er ókeypis";
+"SUPPORT_CARD_TEXT" = "Engar auglýsingar, engin áskrift, opinn hugbúnaður. Hjálpar safeFLY þér að fljúga? Þá geturðu stutt þróunina með litlu framlagi.";
+"SUPPORT_CARD_BUTTON" = "Styrkja safeFLY";
+"SUPPORT_CARD_LATER" = "Ekki núna";
+"SUPPORT_CARD_CLOSE" = "Loka";
+
+"SEARCH_TITLE" = "Leit";
+"SEARCH_SUBTITLE_EMPTY" = "Finndu stað";
+"SEARCH_SUBTITLE_LOADING" = "Leita…";
+"SEARCH_SUBTITLE_NONE" = "Engar niðurstöður";
+"SEARCH_COUNT_ONE" = "1 niðurstaða";
+"SEARCH_COUNT_MANY %ld" = "Niðurstöður: %ld";
+"SEARCH_COUNTRIES_NOTE %@" = "Leitað í: %@. Kveiktu á fleiri löndum í Stillingum.";
+"SEARCH_NONE_NOTE %@" = "Ekkert fannst fyrir „%@“. Leitin nær yfir lönd sem hafa gagnaveitu virka í Stillingum.";
+"SEARCH_CLEAR" = "Hreinsa leit";
+
+"EID_PRIVACY_NOTE" = "UAV e-ID-ið þitt er aðeins vistað á þessum iPhone. safeFLY sér það aldrei.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Virkar líka án nettengingar";
+"WEATHER_OFFLINE_CARD_TEXT" = "Landsvæði úr sóttum gagnapökkum og ótengdu kortin þín virka áfram. Spáin hleðst sjálfkrafa þegar þú ert aftur nettengd(ur).";
+"SEARCH_SUBTITLE_OFFLINE" = "Engin tenging";
+"SEARCH_OFFLINE_TITLE" = "Þú ert ótengd(ur)";
+"SEARCH_OFFLINE_TEXT" = "Leit að stöðum krefst nettengingar. Þú getur samt fært kortið sjálf(ur) og kannað landsvæði úr sóttum gagnapökkum.";
+
+"TILE_NIGHT" = "Nótt frá";
+"TILE_NIGHT_UNTIL %@" = "til %@";
+"TILE_NIGHT_NONE" = "Engin nótt";
+"TILE_NIGHT_ALL" = "Myrkur allan daginn";
+"TILE_CLOUD_BASE %@" = "Skýjahæð ~%@ m";
+"TILE_HUMIDITY" = "Raki";
+"TILE_DEWPOINT %@" = "Daggarmark %@";
+"TILE_UV" = "UV-stuðull";
+"UV_LOW" = "Lágur";
+"UV_MODERATE" = "Miðlungs";
+"UV_HIGH" = "Hár";
+"UV_VERY_HIGH" = "Mjög hár";
+"UV_EXTREME" = "Mjög mikill";
+"PRESSURE_RISING" = "Hækkandi";
+"PRESSURE_FALLING" = "Lækkandi";
+"PRESSURE_FALLING_FAST" = "Lækkar hratt";
+"PRESSURE_STEADY" = "Stöðugur";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Gildir frá %1$@ til %2$@ (írskur tími).";
+"IE.NOTE.PROHIBITED" = "Landfræðilegt UAS-svæði: drónaflug er bannað.";
+"IE.NOTE.REQ_AUTHORISATION" = "Landfræðilegt UAS-svæði: skilyrði gilda og mörg flug krefjast fyrirfram leyfis frá yfirvaldi svæðisins.";
+"IE.NOTE.NO_RESTRICTION" = "Upplýsingasvæði: ekki þarf leyfi, en gættu að flugumferð á staðnum.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Natura 2000-svæði. Á Írlandi er ekkert almennt drónabann á Natura 2000-svæðum, en það er refsivert að trufla verndaða fugla eða dýr af ásetningi (Wildlife Acts, S.I. 477/2011), sérstaklega á varptíma. Í þjóðgörðum, sem skarast við þessi svæði, er drónaflug í tómstundaskyni bannað eða krefst leyfis frá NPWS. Kannaðu reglur svæðisins fyrir flug.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Flug á þessu svæði krefst leyfis frá handhafa svæðisins. Sæktu um það skriflega minnst fimm virkum dögum fyrir flug; tengiliðurinn kemur fram á drónakorti EANS.";
+"EE.NOTE.PROHIBITED" = "Drónaflug er bannað á þessu svæði.";
+"EE.NOTE.INFO" = "Upplýsingasvæði: flug í opnum flokki er mögulegt hér; fylgdu skilyrðum svæðisins.";
+
+"CAA Bulgaria" = "Flugmálayfirvöld Búlgaríu";
+"BG.NAME.HAIL" = "Skotstaður haglvarnaflauga (%@)";
+"BG.NAME.MOJ" = "Mannvirki dómsmálaráðuneytisins (%@)";
+"BG.MSG.PROHIBITED" = "Drónaflug er bannað á þessu svæði.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Drónaflug er bannað á þessu svæði nema búlgörsk flugmálayfirvöld (ГД ГВА) hafi veitt þér leyfi.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Drónaflug er bannað á þessu svæði, nema flug á vegum stofnunarinnar sem óskaði eftir svæðinu.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Drónaflug er bannað nema stofnunin sem óskaði eftir svæðinu veiti leyfi fyrir fram. Flug fer þá fram samkvæmt skilyrðum hennar.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Öryggissvæði: drónaflug er bannað frá jörðu upp í %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Drónaflug er bannað frá jörðu upp í %@ m.";
+"BG.MSG.PERMIT" = "Flug á þessu svæði krefst fyrirfram leyfis frá búlgörskum flugmálayfirvöldum (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Flug yfir %@ m á þessu svæði krefst fyrirfram leyfis frá búlgörskum flugmálayfirvöldum (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Sæktu um minnst %@ virkum dögum fyrir flug.";
+"BG.MSG.LEAD_DAYS" = "Sæktu um minnst %@ dögum fyrir flug.";
+"BG.MSG.LEAD_ONE_MONTH" = "Sæktu um minnst einum mánuði fyrir flug.";
+"BG.MSG.LEAD_MONTHS" = "Sæktu um minnst %@ mánuðum fyrir flug.";
+"BG.MSG.NOTIFY_DAYS" = "Láttu tengilið svæðisins vita af fyrirhuguðu flugi %@ dögum fyrir fram.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Natura 2000-svæði. Búlgörsk drónasvæði ná ekki til verndarsvæða. Í friðlandi bannar lög um verndarsvæði alla starfsemi nema fáeina upptalda, og stjórnir þjóðgarða geta takmarkað flug með fyrirmælum, svo hafðu samband við stjórn garðsins eða umhverfiseftirlit svæðisins (RIOSV) fyrir flug.";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Gildir aðeins meðan flugturn flugvallarins (TWR) er opinn.";
+"SK.TEMP.WINDOW" = "%1$@ - %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Natura 2000-svæði. Í þjóðgörðum og friðlöndum (verndarstig 3 til 5) krefst hvert flug undir 300 m yfir hæstu hindrun fyrirfram samþykkis náttúruverndaryfirvalda (lög 543/2002, § 14 til 16), líka fyrir dróna. Kannaðu verndarstig svæðisins og spyrðu héraðsskrifstofuna (okresný úrad) fyrir flug.";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Drónabannsvæði umhverfis flugvöll. Flug hér krefst leyfis frá rekstraraðila flugvallarins (Isavia). Án þess máttu aðeins fljúga lægra en hæstu hindranir innan 50 m frá drónanum (reglugerð nr. 1360/2024, gr. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Viðkvæmir opinberir innviðir. Samkvæmt íslenskum lögum er drónaflug bannað innan 150 m frá þeim án leyfis eiganda eða rekstraraðila (reglugerð nr. 1360/2024, gr. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Friðlýst svæði. Notkun dróna hér krefst leyfis frá Náttúruverndarstofnun. Á mörgum stöðum, eins og við Gullfoss, Geysi og Skógafoss, eru leyfi aðeins veitt vegna atvinnustarfsemi, svo flug í tómstundaskyni er ekki mögulegt, og á öðrum stöðum er það ekki mögulegt frá maí fram í miðjan september. Í Vatnajökulsþjóðgarði eru sum svæði lokuð drónum og á öðrum gilda ákveðnir flugtímar.";
+"RESIDENTIAL.INFO.IS" = "Ísland er ekki í ESB en beitir reglugerð 2019/947 í gegnum EES-samninginn (í gildi frá 29. nóvember 2024 með reglugerð nr. 1360/2024), svo sömu flokkamörk gilda. Nálægt íbúðarhúsum gilda einnig íslensk lög um eignarrétt, friðhelgi einkalífs og persónuvernd. Utan kortsins: notkun dróna á hvaða friðlýstu svæði sem er krefst leyfis frá Náttúruverndarstofnun, og í Þjóðgarðinum á Þingvöllum er flug á miðsvæðinu aðeins leyft fyrir kl. 09:00 eða eftir kl. 18:00.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Drónasvæði flugvallar. Hafðu samband við flugturn ROMATSA í gegnum tengiliðaupplýsingar þessa svæðis áður en þú flýgur hér.";
+"RO.NOTE.CTR" = "Flugstjórnarsvið flugvallar (CTR). Flug í opnum flokki upp í 120 m þarf að samræma fyrir fram við flugturn ROMATSA; yfir 120 m telst svæðið takmarkað fyrir dróna.";
+"RO.NOTE.MIL_CTR" = "Flugstjórnarsvið herflugvallar. Drónaflug krefst samþykkis þeirrar deildar rúmenska flughersins sem tilgreind er í tengiliðaupplýsingum svæðisins.";
+"RO.NOTE.MIL_NOTAM" = "Æfingasvæði hersins. Meðan það er virkjað með NOTAM krefst drónaflug hér heimildar. Kannaðu gildandi NOTAM (lagið Tímabundnar takmarkanir) fyrir flug.";
+"RO.NOTE.MAPN" = "Haftasvæði rúmenska varnarmálaráðuneytisins (MApN). Flug hér, sem og allar loftmyndir eða kvikmyndatökur úr lofti, krefst samþykkis MApN: sendu beiðni á aerofoto@mapn.ro minnst 7 virkum dögum fyrir fram.";
+"RO.NOTE.NUCLEAR_PLANT" = "Kjarnorkuver. Drónaflug er bannað; aðeins rúmensk ríkisloftför í björgunar-, sjúkra-, löggæslu- eða kjarnorkuneyðarverkefnum mega fara inn.";
+"RO.NOTE.NUCLEAR" = "Kjarnorkumannvirki. Flug hér krefst samþykkis CNCAN, kjarnorkueftirlits Rúmeníu (sjá tengiliðaupplýsingar svæðisins).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Mannvirki varnariðnaðar. Flug hér krefst samþykkis varnarmáladeildar efnahagsráðuneytisins (sjá tengiliðaupplýsingar svæðisins).";
+"RO.NOTE.INDUSTRY" = "Iðnaðarmannvirki. Flug hér krefst samþykkis rekstraraðila (sjá tengiliðaupplýsingar svæðisins).";
+"RO.NOTE.AIR_FORCE" = "Svæði herflugstöðvar. Flug hér krefst samþykkis rúmenska flughersins; sendu beiðni minnst 72 klukkustundum fyrir flug.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Tímabundið haftasvæði (NOTAM). Meðan það er virkt er drónaflug ekki leyft; aðeins ríkis- og neyðarflug sem tilgreint er í NOTAM er undanþegið.";
+"RO.NOTE.NOTAM" = "Tímabundin starfsemi í loftrými (NOTAM): herflug, skotæfingar, svifflug eða önnur drónastarfsemi. Lestu NOTAM-textann og hafðu samráð við ROMATSA áður en þú flýgur hér meðan hún er virk.";
+
+"RO.CONTACT" = "Tengiliður: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ - %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Natura 2000-svæði. Í Rúmeníu er ekkert landsbann við drónum á verndarsvæðum, en hver þjóðgarður og náttúrugarður setur eigin reglur samkvæmt OUG 57/2007: til dæmis krefst Piatra Craiului-þjóðgarðurinn skriflegs samþykkis stjórnar garðsins, sem sækja þarf um minnst 3 dögum fyrir fram, fyrir drónaflug á svæðum með strangri vernd. Kannaðu reglur garðsins eða spyrðu stjórn hans fyrir flug.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Drónaflug er bannað á þessu svæði og ekkert ferli er til að sækja um leyfi.";
+"LV.NOTE.INFORMATION" = "Upplýsingasvæði: engar frekari takmarkanir, en taktu tillit til birtrar hættu.";
+"LV.TEMP.WINDOW" = "Í gildi frá %1$@ til %2$@ (tími í Ríga).";
+"LV.TEMP.UPCOMING" = "Ekki enn í gildi. Áætlað frá %1$@ til %2$@ (tími í Ríga).";
+"LV.TEMP.HOURS" = "Gildir aðeins á birtum tímum: %@ (tími í Ríga).";
+"LV.TEMP.OUTSIDE_HOURS" = "Ekki í gildi núna. Gildir aðeins á birtum tímum: %@ (tími í Ríga).";
+"LV.TEMP.TIME_RANGE" = "%1$@ - %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Natura 2000-svæði. Í Lettlandi er hvert Natura 2000-svæði sérstaklega verndað náttúrusvæði og mörg hafa eigin flugreglur: í Ķemeri-þjóðgarðinum krefst hvert flug undir 300 m skriflegs leyfis frá Náttúruverndarstofnun Lettlands, og í öðrum görðum og friðlöndum er lágflug bannað á ströngustu svæðunum eða árstíðabundið. Aðeins hluti þessa birtist í LGS-svæðunum, svo kannaðu reglur svæðisins eða spyrðu Náttúruverndarstofnun Lettlands (daba.gov.lv) fyrir flug.";
+"RESIDENTIAL.INFO.LV" = "Lettland bætir við almennri reglu: forðastu eftir megni að fljúga yfir fólk, ökutæki í umferð, dýr, byggingar og mannvirki, og farðu aðeins yfir land annarra eins stutt og hægt er eftir öruggustu leið (reglugerð ríkisstjórnar nr. 248 frá 2024, 2. liður).";
+
+"CAA Slovenia" = "Flugmálayfirvöld Slóveníu";
+"SI.DATASET.BUILT_UP" = "Byggð svæði";
+"SI.BUILT_UP.NAME" = "Byggt svæði";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Óathuguð byggð svæði";
+"SI.NOTE.BUILT_UP" = "Slóvenía bannar flug í opnum flokki yfir byggðum svæðum (14. gr. landsreglugerðar um dróna). Eina undanþágan: dróninn vegur minna en 1200 g (flokkur C0, C1 eða C2, eða undir 250 g án flokks), þú ert í mest 50 m hæð yfir jörðu, flýgur aðeins í dagsbirtu, hefur samþykki eiganda eða umráðamanns landsins sem þú flýgur yfir og tilkynnir flugmálayfirvöldum Slóveníu um flugið minnst 12 klukkustundum fyrir fram (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slóvenía bannar flug í opnum flokki yfir byggðum svæðum (14. gr. landsreglugerðar um dróna). Undanþágan fyrir dróna undir 1200 g nær ekki til C3- eða C4-dróna, svo hér þarftu sérstakan flokk og flugið þarf samt að tilkynna flugmálayfirvöldum Slóveníu (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Ekki tókst að ná í lag flugmálayfirvalda Slóveníu yfir byggð svæði (það er aðeins tiltækt á netinu). Í Slóveníu er flug í opnum flokki yfir íbúðarhúsum og mannvirkjum bannað, nema dróninn vegi minna en 1200 g, sé í mest 50 m hæð, fljúgi í dagsbirtu, landeigandi hafi veitt samþykki og flugið hafi verið tilkynnt 12 klukkustundum fyrir fram (uav@caa.si). Kannaðu hvort þú sért yfir byggðu svæði fyrir flug.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Haftasvæði, virkjað með NOTAM. Kannaðu gildandi NOTAM og lokanir loftrýmis hjá Slovenia Control fyrir flug og fljúgðu ekki meðan svæðið er virkt.";
+"SI.NOTE.DANGER_NOTAM" = "Hættusvæði, virkjað með NOTAM. Kannaðu gildandi NOTAM hjá Slovenia Control fyrir flug.";
+"SI.NOTE.PROHIBITED" = "Drónaflug er bannað hér nema rekstraraðili svæðisins hafi veitt samþykki fyrir fram.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spánn";
+"country.cyprus" = "Kýpur";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Kýpur";
+"Aerial Photography Zones" = "Svæði fyrir loftmyndatöku";
+"Railways & Critical Infrastructure" = "Járnbrautir og mikilvægir innviðir";
+"CY.MSG.OPERATOR_APPROVAL" = "Drónaflug hér krefst fyrirfram samþykkis rekstraraðila svæðisins.";
+"CY.MSG.ACCESS_CONDITIONS" = "Aðgangsskilyrði fyrir þetta svæði eru birt á drones.gov.cy. Kannaðu þau fyrir flug.";
+"CY.MSG.PERMIT" = "Drónaflug hér krefst sérstaks leyfis frá ábyrgu yfirvaldi: %@.";
+"CY.MSG.COUNTER_UAS" = "Hér geta rafræn drónavarnakerfi verið virk sem geta grandað dróna.";
+"RESIDENTIAL.INFO.ES" = "Spánn bætir við landsreglu fyrir þéttbýli (konungleg tilskipun 517/2024): byggð svæði, þar á meðal íbúðar-, verslunar- og iðnaðarsvæði sem og almenningsgarðar og strendur, teljast þéttbýlisumhverfi. Fyrir flug þar þarf rekstraraðilinn að tilkynna innanríkisráðuneytinu það minnst 5 almanaksdögum fyrir fram, og flug yfir byggingum, eða nær þeim en lágmarksfjarlægðir leyfa, krefst leyfis eiganda eða umsjónaraðila.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura 2000-svæði. Drónakort ENAIRE nær ekki yfir náttúrusvæði. Í þjóðgörðum Spánar krefst flug undir 3.000 m yfir jörðu sérstaks leyfis (lög um þjóðgarða 30/2014, 7.3. gr.), og margir svæðisbundnir náttúrugarðar banna eða takmarka dróna í stjórnunaráætlunum sínum. Spyrðu garðinn eða umhverfisyfirvöld svæðisins fyrir flug.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura 2000-svæði. Drónasvæði DCA ná ekki yfir náttúrusvæði og ekki tókst að staðfesta almennt drónabann á verndarsvæðum á Kýpur. Það er brot að trufla villta fugla, einkum á varp- og hvíldarstöðum, og skógargarðar geta sett eigin reglur, svo spyrðu Department of Environment eða Department of Forests fyrir flug.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Þéttbýlt svæði (haftasvæði LKR316, sett vegna öryggis, persónuverndar og hávaðavarna). Það takmarkar flug í undirflokkum A1 og A2: kannaðu skilyrði svæðisins í DroneMap áður en þú flýgur. Drónar sem þurfa ekki skráningu rekstraraðila eru undanþegnir.";
+"CZ.NOTE.HOP_A3" = "Byggt svæði. Undirflokkur A3 krefst minnst 150 m fjarlægðar frá íbúðar-, verslunar-, iðnaðar- og útivistarsvæðum, svo A3-flug er ekki mögulegt hér. Þessi mörk takmarka ekki flug í A1 og A2.";

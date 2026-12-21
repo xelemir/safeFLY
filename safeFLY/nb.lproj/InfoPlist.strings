@@ -1,0 +1,4 @@
+/* Norwegian Bokmål InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Vi trenger posisjonen din for å vise geosoner og flyrestriksjoner for dronen din i nærheten.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Vi trenger posisjonen din for å vise geosoner og flyrestriksjoner for dronen din i nærheten.";

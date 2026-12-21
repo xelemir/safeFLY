@@ -7,7 +7,7 @@
 **safeFLY** is the essential iOS map companion for drone pilots in Germany:
 real-time air traffic control zones, nature reserves, wind profiles, offline
 maps, and instant flight checks, built on **official DFS mapping data**. Optional
-providers extend zone coverage to 18 more European countries. Completely free
+providers extend zone coverage to 22 more European countries. Completely free
 and open source.
 
 [![App Store version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fitunes.apple.com%2Flookup%3Fid%3D6755426394%26country%3Dde&query=%24.results%5B0%5D.version&label=App%20Store&prefix=v&logo=apple&color=0D96F6)](https://apps.apple.com/de/app/safefly/id6755426394)
@@ -15,7 +15,7 @@ and open source.
 ![Platform](https://img.shields.io/badge/Platform-iOS%2018%2B-lightgrey?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-SwiftUI-orange?logo=swift&logoColor=white)
 
-<img src="media/readme-hero.jpg" alt="safeFLY: Where can I fly? One look tells you. Official geozones from 19 countries, shown on the map around Stuttgart" width="760">
+<img src="media/readme-hero.jpg" alt="safeFLY: Where can I fly? One look tells you. Official geozones from 23 countries, shown on the map around Stuttgart" width="760">
 
 🌐 [gruettecloud.com/safeFLY](https://gruettecloud.com/safeFLY) &nbsp;·&nbsp; 🍏 [App Store](https://apps.apple.com/de/app/safefly/id6755426394)
 
@@ -46,9 +46,11 @@ to check that location. Toggle the layers you care about:
 
 ### 🇪🇺 Coverage beyond Germany
 Germany (DIPUL / DFS) is the core. You can additionally enable official
-drone-zone providers for **Austria, Belgium, Bulgaria, Denmark, Estonia,
-Finland, France, Iceland, Ireland, Latvia, Luxembourg, the Netherlands, Norway,
-Romania, Slovakia, Slovenia, Sweden and Switzerland** in Settings, each pulling
+drone-zone providers for **Austria, Belgium, Bulgaria, Cyprus, the Czech Republic,
+Denmark, Estonia, Finland, France, Iceland, Ireland, Latvia, Liechtenstein,
+Luxembourg, the Netherlands, Norway, Romania, Slovakia, Slovenia, Spain, Sweden
+and Switzerland** (Liechtenstein comes with the Swiss FOCA provider)
+in Settings, each pulling
 from that country's own aviation authority. A coverage layer dims areas without
 data, with a lighter shade for providers you haven't switched on yet, so
 availability is clear at a glance.
@@ -80,7 +82,10 @@ Store your **drone class** (C0–C4) and **operator ID** for quick reference,
 plus onboarding to get set up fast.
 
 ### 🌍 Localization
-Fully available in **English**, **German** and **French**.
+Fully available in 19 languages: **English**, **German**, **French**, **Dutch**,
+**Italian**, **Spanish**, **Danish**, **Swedish**, **Norwegian Bokmål**,
+**Finnish**, **Icelandic**, **Estonian**, **Latvian**, **Czech**, **Slovak**,
+**Slovenian**, **Romanian**, **Bulgarian** and **Greek**.
 
 ## Data sources
 
@@ -92,6 +97,8 @@ safeFLY only queries public endpoints; it does not redistribute their data.
 | **Austro Control** (Dronespace) | Austria 🇦🇹 | geozones |
 | **skeyes / BCAA** (DroneGuide) | Belgium 🇧🇪 | geozones |
 | **CAA Bulgaria** (ГД ГВА) | Bulgaria 🇧🇬 | geozones |
+| **DCA Cyprus** (drones.gov.cy) | Cyprus 🇨🇾 | geozones |
+| **ŘLP ČR** (DroneMap) | Czech Republic 🇨🇿 | geozones |
 | **Trafikstyrelsen** | Denmark 🇩🇰 | geozones |
 | **Transpordiamet / EANS** | Estonia 🇪🇪 | geozones |
 | **Traficom / Flyk** (Droneinfo) | Finland 🇫🇮 | geozones |
@@ -105,9 +112,10 @@ safeFLY only queries public endpoints; it does not redistribute their data.
 | **ROMATSA** | Romania 🇷🇴 | geozones, UAS NOTAMs |
 | **Dopravný úrad** | Slovakia 🇸🇰 | geozones |
 | **CAA Slovenia** (Javna agencija za civilno letalstvo) | Slovenia 🇸🇮 | geozones, built-up areas |
+| **ENAIRE** (Drones) | Spain 🇪🇸 | geozones |
 | **LFV / Transportstyrelsen** (Drönarkartan) | Sweden 🇸🇪 | geozones |
-| **FOCA (BAZL) / swisstopo** | Switzerland 🇨🇭 | geozones |
-| **EEA** (Natura 2000) | AT · BE · BG · IE · LV · NL · RO · SE · SK | nature reserves |
+| **FOCA (BAZL) / swisstopo** | Switzerland 🇨🇭 & Liechtenstein 🇱🇮 | geozones |
+| **EEA** (Natura 2000) | AT · BE · BG · CY · ES · IE · LV · NL · RO · SE · SK | nature reserves |
 | **OpenFreeMap** (Liberty style) | Global | offline base map tiles |
 | **DFS Deutsche Flugsicherung** | Germany 🇩🇪 | aeronautical weather (UTM service, ICON-D2) |
 | **Open-Meteo** ([open-meteo.com](https://open-meteo.com)) | Global | general weather forecast |

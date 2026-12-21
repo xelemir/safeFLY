@@ -1,0 +1,718 @@
+/* Slovenian localization for safeFLY */
+
+"Fly" = "Let";
+"Settings" = "Nastavitve";
+"Search" = "Iskanje";
+"Search location" = "Poišči kraj";
+"No locations found" = "Ni najdenih krajev";
+"Drone Map" = "Zemljevid za drone";
+"Zoom in to see geozones" = "Povečaj zemljevid za prikaz geocon";
+"Source geodata: %@" = "Vir geopodatkov: %@";
+"Source geodata: No enabled providers" = "Vir geopodatkov: ni vklopljenih ponudnikov";
+"Source geodata: No coverage in this area" = "Vir geopodatkov: to območje ni pokrito";
+"Standard" = "Standardni";
+"Hybrid" = "Hibridni";
+"Satellite" = "Satelitski";
+"Map Style" = "Slog zemljevida";
+"Map" = "Zemljevid";
+"Weather" = "Vreme";
+"No Restrictions" = "Brez omejitev";
+"Flight allowed" = "Let dovoljen";
+"Checking zone information..." = "Preverjanje podatkov o coni...";
+"FLIGHT_PERMITTED" = "Let dovoljen";
+"PERMITTED_UNDER_CONDITIONS" = "Dovoljeno pod pogoji";
+"FLIGHT_PROHIBITED" = "Let prepovedan";
+"ALTITUDE_UP_TO" = "Do %@";
+"ALTITUDE_FROM" = "Od %@";
+
+"FLIGHT_ALLOWED" = "Cone na tem mestu dovoljujejo letenje z dronom.";
+
+"AERODROME_CONDITIONAL" = "Let dovoljen v kategoriji „posebna“ ALI s soglasjem kontrole zračnega prometa, vodenja letenja ali upravljavca letališča/heliporta";
+"AIRPORT_PROHIBITED" = "Let prepovedan: območje letališča. Dovoljen le v kategoriji „posebna“ z ustrezno oceno tveganja";
+"CONTROL_ZONE_CLEARANCE" = "Let zahteva dovoljenje kontrole zračnega prometa";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Let dovoljen, če: poteka v kategoriji „posebna“ z oceno tveganja, ALI s soglasjem upravljavca, ALI če je višina < bočna razdalja IN bočna razdalja > 10 m";
+"WATERWAYS_CONDITIONS" = "Let dovoljen, če: višina ≥100 m, najkrajša pot, izogibanje plovilom/napravam, ALI s soglasjem upravljavca";
+"NATURE_AUTHORITY_CONSENT" = "Let dovoljen s soglasjem organa za varstvo narave, ALI za namene, ki niso šport/rekreacija, nad 100 m višine ob upoštevanju namena varstva";
+"RESIDENTIAL_CONDITIONS" = "Let dovoljen s soglasjem lastnika, ALI če ima dron ≤0,25 kg in nima snemalne naprave, ALI na ≥100 m, če je to operativno nujno, z varovanjem zasebnosti in le med 6:00 in 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Začasno območje prepovedi letenja: let je med aktivnim obdobjem prepovedan";
+"INACTIVE_TEMP_RESTRICTION" = "Neaktivna začasna omejitev: trenutno ne velja, vendar preveri obdobja aktivacije";
+"RESTRICTED_ZONE_CHECK" = "Omejeno območje letenja: preveri posebne pogoje in potrebna dovoljenja";
+"MODEL_FLYING_FIELD_CAUTION" = "V bližini je modelarsko letališče: bodi previden, da se izogneš trkom, zlasti pri letih BVLOS. Uskladi se z lokalnimi piloti";
+"CONSENT_REQUIRED" = "Let dovoljen z izrecnim soglasjem pristojnega organa ali upravljavca objekta";
+"OUTSIDE_OPERATING_HOURS" = "Let dovoljen zunaj obratovalnega časa/časa kopanja";
+"NATIONAL_PARK_CONDITIONS" = "Let dovoljen s soglasjem organa za varstvo narave ALI če to dovoljujejo regionalni predpisi. Izjeme glede višine NE veljajo";
+"QUERY_FAILED" = "Poizvedba ni uspela: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Na tem mestu ni najdenih con. Splošna pravila za drone še vedno veljajo.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Tukaj lahko letiš, če izpolniš pogoje spodnjih con.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Vsaj ena cona na tem mestu prepoveduje letenje z dronom.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Ni vklopljenih slojev";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "V Nastavitvah vklopi vsaj en sloj zemljevida, da preveriš to mesto.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Mesta ni bilo mogoče preveriti";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY za to regijo nima podatkov o conah.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Za to mesto ni bilo na voljo podatkov o conah.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Vir podatkov je poslal odgovor, ki ga safeFLY ni mogel prebrati.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Preveri povezavo in poskusi znova.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "V tvojih podatkih brez povezave ni najdenih con. Ti so lahko nepopolni ali zastareli, zato si še vedno sam odgovoren, da pred letom preveriš pravila.";
+"Offline Data" = "Podatki brez povezave";
+"Download Visible Map" = "Prenesi prikazani zemljevid";
+"ZONE_FEATURE_ALTITUDE" = "Višina";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Pravna podlaga";
+
+"TYPE.FLUGPLATZ" = "Letališče/heliport";
+"TYPE.FLUGHAFEN" = "Letališče";
+"TYPE.KONTROLLZONE" = "Kontrolirana cona";
+"TYPE.ED-R" = "Omejeno območje";
+"TYPE.WOHNGRUNDSTUECK" = "Stanovanjsko zemljišče";
+"TYPE.FREIBAD" = "Kopališče/plaža";
+"TYPE.INDUSTRIEANLAGE" = "Industrijski objekt";
+"TYPE.KRAFTWERK" = "Elektrarna";
+"TYPE.UMSPANNWERK" = "Razdelilna transformatorska postaja";
+"TYPE.STROMLEITUNG" = "Daljnovod";
+"TYPE.WINDKRAFTANLAGE" = "Vetrna elektrarna";
+"TYPE.JVA" = "Zapor";
+"TYPE.MILITAERANLAGE" = "Vojaški objekt";
+"TYPE.LABOR" = "Laboratorij BSL-4";
+"TYPE.BEHORDE" = "Organ";
+
+"LAYER.flugplaetze" = "Letališče/heliport";
+"LAYER.flughaefen" = "Letališče";
+"LAYER.kontrollzonen" = "Kontrolirana cona";
+"LAYER.flugbeschraenkungsgebiete" = "Omejeno območje letenja";
+"LAYER.bundesautobahnen" = "Avtocesta";
+"LAYER.bundesstrassen" = "Glavna cesta";
+"LAYER.bahnanlagen" = "Železniški objekt";
+"LAYER.binnenwasserstrassen" = "Celinska plovna pot";
+"LAYER.seewasserstrassen" = "Pomorska plovna pot";
+"LAYER.schifffahrtsanlagen" = "Plovbni objekt";
+"LAYER.wohngrundstuecke" = "Stanovanjsko zemljišče";
+"LAYER.populated_area" = "Naseljeno območje";
+"LAYER.freibaeder" = "Kopališče/plaža";
+"LAYER.industrieanlagen" = "Industrijski objekt";
+"LAYER.kraftwerke" = "Elektrarna";
+"LAYER.umspannwerke" = "Razdelilna transformatorska postaja";
+"LAYER.stromleitungen" = "Daljnovod";
+"LAYER.windkraftanlagen" = "Vetrna elektrarna";
+"LAYER.justizvollzugsanstalten" = "Zapor/varovani psihiatrični oddelek";
+"LAYER.militaerische_anlagen" = "Vojaški objekt";
+"LAYER.labore" = "Laboratorij BSL-4";
+"LAYER.behoerden" = "Organ";
+"LAYER.diplomatische_vertretungen" = "Diplomatsko/konzularno predstavništvo";
+"LAYER.internationale_organisationen" = "Mednarodna organizacija";
+"LAYER.polizei" = "Policijski objekt";
+"LAYER.sicherheitsbehoerden" = "Varnostni organ";
+"LAYER.krankenhaeuser" = "Bolnišnica";
+"LAYER.nationalparks" = "Narodni park";
+"LAYER.naturschutzgebiete" = "Naravni rezervat";
+"LAYER.ffh-gebiete" = "Območje direktive o habitatih";
+"LAYER.vogelschutzgebiete" = "Območje varstva ptic";
+"LAYER.temporaere_betriebseinschraenkungen" = "Začasno območje prepovedi letenja";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Neaktivno začasno območje prepovedi letenja";
+"LAYER.modellflugplaetze" = "Modelarsko letališče";
+"Drone Class" = "Razred drona";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Podatki o dronu";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Shrani svoj UAV e-ID (npr. DEU3otef849kry8h)";
+"Aviation" = "Letalstvo";
+"Infrastructure" = "Infrastruktura";
+"Restricted Areas" = "Omejena območja";
+"Resources" = "Viri";
+"DFS DIPUL Datasource" = "Vir podatkov DFS DIPUL";
+"Version" = "Različica";
+"Version %@" = "Različica %@";
+"App Version %@" = "Različica aplikacije %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien in sodelavci safeFLY";
+"About" = "O aplikaciji";
+"Airports" = "Letališča";
+"Aerodromes" = "Letališča in heliporti";
+"Control Zones" = "Kontrolirane cone";
+"Temporary Restrictions" = "Začasne omejitve";
+"Expired Temporary Restrictions" = "Potekle začasne omejitve";
+"Model Flying Fields" = "Modelarska letališča";
+"Motorways" = "Avtoceste";
+"Highways" = "Glavne ceste";
+"Railways" = "Železnice";
+"Waterways" = "Plovne poti";
+"Industrial Facilities" = "Industrijski objekti";
+"Residential Property" = "Stanovanjska zemljišča";
+"Recreational Areas" = "Rekreacijska območja";
+"Government Buildings" = "Vladne stavbe";
+"Nature Reserves" = "Naravni rezervati";
+
+"Support the Developer" = "Podpri razvijalca";
+"Unknown Location" = "Neznan kraj";
+"No Weather Data" = "Ni vremenskih podatkov";
+"Move the map to see weather conditions" = "Premakni zemljevid za prikaz vremena";
+
+"Hourly Forecast" = "Urna napoved";
+"Detailed Information" = "Podrobnosti";
+
+"Temperature" = "Temperatura";
+"Sun" = "Sonce";
+"Pressure (QNH)" = "Tlak (QNH)";
+"Cloud Cover" = "Oblačnost";
+"Dew Point" = "Rosišče";
+"Max Gust" = "Najm. sunek";
+"Precipitation" = "Padavine";
+"Rain Chance" = "Verjetnost dežja";
+"UV Index" = "UV-indeks";
+"Feels like %@" = "Občutek %@";
+
+"Optimal flight conditions" = "Optimalni pogoji za letenje";
+"Limited - exercise caution" = "Omejeno: bodi previden";
+"Flight not recommended" = "Letenje ni priporočljivo";
+
+"Clear" = "Jasno";
+"Mainly clear" = "Pretežno jasno";
+"Partly cloudy" = "Delno oblačno";
+"Overcast" = "Oblačno";
+"Fog" = "Megla";
+"Drizzle" = "Rosenje";
+"Freezing Drizzle" = "Leden pršec";
+"Rain" = "Dež";
+"Freezing Rain" = "Žled";
+"Snow" = "Sneg";
+"Showers" = "Plohe";
+"Snow Showers" = "Snežne plohe";
+"Thunderstorm" = "Nevihta";
+
+"Low" = "Nizek";
+"Moderate" = "Zmeren";
+"High" = "Visok";
+"Very High" = "Zelo visok";
+"Extreme" = "Ekstremen";
+
+"Wind Profile (AGL)" = "Profil vetra (AGL)";
+"Gust: %.1f m/s" = "Sunek: %.1f m/s";
+
+"North" = "Sever";
+"Northeast" = "Severovzhod";
+"East" = "Vzhod";
+"Southeast" = "Jugovzhod";
+"South" = "Jug";
+"Southwest" = "Jugozahod";
+"West" = "Zahod";
+"Northwest" = "Severozahod";
+
+"Weather data by Open-Meteo.com" = "Vremenski podatki: Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Profil vetra: DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Dobrodošel v safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Ta uvod ti pokaže najpomembnejša orodja safeFLY za zračni prostor. Podrsaj v levo ali tapni „Začni“.";
+"ONBOARDING.AIRSPACE.TITLE" = "Več informacij";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Tapni zemljevid za podrobne informacije o geoconah na tem mestu.";
+"ONBOARDING.LOCATION.TITLE" = "Dostop do lokacije";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Dovoli dostop do lokacije, da vidiš informacije o zračnem prostoru tam, kjer si.";
+"ONBOARDING.WEATHER.TITLE" = "Vremenska priporočila";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Na zavihku Vreme vidiš trenutno vreme in napovedi vetra na različnih višinah.";
+"ONBOARDING.READY.TITLE" = "Pripravljen za vzlet";
+"ONBOARDING.READY.DESCRIPTION" = "Upoštevaj, da safeFLY ni pravni nasvet in da so cone lahko nepopolne ali netočne. Za svoje lete si odgovoren izključno sam.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Začni";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Vklopi lokacijo";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Poletimo!";
+"ONBOARDING.BUTTON.CONTINUE" = "Nadaljuj";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Znova prikaži uvod";
+"App Setup" = "Nastavitev aplikacije";
+"Done" = "Končano";
+"App Webpage & Status" = "Spletna stran in stanje";
+"Contact & Feedback" = "Stik in povratne informacije";
+
+"Providers" = "Ponudniki";
+"Enable provider explanatory text" = "Vklopi ponudnike, ki jih potrebuješ. Dodatni podatki lahko dopolnijo podatke glavnega ponudnika (npr. naravni rezervati). Nekateri ponudniki se prekrivajo ali so podmnožice drugih (npr. DIPUL in DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Upravljaj vgrajene ponudnike geopodatkov in nastavi njihove nabore podatkov.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Različni ponudniki pokrivajo različne države in pristojnosti. Vklopi tiste, ki jih potrebuješ tam, kjer nameravaš leteti.";
+
+"Countries" = "Države";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Izberi državo in upravljaj njene ponudnike. Vklopi tiste, ki jih potrebuješ tam, kjer nameravaš leteti.";
+"Off" = "Izklopljeno";
+"country.germany" = "Nemčija";
+"country.austria" = "Avstrija";
+"country.belgium" = "Belgija";
+"country.czech" = "Češka";
+"country.denmark" = "Danska";
+"country.finland" = "Finska";
+"country.france" = "Francija";
+"country.luxembourg" = "Luksemburg";
+"country.netherlands" = "Nizozemska";
+"country.norway" = "Norveška";
+"country.sweden" = "Švedska";
+"country.switzerland" = "Švica";
+"country.switzerland.page" = "Švica in Lihtenštajn";
+"country.ireland" = "Irska";
+"country.estonia" = "Estonija";
+"country.bulgaria" = "Bolgarija";
+"country.portugal" = "Portugalska";
+"country.slovakia" = "Slovaška";
+"country.iceland" = "Islandija";
+"country.romania" = "Romunija";
+"country.latvia" = "Latvija";
+"country.slovenia" = "Slovenija";
+"Refreshing Status..." = "Osveževanje stanja...";
+"Refresh Provider Status" = "Osveži stanje ponudnikov";
+"Provider Status" = "Stanje ponudnika";
+"Last refreshed on %@." = "Nazadnje osveženo: %@.";
+"Provider status has not been refreshed yet." = "Stanje ponudnika še ni bilo osveženo.";
+"Enable Provider" = "Vklopi ponudnika";
+"Disabled providers do not participate in map rendering or location queries." = "Izklopljeni ponudniki niso prikazani na zemljevidu in se ne uporabljajo pri preverjanju krajev.";
+"Enable this provider to show status and dataset options." = "Vklopi tega ponudnika za prikaz stanja in možnosti naborov podatkov.";
+"Provider Datasets" = "Nabori podatkov ponudnika";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Izbiro naborov podatkov lahko spreminjaš, tudi ko je kateri začasno nedosegljiv.";
+"Provider References" = "Viri ponudnika";
+"Protected Areas (Europe)" = "Naravni rezervati";
+"Natura 2000 network (EEA)" = "Omrežje Natura 2000 (EEA)";
+"EU.NOTE.PROTECTED_AREA" = "Zavarovano območje (Natura 2000). Letenje z dronom omejuje nacionalna zakonodaja o varstvu narave: običajno je potrebno dovoljenje, pogosto je prepovedano. Pred letom preveri lokalna pravila.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Območje Natura 2000. V Avstriji je varstvo narave v pristojnosti zveznih dežel, zato velja devet različnih ureditev. V narodnih parkih so droni praviloma povsem prepovedani, v Naturschutzgebiet pa lahko splošna prepoved vznemirjanja živali zajame tudi dron, čeprav Austro Control tam ne prikazuje nobene cone. Dovoljenje izda deželni organ za varstvo narave, katerega globe so ločene od glob Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Območje Natura 2000. V Valoniji je letenje z dronom nad katerim koli razglašenim naravnim rezervatom povsem prepovedano (zakon o ohranjanju narave z dne 12. julija 1973, 11. člen, spremenjen leta 2019), z globami do 100.000 EUR. V Flandriji je prepovedano nizko letenje nad priznanimi rezervati (Natuurdecreet, 35. člen, §2 12°). skeyes ne objavlja ne enega ne drugega, zato pred letom vprašaj upravljavca rezervata.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Območje Natura 2000. Letenje z dronom tukaj načeloma ni dovoljeno, ker lahko vznemirja zavarovane vrste in habitate. Podrobnosti urejajo pokrajinski predpisi, izjema pa zahteva ekološko presojo in običajno dovoljenje. Omejitve so najstrožje v gnezditveni sezoni (približno od marca do avgusta).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Območje Natura 2000. Letenje z dronom na območju Natura 2000 zahteva dovoljenje, narodni parki pa so za drone povsem zaprti. Običajni rezervati (naturreservat) nimajo splošne prepovedi: vsak ima svoje föreskrifter, zato preveri pravila rezervata ali vprašaj okrožno upravo (länsstyrelsen).";
+
+"RESIDENTIAL.INFO.INTRO" = "Stanovanjska območja niso del podatkov o dronih za to državo. Zato sam preveri, ali tvoj let poteka nad stanovanjskim zemljiščem, in upoštevaj spodnja pravila.";
+"RESIDENTIAL.INFO.C0" = "Tvoj dron C0 (pod 250 g) sme leteti nad nevpletenimi osebami, nikoli pa nad množicami ljudi. Najmanjša razdalja do stanovanj ni predpisana.";
+"RESIDENTIAL.INFO.C1" = "Tvoj dron C1 (pod 900 g) ne sme nikoli leteti nad množicami ljudi, nad nevpletenimi osebami pa ne smeš leteti namerno. Če se to vseeno zgodi, preleti čim hitreje. Najmanjša razdalja do stanovanj ni predpisana.";
+"RESIDENTIAL.INFO.C2" = "Tvoj dron C2 (pod 4 kg) mora od nevpletenih oseb ohranjati vsaj 30 m, v načinu nizke hitrosti 5 m, in ne sme leteti nad njimi. Za to potrebuješ potrdilo pilota na daljavo A2.";
+"RESIDENTIAL.INFO.C3C4" = "Tvoj dron C3 ali C4 (pod 25 kg) mora ohranjati vsaj 150 m od stanovanjskih, poslovnih, industrijskih in rekreacijskih območij. Nad pozidanimi območji zato v odprti kategoriji ni mogoč noben let: potrebuješ operativno dovoljenje v posebni kategoriji.";
+"RESIDENTIAL.INFO.DK" = "Danska ima dodatno pravilo. Nad naseljeno zasebno posestjo, torej hišo z ograjenim ali z živo mejo obdanim vrtom ali dvoriščem, ne smeš leteti brez soglasja stanovalca in ga moraš vnaprej obvestiti (§ 19 drone-bekendtgørelse, BEK 1649). Pravilo ne velja, če jo preletiš na 100 m ali više in s hitrostjo vsaj 5 m/s, naravnost na poti drugam. Kršitve se kaznujejo z globo.";
+"RESIDENTIAL.INFO.CH" = "Švica ni članica EU, vendar je 1. januarja 2023 prek sporazuma z EU o zračnem prometu nespremenjeno prevzela Uredbo 2019/947, zato veljajo enake omejitve razredov.";
+"RESIDENTIAL.INFO.NO" = "Norveška ni članica EU, vendar prek Sporazuma EGP v celoti uporablja Uredbo 2019/947 (od 1. januarja 2021), zato veljajo enake omejitve razredov.";
+
+"Prohibited Zones" = "Prepovedane cone";
+"Caution Areas" = "Območja previdnosti";
+"Controlled Airspace" = "Kontrolirani zračni prostor";
+"NO.NOTE.AIRPORT" = "Manj kot 5 km od letališča. Leti z dronom zahtevajo predhodno odobritev kontrole zračnega prometa.";
+"NO.NOTE.NSM" = "Območje z omejitvijo senzorjev (NSM). Prepovedano je nositi kamere ali druge senzorje brez dovoljenja.";
+"NO.NOTE.EMBASSY" = "Tuje veleposlaništvo. Letenje nad prostori ali v njihovi bližini je prepovedano.";
+"NO.NOTE.AIRFIELD" = "Letališče ali pristajalna površina. Pazi na promet s posadko in mu odstopi prednost.";
+"NO.NOTE.CTR" = "Kontrolirani zračni prostor (CTR/TIZ). Pred letom se obrni na kontrolo zračnega prometa.";
+"NO.NOTE.RMZ" = "Območje obvezne radijske zveze in transponderja (RMZ/TMZ), predvsem za letalstvo s posadko.";
+"Nature Reserves (Drone Ban)" = "Naravni rezervati (prepoved dronov)";
+"Nature Reserves (No Ban)" = "Naravni rezervati (brez prepovedi)";
+"NO.NOTE.NATURE_BAN" = "Naravni rezervat s prepovedjo dronov. Letenje je prepovedano po predpisih o varstvu območja.";
+"NO.NOTE.NATURE" = "Zavarovano območje brez posebne prepovedi dronov, vendar lahko letenje vznemirja živali in ga lahko omejuje zakonodaja o varstvu narave.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "Za tvoj dron C3 ali C4 (pod 25 kg): odprta kategorija A3 zahteva vsaj 150 m vodoravne razdalje od stanovanjskih, poslovnih, industrijskih in rekreacijskih območij. Ker gre za vodoravno razdaljo, višji let ne pomaga. Izjema §21h za ≥100 m tu ne pomaga, zato prelet v odprti kategoriji ni mogoč na nobeni višini in zahteva dovoljenje v posebni kategoriji.";
+
+"DE.TEMP.WINDOW" = "%1$@ - %2$@";
+
+"Active" = "Aktiven";
+"Disabled" = "Izklopljen";
+"Unknown" = "Neznano";
+"Available" = "Na voljo";
+"Degraded" = "Omejeno";
+"Unavailable" = "Ni na voljo";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Pravilo za razred tvojega drona";
+"ZONE_FEATURE_TIME_WINDOW" = "Časovno okno";
+
+"Invalid DIPUL URL" = "Neveljaven URL DIPUL";
+"DIPUL request failed (HTTP %d)" = "Zahteva DIPUL ni uspela (HTTP %d)";
+"DIPUL decoding: %@" = "Dekodiranje DIPUL: %@";
+"No DIPUL weather data available" = "Vremenski podatki DIPUL niso na voljo";
+"Location outside DIPUL coverage (Central Europe only)" = "Kraj zunaj pokritosti DIPUL (samo Srednja Evropa)";
+"Airspace" = "Zračni prostor";
+"Restricted Zones" = "Omejene cone";
+"Landing Sites" = "Pristajalna mesta";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Geografske cone";
+"Sensitive Facilities" = "Občutljivi objekti";
+"Offline Package Contents" = "Vsebina paketa brez povezave";
+"DIPUL_OFFLINE_CONTENTS" = "Vsebuje le sloje, ki so ključni za let: zračni prostor in občutljive objekte. Za naravna, prometna, industrijska in stanovanjska območja vklopi spletnega ponudnika DIPUL.";
+
+"Translation" = "Prevod";
+"Translate provider notes" = "Prevajaj opombe ponudnikov";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Prevaja opombe con v tujih jezikih (npr. nizozemščini) v tvoj jezik. Pogoste opombe so vgrajene; druge se prevedejo v napravi, kar lahko zahteva enkraten prenos jezika.";
+
+"Download Required" = "Potreben prenos";
+"Delete Data Package" = "Izbriši podatkovni paket";
+"Downloading Data..." = "Prenašanje podatkov...";
+"Download Data Package" = "Prenesi podatkovni paket";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Podatkovni paket za uporabo brez povezave je prenesen in pripravljen. Ponudnika lahko vklopiš ali izklopiš.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Prenesi podatkovni paket tega ponudnika za prikaz omejitev. Paket se samodejno posodobi, ko so na voljo novi podatki.";
+"Download Failed" = "Prenos ni uspel";
+"Data Package last updated" = "Zadnja posodobitev paketa";
+"Update Now" = "Posodobi zdaj";
+"Updating Data..." = "Posodabljanje podatkov...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "V tej coni leti z dronom niso dovoljeni.";
+"NLD.NOTE.MAY_4" = "Leti z dronom so 4. maja (dan spomina) prepovedani.";
+"NLD.NOTE.MILITARY_ATC" = "Vojaški zračni prostor. Leti z dronom so brez izrecne odobritve vojaške kontrole zračnega prometa prepovedani.";
+"NLD.NOTE.LOW_FLY_30M" = "Pot nizkih letov. Droni v kategoriji A1 ali A2 (pod 4 kg) smejo leteti največ do 30 metrov. Težji droni A3 so prepovedani.";
+"NLD.NOTE.CTR_NO_OPEN" = "Leti z dronom v odprti kategoriji so tukaj prepovedani. Letenje je dovoljeno le s posebnim operativnim dovoljenjem.";
+"NLD.NOTE.NO_OPEN" = "Običajni leti z dronom v odprti kategoriji so tukaj prepovedani.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Geografske omejitve letenja (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "Geografska območja UAS (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "Geografska območja UAS (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Leti z dronom so v tej coni prepovedani.";
+"BE.NOTE.AUTHORISATION" = "Leti z dronom tukaj zahtevajo predhodno dovoljenje.";
+"BE.NOTE.ALLOWED" = "Za to cono ne veljajo posebne omejitve za drone.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Cone za drone (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Cona, ključna za varnost letenja: leti z dronom so prepovedani.";
+"DK.NOTE.BLUE" = "Cona, ključna za varnost: leti z dronom so brez dovoljenja prepovedani.";
+"DK.NOTE.ORANGE" = "Območje previdnosti: pred letom preveri omejitve.";
+"DK.NOTE.NATURE" = "Naravno območje: leti z dronom so lahko omejeni; preveri lokalna pravila.";
+"DK.RESTRICTED_PERIOD" = "Obdobje omejitve: %@.";
+"DK.T.HEMS" = "Bolnišnični heliport nujne medicinske pomoči (HEMS): leti z dronom so prepovedani.";
+"DK.T.AIRPORT" = "Varnostna cona letališča: leti z dronom so prepovedani.";
+"DK.T.SEAPLANE" = "Baza hidroplanov: leti z dronom so prepovedani.";
+"DK.T.EMBASSY" = "Veleposlaništvo: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.PRISON" = "Zapor: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.POLICE" = "Policijski objekt: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.MILITARY" = "Vojaško območje: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.COURT" = "Sodna stavba: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.PALACE" = "Kraljeva palača ali posestvo: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.INDUSTRY" = "Industrijski objekt z visokim tveganjem: leti z dronom so brez dovoljenja prepovedani.";
+"DK.T.HELIPAD" = "V bližini je heliport: leti previdno; lahko veljajo pogoji.";
+"DK.T.PARACHUTE" = "V bližini je območje za padalske skoke: leti previdno; lahko veljajo pogoji.";
+"DK.T.GLIDER" = "V bližini je jadralno letališče: leti previdno; lahko veljajo pogoji.";
+"DK.T.PRIVATE_AF" = "V bližini je zasebno letališče: leti previdno; lahko veljajo pogoji.";
+"DK.T.NATURA_BIRD" = "Območje Natura 2000 za varstvo ptic: leti z dronom so lahko omejeni.";
+"DK.T.NATURA_HABITAT" = "Habitatno območje Natura 2000: leti z dronom so lahko omejeni.";
+"DK.T.CONSERVATION" = "Zavarovano naravno območje: leti z dronom so lahko omejeni.";
+"DK.T.DRONE_BAN" = "Cona prepovedi dronov: leti z dronom niso dovoljeni.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Letališke cone";
+"Military Objects" = "Vojaški objekti";
+"Protected Areas" = "Zavarovana območja";
+"Power Network" = "Električno omrežje";
+"Roads" = "Ceste";
+"Water Sources" = "Vodni viri";
+"Population Height Zones" = "Višinske cone naselij";
+"Nature" = "Narava";
+"Security" = "Varnost";
+"Population" = "Prebivalstvo";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Zemljevid omejitev za drone (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Leti z dronom so v tej coni prepovedani.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Največja višina leta: %@ m nad tlemi.";
+"FRA.NOTE.NOTIFICATION_900G" = "Za zrakoplove, težje od 900 g, je potrebna predhodna prijava.";
+"FRA.NOTE.AGGLOMERATION" = "Letenje nad javnim prostorom v naseljih je brez dovoljenja prefekture prepovedano (odprta kategorija ali modeli letal).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Letališka cona. Leti z dronom so zaradi varnosti zračnega prometa prepovedani.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Letališka cona. Leti z dronom zahtevajo predhodno dovoljenje ali uskladitev z upravljavcem letališča ali kontrolo zračnega prometa.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Vojaški objekt. Leti z dronom so brez izrecnega dovoljenja luksemburške vojske prepovedani.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Bolnišnični heliport. Leti z dronom zahtevajo predhodno uskladitev ali obvestilo, da ne ovirajo helikopterjev nujne medicinske pomoči.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Športni objekt/nogometni stadion. Leti z dronom so zaradi varnosti in zaščite javnosti prepovedani.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Policijski objekt. Leti z dronom zahtevajo predhodno dovoljenje Velikovojvodske policije.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Občutljivo območje. Leti z dronom zahtevajo predhodno dovoljenje pristojnega organa.";
+
+"Data Package last updated at %@." = "Podatkovni paket je bil nazadnje posodobljen %@.";
+"Data Package Size" = "Velikost podatkovnega paketa";
+"Data Package has not been downloaded yet." = "Podatkovni paket še ni bil prenesen.";
+
+"Legal Notice" = "Pravno obvestilo";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY ni pravni svetovalec. Tukaj prikazane cone so lahko nepopolne ali netočne in safeFLY se lahko moti. Pred vsakim letom vedno sam preveri veljavna lokalna pravila in jih upoštevaj. Za svoje lete si odgovoren izključno sam: safeFLY ne prevzema nobene odgovornosti za kršitve zakona ali morebitno škodo.";
+"Drone rules (Civil Aviation Authority)" = "Pravila za drone (organ za civilno letalstvo)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Zemljevid za drone: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "Geografska območja UAS (Transportstyrelsen)";
+"UAS Geo Zones" = "Geocone UAS";
+"Airport & Heliport Zones" = "Cone letališč in heliportov";
+"Restricted & Danger Areas" = "Omejena in nevarna območja";
+"SE.NOTE.RWY5K" = "Zaščitna cona letališča (5 km okoli vzletno-pristajalnih stez). Leti z dronom zahtevajo odobritev kontrole zračnega prometa.";
+"SE.NOTE.HKP1K" = "Zaščitna cona heliporta (1 km). Leti z dronom zahtevajo odobritev službe zračnega prometa ali upravljavca heliporta.";
+"SE.NOTE.RSTA" = "Omejeno območje (AIP). Leti z dronom so brez posebnega dovoljenja pristojnega organa prepovedani; to velja za vse narodne parke na Švedskem.";
+"SE.NOTE.DNGA" = "Nevarno območje (AIP). V objavljenih urah lahko tu potekajo nevarne dejavnosti; ne leti, dokler je območje aktivno.";
+"SE.NOTE.CTR" = "Kontrolirana cona/cona prometnih informacij. Brez dovoljenja smejo droni do 10 kg tukaj leteti največ 50 m nad tlemi (10 m v polmeru 1 km od heliporta); sicer se obrni na službe zračnega prometa.";
+"SE.NOTE.UAS" = "Geografsko območje UAS (Transportstyrelsen). Pred letom preveri pogoje cone.";
+"SE.NOTE.TEMP" = "Začasno omejeno ali nevarno območje (AIP SUP). Območje je med aktivnostjo zaprto ali nevarno; pred letom preveri časovno okno.";
+"SE.TEMP.WINDOW" = "%1$@ - %2$@";
+"SE.NOTE.NOTAM" = "Kratkoročna omejitev (NOTAM). Pred letom preberi besedilo NOTAM.";
+"SE.NOTE.NOTAM.EXTENT" = "Prikazani obris je približno območje vpliva NOTAM, ne njegova natančna meja. Natančno območje je navedeno v besedilu NOTAM.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "Geografska območja UAS (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Letalski zemljevid Flyk";
+"UAS Geographical Zones" = "Geografska območja UAS";
+"FI.NOTE.PROHIBITED" = "Geografsko območje UAS, kjer so leti z dronom prepovedani (npr. zapori, kritična infrastruktura). Tukaj ne leti.";
+"FI.NOTE.AUTHORISATION" = "Geografsko območje UAS. Leti z dronom zahtevajo dovoljenje ali soglasje odgovorne strani (npr. službe zračne navigacije ali upravljavca lokacije).";
+"FI.NOTE.NO_RESTRICTION" = "Informativno območje UAS (npr. modelarsko letališče). Posebnih omejitev za drone ni, vendar bodi pozoren na lokalno dejavnost.";
+
+"Offline" = "Brez povezave";
+"Offline Maps" = "Zemljevidi brez povezave";
+"Maps" = "Zemljevidi";
+"Download Area" = "Prenesi območje";
+"OFFLINE_MAPS_FOOTER" = "Prenesi območja zemljevida za uporabo brez povezave. Za uporabo izberi slog zemljevida „Brez povezave“.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Prenesena območja so na voljo, ko naprava nima povezave. Osnovni zemljevid uporablja OpenFreeMap (podatki OpenStreetMap). Sloji geocon še vedno potrebujejo internetno povezavo.";
+"Area Name" = "Ime območja";
+"Enter a name for this area" = "Vnesi ime za to območje";
+"Download" = "Prenesi";
+"Cancel" = "Prekliči";
+"Delete" = "Izbriši";
+"Delete Area" = "Izbriši območje";
+"DELETE_AREA_CONFIRMATION" = "Ali res želiš izbrisati to območje brez povezave? Pozneje ga lahko znova preneseš.";
+"Downloaded Areas" = "Prenesena območja";
+"Storage Used" = "Porabljen prostor";
+"No Downloaded Areas" = "Ni prenesenih območij";
+"Downloading..." = "Prenašanje...";
+"Cancel Download" = "Prekliči prenos";
+"Active Download" = "Prenos v teku";
+"Unnamed Area" = "Neimenovano območje";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © sodelavci OpenStreetMap";
+
+"Find a town, address, or landmark to move the map there." = "Poišči kraj, naslov ali znamenitost in zemljevid se premakne tja.";
+"Couldn't open that place" = "Kraja ni bilo mogoče odpreti";
+"Try again or pick another result." = "Poskusi znova ali izberi drug rezultat.";
+
+"Good to fly" = "Primerno za let";
+"Fly with caution" = "Leti previdno";
+"Not recommended" = "Ni priporočljivo";
+"No good window in the next 24 hours" = "V naslednjih 24 urah ni primernega okna";
+"Updated %@" = "Posodobljeno %@";
+"Wind (%ld m)" = "Veter (%ld m)";
+"Wind" = "Veter";
+"Gusts" = "Sunki";
+"Visibility" = "Vidljivost";
+"Next 24 hours" = "Naslednjih 24 ur";
+"Now" = "Zdaj";
+"Wind by altitude" = "Veter po višinah";
+"Caution from %@ m/s" = "Previdnost od %@ m/s";
+"Not recommended from %@ m/s" = "Ni priporočljivo od %@ m/s";
+"Today" = "Danes";
+"Try Again" = "Poskusi znova";
+"Local time: %@" = "Lokalni čas: %@";
+"TILE_SUNSET" = "Sončni zahod";
+"TILE_SUNRISE %@" = "Sončni vzhod %@";
+"TILE_MAX_GUST" = "Najm. sunek";
+"TILE_RAIN" = "Dež";
+"TILE_RAIN_CHANCE %@" = "Verjetnost %@";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Oblaki";
+
+"Wind too strong: %@ m/s at %ld m" = "Premočan veter: %@ m/s na %ld m";
+"Strong wind: %@ m/s at %ld m" = "Močan veter: %@ m/s na %ld m";
+"Gusts too strong: %@ m/s" = "Premočni sunki: %@ m/s";
+"Strong gusts: %@ m/s" = "Močni sunki: %@ m/s";
+"Poor visibility: %@ km" = "Slaba vidljivost: %@ km";
+"Reduced visibility: %@ km" = "Zmanjšana vidljivost: %@ km";
+"Heavy rain: %@ mm/h" = "Močan dež: %@ mm/h";
+"Rain: %@ mm/h" = "Dež: %@ mm/h";
+"Heavy snow" = "Močno sneženje";
+"Thunderstorms: do not fly" = "Nevihte: ne leti";
+"Freezing rain: risk of icing" = "Žled: nevarnost zaledenitve";
+"Rain showers" = "Dežne plohe";
+"Rain likely within the hour (%@)" = "V eni uri verjetno dež (%@)";
+"Chance of rain within the hour: %@" = "Verjetnost dežja v eni uri: %@";
+"Chance of rain: %@" = "Verjetnost dežja: %@";
+"Very cold: batteries drain faster" = "Zelo mrzlo: baterije se hitreje praznijo";
+"Very hot: risk of overheating" = "Zelo vroče: nevarnost pregrevanja";
+"Dark: check lighting and night rules" = "Tema: preveri osvetlitev in pravila za nočno letenje";
+"%@ tomorrow" = "jutri ob %@";
+"Until %@" = "Do %@";
+"For the next 24 hours" = "Za naslednjih 24 ur";
+"Better from %@" = "Bolje od %@";
+"Improves at %@" = "Izboljšanje od %@";
+"Watch out for" = "Pazi na";
+"Rain chance" = "Verjetnost dežja";
+"H:%@ L:%@" = "Najv.: %@ Najn.: %@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Ocenjeno za drone %@: previdnost od vetra %@ m/s, ni priporočljivo od %@ m/s. Razred drona spremeniš v Nastavitvah.";
+
+"Geozones found" = "Najdene geocone";
+"ZONE_COUNT_NONE" = "0 geocon";
+"ZONE_COUNT_ONE" = "1 geocona";
+"ZONE_COUNT_MANY %ld" = "Geocone: %ld";
+"Checking this spot…" = "Preverjanje tega mesta…";
+
+"You're offline" = "Nimaš povezave";
+"Weather unavailable" = "Vreme ni na voljo";
+"Connect to the internet to load the forecast." = "Poveži se z internetom, da naložiš napoved.";
+"The weather service took too long to answer. Try again in a moment." = "Vremenska storitev se je predolgo odzivala. Poskusi znova čez trenutek.";
+"The weather service is busy right now. Try again in a minute." = "Vremenska storitev je trenutno zasedena. Poskusi znova čez minuto.";
+"The weather service is having problems. Try again later." = "Vremenska storitev ima težave. Poskusi znova pozneje.";
+"The weather service sent data safeFLY couldn't read." = "Vremenska storitev je poslala podatke, ki jih safeFLY ni mogel prebrati.";
+"Forecast from %@" = "Napoved od %@";
+"Loading forecast" = "Nalaganje napovedi";
+"Open in Apple Maps" = "Odpri v Zemljevidih";
+"Open in Google Maps" = "Odpri v Google Zemljevidih";
+"Copy Coordinates" = "Kopiraj koordinate";
+"Opens the spot in a maps app or copies its coordinates" = "Odpre mesto v aplikaciji za zemljevide ali kopira njegove koordinate";
+
+"SETTINGS_SUBTITLE" = "Dron in podatki";
+
+"UAV_EID_PLACEHOLDER" = "Tapni za urejanje";
+"PASS_SETTINGS_SUBTITLE" = "Shrani svoj UAV e-ID";
+
+"ZONES_SECTION_TITLE" = "Dobro je vedeti";
+
+"RESIDENTIAL_CARD_TITLE" = "Stanovanjska območja";
+
+"PASS_TITLE" = "Izkaznica drona";
+"PASS_EMPTY_ID" = "Še ni e-ID";
+"PASS_CLASS" = "Razred";
+"PASS_WEIGHT" = "Najv. masa";
+"PASS_TILT_HINT" = "Nagni telefon ali povleci izkaznico";
+"PASS_NOTE" = "Izkaznica prikazuje le tisto, kar si shranil tukaj. Ni uradni dokument in ne nadomešča tvoje registracije.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Posodobljeno %@";
+"COUNTRY_PAGE_SUBTITLE" = "Viri podatkov";
+
+"SUPPORT_CARD_TITLE" = "safeFLY je brezplačen";
+"SUPPORT_CARD_TEXT" = "Brez oglasov, brez naročnine, odprta koda. Ti safeFLY pomaga pri letenju? Potem lahko razvoj podpreš z majhnim darom.";
+"SUPPORT_CARD_BUTTON" = "Podpri safeFLY";
+"SUPPORT_CARD_LATER" = "Ne zdaj";
+"SUPPORT_CARD_CLOSE" = "Zapri";
+
+"SEARCH_TITLE" = "Iskanje";
+"SEARCH_SUBTITLE_EMPTY" = "Poišči kraj";
+"SEARCH_SUBTITLE_LOADING" = "Iskanje…";
+"SEARCH_SUBTITLE_NONE" = "Ni rezultatov";
+"SEARCH_COUNT_ONE" = "1 rezultat";
+"SEARCH_COUNT_MANY %ld" = "Rezultati: %ld";
+"SEARCH_COUNTRIES_NOTE %@" = "Iskanje v: %@. Več držav vklopiš v Nastavitvah.";
+"SEARCH_NONE_NOTE %@" = "Za „%@“ ni bilo najdenega ničesar. Iskanje zajema države, ki imajo v Nastavitvah vklopljen vir podatkov.";
+"SEARCH_CLEAR" = "Počisti iskanje";
+
+"EID_PRIVACY_NOTE" = "Tvoj UAV e-ID je shranjen samo v tem iPhonu. safeFLY ga nikoli ne vidi.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Deluje tudi brez povezave";
+"WEATHER_OFFLINE_CARD_TEXT" = "Geocone iz prenesenih podatkovnih paketov in tvoji zemljevidi brez povezave še vedno delujejo. Napoved se naloži sama, ko boš spet povezan.";
+"SEARCH_SUBTITLE_OFFLINE" = "Ni povezave";
+"SEARCH_OFFLINE_TITLE" = "Nimaš povezave";
+"SEARCH_OFFLINE_TEXT" = "Iskanje krajev potrebuje internetno povezavo. Zemljevid lahko še vedno premikaš sam in preverjaš geocone iz prenesenih podatkovnih paketov.";
+
+"TILE_NIGHT" = "Noč od";
+"TILE_NIGHT_UNTIL %@" = "do %@";
+"TILE_NIGHT_NONE" = "Brez noči";
+"TILE_NIGHT_ALL" = "Ves dan tema";
+"TILE_CLOUD_BASE %@" = "Baza oblakov ~%@ m";
+"TILE_HUMIDITY" = "Vlažnost";
+"TILE_DEWPOINT %@" = "Rosišče %@";
+"TILE_UV" = "UV-indeks";
+"UV_LOW" = "Nizek";
+"UV_MODERATE" = "Zmeren";
+"UV_HIGH" = "Visok";
+"UV_VERY_HIGH" = "Zelo visok";
+"UV_EXTREME" = "Ekstremen";
+"PRESSURE_RISING" = "Narašča";
+"PRESSURE_FALLING" = "Pada";
+"PRESSURE_FALLING_FAST" = "Hitro pada";
+"PRESSURE_STEADY" = "Stalen";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Velja od %1$@ do %2$@ (irski čas).";
+"IE.NOTE.PROHIBITED" = "Geografsko območje UAS: leti z dronom so prepovedani.";
+"IE.NOTE.REQ_AUTHORISATION" = "Geografsko območje UAS: veljajo pogoji, številni leti pa zahtevajo predhodno soglasje organa cone.";
+"IE.NOTE.NO_RESTRICTION" = "Informativno območje: soglasje ni potrebno, vendar pazi na lokalni zračni promet.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Območje Natura 2000. Irska nima splošne prepovedi dronov na območjih Natura 2000, vendar je namerno vznemirjanje zavarovanih ptic ali živali kaznivo dejanje (Wildlife Acts, S.I. 477/2011), zlasti v gnezditveni sezoni. V narodnih parkih, ki se prekrivajo s temi območji, je rekreativno letenje z dronom prepovedano ali zahteva dovoljenje NPWS. Pred letom preveri pravila območja.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Leti v tej coni zahtevajo soglasje imetnika cone. Zanj zaprosi pisno vsaj pet delovnih dni pred letom; kontakt je naveden na zemljevidu dronov EANS.";
+"EE.NOTE.PROHIBITED" = "Leti z dronom so v tej coni prepovedani.";
+"EE.NOTE.INFO" = "Informativna cona: leti v odprti kategoriji so tukaj mogoči; upoštevaj pogoje cone.";
+
+"CAA Bulgaria" = "CAA Bolgarija";
+"BG.NAME.HAIL" = "Izstrelišče raket proti toči (%@)";
+"BG.NAME.MOJ" = "Objekt ministrstva za pravosodje (%@)";
+"BG.MSG.PROHIBITED" = "Leti z dronom so v tej coni prepovedani.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Leti z dronom so v tej coni prepovedani, razen če ti je bolgarski letalski organ (ГД ГВА) izdal dovoljenje.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Leti z dronom so v tej coni prepovedani, razen letov organizacije, ki je cono zahtevala.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Leti z dronom so prepovedani, razen če organizacija, ki je cono zahtevala, vnaprej da soglasje. Leti nato potekajo pod njenimi pogoji.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Varnostna cona: leti z dronom so prepovedani od tal do %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Leti z dronom so prepovedani od tal do %@ m.";
+"BG.MSG.PERMIT" = "Leti v tej coni zahtevajo predhodno dovoljenje bolgarskega letalskega organa (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Leti nad %@ m v tej coni zahtevajo predhodno dovoljenje bolgarskega letalskega organa (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Vlogo oddaj vsaj %@ delovnih dni pred letom.";
+"BG.MSG.LEAD_DAYS" = "Vlogo oddaj vsaj %@ dni pred letom.";
+"BG.MSG.LEAD_ONE_MONTH" = "Vlogo oddaj vsaj en mesec pred letom.";
+"BG.MSG.LEAD_MONTHS" = "Vlogo oddaj vsaj %@ mesecev pred letom.";
+"BG.MSG.NOTIFY_DAYS" = "Kontaktno osebo cone o načrtovanem letu obvesti %@ dni vnaprej.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Območje Natura 2000. Bolgarske cone za drone ne vključujejo zavarovanih območij. V naravnem rezervatu zakon o zavarovanih območjih prepoveduje vse dejavnosti razen nekaj naštetih, uprave narodnih parkov pa lahko lete omejijo z odredbo, zato pred letom preveri pri upravi parka ali regionalnem inšpektoratu za okolje (RIOSV).";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Velja le, ko letališki kontrolni stolp (TWR) obratuje.";
+"SK.TEMP.WINDOW" = "%1$@ - %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Območje Natura 2000. V narodnih parkih in naravnih rezervatih (stopnja varstva 3 do 5) vsak let, nižji od 300 m nad najvišjo oviro, zahteva predhodno soglasje organa za varstvo narave (zakon 543/2002, § 14 do 16), tudi za drone. Pred letom preveri stopnjo varstva območja in vprašaj okrajni urad (okresný úrad).";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Cona prepovedi dronov okoli letališča. Let tukaj zahteva dovoljenje upravljavca letališča (Isavia). Brez njega smeš leteti le nižje od najvišjih ovir v polmeru 50 m od drona (uredba 1360/2024, člen 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Občutljiva javna infrastruktura. Islandsko pravo prepoveduje lete z dronom v razdalji 150 m od nje brez dovoljenja lastnika ali upravljavca (uredba 1360/2024, člen 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Zavarovano območje. Uporaba drona tukaj zahteva dovoljenje Náttúruverndarstofnun (agencija za ohranjanje narave). Na številnih krajih, kot so Gullfoss, Geysir in Skógafoss, se dovoljenja izdajajo le za komercialne dejavnosti, zato rekreativni leti niso mogoči, drugje pa niso mogoči od maja do sredine septembra. V narodnem parku Vatnajökull so nekatera območja za drone zaprta, druga imajo določene ure letenja.";
+"RESIDENTIAL.INFO.IS" = "Islandija ni članica EU, vendar prek Sporazuma EGP uporablja Uredbo 2019/947 (veljavno od 29. novembra 2024 z uredbo 1360/2024), zato veljajo enake omejitve razredov. Ob stanovanjih velja tudi islandsko pravo o lastnini, zasebnosti in varstvu podatkov. Zunaj zemljevida: uporaba drona na katerem koli zavarovanem območju zahteva dovoljenje Náttúruverndarstofnun, narodni park Þingvellir pa dovoljuje lete v osrednjem območju le pred 9.00 ali po 18.00.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Letališka cona za drone. Preden letiš tukaj, se obrni na stolp ROMATSA prek kontaktnih podatkov te cone.";
+"RO.NOTE.CTR" = "Kontrolirana cona letališča (CTR). Lete v odprti kategoriji do 120 m je treba vnaprej uskladiti s stolpom ROMATSA; nad 120 m cona za drone velja kot omejena.";
+"RO.NOTE.MIL_CTR" = "Kontrolirana cona vojaškega letališča. Leti z dronom zahtevajo odobritev enote romunskega vojnega letalstva, navedene v kontaktnih podatkih te cone.";
+"RO.NOTE.MIL_NOTAM" = "Vojaško vadbeno območje. Dokler je aktivirano z NOTAM, leti z dronom tukaj zahtevajo dovoljenje. Pred letom preveri veljavne NOTAM (sloj Začasne omejitve).";
+"RO.NOTE.MAPN" = "Omejeno območje romunskega ministrstva za obrambo (MApN). Let tukaj in vsako snemanje ali fotografiranje iz zraka zahteva odobritev MApN: zahtevo pošlji na aerofoto@mapn.ro vsaj 7 delovnih dni vnaprej.";
+"RO.NOTE.NUCLEAR_PLANT" = "Jedrska elektrarna. Leti z dronom so prepovedani; vstop je dovoljen le romunskim državnim zrakoplovom pri reševalnih, medicinskih, policijskih ali jedrskih nujnih nalogah.";
+"RO.NOTE.NUCLEAR" = "Jedrski objekt. Let tukaj zahteva odobritev CNCAN, nacionalnega jedrskega regulatorja (glej kontaktne podatke te cone).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Objekt obrambne industrije. Let tukaj zahteva odobritev obrambnega oddelka ministrstva za gospodarstvo (glej kontaktne podatke te cone).";
+"RO.NOTE.INDUSTRY" = "Industrijski objekt. Let tukaj zahteva soglasje upravljavca (glej kontaktne podatke te cone).";
+"RO.NOTE.AIR_FORCE" = "Cona vojaške letalske baze. Let tukaj zahteva odobritev romunskega vojnega letalstva; zahtevo pošlji vsaj 72 ur pred letom.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Začasno omejeno območje (NOTAM). Dokler je aktivno, leti z dronom niso dovoljeni; izvzeti so le državni in nujni leti, navedeni v NOTAM.";
+"RO.NOTE.NOTAM" = "Začasna dejavnost v zračnem prostoru (NOTAM): vojaški leti, streljanje, jadralno letenje ali druge operacije z droni. Dokler je aktivna, preberi besedilo NOTAM in se pred letom tukaj uskladi z ROMATSA.";
+
+"RO.CONTACT" = "Stik: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ - %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Območje Natura 2000. Romunija nima državne prepovedi dronov na zavarovanih območjih, vendar vsak narodni in naravni park po OUG 57/2007 določi svoja pravila: narodni park Piatra Craiului na primer za lete z dronom v conah strogega varstva zahteva pisno soglasje uprave parka, za katerega je treba zaprositi vsaj 3 dni vnaprej. Pred letom preveri pravilnik parka ali vprašaj njegovo upravo.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Leti z dronom so v tej coni prepovedani in postopka za pridobitev dovoljenja ni.";
+"LV.NOTE.INFORMATION" = "Informativna cona: brez dodatnih omejitev, vendar upoštevaj objavljeno nevarnost.";
+"LV.TEMP.WINDOW" = "Velja od %1$@ do %2$@ (riški čas).";
+"LV.TEMP.UPCOMING" = "Še ne velja. Načrtovano od %1$@ do %2$@ (riški čas).";
+"LV.TEMP.HOURS" = "Velja le v objavljenih urah: %@ (riški čas).";
+"LV.TEMP.OUTSIDE_HOURS" = "Trenutno ne velja. Velja le v objavljenih urah: %@ (riški čas).";
+"LV.TEMP.TIME_RANGE" = "%1$@ - %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Območje Natura 2000. V Latviji je vsako območje Natura 2000 posebno zavarovano naravno območje in številna imajo lastna pravila letenja: v narodnem parku Ķemeri vsak let pod 300 m zahteva pisno dovoljenje agencije za ohranjanje narave, v drugih parkih in rezervatih pa so nizki leti prepovedani v najstrožjih conah ali sezonsko. Le del tega je prikazan v conah LGS, zato pred letom preveri pravila območja ali vprašaj agencijo za ohranjanje narave (daba.gov.lv).";
+"RESIDENTIAL.INFO.LV" = "Latvija dodaja splošno pravilo: kolikor je mogoče, ne leti nad ljudmi, vozili v prometu, živalmi, stavbami in objekti, tuja zemljišča pa preleti le čim krajše po najvarnejši poti (uredba vlade št. 248 iz leta 2024, točka 2).";
+
+"CAA Slovenia" = "Agencija za civilno letalstvo";
+"SI.DATASET.BUILT_UP" = "Pozidana območja";
+"SI.BUILT_UP.NAME" = "Pozidano območje";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Nepreverjena pozidana območja";
+"SI.NOTE.BUILT_UP" = "Slovenija prepoveduje lete v odprti kategoriji nad pozidanimi območji (14. člen uredbe o sistemih brezpilotnih zrakoplovov). Edina izjema: dron tehta manj kot 1200 g (razred C0, C1 ali C2 ali pod 250 g brez razreda), ostaneš največ 50 m nad tlemi, letiš le podnevi, imaš soglasje lastnika ali uporabnika zemljišča, nad katerim letiš, in let prijaviš Agenciji za civilno letalstvo vsaj 12 ur vnaprej (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovenija prepoveduje lete v odprti kategoriji nad pozidanimi območji (14. člen uredbe o sistemih brezpilotnih zrakoplovov). Izjema za drone pod 1200 g ne velja za drone C3 ali C4, zato tukaj potrebuješ posebno kategorijo, let pa moraš vseeno prijaviti Agenciji za civilno letalstvo (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Sloja pozidanih območij Agencije za civilno letalstvo ni bilo mogoče naložiti (na voljo je le s povezavo). V Sloveniji so leti v odprti kategoriji nad stanovanjskimi stavbami in objekti prepovedani, razen če dron tehta manj kot 1200 g, ostane največ 50 m nad tlemi, leti podnevi, imaš soglasje lastnika zemljišča in je bil let prijavljen 12 ur vnaprej (uav@caa.si). Pred letom preveri, ali si nad pozidanim območjem.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Omejeno območje, aktivirano z NOTAM. Pred letom preveri veljavne NOTAM in zapore zračnega prostora pri Kontroli zračnega prometa Slovenije in ne leti, dokler je območje aktivno.";
+"SI.NOTE.DANGER_NOTAM" = "Nevarno območje, aktivirano z NOTAM. Pred letom preveri veljavne NOTAM pri Kontroli zračnega prometa Slovenije.";
+"SI.NOTE.PROHIBITED" = "Letenje z dronom je tukaj prepovedano, razen če je upravljavec cone vnaprej dal odobritev.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Španija";
+"country.cyprus" = "Ciper";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Ciper";
+"Aerial Photography Zones" = "Območja za snemanje iz zraka";
+"Railways & Critical Infrastructure" = "Železnice in kritična infrastruktura";
+"CY.MSG.OPERATOR_APPROVAL" = "Leti z dronom so tukaj dovoljeni le s predhodno odobritvijo upravljavca objekta.";
+"CY.MSG.ACCESS_CONDITIONS" = "Pogoji dostopa za to območje so objavljeni na drones.gov.cy. Preveri jih pred letom.";
+"CY.MSG.PERMIT" = "Leti z dronom so tukaj dovoljeni le s posebnim dovoljenjem pristojnega organa: %@.";
+"CY.MSG.COUNTER_UAS" = "Tukaj so lahko dejavni elektronski protidronski sistemi, ki lahko dron sklatijo.";
+"RESIDENTIAL.INFO.ES" = "Španija ima državno pravilo za mestna območja (kraljevi odlok 517/2024): pozidana območja, vključno s stanovanjskimi, poslovnimi in industrijskimi conami ter javnimi parki in plažami, štejejo za mestno okolje. Pred letom tam mora operater vsaj 5 koledarskih dni vnaprej obvestiti ministrstvo za notranje zadeve, za prelet stavb ali približanje pod najmanjše razdalje do njih pa je potrebno dovoljenje lastnika ali upravljavca.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Območje Natura 2000. Zemljevid dronov ENAIRE ne vsebuje naravnih območij. V španskih narodnih parkih je za let nižje od 3000 m nad tlemi potrebno izrecno dovoljenje (zakon o narodnih parkih 30/2014, 7.3. člen), številni regionalni naravni parki pa drone v svojih načrtih upravljanja prepovedujejo ali omejujejo. Pred letom vprašaj park ali regionalni okoljski urad.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Območje Natura 2000. Območja dronov DCA ne vsebujejo naravnih območij, splošne prepovedi dronov na zavarovanih območjih na Cipru pa ni bilo mogoče potrditi. Vznemirjanje prostoživečih ptic, zlasti na gnezdiščih in počivališčih, je prekršek, gozdni parki pa lahko določijo svoja pravila, zato pred letom vprašaj Department of Environment ali Department of Forests.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Gosto naseljeno območje (omejeno območje LKR316, določeno zaradi varnosti, zasebnosti in zaščite pred hrupom). Omejuje lete v podkategorijah A1 in A2: pred letom preveri pogoje območja v DroneMap. Izvzeti so droni, za katere registracija operaterja ni potrebna.";
+"CZ.NOTE.HOP_A3" = "Naseljeno območje. Podkategorija A3 zahteva vsaj 150 m od stanovanjskih, poslovnih, industrijskih in rekreacijskih območij, zato leti v A3 tukaj niso mogoči. Ta meja ne omejuje letov v A1 in A2.";

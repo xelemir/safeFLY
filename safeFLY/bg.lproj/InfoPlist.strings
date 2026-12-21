@@ -1,0 +1,4 @@
+/* Bulgarian InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Нуждаем се от местоположението ви, за да покажем близките геозони и ограниченията за полети на вашия дрон.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Нуждаем се от местоположението ви, за да покажем близките геозони и ограниченията за полети на вашия дрон.";

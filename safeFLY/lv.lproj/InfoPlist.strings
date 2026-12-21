@@ -1,0 +1,4 @@
+/* Latvian InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Mums nepieciešama jūsu atrašanās vieta, lai parādītu tuvumā esošās ģeozonas un lidojumu ierobežojumus jūsu dronam.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Mums nepieciešama jūsu atrašanās vieta, lai parādītu tuvumā esošās ģeozonas un lidojumu ierobežojumus jūsu dronam.";

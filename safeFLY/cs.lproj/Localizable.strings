@@ -1,0 +1,854 @@
+/* Czech localization for safeFLY */
+
+"Fly" = "Let";
+"Settings" = "Nastavení";
+"Search" = "Hledat";
+"Search location" = "Hledat místo";
+"No locations found" = "Žádná místa nenalezena";
+"Drone Map" = "Mapa pro drony";
+"Zoom in to see geozones" = "Přibližte mapu, abyste viděli geozóny";
+"Source geodata: %@" = "Zdroj geodat: %@";
+"Source geodata: No enabled providers" = "Zdroj geodat: žádný zapnutý poskytovatel";
+"Source geodata: No coverage in this area" = "Zdroj geodat: tato oblast není pokryta";
+"Standard" = "Standardní";
+"Hybrid" = "Hybridní";
+"Satellite" = "Satelitní";
+"Map Style" = "Styl mapy";
+"Map" = "Mapa";
+"Weather" = "Počasí";
+"No Restrictions" = "Bez omezení";
+"Flight allowed" = "Let povolen";
+"Checking zone information..." = "Kontrolují se informace o zóně...";
+"FLIGHT_PERMITTED" = "Let povolen";
+"PERMITTED_UNDER_CONDITIONS" = "Povoleno za podmínek";
+"FLIGHT_PROHIBITED" = "Let zakázán";
+"ALTITUDE_UP_TO" = "Do %@";
+"ALTITUDE_FROM" = "Od %@";
+
+"FLIGHT_ALLOWED" = "Zóny zde lety dronů povolují.";
+
+"AERODROME_CONDITIONAL" = "Let povolen při provozu ve 'specifické' kategorii NEBO se souhlasem řízení letového provozu, řízení letů nebo provozovatele letiště či heliportu";
+"AIRPORT_PROHIBITED" = "Let zakázán: zóna letiště. Povoleno pouze ve 'specifické' kategorii s odpovídajícím posouzením rizik";
+"CONTROL_ZONE_CLEARANCE" = "Let vyžaduje povolení řízení letového provozu";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Let povolen, pokud: probíhá ve 'specifické' kategorii s posouzením rizik, NEBO se souhlasem provozovatele, NEBO pokud je výška menší než boční vzdálenost A boční vzdálenost je větší než 10 m";
+"WATERWAYS_CONDITIONS" = "Let povolen, pokud: výška ≥100 m, nejkratší trasa, vyhnutí se lodím a zařízením, NEBO se souhlasem provozovatele";
+"NATURE_AUTHORITY_CONSENT" = "Let povolen se souhlasem orgánu ochrany přírody, NEBO pro jiné než sportovní či rekreační účely ve výšce nad 100 m s ohledem na účel ochrany";
+"RESIDENTIAL_CONDITIONS" = "Let povolen se souhlasem vlastníka pozemku, NEBO pokud dron váží ≤0,25 kg a nemůže nahrávat, NEBO ve výšce ≥100 m, je-li to provozně nutné, je chráněno soukromí a pouze mezi 6:00 a 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Dočasná bezletová zóna: let je během aktivního období zakázán";
+"INACTIVE_TEMP_RESTRICTION" = "Neaktivní dočasné omezení: nyní neplatí, ale ověřte období aktivace";
+"RESTRICTED_ZONE_CHECK" = "Zóna s omezením letů: zkontrolujte konkrétní podmínky a potřebná povolení";
+"MODEL_FLYING_FIELD_CAUTION" = "V blízkosti je modelářské letiště: dbejte opatrnosti, abyste předešli srážkám, zejména při provozu BVLOS. Domluvte se s místními modeláři";
+"CONSENT_REQUIRED" = "Let povolen s výslovným souhlasem příslušného úřadu nebo provozovatele zařízení";
+"OUTSIDE_OPERATING_HOURS" = "Let povolen mimo provozní dobu nebo dobu koupání";
+"NATIONAL_PARK_CONDITIONS" = "Let povolen se souhlasem orgánu ochrany přírody NEBO pokud to dovolují regionální předpisy. Výjimky z výšky NEPLATÍ";
+"QUERY_FAILED" = "Dotaz selhal: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Na tomto místě nejsou žádné zóny. Obecná pravidla pro drony stále platí.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Zde můžete létat, pokud splníte podmínky níže uvedených zón.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Nejméně jedna zóna zde lety dronů zakazuje.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Žádná zapnutá vrstva";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Zapněte v Nastavení alespoň jednu vrstvu mapy, abyste mohli toto místo zkontrolovat.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Toto místo nelze zkontrolovat";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY pro tuto oblast nemá data o zónách.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Pro toto místo nebyla k dispozici žádná data o zónách.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Zdroj dat poslal odpověď, kterou safeFLY nedokázal přečíst.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Zkontrolujte připojení a zkuste to znovu.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Ve vašich offline datech nejsou žádné zóny. Mohou být neúplná nebo zastaralá, takže za kontrolu pravidel před letem stále odpovídáte vy.";
+"Offline Data" = "Offline data";
+"Download Visible Map" = "Stáhnout viditelnou mapu";
+"ZONE_FEATURE_ALTITUDE" = "Výška";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Právní předpis";
+
+/* Type labels */
+"TYPE.FLUGPLATZ" = "Letiště/Heliport";
+"TYPE.FLUGHAFEN" = "Mezinárodní letiště";
+"TYPE.KONTROLLZONE" = "Řízený okrsek";
+"TYPE.ED-R" = "Omezený prostor";
+"TYPE.WOHNGRUNDSTUECK" = "Obytný pozemek";
+"TYPE.FREIBAD" = "Koupaliště/Pláž";
+"TYPE.INDUSTRIEANLAGE" = "Průmyslové zařízení";
+"TYPE.KRAFTWERK" = "Elektrárna";
+"TYPE.UMSPANNWERK" = "Rozvodna";
+"TYPE.STROMLEITUNG" = "Elektrické vedení";
+"TYPE.WINDKRAFTANLAGE" = "Větrná elektrárna";
+"TYPE.JVA" = "Věznice";
+"TYPE.MILITAERANLAGE" = "Vojenský objekt";
+"TYPE.LABOR" = "Laboratoř BSL-4";
+"TYPE.BEHORDE" = "Úřad";
+
+/* Layer labels */
+"LAYER.flugplaetze" = "Letiště/Heliport";
+"LAYER.flughaefen" = "Mezinárodní letiště";
+"LAYER.kontrollzonen" = "Řízený okrsek";
+"LAYER.flugbeschraenkungsgebiete" = "Omezená zóna";
+"LAYER.bundesautobahnen" = "Spolková dálnice";
+"LAYER.bundesstrassen" = "Spolková silnice";
+"LAYER.bahnanlagen" = "Železniční zařízení";
+"LAYER.binnenwasserstrassen" = "Vnitrozemská vodní cesta";
+"LAYER.seewasserstrassen" = "Námořní vodní cesta";
+"LAYER.schifffahrtsanlagen" = "Plavební zařízení";
+"LAYER.wohngrundstuecke" = "Obytný pozemek";
+"LAYER.populated_area" = "Obydlená oblast";
+"LAYER.freibaeder" = "Koupaliště/Pláž";
+"LAYER.industrieanlagen" = "Průmyslové zařízení";
+"LAYER.kraftwerke" = "Elektrárna";
+"LAYER.umspannwerke" = "Rozvodna";
+"LAYER.stromleitungen" = "Elektrické vedení";
+"LAYER.windkraftanlagen" = "Větrná elektrárna";
+"LAYER.justizvollzugsanstalten" = "Věznice/Zabezpečená psychiatrická jednotka";
+"LAYER.militaerische_anlagen" = "Vojenský objekt";
+"LAYER.labore" = "Laboratoř BSL-4";
+"LAYER.behoerden" = "Úřad";
+"LAYER.diplomatische_vertretungen" = "Diplomatické/konzulární zastoupení";
+"LAYER.internationale_organisationen" = "Mezinárodní organizace";
+"LAYER.polizei" = "Policejní objekt";
+"LAYER.sicherheitsbehoerden" = "Bezpečnostní úřad";
+"LAYER.krankenhaeuser" = "Nemocnice";
+"LAYER.nationalparks" = "Národní park";
+"LAYER.naturschutzgebiete" = "Přírodní rezervace";
+"LAYER.ffh-gebiete" = "Lokalita podle směrnice o stanovištích";
+"LAYER.vogelschutzgebiete" = "Ptačí oblast";
+"LAYER.temporaere_betriebseinschraenkungen" = "Dočasná bezletová zóna";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Neaktivní dočasná bezletová zóna";
+"LAYER.modellflugplaetze" = "Modelářské letiště";
+"Drone Class" = "Třída dronu";
+"UAV e-ID" = "e-ID UAS";
+"Drone Information" = "Informace o dronu";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Uložte si své e-ID UAS (např. DEU3otef849kry8h)";
+"Aviation" = "Letectví";
+"Infrastructure" = "Infrastruktura";
+"Restricted Areas" = "Omezené prostory";
+"Resources" = "Zdroje";
+"DFS DIPUL Datasource" = "Zdroj dat DFS DIPUL";
+"Version" = "Verze";
+"Version %@" = "Verze %@";
+"App Version %@" = "Verze aplikace %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien a přispěvatelé safeFLY";
+"About" = "O aplikaci";
+"Airports" = "Mezinárodní letiště";
+"Aerodromes" = "Letiště";
+"Control Zones" = "Řízené okrsky";
+"Temporary Restrictions" = "Dočasná omezení";
+"Expired Temporary Restrictions" = "Prošlá dočasná omezení";
+"Model Flying Fields" = "Modelářská letiště";
+"Motorways" = "Dálnice";
+"Highways" = "Silnice";
+"Railways" = "Železnice";
+"Waterways" = "Vodní cesty";
+"Industrial Facilities" = "Průmyslová zařízení";
+"Residential Property" = "Obytný pozemek";
+"Recreational Areas" = "Rekreační oblasti";
+"Government Buildings" = "Vládní budovy";
+"Nature Reserves" = "Přírodní rezervace";
+
+/* Weather - View */
+"Support the Developer" = "Podpořte vývojáře";
+"Unknown Location" = "Neznámé místo";
+"No Weather Data" = "Žádná data o počasí";
+"Move the map to see weather conditions" = "Posuňte mapu, abyste viděli počasí";
+
+/* Weather - Section Headers */
+"Hourly Forecast" = "Hodinová předpověď";
+"Detailed Information" = "Podrobné informace";
+
+/* Weather - Info Row Labels */
+"Temperature" = "Teplota";
+"Sun" = "Slunce";
+"Pressure (QNH)" = "Tlak (QNH)";
+"Cloud Cover" = "Oblačnost";
+"Dew Point" = "Rosný bod";
+"Max Gust" = "Max. náraz";
+"Precipitation" = "Srážky";
+"Rain Chance" = "Pravděpodobnost deště";
+"UV Index" = "UV index";
+"Feels like %@" = "Pocitově %@";
+
+/* Weather - Flight Conditions */
+"Optimal flight conditions" = "Optimální podmínky pro let";
+"Limited - exercise caution" = "Omezené: buďte opatrní";
+"Flight not recommended" = "Let se nedoporučuje";
+
+/* Weather - Condition Descriptions */
+"Clear" = "Jasno";
+"Mainly clear" = "Převážně jasno";
+"Partly cloudy" = "Polojasno";
+"Overcast" = "Zataženo";
+"Fog" = "Mlha";
+"Drizzle" = "Mrholení";
+"Freezing Drizzle" = "Mrznoucí mrholení";
+"Rain" = "Déšť";
+"Freezing Rain" = "Mrznoucí déšť";
+"Snow" = "Sníh";
+"Showers" = "Přeháňky";
+"Snow Showers" = "Sněhové přeháňky";
+"Thunderstorm" = "Bouřka";
+
+/* Weather - UV Levels */
+"Low" = "Nízký";
+"Moderate" = "Střední";
+"High" = "Vysoký";
+"Very High" = "Velmi vysoký";
+"Extreme" = "Extrémní";
+
+/* Weather - Flight Advisories */
+
+/* Weather - Wind Profile */
+"Wind Profile (AGL)" = "Profil větru (AGL)";
+"Gust: %.1f m/s" = "Náraz: %.1f m/s";
+
+/* Weather - Wind Directions */
+"North" = "Sever";
+"Northeast" = "Severovýchod";
+"East" = "Východ";
+"Southeast" = "Jihovýchod";
+"South" = "Jih";
+"Southwest" = "Jihozápad";
+"West" = "Západ";
+"Northwest" = "Severozápad";
+
+/* Weather - Footer */
+"Weather data by Open-Meteo.com" = "Data o počasí: Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Data profilu větru: DIPUL/DFS (ICON-D2)";
+
+/* Onboarding Flow */
+"ONBOARDING.WELCOME.TITLE" = "Vítejte v safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Tento úvod vám ukáže nejdůležitější nástroje safeFLY pro vzdušný prostor. Přejeďte doleva nebo klepněte na 'Začít'.";
+
+"ONBOARDING.AIRSPACE.TITLE" = "Více informací";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Klepněte na mapu a zobrazí se podrobné informace o geozónách na vašem místě.";
+
+"ONBOARDING.LOCATION.TITLE" = "Přístup k poloze";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Povolte přístup k poloze, abyste viděli informace o vzdušném prostoru tam, kde jste.";
+
+"ONBOARDING.WEATHER.TITLE" = "Upozornění na počasí";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Na kartě Počasí najdete aktuální podmínky a předpověď větru v různých výškách.";
+
+
+"ONBOARDING.READY.TITLE" = "Připraveno ke vzletu";
+"ONBOARDING.READY.DESCRIPTION" = "Upozorňujeme, že safeFLY není právní poradenství a zóny mohou být neúplné nebo nepřesné. Za své lety odpovídáte výhradně vy.";
+
+"ONBOARDING.BUTTON.GET_STARTED" = "Začít";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Zapnout polohu";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Letíme!";
+"ONBOARDING.BUTTON.CONTINUE" = "Pokračovat";
+
+/* Settings & Core App Setup */
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Přehrát úvod znovu";
+"App Setup" = "Nastavení aplikace";
+"Done" = "Hotovo";
+"App Webpage & Status" = "Web a stav aplikace";
+"Contact & Feedback" = "Kontakt a zpětná vazba";
+
+/* Provider Management */
+"Providers" = "Poskytovatelé";
+"Enable provider explanatory text" = "Zapněte poskytovatele, které potřebujete. Data dalších poskytovatelů mohou doplnit data hlavního poskytovatele (např. přírodní rezervace). Někteří poskytovatelé se překrývají nebo jsou podmnožinou jiných (např. DIPUL a DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Spravujte vestavěné geoprostorové poskytovatele a nastavte jejich datové sady.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Různí poskytovatelé pokrývají různé země a oblasti. Zapněte ty, které potřebujete pro místa, kde chcete létat.";
+
+/* Countries (provider grouping) */
+"Countries" = "Země";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Vyberte zemi a spravujte její poskytovatele. Zapněte ty, které potřebujete pro místa, kde chcete létat.";
+"Off" = "Vypnuto";
+"country.germany" = "Německo";
+"country.austria" = "Rakousko";
+"country.belgium" = "Belgie";
+"country.czech" = "Česko";
+"country.denmark" = "Dánsko";
+"country.finland" = "Finsko";
+"country.france" = "Francie";
+"country.luxembourg" = "Lucembursko";
+"country.netherlands" = "Nizozemsko";
+"country.norway" = "Norsko";
+"country.sweden" = "Švédsko";
+"country.switzerland" = "Švýcarsko";
+"country.switzerland.page" = "Švýcarsko a Lichtenštejnsko";
+"country.ireland" = "Irsko";
+"country.estonia" = "Estonsko";
+"country.bulgaria" = "Bulharsko";
+"country.portugal" = "Portugalsko";
+"country.slovakia" = "Slovensko";
+"country.iceland" = "Island";
+"country.romania" = "Rumunsko";
+"country.latvia" = "Lotyšsko";
+"country.slovenia" = "Slovinsko";
+"Refreshing Status..." = "Aktualizuje se stav...";
+"Refresh Provider Status" = "Aktualizovat stav poskytovatele";
+"Provider Status" = "Stav poskytovatele";
+"Last refreshed on %@." = "Naposledy aktualizováno %@.";
+"Provider status has not been refreshed yet." = "Stav poskytovatele zatím nebyl aktualizován.";
+"Enable Provider" = "Zapnout poskytovatele";
+"Disabled providers do not participate in map rendering or location queries." = "Vypnutí poskytovatelé se nepoužívají na mapě ani při dotazech na místo.";
+"Enable this provider to show status and dataset options." = "Zapněte tohoto poskytovatele, abyste viděli jeho stav a datové sady.";
+"Provider Datasets" = "Datové sady";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Výběr datových sad můžete měnit, i když je některá dočasně nedostupná.";
+"Provider References" = "Odkazy poskytovatele";
+"Protected Areas (Europe)" = "Přírodní rezervace";
+"Natura 2000 network (EEA)" = "Soustava Natura 2000 (EEA)";
+/* Fallback only: every registered instance has its own country-specific note below. */
+"EU.NOTE.PROTECTED_AREA" = "Chráněné území (Natura 2000). Lety dronů omezuje národní zákon o ochraně přírody: obvykle je potřeba povolení a často jsou zakázány. Před letem si ověřte místní pravidla.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Lokalita Natura 2000. Ochrana přírody je v Rakousku v pravomoci spolkových zemí, takže platí devět různých úprav. V národních parcích jsou lety dronů obvykle zcela zakázány a v Naturschutzgebiet se na dron může vztahovat obecný zákaz rušení živočichů, i když Austro Control žádnou zónu neukazuje. Povolení vydává orgán ochrany přírody spolkové země, jehož pokuty jsou nezávislé na Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Lokalita Natura 2000. Ve Valonsku je let dronem nad jakoukoli vyhlášenou přírodní rezervací bez výjimky zakázán (zákon o ochraně přírody z 12. července 1973, čl. 11, ve znění z roku 2019), s pokutami až 100 000 EUR. Ve Flandrech jsou zakázány nízké lety nad uznanými rezervacemi (Natuurdecreet čl. 35 §2 12°). skeyes nezveřejňuje ani jedno, proto se před letem zeptejte správce rezervace.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Lokalita Natura 2000. Létat zde dronem v zásadě není dovoleno, protože může rušit chráněné druhy a stanoviště. Podrobnosti stanoví provinční vyhlášky a výjimka vyžaduje ekologické posouzení a obvykle povolení. Omezení jsou nejpřísnější v hnízdním období (zhruba od března do srpna).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Lokalita Natura 2000. Let dronem v oblasti Natura 2000 vyžaduje povolení a národní parky jsou pro drony zcela uzavřené. Běžné naturreservat nemají plošný zákaz: každá má vlastní föreskrifter, proto si ověřte pravidla rezervace nebo se zeptejte krajského úřadu (länsstyrelsen).";
+
+/* Grey footnote under a tap result, for countries that publish no residential geometry. */
+"RESIDENTIAL.INFO.INTRO" = "Obytné oblasti nejsou součástí dat o dronech této země. Proto si ověřte, zda váš let vede nad obytnou zástavbou, a dodržujte níže uvedená pravidla.";
+"RESIDENTIAL.INFO.C0" = "Váš dron C0 (pod 250 g) smí létat nad nezúčastněnými osobami, ale nikdy nad shromážděním osob. Minimální vzdálenost od obydlí neplatí.";
+"RESIDENTIAL.INFO.C1" = "Váš dron C1 (pod 900 g) nesmí nikdy létat nad shromážděním osob a nesmíte úmyslně přelétat nezúčastněné osoby. Pokud se to přesto stane, ať je to co nejkratší. Minimální vzdálenost od obydlí neplatí.";
+"RESIDENTIAL.INFO.C2" = "Váš dron C2 (pod 4 kg) musí udržovat alespoň 30 m od nezúčastněných osob, nebo 5 m v režimu nízké rychlosti, a nesmí je přelétat. Potřebujete osvědčení pilota A2.";
+"RESIDENTIAL.INFO.C3C4" = "Váš dron C3 nebo C4 (pod 25 kg) musí udržovat alespoň 150 m od obytných, obchodních, průmyslových a rekreačních oblastí. Nad obytnou zástavbou tak v otevřené kategorii nelze létat: potřebovali byste provozní povolení ve specifické kategorii.";
+"RESIDENTIAL.INFO.DK" = "Dánsko má další pravidlo. Nesmíte bez souhlasu obyvatele přelétat obydlený soukromý pozemek, tedy dům s oploceným nebo živým plotem ohraničeným pozemkem či dvorem, a musíte ho předem informovat (§ 19 dánské vyhlášky o dronech, BEK 1649). Neplatí to, pokud jej přelétáte ve výšce 100 m nebo více rychlostí alespoň 5 m/s, přímo a cestou jinam. Porušení se trestá pokutou.";
+"RESIDENTIAL.INFO.CH" = "Švýcarsko není v EU, ale 1. ledna 2023 převzalo nařízení 2019/947 beze změn prostřednictvím dohody s EU o letecké dopravě, takže platí stejné limity podle tříd.";
+"RESIDENTIAL.INFO.NO" = "Norsko není v EU, ale díky dohodě o EHP uplatňuje nařízení 2019/947 v plném rozsahu (od 1. ledna 2021), takže platí stejné limity podle tříd.";
+
+/* Norway (dronesoner.no) dataset titles and per-layer advisories */
+"Prohibited Zones" = "Zakázané zóny";
+"Caution Areas" = "Oblasti se zvýšenou opatrností";
+"Controlled Airspace" = "Řízený vzdušný prostor";
+"NO.NOTE.AIRPORT" = "Do 5 km od letiště. Lety dronů vyžadují předchozí povolení řízení letového provozu.";
+"NO.NOTE.NSM" = "Oblast s omezením senzorů (NSM). Nošení kamer nebo jiných senzorů je bez povolení zakázáno.";
+"NO.NOTE.EMBASSY" = "Zahraniční velvyslanectví. Přelétat areál nebo létat v jeho blízkosti je zakázáno.";
+"NO.NOTE.AIRFIELD" = "Letiště nebo přistávací plocha. Dávejte pozor na pilotovaný provoz a dejte mu přednost.";
+"NO.NOTE.CTR" = "Řízený vzdušný prostor (CTR/TIZ). Před letem kontaktujte řízení letového provozu.";
+"NO.NOTE.RMZ" = "Zóna s povinným rádiovým spojením a odpovídačem (RMZ/TMZ), hlavně pro pilotované letectví.";
+"Nature Reserves (Drone Ban)" = "Přírodní rezervace (zákaz dronů)";
+"Nature Reserves (No Ban)" = "Přírodní rezervace (bez zákazu)";
+"NO.NOTE.NATURE_BAN" = "Přírodní rezervace se zákazem dronů. Létání zakazuje ochranný předpis oblasti.";
+"NO.NOTE.NATURE" = "Chráněné území bez zvláštního zákazu dronů, ale let může rušit živočichy a může být omezen zákonem o ochraně přírody.";
+
+/* Class-specific line appended under a German residential (Wohngrundstück) zone. §21h LuftVO
+   grants a sub-250 g exemption here; the EU open-category subcategories (A2/A3) add class-based
+   distances on top. */
+"DE.RESIDENTIAL.CLASS.C3C4" = "Pro váš dron C3 nebo C4 (pod 25 kg): podkategorie A3 otevřené kategorie vyžaduje vodorovnou vzdálenost alespoň 150 m od obytných, obchodních, průmyslových a rekreačních oblastí. Protože jde o vodorovnou vzdálenost, vyšší let ji neruší. Výjimka §21h pro ≥100 m zde nepomůže, takže přelet v otevřené kategorii není možný v žádné výšce a vyžaduje povolení ve specifické kategorii.";
+
+/* Validity window shown under a German temporary restriction (NOTAM / §21h Abs. 3 Nr. 11).
+   %1$@ = start, %2$@ = end, both already formatted in German local time. */
+"DE.TEMP.WINDOW" = "%1$@ až %2$@";
+
+"Active" = "Aktivní";
+"Disabled" = "Vypnuto";
+"Unknown" = "Neznámý";
+"Available" = "Dostupný";
+"Degraded" = "Omezený";
+"Unavailable" = "Nedostupný";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Pravidlo pro vaši třídu dronu";
+"ZONE_FEATURE_TIME_WINDOW" = "Časové okno";
+
+/* Service Errors */
+"Invalid DIPUL URL" = "Neplatná adresa URL DIPUL";
+"DIPUL request failed (HTTP %d)" = "Požadavek na DIPUL selhal (HTTP %d)";
+"DIPUL decoding: %@" = "Dekódování DIPUL: %@";
+"No DIPUL weather data available" = "Data o počasí z DIPUL nejsou k dispozici";
+"Location outside DIPUL coverage (Central Europe only)" = "Místo je mimo pokrytí DIPUL (pouze střední Evropa)";
+/* Netherlands (PDOK) provider */
+"Airspace" = "Vzdušný prostor";
+"Restricted Zones" = "Omezené zóny";
+"Landing Sites" = "Přistávací plochy";
+
+/* DIPUL Offline Core (GeoJSON) provider */
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Zeměpisné zóny";
+"Sensitive Facilities" = "Citlivá zařízení";
+"Offline Package Contents" = "Obsah offline balíčku";
+"DIPUL_OFFLINE_CONTENTS" = "Obsahuje jen vrstvy důležité pro let: vzdušný prostor a citlivá zařízení. Pro přírodní oblasti, dopravu, průmysl a obytné zóny zapněte online poskytovatele DIPUL.";
+
+/* Translation setting */
+"Translation" = "Překlad";
+"Translate provider notes" = "Překládat poznámky poskytovatelů";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Překládá cizojazyčné poznámky k zónám (např. nizozemské) do vašeho jazyka. Běžné poznámky jsou vestavěné, ostatní používají překlad v zařízení, který může jednou vyžádat stažení jazyka.";
+
+/* Offline Packages & Downloads */
+"Download Required" = "Nutné stažení";
+"Delete Data Package" = "Smazat datový balíček";
+"Downloading Data..." = "Stahují se data...";
+"Download Data Package" = "Stáhnout datový balíček";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Offline datový balíček je stažený a připravený. Poskytovatele můžete zapnout nebo vypnout.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Stáhněte datový balíček tohoto poskytovatele, abyste viděli omezení. Balíček se automaticky aktualizuje, jakmile budou k dispozici nová data.";
+"Download Failed" = "Stahování selhalo";
+"Data Package last updated" = "Poslední aktualizace balíčku";
+"Update Now" = "Aktualizovat nyní";
+"Updating Data..." = "Aktualizují se data...";
+
+/* Dutch ED-269 JSON Curated Advices */
+"NLD.NOTE.ALL_PROHIBITED" = "V této oblasti nejsou povoleny žádné lety dronů.";
+"NLD.NOTE.MAY_4" = "Lety dronů jsou 4. května (Den vzpomínky) zakázány.";
+"NLD.NOTE.MILITARY_ATC" = "Vojenský vzdušný prostor. Lety dronů jsou zakázány bez výslovného souhlasu vojenského řízení letového provozu.";
+"NLD.NOTE.LOW_FLY_30M" = "Trasa pro lety v malých výškách. Drony v podkategorii A1 nebo A2 (pod 4 kg) smí létat nejvýše do 30 metrů. Těžší drony A3 jsou zakázány.";
+"NLD.NOTE.CTR_NO_OPEN" = "Lety dronů v otevřené kategorii jsou zde zakázány. Létat lze pouze se zvláštním provozním povolením.";
+"NLD.NOTE.NO_OPEN" = "Běžné lety dronů v otevřené kategorii jsou zde zakázány.";
+
+/* Provider names in Settings */
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+/* Austria (Austro Control) provider */
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+/* Switzerland (FOCA) provider */
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Zeměpisná omezení letů (FOCA)";
+
+/* Luxembourg (DAC) provider */
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "Zeměpisné zóny UAS (DAC)";
+
+/* Belgium (skeyes) provider */
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "Zeměpisné zóny UAS (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Lety dronů jsou v této zóně zakázány.";
+"BE.NOTE.AUTHORISATION" = "Lety dronů zde vyžadují předchozí povolení.";
+"BE.NOTE.ALLOWED" = "Na tuto zónu se nevztahuje žádné zvláštní omezení pro drony.";
+
+/* Denmark (Trafikstyrelsen) provider */
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Zóny pro drony: Dronezoner (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Zóna kritická pro bezpečnost letectví: lety dronů jsou zakázány.";
+"DK.NOTE.BLUE" = "Zóna kritická pro bezpečnost: lety dronů jsou bez povolení zakázány.";
+"DK.NOTE.ORANGE" = "Upozorňující oblast: před letem zkontrolujte omezení.";
+"DK.NOTE.NATURE" = "Přírodní oblast: lety dronů mohou být omezeny; zkontrolujte místní pravidla.";
+"DK.RESTRICTED_PERIOD" = "Období omezení: %@.";
+"DK.T.HEMS" = "Nemocniční heliport letecké záchranné služby (HEMS): lety dronů jsou zakázány.";
+"DK.T.AIRPORT" = "Bezpečnostní zóna letiště: lety dronů jsou zakázány.";
+"DK.T.SEAPLANE" = "Základna hydroplánů: lety dronů jsou zakázány.";
+"DK.T.EMBASSY" = "Velvyslanectví: lety dronů jsou bez povolení zakázány.";
+"DK.T.PRISON" = "Věznice: lety dronů jsou bez povolení zakázány.";
+"DK.T.POLICE" = "Policejní objekt: lety dronů jsou bez povolení zakázány.";
+"DK.T.MILITARY" = "Vojenský prostor: lety dronů jsou bez povolení zakázány.";
+"DK.T.COURT" = "Budova soudu: lety dronů jsou bez povolení zakázány.";
+"DK.T.PALACE" = "Královský palác nebo areál: lety dronů jsou bez povolení zakázány.";
+"DK.T.INDUSTRY" = "Vysoce rizikový průmyslový objekt: lety dronů jsou bez povolení zakázány.";
+"DK.T.HELIPAD" = "Heliport v blízkosti: létejte opatrně; mohou platit podmínky.";
+"DK.T.PARACHUTE" = "Výsadkové místo v blízkosti: létejte opatrně; mohou platit podmínky.";
+"DK.T.GLIDER" = "Plachtařské letiště v blízkosti: létejte opatrně; mohou platit podmínky.";
+"DK.T.PRIVATE_AF" = "Soukromé letiště v blízkosti: létejte opatrně; mohou platit podmínky.";
+"DK.T.NATURA_BIRD" = "Ptačí oblast Natura 2000: lety dronů mohou být omezeny.";
+"DK.T.NATURA_HABITAT" = "Lokalita stanovišť Natura 2000: lety dronů mohou být omezeny.";
+"DK.T.CONSERVATION" = "Chráněné území: lety dronů mohou být omezeny.";
+"DK.T.DRONE_BAN" = "Zóna se zákazem dronů: lety dronů nejsou povoleny.";
+
+/* Czech Republic (ŘLP) provider */
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Zóny letišť";
+"Military Objects" = "Vojenské objekty";
+"Protected Areas" = "Chráněná území";
+"Power Network" = "Energetická síť";
+"Roads" = "Silnice";
+"Water Sources" = "Vodní zdroje";
+"Population Height Zones" = "Výškové zóny podle zalidnění";
+"Nature" = "Příroda";
+"Security" = "Bezpečnost";
+"Population" = "Obyvatelstvo";
+
+/* France (DGAC) provider */
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Mapa omezení pro drony (Géoportail)";
+
+/* France (DGAC) drone restriction notes */
+"FRA.RESTRICTION.PROHIBITED" = "Lety dronů jsou v této zóně zakázány.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Maximální výška letu: %@ m nad zemí.";
+"FRA.NOTE.NOTIFICATION_900G" = "U letadel s hmotností nad 900 g je nutné předchozí oznámení.";
+"FRA.NOTE.AGGLOMERATION" = "Přelet nad veřejným prostranstvím v zastavěných oblastech je bez povolení prefektury zakázán (otevřená kategorie nebo modely letadel).";
+
+/* Luxembourg (DAC) fallback regulations */
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Zóna letiště. Lety dronů jsou zakázány kvůli bezpečnosti letového provozu.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Zóna letiště. Lety dronů vyžadují předchozí povolení nebo koordinaci s provozovatelem letiště či řízením letového provozu.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Vojenský objekt. Lety dronů jsou zakázány bez výslovného povolení lucemburské armády.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Nemocniční heliport. Lety dronů vyžadují předchozí koordinaci nebo oznámení, aby nerušily záchranné vrtulníky.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Sportoviště / fotbalový stadion. Lety dronů jsou zakázány z bezpečnostních důvodů a kvůli ochraně diváků.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Policejní objekt. Lety dronů vyžadují předchozí povolení velkovévodské policie.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Citlivá zóna. Lety dronů vyžadují předchozí povolení příslušného úřadu.";
+
+/* Offline Packages Status Footer */
+"Data Package last updated at %@." = "Datový balíček naposledy aktualizován %@.";
+"Data Package Size" = "Velikost balíčku";
+"Data Package has not been downloaded yet." = "Datový balíček zatím nebyl stažen.";
+
+/* Provider legal disclaimer */
+"Legal Notice" = "Právní upozornění";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY není právní poradce. Zde zobrazené zóny mohou být neúplné nebo nepřesné a safeFLY se může mýlit. Před každým letem si vždy sami ověřte platné místní předpisy a dodržujte je. Za své lety odpovídáte výhradně vy: safeFLY nenese žádnou odpovědnost za porušení zákonů ani za vzniklé škody.";
+"Drone rules (Civil Aviation Authority)" = "Pravidla pro drony (úřad pro civilní letectví)";
+
+/* Sweden provider (LFV / Transportstyrelsen) */
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Mapa pro drony: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "Zeměpisné zóny UAS (Transportstyrelsen)";
+"UAS Geo Zones" = "Zeměpisné zóny UAS";
+"Airport & Heliport Zones" = "Zóny letišť a heliportů";
+"Restricted & Danger Areas" = "Omezené a nebezpečné prostory";
+"SE.NOTE.RWY5K" = "Ochranná zóna letiště (5 km kolem drah). Lety dronů vyžadují povolení řízení letového provozu.";
+"SE.NOTE.HKP1K" = "Ochranná zóna heliportu (1 km). Lety dronů vyžadují povolení letových provozních služeb nebo provozovatele heliportu.";
+"SE.NOTE.RSTA" = "Omezený prostor (AIP). Lety dronů jsou bez zvláštního povolení odpovědného úřadu zakázány, a to i ve všech švédských národních parcích.";
+"SE.NOTE.DNGA" = "Nebezpečný prostor (AIP). V publikovaných časech zde může probíhat nebezpečná činnost; nelétejte, když je prostor aktivní.";
+"SE.NOTE.CTR" = "Řízený okrsek / informační zóna provozu. Bez povolení smí drony do 10 kg létat nejvýše 50 m nad zemí (10 m do 1 km od heliportu); jinak kontaktujte letové provozní služby.";
+"SE.NOTE.UAS" = "Zeměpisná zóna UAS (Transportstyrelsen). Před letem zkontrolujte podmínky zóny.";
+"SE.NOTE.TEMP" = "Dočasný omezený nebo nebezpečný prostor (AIP SUP). Prostor je během aktivity uzavřený nebo nebezpečný; před letem zkontrolujte jeho platnost.";
+"SE.TEMP.WINDOW" = "%1$@ až %2$@";
+"SE.NOTE.NOTAM" = "Krátkodobé omezení (NOTAM). Před letem si přečtěte text NOTAM.";
+"SE.NOTE.NOTAM.EXTENT" = "Zobrazený obrys je přibližná oblast vlivu NOTAM, ne jeho přesná hranice. Přesná oblast je uvedena v textu NOTAM.";
+
+/* Finland provider (Traficom via Flyk) */
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "Zeměpisné zóny UAS (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Letecká mapa Flyk";
+"UAS Geographical Zones" = "Zeměpisné zóny UAS";
+"FI.NOTE.PROHIBITED" = "Zeměpisná zóna UAS, kde jsou lety dronů zakázány (např. věznice, kritická infrastruktura). Zde nelétejte.";
+"FI.NOTE.AUTHORISATION" = "Zeměpisná zóna UAS. Lety dronů vyžadují povolení nebo souhlas odpovědné strany (např. letových navigačních služeb nebo provozovatele objektu).";
+"FI.NOTE.NO_RESTRICTION" = "Informativní zóna UAS (např. modelářské letiště). Bez zvláštního omezení pro drony, ale dávejte pozor na místní provoz.";
+
+/* Offline Maps */
+"Offline" = "Offline";
+"Offline Maps" = "Offline mapy";
+"Maps" = "Mapy";
+"Download Area" = "Stáhnout oblast";
+"OFFLINE_MAPS_FOOTER" = "Stáhněte oblasti mapy pro použití offline. Pro jejich použití zvolte styl mapy 'Offline'.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Stažené oblasti jsou k dispozici, když je zařízení offline. Podkladová mapa používá OpenFreeMap (data OpenStreetMap). Vrstvy geozón stále vyžadují připojení k internetu.";
+"Area Name" = "Název oblasti";
+"Enter a name for this area" = "Zadejte název této oblasti";
+"Download" = "Stáhnout";
+"Cancel" = "Zrušit";
+"Delete" = "Smazat";
+"Delete Area" = "Smazat oblast";
+"DELETE_AREA_CONFIRMATION" = "Opravdu chcete tuto offline oblast smazat? Později ji můžete stáhnout znovu.";
+"Downloaded Areas" = "Stažené oblasti";
+"Storage Used" = "Využité úložiště";
+"No Downloaded Areas" = "Žádné stažené oblasti";
+"Downloading..." = "Stahuje se...";
+"Cancel Download" = "Zrušit stahování";
+"Active Download" = "Probíhající stahování";
+"Unnamed Area" = "Oblast bez názvu";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © přispěvatelé OpenStreetMap";
+
+/* Search tab */
+"Find a town, address, or landmark to move the map there." = "Najděte obec, adresu nebo místo a mapa se tam přesune.";
+"Couldn't open that place" = "Toto místo nelze otevřít";
+"Try again or pick another result." = "Zkuste to znovu nebo vyberte jiný výsledek.";
+
+/* Weather - Flight verdict redesign */
+"Good to fly" = "Vhodné k letu";
+"Fly with caution" = "Létejte opatrně";
+"Not recommended" = "Nedoporučuje se";
+"No good window in the next 24 hours" = "V příštích 24 hodinách žádné vhodné okno";
+"Updated %@" = "Aktualizováno %@";
+"Wind (%ld m)" = "Vítr (%ld m)";
+"Wind" = "Vítr";
+"Gusts" = "Nárazy";
+"Visibility" = "Viditelnost";
+"Next 24 hours" = "Příštích 24 hodin";
+"Now" = "Nyní";
+"Wind by altitude" = "Vítr podle výšky";
+"Caution from %@ m/s" = "Opatrnost od %@ m/s";
+"Not recommended from %@ m/s" = "Nedoporučuje se od %@ m/s";
+"Today" = "Dnes";
+"Try Again" = "Zkusit znovu";
+"Local time: %@" = "Místní čas: %@";
+"TILE_SUNSET" = "Západ slunce";
+"TILE_SUNRISE %@" = "Východ slunce %@";
+"TILE_MAX_GUST" = "Max. náraz";
+"TILE_RAIN" = "Déšť";
+"TILE_RAIN_CHANCE %@" = "Pravděpodobnost %@";
+"TILE_TEMPERATURE" = "Teplota";
+"TILE_CLOUDS" = "Oblačnost";
+
+/* Weather - flight factors and copy */
+"Wind too strong: %@ m/s at %ld m" = "Příliš silný vítr: %@ m/s v %ld m";
+"Strong wind: %@ m/s at %ld m" = "Silný vítr: %@ m/s v %ld m";
+"Gusts too strong: %@ m/s" = "Příliš silné nárazy: %@ m/s";
+"Strong gusts: %@ m/s" = "Silné nárazy: %@ m/s";
+"Poor visibility: %@ km" = "Špatná viditelnost: %@ km";
+"Reduced visibility: %@ km" = "Snížená viditelnost: %@ km";
+"Heavy rain: %@ mm/h" = "Silný déšť: %@ mm/h";
+"Rain: %@ mm/h" = "Déšť: %@ mm/h";
+"Heavy snow" = "Husté sněžení";
+"Thunderstorms: do not fly" = "Bouřky: nelétejte";
+"Freezing rain: risk of icing" = "Mrznoucí déšť: riziko námrazy";
+"Rain showers" = "Dešťové přeháňky";
+"Rain likely within the hour (%@)" = "Během hodiny pravděpodobně déšť (%@)";
+"Chance of rain within the hour: %@" = "Pravděpodobnost deště během hodiny: %@";
+"Chance of rain: %@" = "Pravděpodobnost deště: %@";
+"Very cold: batteries drain faster" = "Velká zima: baterie se vybíjejí rychleji";
+"Very hot: risk of overheating" = "Velké horko: riziko přehřátí";
+"Dark: check lighting and night rules" = "Tma: zkontrolujte osvětlení a pravidla pro noční lety";
+"%@ tomorrow" = "zítra %@";
+"Until %@" = "Do %@";
+"For the next 24 hours" = "Na příštích 24 hodin";
+"Better from %@" = "Lépe od %@";
+"Improves at %@" = "Zlepšení od %@";
+"Watch out for" = "Pozor na";
+"Rain chance" = "Pravděpodobnost deště";
+"H:%@ L:%@" = "Max.: %@ Min.: %@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Hodnoceno pro drony %@: opatrnost od větru %@ m/s, nedoporučuje se od %@ m/s. Třídu dronu změníte v Nastavení.";
+
+/* Zone sheet */
+"Geozones found" = "Nalezené geozóny";
+/* Second title line of the zone sheet: how many geozones the verdict is made of */
+"ZONE_COUNT_NONE" = "0 geozón";
+"ZONE_COUNT_ONE" = "1 geozóna";
+"ZONE_COUNT_MANY %ld" = "Geozóny: %ld";
+"Checking this spot…" = "Kontroluje se toto místo…";
+
+/* Weather errors and coordinate menu */
+"You're offline" = "Jste offline";
+"Weather unavailable" = "Počasí není k dispozici";
+"Connect to the internet to load the forecast." = "Připojte se k internetu a načtěte předpověď.";
+"The weather service took too long to answer. Try again in a moment." = "Služba počasí odpovídala příliš dlouho. Zkuste to za chvíli znovu.";
+"The weather service is busy right now. Try again in a minute." = "Služba počasí je právě přetížená. Zkuste to za minutu znovu.";
+"The weather service is having problems. Try again later." = "Služba počasí má potíže. Zkuste to později.";
+"The weather service sent data safeFLY couldn't read." = "Služba počasí poslala data, která safeFLY nedokázal přečíst.";
+"Forecast from %@" = "Předpověď z %@";
+"Loading forecast" = "Načítá se předpověď";
+"Open in Apple Maps" = "Otevřít v Apple Mapách";
+"Open in Google Maps" = "Otevřít v Google Maps";
+"Copy Coordinates" = "Kopírovat souřadnice";
+"Opens the spot in a maps app or copies its coordinates" = "Otevře místo v mapové aplikaci nebo zkopíruje jeho souřadnice";
+
+/* Second title line of the Settings sheet */
+"SETTINGS_SUBTITLE" = "Dron a data";
+
+/* Placeholder of the empty UAV e-ID field in Settings */
+"UAV_EID_PLACEHOLDER" = "Klepněte pro úpravu";
+"PASS_SETTINGS_SUBTITLE" = "Uložte si své e-ID UAS";
+
+/* Zone sheet: section with the geozones and rules at the tapped spot */
+"ZONES_SECTION_TITLE" = "Mějte na paměti";
+
+/* Zone sheet: title of the card about rules over residential areas */
+"RESIDENTIAL_CARD_TITLE" = "Obytné oblasti";
+
+/* Drone pass: page title and the label printed on the pass */
+"PASS_TITLE" = "Průkaz dronu";
+
+/* Drone pass: shown in place of the e-ID when none is saved */
+"PASS_EMPTY_ID" = "Zatím bez e-ID";
+
+/* Drone pass: drone class label */
+"PASS_CLASS" = "Třída";
+
+/* Drone pass: maximum take-off mass label */
+"PASS_WEIGHT" = "Max. hmotnost";
+
+/* Drone pass: hint under the pass */
+"PASS_TILT_HINT" = "Nakloňte telefon nebo průkaz potáhněte";
+
+/* Drone pass: footnote, the pass is not an official document */
+"PASS_NOTE" = "Průkaz ukazuje jen to, co jste zde uložili. Není to úřední doklad a nenahrazuje vaši registraci.";
+
+/* Provider status row: when the status or data package was last updated, one short line (e.g. "18.12., 20:11") */
+"PROVIDER_STATUS_UPDATED %@" = "Aktualizováno %@";
+
+/* Second title line of a country page: the zone data sources listed on it */
+"COUNTRY_PAGE_SUBTITLE" = "Zdroje dat";
+
+/* Support card title: the app is free */
+"SUPPORT_CARD_TITLE" = "safeFLY je zdarma";
+
+/* Support card text: why a donation helps */
+"SUPPORT_CARD_TEXT" = "Bez reklam, bez předplatného, s otevřeným kódem. Pomáhá vám safeFLY při létání? Pak můžete jeho vývoj podpořit malým darem.";
+
+/* Support card button that opens the donation page */
+"SUPPORT_CARD_BUTTON" = "Podpořit safeFLY";
+
+/* Support card button that hides the card for a while */
+"SUPPORT_CARD_LATER" = "Teď ne";
+
+/* Accessibility label of the X that closes the support card for good */
+"SUPPORT_CARD_CLOSE" = "Zavřít";
+
+/* Search page title */
+"SEARCH_TITLE" = "Hledat";
+
+/* Search page subtitle before typing */
+"SEARCH_SUBTITLE_EMPTY" = "Najděte místo";
+
+/* Search page subtitle while searching */
+"SEARCH_SUBTITLE_LOADING" = "Hledá se…";
+
+/* Search page subtitle: nothing found */
+"SEARCH_SUBTITLE_NONE" = "Žádné výsledky";
+
+/* Search page subtitle: one result */
+"SEARCH_COUNT_ONE" = "1 výsledek";
+
+/* Search page subtitle: several results */
+"SEARCH_COUNT_MANY %ld" = "Výsledky: %ld";
+
+/* Search page note: the countries search covers, as a list */
+"SEARCH_COUNTRIES_NOTE %@" = "Hledá se v: %@. Další země zapnete v Nastavení.";
+
+/* Search page note when nothing was found; the query */
+"SEARCH_NONE_NOTE %@" = "Pro „%@“ nebylo nic nalezeno. Vyhledávání pokrývá země, které mají v Nastavení zapnutý zdroj dat.";
+
+/* Accessibility label of the button that empties the search field */
+"SEARCH_CLEAR" = "Vymazat hledání";
+
+/* Note under the e-ID field: it stays on this iPhone */
+"EID_PRIVACY_NOTE" = "Vaše e-ID UAS je uloženo jen v tomto iPhonu. safeFLY ho nikdy nevidí.";
+
+/* Offline states: weather and search */
+"WEATHER_OFFLINE_CARD_TITLE" = "Funguje i offline";
+"WEATHER_OFFLINE_CARD_TEXT" = "Geozóny ze stažených datových balíčků a vaše offline mapy fungují dál. Předpověď se načte sama, až budete zase online.";
+"SEARCH_SUBTITLE_OFFLINE" = "Bez připojení";
+"SEARCH_OFFLINE_TITLE" = "Jste offline";
+"SEARCH_OFFLINE_TEXT" = "Hledání míst vyžaduje připojení k internetu. Mapu ale můžete posouvat sami a kontrolovat geozóny ze stažených datových balíčků.";
+
+/* Weather: more Today tiles */
+"TILE_NIGHT" = "Noc od";
+"TILE_NIGHT_UNTIL %@" = "do %@";
+"TILE_NIGHT_NONE" = "Bez noci";
+"TILE_NIGHT_ALL" = "Tma celý den";
+"TILE_CLOUD_BASE %@" = "Základna ~%@ m";
+"TILE_HUMIDITY" = "Vlhkost";
+"TILE_DEWPOINT %@" = "Rosný bod %@";
+"TILE_UV" = "UV index";
+"UV_LOW" = "Nízký";
+"UV_MODERATE" = "Střední";
+"UV_HIGH" = "Vysoký";
+"UV_VERY_HIGH" = "Velmi vysoký";
+"UV_EXTREME" = "Extrémní";
+"PRESSURE_RISING" = "Stoupá";
+"PRESSURE_FALLING" = "Klesá";
+"PRESSURE_FALLING_FAST" = "Rychle klesá";
+"PRESSURE_STEADY" = "Stálý";
+
+/* Ireland (IAA) provider */
+/* Ireland (IrelandService.swift) */
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Platí od %1$@ do %2$@ (irský čas).";
+"IE.NOTE.PROHIBITED" = "Zeměpisná zóna UAS: lety dronů jsou zakázány.";
+"IE.NOTE.REQ_AUTHORISATION" = "Zeměpisná zóna UAS: platí podmínky a mnoho letů vyžaduje předchozí povolení správce zóny.";
+"IE.NOTE.NO_RESTRICTION" = "Informativní zóna: povolení není potřeba, ale dávejte pozor na místní letový provoz.";
+
+/* Ireland: Natura 2000 overlay advisory (ProtectedAreasService, eu-protected-areas-ie) */
+"EU.NOTE.PROTECTED_AREA.IE" = "Lokalita Natura 2000. Irsko nemá v lokalitách Natura 2000 obecný zákaz dronů, ale úmyslné rušení chráněných ptáků nebo živočichů je trestné (Wildlife Acts, S.I. 477/2011), zejména v hnízdním období. V národních parcích, které se s těmito lokalitami překrývají, je rekreační létání s drony zakázáno nebo vyžaduje povolení NPWS. Před letem si ověřte pravidla lokality.";
+
+/* Estonia (Transpordiamet / EANS) provider */
+/* Estonia (EE) */
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Lety v této zóně vyžadují povolení jejího správce. Požádejte písemně alespoň pět pracovních dní před letem; kontakt najdete na mapě pro drony EANS.";
+"EE.NOTE.PROHIBITED" = "Lety dronů jsou v této zóně zakázány.";
+"EE.NOTE.INFO" = "Informativní zóna: lety v otevřené kategorii jsou zde možné, dodržujte podmínky zóny.";
+
+/* Bulgaria (CAA Bulgaria) provider */
+/* Bulgaria (ГД ГВА) provider */
+"CAA Bulgaria" = "CAA Bulharsko";
+"BG.NAME.HAIL" = "Stanoviště protikroupových raket (%@)";
+"BG.NAME.MOJ" = "Objekt ministerstva spravedlnosti (%@)";
+"BG.MSG.PROHIBITED" = "Lety dronů jsou v této zóně zakázány.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Lety dronů jsou v této zóně zakázány, pokud vám bulharský úřad pro civilní letectví (ГД ГВА) nedal povolení.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Lety dronů jsou v této zóně zakázány, s výjimkou letů organizace, která o zónu požádala.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Lety dronů jsou zakázány bez předchozího povolení organizace, která o zónu požádala. Lety se pak řídí jejími podmínkami.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Bezpečnostní zóna: lety dronů jsou zakázány od země do %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Lety dronů jsou zakázány od země do %@ m.";
+"BG.MSG.PERMIT" = "Lety v této zóně vyžadují předchozí povolení bulharského úřadu pro civilní letectví (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Lety nad %@ m v této zóně vyžadují předchozí povolení bulharského úřadu pro civilní letectví (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Požádejte alespoň %@ pracovních dní před letem.";
+"BG.MSG.LEAD_DAYS" = "Požádejte alespoň %@ dní před letem.";
+"BG.MSG.LEAD_ONE_MONTH" = "Požádejte alespoň měsíc před letem.";
+"BG.MSG.LEAD_MONTHS" = "Požádejte alespoň %@ měsíců před letem.";
+"BG.MSG.NOTIFY_DAYS" = "Oznamte plánovaný let kontaktní osobě zóny %@ dní předem.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Lokalita Natura 2000. Bulharské zóny pro drony nezahrnují chráněná území. V přírodní rezervaci zákon o chráněných územích zakazuje veškeré činnosti kromě několika vyjmenovaných a správy národních parků mohou lety omezit nařízením, proto se před letem obraťte na správu parku nebo regionální inspektorát životního prostředí (RIOSV).";
+
+/* Slovakia (Dopravný úrad) provider */
+/* Slovakia (SK): Dopravný úrad UAS geographical zones */
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Platí jen v době, kdy je otevřená řídicí věž letiště (TWR).";
+"SK.TEMP.WINDOW" = "%1$@ až %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Lokalita Natura 2000. V národních parcích a přírodních rezervacích (3. až 5. stupeň ochrany) vyžaduje jakýkoli let níže než 300 m nad nejvyšší překážkou předchozí souhlas orgánu ochrany přírody (zákon 543/2002, § 14 až § 16), a to i pro drony. Před letem zjistěte stupeň ochrany lokality a zeptejte se okresního úřadu (okresný úrad).";
+
+/* Iceland (Samgöngustofa) provider */
+/* Iceland (Samgöngustofa) */
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Zóna zákazu dronů kolem letiště. Létání zde vyžaduje povolení provozovatele letiště (Isavia). Bez něj smíte létat jen pod výškou nejvyšších překážek do 50 m od dronu (nařízení 1360/2024, čl. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Citlivá veřejná infrastruktura. Islandský zákon zakazuje lety dronů do 150 m od ní bez povolení jejího vlastníka nebo provozovatele (nařízení 1360/2024, čl. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Chráněné území. Použití dronu zde vyžaduje povolení Náttúruverndarstofnun (agentura ochrany přírody). Na mnoha místech, jako jsou Gullfoss, Geysir a Skógafoss, se povolení vydávají jen pro komerční práce, takže rekreační lety nejsou možné, a jinde nejsou možné od května do poloviny září. V národním parku Vatnajökull jsou některé oblasti pro drony uzavřené a jiné mají stanovené letové hodiny.";
+"RESIDENTIAL.INFO.IS" = "Island není v EU, ale díky dohodě o EHP uplatňuje nařízení 2019/947 (platné od 29. listopadu 2024 prostřednictvím nařízení 1360/2024), takže platí stejné limity podle tříd. U obydlí platí také islandské právo o vlastnictví, soukromí a ochraně údajů. Mimo mapu: použití dronu v jakémkoli chráněném území vyžaduje povolení Náttúruverndarstofnun a národní park Þingvellir ve své centrální části povoluje lety jen před 9:00 nebo po 18:00.";
+
+/* Romania (ROMATSA) provider */
+/* Romania (ROMATSA). New keys used by RomaniaService.swift. Reused existing keys:
+   "UAS Geographical Zones", "Temporary Restrictions", "Airspace", "RESTRICTED_ZONE_CHECK". */
+
+/* Provider display name */
+"ROMATSA" = "ROMATSA";
+
+/* Advisory per kind of Romanian UAS zone */
+"RO.NOTE.AIRPORT" = "Zóna pro drony u letiště. Před letem zde kontaktujte věž ROMATSA pomocí kontaktních údajů této zóny.";
+"RO.NOTE.CTR" = "Řízený okrsek letiště (CTR). Lety v otevřené kategorii do 120 m je nutné předem koordinovat s věží ROMATSA; nad 120 m se zóna pro drony považuje za omezenou.";
+"RO.NOTE.MIL_CTR" = "Řízený okrsek vojenského letiště. Lety dronů vyžadují souhlas útvaru rumunského letectva uvedeného v kontaktních údajích této zóny.";
+"RO.NOTE.MIL_NOTAM" = "Vojenský výcvikový prostor. Dokud je aktivován NOTAMem, lety dronů zde vyžadují povolení. Před letem zkontrolujte aktuální NOTAMy (vrstva Dočasná omezení).";
+"RO.NOTE.MAPN" = "Omezená zóna ministerstva národní obrany (MApN). Let zde i jakékoli letecké fotografování nebo natáčení vyžaduje souhlas MApN: žádost pošlete na aerofoto@mapn.ro alespoň 7 pracovních dní předem.";
+"RO.NOTE.NUCLEAR_PLANT" = "Jaderná elektrárna. Lety dronů jsou zakázány; vstoupit smí jen rumunská státní letadla při záchranných, zdravotnických, policejních nebo jaderných havarijních úkolech.";
+"RO.NOTE.NUCLEAR" = "Jaderné zařízení. Let zde vyžaduje souhlas CNCAN, národního jaderného regulátora (viz kontaktní údaje této zóny).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Objekt obranného průmyslu. Let zde vyžaduje souhlas obranného odboru ministerstva hospodářství (viz kontaktní údaje této zóny).";
+"RO.NOTE.INDUSTRY" = "Průmyslový objekt. Let zde vyžaduje souhlas provozovatele (viz kontaktní údaje této zóny).";
+"RO.NOTE.AIR_FORCE" = "Zóna vojenské letecké základny. Let zde vyžaduje souhlas rumunského letectva; žádost pošlete alespoň 72 hodin před letem.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Dočasný omezený prostor (NOTAM). Dokud je aktivní, lety dronů nejsou povoleny; výjimku mají jen státní a záchranné lety uvedené v NOTAM.";
+"RO.NOTE.NOTAM" = "Dočasná činnost ve vzdušném prostoru (NOTAM): vojenské lety, střelby, plachtění nebo jiný provoz dronů. Přečtěte si text NOTAM a před letem zde během aktivity se domluvte s ROMATSA.";
+
+/* Contact details of a zone, shown under the advisory. %@ = raw contact text from ROMATSA (phone numbers, e-mail addresses). */
+"RO.CONTACT" = "Kontakt: %@";
+
+/* Validity window of a Romanian NOTAM. %1$@ = start, %2$@ = end, both in Romanian local time. */
+"RO.TEMP.WINDOW" = "%1$@ až %2$@";
+
+/* Natura 2000 overlay for Romania (also listed in integration.md; add once). */
+"EU.NOTE.PROTECTED_AREA.RO" = "Lokalita Natura 2000. Rumunsko nemá celostátní zákaz dronů v chráněných územích, ale každý národní a přírodní park si podle OUG 57/2007 stanovuje vlastní pravidla: například národní park Piatra Craiului vyžaduje pro lety dronů v zónách přísné ochrany písemný souhlas správy parku, o který je třeba požádat alespoň 3 dny předem. Před letem si přečtěte řád parku nebo se zeptejte jeho správy.";
+
+/* Latvia (LGS) provider */
+/* Latvia (LGS UAS geographical zones) */
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Lety dronů jsou v této zóně zakázány a neexistuje postup, jak požádat o povolení.";
+"LV.NOTE.INFORMATION" = "Informativní zóna: bez dalšího omezení, ale věnujte pozornost zveřejněnému nebezpečí.";
+/* Shown when a prohibited band starts above ground. %@ = its floor, e.g. "120 m". */
+/* Validity window of a one-off zone, in Riga time. %1$@ = start, %2$@ = end. */
+"LV.TEMP.WINDOW" = "Platí od %1$@ do %2$@ (rižský čas).";
+/* A zone that is not in force yet. %1$@ = start, %2$@ = end, Riga time. */
+"LV.TEMP.UPCOMING" = "Zatím neplatí. Plánováno od %1$@ do %2$@ (rižský čas).";
+/* %@ = daily hours, e.g. "08:00 to 21:00" or "Mon, Tue, Wed, Thu, Fri 00:00 to 23:59". */
+"LV.TEMP.HOURS" = "Platí jen v publikovaných hodinách: %@ (rižský čas).";
+"LV.TEMP.OUTSIDE_HOURS" = "V tuto hodinu neplatí. Platí jen v publikovaných hodinách: %@ (rižský čas).";
+/* Time range inside the hours above. %1$@ = start time, %2$@ = end time. */
+"LV.TEMP.TIME_RANGE" = "%1$@ až %2$@";
+
+/* For the integrator: Natura 2000 overlay advisory and residential footnote addendum */
+"EU.NOTE.PROTECTED_AREA.LV" = "Lokalita Natura 2000. V Lotyšsku je každá lokalita Natura 2000 zvláště chráněným přírodním územím a mnohé mají vlastní pravidla pro létání: v národním parku Ķemeri vyžaduje každý let pod 300 m písemné povolení agentury ochrany přírody a v jiných parcích a rezervacích jsou nízké lety zakázány v nejpřísnějších zónách nebo sezónně. Jen některé z nich jsou v zónách LGS, proto si ověřte pravidla lokality nebo se před letem zeptejte agentury ochrany přírody (daba.gov.lv).";
+"RESIDENTIAL.INFO.LV" = "Lotyšsko přidává obecné pravidlo: pokud možno nelétejte nad lidmi, vozidly v provozu, zvířaty, budovami a stavbami a cizí pozemky přelétejte jen na co nejkratší dobu a po nejbezpečnější trase (nařízení vlády č. 248 z roku 2024, bod 2).";
+
+/* Slovenia (CAA Slovenia) provider */
+/* Slovenia (SI) */
+"CAA Slovenia" = "CAA Slovinsko";
+"SI.DATASET.BUILT_UP" = "Zastavěná území";
+"SI.BUILT_UP.NAME" = "Zastavěné území";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Zastavěná území nezkontrolována";
+"SI.NOTE.BUILT_UP" = "Slovinsko zakazuje lety v otevřené kategorii nad zastavěnými územími (čl. 14 národního nařízení o dronech). Jediná výjimka: dron váží méně než 1200 g (třída C0, C1 nebo C2, nebo pod 250 g bez třídy), zůstáváte nejvýše 50 m nad zemí, létáte jen ve dne, máte souhlas vlastníka nebo uživatele pozemku, který přelétáte, a let oznámíte slovinskému úřadu pro civilní letectví alespoň 12 hodin předem (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovinsko zakazuje lety v otevřené kategorii nad zastavěnými územími (čl. 14 národního nařízení o dronech). Výjimka pro drony pod 1200 g se nevztahuje na drony C3 nebo C4, takže zde potřebujete specifickou kategorii a let je stejně nutné oznámit slovinskému úřadu pro civilní letectví (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Vrstva zastavěných území slovinského úřadu pro civilní letectví není dostupná (je k dispozici jen online). Lety v otevřené kategorii nad budovami a obydlenými stavbami jsou ve Slovinsku zakázány, ledaže dron váží méně než 1200 g, zůstává nejvýše 50 m nad zemí, létá ve dne, máte souhlas vlastníka pozemku a let je oznámen 12 hodin předem (uav@caa.si). Před letem si ověřte, zda nejste nad zastavěným územím.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Omezený prostor, aktivní podle NOTAM. Před letem zkontrolujte aktuální NOTAMy a uzavírky vzdušného prostoru od Slovenia Control a nelétejte, když je prostor aktivní.";
+"SI.NOTE.DANGER_NOTAM" = "Nebezpečný prostor, aktivní podle NOTAM. Před letem zkontrolujte aktuální NOTAMy od Slovenia Control.";
+"SI.NOTE.PROHIBITED" = "Létat zde s dronem je zakázáno bez předchozího souhlasu provozovatele zóny.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Španělsko";
+"country.cyprus" = "Kypr";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Kypr";
+"Aerial Photography Zones" = "Zóny leteckého snímkování";
+"Railways & Critical Infrastructure" = "Železnice a kritická infrastruktura";
+"CY.MSG.OPERATOR_APPROVAL" = "Lety dronů zde vyžadují předchozí souhlas provozovatele objektu.";
+"CY.MSG.ACCESS_CONDITIONS" = "Podmínky vstupu do této zóny jsou zveřejněny na drones.gov.cy. Před letem si je přečtěte.";
+"CY.MSG.PERMIT" = "Lety dronů zde vyžadují zvláštní povolení příslušného orgánu: %@.";
+"CY.MSG.COUNTER_UAS" = "Mohou zde být aktivní elektronické protidronové systémy, které mohou dron sestřelit.";
+"RESIDENTIAL.INFO.ES" = "Španělsko přidává národní pravidlo pro městské oblasti (královský dekret 517/2024): zastavěná území včetně obytných, obchodních a průmyslových zón a veřejných parků a pláží se považují za městské prostředí. Před letem tam musí provozovatel informovat ministerstvo vnitra alespoň 5 kalendářních dní předem a přelet nad budovami nebo přiblížení k nim pod minimální vzdálenosti vyžaduje povolení vlastníka nebo správce.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Lokalita Natura 2000. Mapa dronů ENAIRE nezahrnuje přírodní oblasti. Ve španělských národních parcích vyžaduje let níže než 3 000 m nad zemí výslovné povolení (zákon o národních parcích 30/2014, čl. 7.3) a mnohé regionální přírodní parky drony ve svých plánech péče zakazují nebo omezují. Před letem se obraťte na park nebo na regionální úřad životního prostředí.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Lokalita Natura 2000. Zóny pro drony DCA nezahrnují přírodní oblasti a celostátní zákaz dronů v chráněných územích na Kypru se nepodařilo potvrdit. Rušení volně žijících ptáků, zejména na hnízdištích a odpočívadlech, je přestupek a lesní parky mohou mít vlastní pravidla, proto se před letem obraťte na Department of Environment nebo Department of Forests.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Hustě osídlený prostor (omezený prostor LKR316, zřízený kvůli bezpečnosti, ochraně soukromí a ochraně před hlukem). Omezuje lety v podkategoriích A1 a A2: před letem si ověřte podmínky zóny v DroneMap. Vyjmuta jsou bezpilotní letadla, u nichž se nevyžaduje registrace provozovatele.";
+"CZ.NOTE.HOP_A3" = "Osídlený prostor. Podkategorie A3 vyžaduje odstup nejméně 150 m od obytných, obchodních, průmyslových a rekreačních oblastí, lety v A3 zde proto nejsou možné. Lety v A1 a A2 tato hranice neomezuje.";

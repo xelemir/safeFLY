@@ -1,0 +1,4 @@
+/* Romanian InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Avem nevoie de localizarea ta pentru a-ți arăta geozonele și restricțiile de zbor pentru drone din apropiere.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Avem nevoie de localizarea ta pentru a-ți arăta geozonele și restricțiile de zbor pentru drone din apropiere.";

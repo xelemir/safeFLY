@@ -1,0 +1,718 @@
+/* Dutch localization for safeFLY */
+
+"Fly" = "Vliegen";
+"Settings" = "Instellingen";
+"Search" = "Zoeken";
+"Search location" = "Locatie zoeken";
+"No locations found" = "Geen locaties gevonden";
+"Drone Map" = "Dronekaart";
+"Zoom in to see geozones" = "Zoom in om geozones te zien";
+"Source geodata: %@" = "Bron geodata: %@";
+"Source geodata: No enabled providers" = "Bron geodata: geen actieve aanbieders";
+"Source geodata: No coverage in this area" = "Bron geodata: geen dekking in dit gebied";
+"Standard" = "Standaard";
+"Hybrid" = "Hybride";
+"Satellite" = "Satelliet";
+"Map Style" = "Kaartstijl";
+"Map" = "Kaart";
+"Weather" = "Weer";
+"No Restrictions" = "Geen beperkingen";
+"Flight allowed" = "Vliegen toegestaan";
+"Checking zone information..." = "Zone-informatie controleren...";
+"FLIGHT_PERMITTED" = "Vliegen toegestaan";
+"PERMITTED_UNDER_CONDITIONS" = "Toegestaan onder voorwaarden";
+"FLIGHT_PROHIBITED" = "Vliegen verboden";
+"ALTITUDE_UP_TO" = "Tot %@";
+"ALTITUDE_FROM" = "Vanaf %@";
+
+"FLIGHT_ALLOWED" = "De zones hier staan dronevluchten toe.";
+
+"AERODROME_CONDITIONAL" = "Vliegen toegestaan in de categorie 'specifiek' OF met toestemming van de luchtverkeersleiding, de vluchtleiding of de exploitant van het vliegveld/helikopterplatform";
+"AIRPORT_PROHIBITED" = "Vliegen verboden: luchthavenzone. Alleen toegestaan in de categorie 'specifiek' met een passende risicobeoordeling";
+"CONTROL_ZONE_CLEARANCE" = "Vliegen vereist een klaring van de luchtverkeersleiding";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Vliegen toegestaan als: uitgevoerd in de categorie 'specifiek' met risicobeoordeling, OF met toestemming van de beheerder, OF als de hoogte < de zijdelingse afstand EN de zijdelingse afstand > 10 m";
+"WATERWAYS_CONDITIONS" = "Vliegen toegestaan als: ≥100 m hoogte, kortste route, schepen/installaties vermijden, OF met toestemming van de beheerder";
+"NATURE_AUTHORITY_CONSENT" = "Vliegen toegestaan met toestemming van de natuurbeschermingsinstantie, OF voor niet-sport-/recreatiedoeleinden boven 100 m hoogte met inachtneming van het beschermingsdoel";
+"RESIDENTIAL_CONDITIONS" = "Vliegen toegestaan met toestemming van de eigenaar, OF als de drone ≤0,25 kg weegt en geen opnameapparatuur heeft, OF op ≥100 m als dat operationeel nodig is, de privacy beschermd blijft en alleen tussen 6:00 en 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Tijdelijke no-flyzone: vliegen verboden zolang de zone actief is";
+"INACTIVE_TEMP_RESTRICTION" = "Inactieve tijdelijke beperking: nu niet van kracht, maar controleer de activeringsperiodes";
+"RESTRICTED_ZONE_CHECK" = "Beperkt vlieggebied: controleer de specifieke voorwaarden en benodigde vergunningen";
+"MODEL_FLYING_FIELD_CAUTION" = "Modelvliegveld in de buurt: wees voorzichtig om botsingen te voorkomen, vooral bij BVLOS-vluchten. Stem af met de lokale vliegers";
+"CONSENT_REQUIRED" = "Vliegen toegestaan met uitdrukkelijke toestemming van de bevoegde instantie of de exploitant van de locatie";
+"OUTSIDE_OPERATING_HOURS" = "Vliegen toegestaan buiten de openings-/badtijden";
+"NATIONAL_PARK_CONDITIONS" = "Vliegen toegestaan met toestemming van de natuurbeschermingsinstantie OF als regionale regels het toestaan. Hoogte-uitzonderingen gelden hier NIET";
+"QUERY_FAILED" = "Opvragen mislukt: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Geen zones gevonden op deze plek. De algemene droneregels blijven gelden.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Je mag hier vliegen als je voldoet aan de voorwaarden van de zones hieronder.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Minstens één zone hier verbiedt dronevluchten.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Geen lagen ingeschakeld";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Schakel in Instellingen minstens één kaartlaag in om deze plek te controleren.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Deze plek kon niet worden gecontroleerd";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY heeft geen zonegegevens voor dit gebied.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Er waren geen zonegegevens beschikbaar voor deze plek.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "De gegevensbron stuurde een antwoord dat safeFLY niet kon lezen.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Controleer je verbinding en probeer het opnieuw.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Geen zones gevonden in je offline gegevens. Die kunnen onvolledig of verouderd zijn, dus je blijft zelf verantwoordelijk voor het controleren van de regels voordat je vliegt.";
+"Offline Data" = "Offline gegevens";
+"Download Visible Map" = "Zichtbare kaart downloaden";
+"ZONE_FEATURE_ALTITUDE" = "Hoogte";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Wettelijke basis";
+
+"TYPE.FLUGPLATZ" = "Vliegveld/helikopterplatform";
+"TYPE.FLUGHAFEN" = "Luchthaven";
+"TYPE.KONTROLLZONE" = "Controlezone";
+"TYPE.ED-R" = "Beperkt gebied";
+"TYPE.WOHNGRUNDSTUECK" = "Woonperceel";
+"TYPE.FREIBAD" = "Openluchtbad/strand";
+"TYPE.INDUSTRIEANLAGE" = "Industriële installatie";
+"TYPE.KRAFTWERK" = "Elektriciteitscentrale";
+"TYPE.UMSPANNWERK" = "Onderstation";
+"TYPE.STROMLEITUNG" = "Hoogspanningslijn";
+"TYPE.WINDKRAFTANLAGE" = "Windpark";
+"TYPE.JVA" = "Gevangenis";
+"TYPE.MILITAERANLAGE" = "Militaire installatie";
+"TYPE.LABOR" = "BSL-4-laboratorium";
+"TYPE.BEHORDE" = "Overheidsinstantie";
+
+"LAYER.flugplaetze" = "Vliegveld/helikopterplatform";
+"LAYER.flughaefen" = "Luchthaven";
+"LAYER.kontrollzonen" = "Controlezone";
+"LAYER.flugbeschraenkungsgebiete" = "Beperkt vlieggebied";
+"LAYER.bundesautobahnen" = "Autosnelweg";
+"LAYER.bundesstrassen" = "Hoofdweg";
+"LAYER.bahnanlagen" = "Spoorweginstallatie";
+"LAYER.binnenwasserstrassen" = "Binnenwaterweg";
+"LAYER.seewasserstrassen" = "Zeevaartweg";
+"LAYER.schifffahrtsanlagen" = "Scheepvaartinstallatie";
+"LAYER.wohngrundstuecke" = "Woonperceel";
+"LAYER.populated_area" = "Bebouwd gebied";
+"LAYER.freibaeder" = "Openluchtbad/strand";
+"LAYER.industrieanlagen" = "Industriële installatie";
+"LAYER.kraftwerke" = "Elektriciteitscentrale";
+"LAYER.umspannwerke" = "Onderstation";
+"LAYER.stromleitungen" = "Hoogspanningslijn";
+"LAYER.windkraftanlagen" = "Windpark";
+"LAYER.justizvollzugsanstalten" = "Gevangenis/beveiligde psychiatrische instelling";
+"LAYER.militaerische_anlagen" = "Militaire installatie";
+"LAYER.labore" = "BSL-4-laboratorium";
+"LAYER.behoerden" = "Overheidsinstantie";
+"LAYER.diplomatische_vertretungen" = "Diplomatieke/consulaire vertegenwoordiging";
+"LAYER.internationale_organisationen" = "Internationale organisatie";
+"LAYER.polizei" = "Politieterrein";
+"LAYER.sicherheitsbehoerden" = "Veiligheidsdienst";
+"LAYER.krankenhaeuser" = "Ziekenhuis";
+"LAYER.nationalparks" = "Nationaal park";
+"LAYER.naturschutzgebiete" = "Natuurreservaat";
+"LAYER.ffh-gebiete" = "Habitatrichtlijngebied";
+"LAYER.vogelschutzgebiete" = "Vogelrichtlijngebied";
+"LAYER.temporaere_betriebseinschraenkungen" = "Tijdelijke no-flyzone";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Inactieve tijdelijke no-flyzone";
+"LAYER.modellflugplaetze" = "Modelvliegveld";
+"Drone Class" = "Droneklasse";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Drone-informatie";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Sla je UAV e-ID op (bijv. DEU3otef849kry8h)";
+"Aviation" = "Luchtvaart";
+"Infrastructure" = "Infrastructuur";
+"Restricted Areas" = "Beperkte gebieden";
+"Resources" = "Bronnen";
+"DFS DIPUL Datasource" = "DFS DIPUL-gegevensbron";
+"Version" = "Versie";
+"Version %@" = "Versie %@";
+"App Version %@" = "App-versie %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien en safeFLY-bijdragers";
+"About" = "Over";
+"Airports" = "Luchthavens";
+"Aerodromes" = "Vliegvelden";
+"Control Zones" = "Controlezones";
+"Temporary Restrictions" = "Tijdelijke beperkingen";
+"Expired Temporary Restrictions" = "Verlopen tijdelijke beperkingen";
+"Model Flying Fields" = "Modelvliegvelden";
+"Motorways" = "Autosnelwegen";
+"Highways" = "Hoofdwegen";
+"Railways" = "Spoorwegen";
+"Waterways" = "Waterwegen";
+"Industrial Facilities" = "Industriële installaties";
+"Residential Property" = "Woonpercelen";
+"Recreational Areas" = "Recreatiegebieden";
+"Government Buildings" = "Overheidsgebouwen";
+"Nature Reserves" = "Natuurreservaten";
+
+"Support the Developer" = "Steun de ontwikkelaar";
+"Unknown Location" = "Onbekende locatie";
+"No Weather Data" = "Geen weergegevens";
+"Move the map to see weather conditions" = "Verschuif de kaart om het weer te zien";
+
+"Hourly Forecast" = "Verwachting per uur";
+"Detailed Information" = "Details";
+
+"Temperature" = "Temperatuur";
+"Sun" = "Zon";
+"Pressure (QNH)" = "Luchtdruk (QNH)";
+"Cloud Cover" = "Bewolking";
+"Dew Point" = "Dauwpunt";
+"Max Gust" = "Max. windstoot";
+"Precipitation" = "Neerslag";
+"Rain Chance" = "Regenkans";
+"UV Index" = "UV-index";
+"Feels like %@" = "Voelt als %@";
+
+"Optimal flight conditions" = "Optimale vliegomstandigheden";
+"Limited - exercise caution" = "Beperkt: wees voorzichtig";
+"Flight not recommended" = "Vliegen niet aanbevolen";
+
+"Clear" = "Helder";
+"Mainly clear" = "Overwegend helder";
+"Partly cloudy" = "Half bewolkt";
+"Overcast" = "Zwaar bewolkt";
+"Fog" = "Mist";
+"Drizzle" = "Motregen";
+"Freezing Drizzle" = "Aanvriezende motregen";
+"Rain" = "Regen";
+"Freezing Rain" = "IJzel";
+"Snow" = "Sneeuw";
+"Showers" = "Buien";
+"Snow Showers" = "Sneeuwbuien";
+"Thunderstorm" = "Onweer";
+
+"Low" = "Laag";
+"Moderate" = "Matig";
+"High" = "Hoog";
+"Very High" = "Zeer hoog";
+"Extreme" = "Extreem";
+
+"Wind Profile (AGL)" = "Windprofiel (AGL)";
+"Gust: %.1f m/s" = "Windstoot: %.1f m/s";
+
+"North" = "Noord";
+"Northeast" = "Noordoost";
+"East" = "Oost";
+"Southeast" = "Zuidoost";
+"South" = "Zuid";
+"Southwest" = "Zuidwest";
+"West" = "West";
+"Northwest" = "Noordwest";
+
+"Weather data by Open-Meteo.com" = "Weergegevens van Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Windprofiel van DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Welkom bij safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Deze introductie laat je de belangrijkste luchtruimfuncties van safeFLY zien. Veeg naar links of tik op 'Aan de slag'.";
+"ONBOARDING.AIRSPACE.TITLE" = "Meer informatie";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Tik op de kaart om gedetailleerde geozone-informatie voor die plek te zien.";
+"ONBOARDING.LOCATION.TITLE" = "Toegang tot locatie";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Geef toegang tot je locatie om de luchtruiminformatie voor je huidige positie te zien.";
+"ONBOARDING.WEATHER.TITLE" = "Weeradvies";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Op het tabblad Weer zie je het actuele weer en windverwachtingen op verschillende hoogtes.";
+"ONBOARDING.READY.TITLE" = "Klaar om op te stijgen";
+"ONBOARDING.READY.DESCRIPTION" = "Let op: safeFLY is geen juridisch advies en zones kunnen onvolledig of onjuist zijn. Je bent zelf volledig verantwoordelijk voor je vluchten.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Aan de slag";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Locatie inschakelen";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Laten we vliegen!";
+"ONBOARDING.BUTTON.CONTINUE" = "Doorgaan";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Introductie opnieuw bekijken";
+"App Setup" = "App-instellingen";
+"Done" = "Gereed";
+"App Webpage & Status" = "Website en status";
+"Contact & Feedback" = "Contact en feedback";
+
+"Providers" = "Aanbieders";
+"Enable provider explanatory text" = "Schakel de aanbieders in die je nodig hebt. Extra aanbiedersgegevens kunnen die van de hoofdaanbieder aanvullen (bijv. natuurreservaten). Sommige aanbieders overlappen of zijn een deel van andere aanbieders (bijv. DIPUL en DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Beheer de ingebouwde geodata-aanbieders en stel hun datasets in.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Verschillende aanbieders dekken verschillende landen en taken. Schakel de aanbieders in die je nodig hebt voor waar je wilt vliegen.";
+
+"Countries" = "Landen";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Kies een land om de aanbieders voor dat land te beheren. Schakel de aanbieders in die je nodig hebt voor waar je wilt vliegen.";
+"Off" = "Uit";
+"country.germany" = "Duitsland";
+"country.austria" = "Oostenrijk";
+"country.belgium" = "België";
+"country.czech" = "Tsjechië";
+"country.denmark" = "Denemarken";
+"country.finland" = "Finland";
+"country.france" = "Frankrijk";
+"country.luxembourg" = "Luxemburg";
+"country.netherlands" = "Nederland";
+"country.norway" = "Noorwegen";
+"country.sweden" = "Zweden";
+"country.switzerland" = "Zwitserland";
+"country.switzerland.page" = "Zwitserland en Liechtenstein";
+"country.ireland" = "Ierland";
+"country.estonia" = "Estland";
+"country.bulgaria" = "Bulgarije";
+"country.portugal" = "Portugal";
+"country.slovakia" = "Slowakije";
+"country.iceland" = "IJsland";
+"country.romania" = "Roemenië";
+"country.latvia" = "Letland";
+"country.slovenia" = "Slovenië";
+"Refreshing Status..." = "Status vernieuwen...";
+"Refresh Provider Status" = "Aanbiedersstatus vernieuwen";
+"Provider Status" = "Aanbiedersstatus";
+"Last refreshed on %@." = "Laatst vernieuwd op %@.";
+"Provider status has not been refreshed yet." = "De aanbiedersstatus is nog niet vernieuwd.";
+"Enable Provider" = "Aanbieder inschakelen";
+"Disabled providers do not participate in map rendering or location queries." = "Uitgeschakelde aanbieders worden niet op de kaart getoond en niet bij locatiecontroles gebruikt.";
+"Enable this provider to show status and dataset options." = "Schakel deze aanbieder in om de status en datasetopties te zien.";
+"Provider Datasets" = "Datasets van de aanbieder";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Je kunt de datasetselectie ook aanpassen als een dataset tijdelijk niet beschikbaar is.";
+"Provider References" = "Bronnen van de aanbieder";
+"Protected Areas (Europe)" = "Natuurreservaten";
+"Natura 2000 network (EEA)" = "Natura 2000-netwerk (EEA)";
+"EU.NOTE.PROTECTED_AREA" = "Beschermd gebied (Natura 2000). Dronevluchten zijn beperkt door de nationale natuurbeschermingswetgeving: meestal is een vergunning nodig en vaak is vliegen verboden. Controleer de lokale regels voordat je vliegt.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Natura 2000-gebied. Natuurbescherming is in Oostenrijk deelstaatrecht, dus er gelden negen verschillende regelingen. In nationale parken zijn drones meestal volledig verboden, en in een Naturschutzgebiet kan het algemene verbod op het verstoren van dieren ook voor een drone gelden, zelfs waar Austro Control geen zone toont. Toestemming komt van de natuurbeschermingsinstantie van de deelstaat, waarvan de boetes los staan van die van Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Natura 2000-gebied. In Wallonië is met een drone vliegen boven elk aangewezen natuurreservaat volledig verboden (Natuurbehoudswet van 12 juli 1973, art. 11, gewijzigd in 2019), met boetes tot 100.000 EUR. In Vlaanderen is laag vliegen boven erkende reservaten verboden (Natuurdecreet art. 35 §2 12°). skeyes publiceert geen van beide, dus vraag de beheerder van het reservaat voordat je vliegt.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Natura 2000-gebied. Met een drone vliegen is hier in principe niet toegestaan, omdat het beschermde soorten en habitats kan verstoren. Provinciale verordeningen regelen de details, en een uitzondering vraagt een ecologische toets en meestal een vergunning. De beperkingen zijn het strengst in het broedseizoen (ongeveer maart tot augustus).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Natura 2000-gebied. Dronevluchten in een Natura 2000-gebied vereisen toestemming, en nationale parken zijn volledig gesloten voor drones. Gewone naturreservat hebben geen algemeen verbod: elk heeft eigen föreskrifter, dus controleer de regels van het reservaat of vraag het bij het provinciebestuur (länsstyrelsen).";
+
+"RESIDENTIAL.INFO.INTRO" = "Woongebieden zitten niet in de dronedataset van dit land. Controleer daarom of je vlucht boven een woonperceel gaat en volg de regels hieronder.";
+"RESIDENTIAL.INFO.C0" = "Je C0-drone (onder 250 g) mag over niet-betrokken personen vliegen, maar nooit over een menigte. Er geldt geen minimale afstand tot woningen.";
+"RESIDENTIAL.INFO.C1" = "Je C1-drone (onder 900 g) mag nooit over een menigte vliegen, en je mag niet bewust over niet-betrokken personen vliegen. Gebeurt het toch, houd het dan zo kort mogelijk. Er geldt geen minimale afstand tot woningen.";
+"RESIDENTIAL.INFO.C2" = "Je C2-drone (onder 4 kg) moet minstens 30 m afstand houden van niet-betrokken personen, of 5 m in de langzame modus, en mag niet over hen vliegen. Hiervoor heb je het A2-bewijs van bekwaamheid nodig.";
+"RESIDENTIAL.INFO.C3C4" = "Je C3- of C4-drone (onder 25 kg) moet minstens 150 m afstand houden van woon-, handels-, industrie- en recreatiegebieden. Boven bebouwing is dus geen vlucht in de open categorie mogelijk: je hebt een operationele vergunning in de specifieke categorie nodig.";
+"RESIDENTIAL.INFO.DK" = "Denemarken heeft een extra regel. Je mag niet zonder toestemming van de bewoner over een bewoond privéperceel vliegen, dus een huis met omheinde of omhaagde tuin of erf, en je moet de bewoner vooraf inlichten (§ 19 van de drone-bekendtgørelse, BEK 1649). Dat geldt niet als je op 100 m of hoger en met minstens 5 m/s in een rechte lijn overvliegt op weg naar elders. Overtredingen worden beboet.";
+"RESIDENTIAL.INFO.CH" = "Zwitserland is geen EU-lid, maar heeft Verordening 2019/947 op 1 januari 2023 ongewijzigd overgenomen via de luchtvervoersovereenkomst met de EU, dus dezelfde klasselimieten gelden.";
+"RESIDENTIAL.INFO.NO" = "Noorwegen is geen EU-lid, maar past via de EER-overeenkomst Verordening 2019/947 volledig toe (sinds 1 januari 2021), dus dezelfde klasselimieten gelden.";
+
+"Prohibited Zones" = "Verboden zones";
+"Caution Areas" = "Aandachtsgebieden";
+"Controlled Airspace" = "Gecontroleerd luchtruim";
+"NO.NOTE.AIRPORT" = "Binnen 5 km van een luchthaven. Dronevluchten vereisen vooraf toestemming van de luchtverkeersleiding.";
+"NO.NOTE.NSM" = "Gebied met sensorbeperking (NSM). Camera's of andere sensoren meenemen is zonder toestemming verboden.";
+"NO.NOTE.EMBASSY" = "Buitenlandse ambassade. Over of vlak bij het terrein vliegen is verboden.";
+"NO.NOTE.AIRFIELD" = "Vliegveld of landingsplaats. Let op bemand verkeer en geef voorrang.";
+"NO.NOTE.CTR" = "Gecontroleerd luchtruim (CTR/TIZ). Neem contact op met de luchtverkeersleiding voordat je vliegt.";
+"NO.NOTE.RMZ" = "Zone met radio- en transponderplicht (RMZ/TMZ), vooral voor bemande luchtvaart.";
+"Nature Reserves (Drone Ban)" = "Natuurreservaten (droneverbod)";
+"Nature Reserves (No Ban)" = "Natuurreservaten (geen verbod)";
+"NO.NOTE.NATURE_BAN" = "Natuurreservaat met droneverbod. Vliegen is verboden op grond van de beschermingsregels van het gebied.";
+"NO.NOTE.NATURE" = "Beschermd gebied zonder specifiek droneverbod, maar vliegen kan dieren verstoren en kan door de natuurbeschermingswet worden beperkt.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "Voor je C3- of C4-drone (onder 25 kg): de open categorie A3 vereist minstens 150 m horizontale afstand tot woon-, handels-, industrie- en recreatiegebieden. Omdat de afstand horizontaal is, helpt hoger vliegen niet. De uitzondering van §21h voor ≥100 m helpt hier niet, dus overvliegen is in de open categorie op geen enkele hoogte mogelijk en vereist een vergunning in de specifieke categorie.";
+
+"DE.TEMP.WINDOW" = "%1$@ tot %2$@";
+
+"Active" = "Actief";
+"Disabled" = "Uitgeschakeld";
+"Unknown" = "Onbekend";
+"Available" = "Beschikbaar";
+"Degraded" = "Beperkt";
+"Unavailable" = "Niet beschikbaar";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Regel voor je droneklasse";
+"ZONE_FEATURE_TIME_WINDOW" = "Tijdvenster";
+
+"Invalid DIPUL URL" = "Ongeldige DIPUL-URL";
+"DIPUL request failed (HTTP %d)" = "DIPUL-verzoek mislukt (HTTP %d)";
+"DIPUL decoding: %@" = "DIPUL-decodering: %@";
+"No DIPUL weather data available" = "Geen DIPUL-weergegevens beschikbaar";
+"Location outside DIPUL coverage (Central Europe only)" = "Locatie buiten de DIPUL-dekking (alleen Centraal-Europa)";
+"Airspace" = "Luchtruim";
+"Restricted Zones" = "Beperkte zones";
+"Landing Sites" = "Landingsplaatsen";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Geografische zones";
+"Sensitive Facilities" = "Gevoelige locaties";
+"Offline Package Contents" = "Inhoud van het offline pakket";
+"DIPUL_OFFLINE_CONTENTS" = "Bevat alleen vluchtkritieke lagen: luchtruim en gevoelige locaties. Schakel voor natuurgebieden, verkeer, industrie en woongebieden de online DIPUL-aanbieder in.";
+
+"Translation" = "Vertaling";
+"Translate provider notes" = "Notities van aanbieders vertalen";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Vertaalt anderstalige zonenotities naar jouw taal. Veelvoorkomende notities zijn ingebouwd; andere worden op het apparaat vertaald, waarvoor eenmalig een taal gedownload kan worden.";
+
+"Download Required" = "Download vereist";
+"Delete Data Package" = "Gegevenspakket verwijderen";
+"Downloading Data..." = "Gegevens downloaden...";
+"Download Data Package" = "Gegevenspakket downloaden";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Het offline gegevenspakket is gedownload en klaar. Je kunt de aanbieder in- of uitschakelen.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Download het gegevenspakket van deze aanbieder om beperkingen te zien. Het pakket wordt automatisch bijgewerkt als er nieuwe gegevens zijn.";
+"Download Failed" = "Downloaden mislukt";
+"Data Package last updated" = "Gegevenspakket laatst bijgewerkt";
+"Update Now" = "Nu bijwerken";
+"Updating Data..." = "Gegevens bijwerken...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "In dit gebied zijn geen dronevluchten toegestaan.";
+"NLD.NOTE.MAY_4" = "Dronevluchten zijn verboden op 4 mei (Dodenherdenking).";
+"NLD.NOTE.MILITARY_ATC" = "Militair luchtruim. Dronevluchten zijn verboden zonder uitdrukkelijke toestemming van de militaire luchtverkeersleiding.";
+"NLD.NOTE.LOW_FLY_30M" = "Laagvliegroute. Drones in de categorie A1 of A2 (onder 4 kg) mogen tot maximaal 30 meter hoogte vliegen. Zwaardere A3-drones zijn verboden.";
+"NLD.NOTE.CTR_NO_OPEN" = "Dronevluchten in de open categorie zijn hier verboden. Vliegen mag alleen met een speciale operationele vergunning.";
+"NLD.NOTE.NO_OPEN" = "Gewone dronevluchten in de open categorie zijn hier verboden.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Geografische vliegbeperkingen (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "UAS-geozones (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "UAS-geozones (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Dronevluchten zijn verboden in deze zone.";
+"BE.NOTE.AUTHORISATION" = "Dronevluchten vereisen hier vooraf toestemming.";
+"BE.NOTE.ALLOWED" = "Voor deze zone geldt geen specifieke dronebeperking.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Dronezones (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Zone kritiek voor de vliegveiligheid: dronevluchten zijn verboden.";
+"DK.NOTE.BLUE" = "Zone kritiek voor de beveiliging: dronevluchten zijn zonder vergunning verboden.";
+"DK.NOTE.ORANGE" = "Aandachtsgebied: controleer de beperkingen voordat je vliegt.";
+"DK.NOTE.NATURE" = "Natuurgebied: dronevluchten kunnen beperkt zijn; controleer de lokale regels.";
+"DK.RESTRICTED_PERIOD" = "Beperkingsperiode: %@.";
+"DK.T.HEMS" = "Helikopterplatform van een ziekenhuis (HEMS): dronevluchten zijn verboden.";
+"DK.T.AIRPORT" = "Veiligheidszone van een luchthaven: dronevluchten zijn verboden.";
+"DK.T.SEAPLANE" = "Watervliegtuigbasis: dronevluchten zijn verboden.";
+"DK.T.EMBASSY" = "Ambassade: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.PRISON" = "Gevangenis: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.POLICE" = "Politieterrein: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.MILITARY" = "Militair terrein: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.COURT" = "Rechtbank: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.PALACE" = "Koninklijk paleis of paleisterrein: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.INDUSTRY" = "Industrieterrein met hoog risico: dronevluchten zijn zonder vergunning verboden.";
+"DK.T.HELIPAD" = "Helikopterplatform in de buurt: vlieg voorzichtig; er kunnen voorwaarden gelden.";
+"DK.T.PARACHUTE" = "Parachutespringterrein in de buurt: vlieg voorzichtig; er kunnen voorwaarden gelden.";
+"DK.T.GLIDER" = "Zweefvliegterrein in de buurt: vlieg voorzichtig; er kunnen voorwaarden gelden.";
+"DK.T.PRIVATE_AF" = "Privévliegveld in de buurt: vlieg voorzichtig; er kunnen voorwaarden gelden.";
+"DK.T.NATURA_BIRD" = "Natura 2000-vogelbeschermingsgebied: dronevluchten kunnen beperkt zijn.";
+"DK.T.NATURA_HABITAT" = "Natura 2000-habitatgebied: dronevluchten kunnen beperkt zijn.";
+"DK.T.CONSERVATION" = "Beschermd natuurgebied: dronevluchten kunnen beperkt zijn.";
+"DK.T.DRONE_BAN" = "Zone met droneverbod: dronevluchten zijn niet toegestaan.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Luchthavenzones";
+"Military Objects" = "Militaire objecten";
+"Protected Areas" = "Beschermde gebieden";
+"Power Network" = "Elektriciteitsnet";
+"Roads" = "Wegen";
+"Water Sources" = "Waterbronnen";
+"Population Height Zones" = "Hoogtezones bebouwing";
+"Nature" = "Natuur";
+"Security" = "Beveiliging";
+"Population" = "Bevolking";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Kaart met dronebeperkingen (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Dronevluchten zijn verboden in deze zone.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Maximale vlieghoogte: %@ m boven de grond.";
+"FRA.NOTE.NOTIFICATION_900G" = "Voor toestellen zwaarder dan 900 g is een voorafgaande melding verplicht.";
+"FRA.NOTE.AGGLOMERATION" = "Boven openbare ruimte in bebouwde kom vliegen is verboden zonder toestemming van de prefectuur (open categorie of modelvliegtuig).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Luchthavenzone. Dronevluchten zijn verboden voor de veiligheid van het luchtverkeer.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Luchthavenzone. Dronevluchten vereisen vooraf toestemming of afstemming met de luchthavenexploitant of de luchtverkeersleiding.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Militaire installatie. Dronevluchten zijn verboden zonder uitdrukkelijke toestemming van het Luxemburgse leger.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Helikopterplatform van een ziekenhuis. Dronevluchten vereisen vooraf afstemming of melding om medische spoedhelikopters niet te hinderen.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Sportlocatie/voetbalstadion. Dronevluchten zijn verboden voor de veiligheid en ter bescherming van het publiek.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Politielocatie. Dronevluchten vereisen vooraf toestemming van de Groothertogelijke Politie.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Gevoelige zone. Dronevluchten vereisen vooraf toestemming van de bevoegde instantie.";
+
+"Data Package last updated at %@." = "Gegevenspakket laatst bijgewerkt op %@.";
+"Data Package Size" = "Grootte gegevenspakket";
+"Data Package has not been downloaded yet." = "Het gegevenspakket is nog niet gedownload.";
+
+"Legal Notice" = "Juridische kennisgeving";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY is geen juridisch adviseur. De zones die hier worden getoond kunnen onvolledig of onjuist zijn, en safeFLY kan zich vergissen. Controleer vóór elke vlucht zelf de actuele lokale regels en houd je eraan. Je bent zelf volledig verantwoordelijk voor je vluchten: safeFLY aanvaardt geen aansprakelijkheid voor overtredingen of eventuele schade.";
+"Drone rules (Civil Aviation Authority)" = "Droneregels (luchtvaartautoriteit)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Dronekaart: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "UAS-geozones (Transportstyrelsen)";
+"UAS Geo Zones" = "UAS-geozones";
+"Airport & Heliport Zones" = "Luchthaven- en heliportzones";
+"Restricted & Danger Areas" = "Beperkte en gevaarlijke gebieden";
+"SE.NOTE.RWY5K" = "Beschermingszone van een luchthaven (5 km rond de start- en landingsbanen). Dronevluchten vereisen toestemming van de luchtverkeersleiding.";
+"SE.NOTE.HKP1K" = "Beschermingszone van een heliport (1 km). Dronevluchten vereisen toestemming van de luchtverkeersdienst of de exploitant van de heliport.";
+"SE.NOTE.RSTA" = "Beperkt gebied (AIP). Dronevluchten zijn verboden zonder speciale vergunning van de verantwoordelijke instantie; dit geldt ook voor alle Zweedse nationale parken.";
+"SE.NOTE.DNGA" = "Gevaarlijk gebied (AIP). Tijdens de gepubliceerde tijden kunnen hier gevaarlijke activiteiten plaatsvinden; vlieg niet terwijl het gebied actief is.";
+"SE.NOTE.CTR" = "Controlezone/verkeersinformatiezone. Zonder klaring mogen drones tot 10 kg hier maximaal 50 m boven de grond vliegen (10 m binnen 1 km van een heliport); neem anders contact op met de luchtverkeersdienst.";
+"SE.NOTE.UAS" = "UAS-geozone (Transportstyrelsen). Controleer de voorwaarden van de zone voordat je vliegt.";
+"SE.NOTE.TEMP" = "Tijdelijk beperkt of gevaarlijk gebied (AIP SUP). Dit gebied is gesloten of gevaarlijk zolang het actief is; controleer de geldigheidsperiode voordat je vliegt.";
+"SE.TEMP.WINDOW" = "%1$@ tot %2$@";
+"SE.NOTE.NOTAM" = "Beperking op korte termijn (NOTAM). Lees de NOTAM-tekst voordat je vliegt.";
+"SE.NOTE.NOTAM.EXTENT" = "De getoonde omtrek is het geschatte invloedsgebied van de NOTAM, niet de exacte grens. Het precieze gebied staat in de NOTAM-tekst.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "UAS-geozones (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Flyk-luchtvaartkaart";
+"UAS Geographical Zones" = "UAS-geozones";
+"FI.NOTE.PROHIBITED" = "UAS-geozone waar dronevluchten verboden zijn (bijv. gevangenissen, kritieke infrastructuur). Vlieg hier niet.";
+"FI.NOTE.AUTHORISATION" = "UAS-geozone. Dronevluchten vereisen toestemming van de verantwoordelijke partij (bijv. de luchtvaartnavigatiedienst of de exploitant van de locatie).";
+"FI.NOTE.NO_RESTRICTION" = "Informatieve UAS-zone (bijv. een modelvliegveld). Geen specifieke dronebeperking, maar let op lokale activiteit.";
+
+"Offline" = "Offline";
+"Offline Maps" = "Offline kaarten";
+"Maps" = "Kaarten";
+"Download Area" = "Gebied downloaden";
+"OFFLINE_MAPS_FOOTER" = "Download kaartgebieden voor offline gebruik. Kies 'Offline' als kaartstijl om ze te gebruiken.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Gedownloade gebieden zijn beschikbaar als je apparaat offline is. De basiskaart gebruikt OpenFreeMap (OpenStreetMap-gegevens). Geozone-lagen hebben nog steeds een internetverbinding nodig.";
+"Area Name" = "Naam van het gebied";
+"Enter a name for this area" = "Voer een naam in voor dit gebied";
+"Download" = "Downloaden";
+"Cancel" = "Annuleren";
+"Delete" = "Verwijderen";
+"Delete Area" = "Gebied verwijderen";
+"DELETE_AREA_CONFIRMATION" = "Weet je zeker dat je dit offline gebied wilt verwijderen? Je kunt het later opnieuw downloaden.";
+"Downloaded Areas" = "Gedownloade gebieden";
+"Storage Used" = "Gebruikte opslag";
+"No Downloaded Areas" = "Geen gedownloade gebieden";
+"Downloading..." = "Downloaden...";
+"Cancel Download" = "Download annuleren";
+"Active Download" = "Actieve download";
+"Unnamed Area" = "Naamloos gebied";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © OpenStreetMap-bijdragers";
+
+"Find a town, address, or landmark to move the map there." = "Zoek een plaats, adres of bezienswaardigheid om de kaart daarheen te verplaatsen.";
+"Couldn't open that place" = "Die plek kon niet worden geopend";
+"Try again or pick another result." = "Probeer het opnieuw of kies een ander resultaat.";
+
+"Good to fly" = "Goed om te vliegen";
+"Fly with caution" = "Vlieg voorzichtig";
+"Not recommended" = "Niet aanbevolen";
+"No good window in the next 24 hours" = "Geen goed moment in de komende 24 uur";
+"Updated %@" = "Bijgewerkt %@";
+"Wind (%ld m)" = "Wind (%ld m)";
+"Wind" = "Wind";
+"Gusts" = "Windstoten";
+"Visibility" = "Zicht";
+"Next 24 hours" = "Komende 24 uur";
+"Now" = "Nu";
+"Wind by altitude" = "Wind per hoogte";
+"Caution from %@ m/s" = "Voorzichtig vanaf %@ m/s";
+"Not recommended from %@ m/s" = "Niet aanbevolen vanaf %@ m/s";
+"Today" = "Vandaag";
+"Try Again" = "Opnieuw proberen";
+"Local time: %@" = "Lokale tijd: %@";
+"TILE_SUNSET" = "Zonsondergang";
+"TILE_SUNRISE %@" = "Zonsopgang %@";
+"TILE_MAX_GUST" = "Max. windstoot";
+"TILE_RAIN" = "Regen";
+"TILE_RAIN_CHANCE %@" = "%@ kans";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Wolken";
+
+"Wind too strong: %@ m/s at %ld m" = "Wind te sterk: %@ m/s op %ld m";
+"Strong wind: %@ m/s at %ld m" = "Sterke wind: %@ m/s op %ld m";
+"Gusts too strong: %@ m/s" = "Windstoten te sterk: %@ m/s";
+"Strong gusts: %@ m/s" = "Sterke windstoten: %@ m/s";
+"Poor visibility: %@ km" = "Slecht zicht: %@ km";
+"Reduced visibility: %@ km" = "Beperkt zicht: %@ km";
+"Heavy rain: %@ mm/h" = "Zware regen: %@ mm/u";
+"Rain: %@ mm/h" = "Regen: %@ mm/u";
+"Heavy snow" = "Zware sneeuwval";
+"Thunderstorms: do not fly" = "Onweer: niet vliegen";
+"Freezing rain: risk of icing" = "IJzel: kans op ijsafzetting";
+"Rain showers" = "Regenbuien";
+"Rain likely within the hour (%@)" = "Waarschijnlijk regen binnen het uur (%@)";
+"Chance of rain within the hour: %@" = "Kans op regen binnen het uur: %@";
+"Chance of rain: %@" = "Kans op regen: %@";
+"Very cold: batteries drain faster" = "Erg koud: accu's lopen sneller leeg";
+"Very hot: risk of overheating" = "Erg warm: kans op oververhitting";
+"Dark: check lighting and night rules" = "Donker: controleer verlichting en nachtregels";
+"%@ tomorrow" = "morgen %@";
+"Until %@" = "Tot %@";
+"For the next 24 hours" = "Voor de komende 24 uur";
+"Better from %@" = "Beter vanaf %@";
+"Improves at %@" = "Verbetert vanaf %@";
+"Watch out for" = "Let op";
+"Rain chance" = "Regenkans";
+"H:%@ L:%@" = "H:%@ L:%@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Beoordeeld voor %@-drones: voorzichtig vanaf %@ m/s wind, niet aanbevolen vanaf %@ m/s. Wijzig je droneklasse in Instellingen.";
+
+"Geozones found" = "Gevonden geozones";
+"ZONE_COUNT_NONE" = "0 geozones";
+"ZONE_COUNT_ONE" = "1 geozone";
+"ZONE_COUNT_MANY %ld" = "%ld geozones";
+"Checking this spot…" = "Deze plek controleren…";
+
+"You're offline" = "Je bent offline";
+"Weather unavailable" = "Weer niet beschikbaar";
+"Connect to the internet to load the forecast." = "Maak verbinding met internet om de verwachting te laden.";
+"The weather service took too long to answer. Try again in a moment." = "De weerdienst reageerde te traag. Probeer het zo opnieuw.";
+"The weather service is busy right now. Try again in a minute." = "De weerdienst is nu druk. Probeer het over een minuut opnieuw.";
+"The weather service is having problems. Try again later." = "De weerdienst heeft problemen. Probeer het later opnieuw.";
+"The weather service sent data safeFLY couldn't read." = "De weerdienst stuurde gegevens die safeFLY niet kon lezen.";
+"Forecast from %@" = "Verwachting van %@";
+"Loading forecast" = "Verwachting laden";
+"Open in Apple Maps" = "Open in Apple Kaarten";
+"Open in Google Maps" = "Open in Google Maps";
+"Copy Coordinates" = "Coördinaten kopiëren";
+"Opens the spot in a maps app or copies its coordinates" = "Opent de plek in een kaarten-app of kopieert de coördinaten";
+
+"SETTINGS_SUBTITLE" = "Drone en gegevens";
+
+"UAV_EID_PLACEHOLDER" = "Tik om te bewerken";
+"PASS_SETTINGS_SUBTITLE" = "Sla je UAV e-ID op";
+
+"ZONES_SECTION_TITLE" = "Let op";
+
+"RESIDENTIAL_CARD_TITLE" = "Woongebieden";
+
+"PASS_TITLE" = "Dronepas";
+"PASS_EMPTY_ID" = "Nog geen e-ID";
+"PASS_CLASS" = "Klasse";
+"PASS_WEIGHT" = "Max. massa";
+"PASS_TILT_HINT" = "Kantel je telefoon of sleep de pas";
+"PASS_NOTE" = "De pas toont alleen wat je hier hebt opgeslagen. Het is geen officieel document en vervangt je registratie niet.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Bijgewerkt %@";
+"COUNTRY_PAGE_SUBTITLE" = "Gegevensbronnen";
+
+"SUPPORT_CARD_TITLE" = "safeFLY is gratis";
+"SUPPORT_CARD_TEXT" = "Geen advertenties, geen abonnement, open source. Helpt safeFLY je bij het vliegen? Dan kun je de ontwikkeling steunen met een kleine donatie.";
+"SUPPORT_CARD_BUTTON" = "Steun safeFLY";
+"SUPPORT_CARD_LATER" = "Niet nu";
+"SUPPORT_CARD_CLOSE" = "Sluiten";
+
+"SEARCH_TITLE" = "Zoeken";
+"SEARCH_SUBTITLE_EMPTY" = "Vind een plek";
+"SEARCH_SUBTITLE_LOADING" = "Zoeken…";
+"SEARCH_SUBTITLE_NONE" = "Geen resultaten";
+"SEARCH_COUNT_ONE" = "1 resultaat";
+"SEARCH_COUNT_MANY %ld" = "%ld resultaten";
+"SEARCH_COUNTRIES_NOTE %@" = "Zoeken in %@. Schakel meer landen in via Instellingen.";
+"SEARCH_NONE_NOTE %@" = "Niets gevonden voor “%@”. Zoeken werkt in de landen waarvoor in Instellingen een gegevensbron is ingeschakeld.";
+"SEARCH_CLEAR" = "Zoekveld wissen";
+
+"EID_PRIVACY_NOTE" = "Je UAV e-ID wordt alleen op deze iPhone bewaard. safeFLY krijgt hem nooit te zien.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Werkt ook offline";
+"WEATHER_OFFLINE_CARD_TEXT" = "Geozones uit gedownloade gegevenspakketten en je offline kaarten blijven werken. De verwachting laadt vanzelf zodra je weer online bent.";
+"SEARCH_SUBTITLE_OFFLINE" = "Geen verbinding";
+"SEARCH_OFFLINE_TITLE" = "Je bent offline";
+"SEARCH_OFFLINE_TEXT" = "Zoeken naar plaatsen vereist een internetverbinding. Je kunt de kaart nog steeds zelf verschuiven en geozones controleren uit gedownloade gegevenspakketten.";
+
+"TILE_NIGHT" = "Nacht vanaf";
+"TILE_NIGHT_UNTIL %@" = "tot %@";
+"TILE_NIGHT_NONE" = "Geen nacht";
+"TILE_NIGHT_ALL" = "Hele dag donker";
+"TILE_CLOUD_BASE %@" = "Basis ~%@ m";
+"TILE_HUMIDITY" = "Luchtvochtigheid";
+"TILE_DEWPOINT %@" = "Dauwpunt %@";
+"TILE_UV" = "UV-index";
+"UV_LOW" = "Laag";
+"UV_MODERATE" = "Matig";
+"UV_HIGH" = "Hoog";
+"UV_VERY_HIGH" = "Zeer hoog";
+"UV_EXTREME" = "Extreem";
+"PRESSURE_RISING" = "Stijgend";
+"PRESSURE_FALLING" = "Dalend";
+"PRESSURE_FALLING_FAST" = "Snel dalend";
+"PRESSURE_STEADY" = "Stabiel";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Geldt van %1$@ tot %2$@ (Ierse tijd).";
+"IE.NOTE.PROHIBITED" = "UAS-geozone: dronevluchten zijn verboden.";
+"IE.NOTE.REQ_AUTHORISATION" = "UAS-geozone: er gelden voorwaarden, en voor veel vluchten is vooraf toestemming van de zonebeheerder nodig.";
+"IE.NOTE.NO_RESTRICTION" = "Informatiezone: geen toestemming nodig, maar let op het lokale luchtverkeer.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Natura 2000-gebied. Ierland heeft geen algemeen droneverbod in Natura 2000-gebieden, maar het opzettelijk verstoren van beschermde vogels of dieren is strafbaar (Wildlife Acts, S.I. 477/2011), vooral in het broedseizoen. In de nationale parken, die met deze gebieden overlappen, is recreatief dronevliegen verboden of is een NPWS-vergunning nodig. Controleer de regels van het gebied voordat je vliegt.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Voor vluchten in deze zone is toestemming van de zonehouder nodig. Vraag die minstens vijf werkdagen voor de vlucht schriftelijk aan; de contactgegevens staan op de dronekaart van EANS.";
+"EE.NOTE.PROHIBITED" = "Dronevluchten zijn verboden in deze zone.";
+"EE.NOTE.INFO" = "Informatiezone: vluchten in de open categorie zijn hier mogelijk, volg de voorwaarden van de zone.";
+
+"CAA Bulgaria" = "CAA Bulgarije";
+"BG.NAME.HAIL" = "Lanceerplaats voor hagelbestrijdingsraketten (%@)";
+"BG.NAME.MOJ" = "Locatie van het ministerie van Justitie (%@)";
+"BG.MSG.PROHIBITED" = "Dronevluchten zijn verboden in deze zone.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Dronevluchten zijn verboden in deze zone, tenzij de Bulgaarse luchtvaartautoriteit (ГД ГВА) je toestemming heeft gegeven.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Dronevluchten zijn verboden in deze zone, behalve die van de organisatie die de zone heeft aangevraagd.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Dronevluchten zijn verboden, tenzij de organisatie die de zone heeft aangevraagd vooraf toestemming geeft. Vluchten volgen dan haar voorwaarden.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Beveiligingszone: dronevluchten zijn verboden vanaf de grond tot %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Dronevluchten zijn verboden vanaf de grond tot %@ m.";
+"BG.MSG.PERMIT" = "Voor vluchten in deze zone is vooraf toestemming van de Bulgaarse luchtvaartautoriteit (ГД ГВА) nodig.";
+"BG.MSG.PERMIT_ABOVE" = "Voor vluchten boven %@ m in deze zone is vooraf toestemming van de Bulgaarse luchtvaartautoriteit (ГД ГВА) nodig.";
+"BG.MSG.LEAD_WORKING_DAYS" = "Vraag dit minstens %@ werkdagen voor de vlucht aan.";
+"BG.MSG.LEAD_DAYS" = "Vraag dit minstens %@ dagen voor de vlucht aan.";
+"BG.MSG.LEAD_ONE_MONTH" = "Vraag dit minstens een maand voor de vlucht aan.";
+"BG.MSG.LEAD_MONTHS" = "Vraag dit minstens %@ maanden voor de vlucht aan.";
+"BG.MSG.NOTIFY_DAYS" = "Meld de geplande vlucht %@ dagen vooraf bij de contactpersoon van de zone.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Natura 2000-gebied. De Bulgaarse dronezones omvatten geen beschermde gebieden. In een natuurreservaat verbiedt de Wet beschermde gebieden alle activiteiten behalve enkele genoemde, en de directies van nationale parken kunnen vluchten bij besluit beperken. Neem daarom contact op met de parkdirectie of de regionale milieu-inspectie (RIOSV) voordat je vliegt.";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Geldt alleen zolang de verkeerstoren (TWR) van de luchthaven open is.";
+"SK.TEMP.WINDOW" = "%1$@ tot %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Natura 2000-gebied. In nationale parken en natuurreservaten (beschermingsgraad 3 tot 5) is voor elke vlucht lager dan 300 m boven het hoogste obstakel vooraf toestemming van de natuurbeschermingsinstantie nodig (Wet 543/2002, § 14 tot § 16), en dat geldt ook voor drones. Controleer de beschermingsgraad van het gebied en vraag het districtskantoor (okresný úrad) voordat je vliegt.";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Droneverbodszone rond een luchthaven. Vliegen vereist hier toestemming van de luchthavenexploitant (Isavia). Zonder toestemming mag je alleen lager vliegen dan de hoogste obstakels binnen 50 m van je drone (Verordening 1360/2024, art. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Gevoelige openbare infrastructuur. De IJslandse wet verbiedt dronevluchten binnen 150 m ervan zonder toestemming van de eigenaar of exploitant (Verordening 1360/2024, art. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Beschermd gebied. Dronegebruik vereist hier een vergunning van Náttúruverndarstofnun (natuurbeschermingsinstantie). Op veel plekken, zoals Gullfoss, Geysir en Skógafoss, worden vergunningen alleen voor commercieel werk verleend, dus recreatieve vluchten zijn daar niet mogelijk, en op andere plekken niet van mei tot half september. In het nationale park Vatnajökull zijn sommige delen gesloten voor drones en gelden elders vaste vliegtijden.";
+"RESIDENTIAL.INFO.IS" = "IJsland is geen EU-lid, maar past via de EER-overeenkomst Verordening 2019/947 toe (van kracht sinds 29 november 2024 via Verordening 1360/2024), dus dezelfde klasselimieten gelden. Bij woningen gelden ook het IJslandse eigendoms-, privacy- en gegevensbeschermingsrecht. Buiten de kaart: dronegebruik in elk beschermd gebied vereist een vergunning van Náttúruverndarstofnun, en in het nationale park Þingvellir mag in het centrale deel alleen vóór 09:00 of na 18:00 worden gevlogen.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Dronezone van een luchthaven. Neem voor je hier vliegt contact op met de ROMATSA-toren via de contactgegevens van deze zone.";
+"RO.NOTE.CTR" = "Controlezone van een luchthaven (CTR). Vluchten in de open categorie tot 120 m moeten vooraf met de ROMATSA-toren worden afgestemd; boven 120 m geldt de zone als beperkt voor drones.";
+"RO.NOTE.MIL_CTR" = "Controlezone van een militair vliegveld. Dronevluchten vereisen goedkeuring van de eenheid van de Roemeense luchtmacht die in de contactgegevens van deze zone staat.";
+"RO.NOTE.MIL_NOTAM" = "Militair oefengebied. Zolang het via NOTAM actief is, vereisen dronevluchten hier toestemming. Controleer de actuele NOTAM's (laag Tijdelijke beperkingen) voordat je vliegt.";
+"RO.NOTE.MAPN" = "Beperkte zone van het ministerie van Defensie (MApN). Hier vliegen, en elke luchtfotografie of opname, vereist goedkeuring van het MApN: stuur het verzoek minstens 7 werkdagen vooraf naar aerofoto@mapn.ro.";
+"RO.NOTE.NUCLEAR_PLANT" = "Kerncentrale. Dronevluchten zijn verboden; alleen Roemeense staatsluchtvaartuigen op reddings-, medische, luchtpolitie- of nucleaire noodmissies mogen het gebied in.";
+"RO.NOTE.NUCLEAR" = "Nucleaire installatie. Hier vliegen vereist goedkeuring van CNCAN, de nationale nucleaire toezichthouder (zie de contactgegevens van deze zone).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Locatie van de defensie-industrie. Hier vliegen vereist goedkeuring van de defensieafdeling van het ministerie van Economie (zie de contactgegevens van deze zone).";
+"RO.NOTE.INDUSTRY" = "Industrieterrein. Hier vliegen vereist toestemming van de exploitant (zie de contactgegevens van deze zone).";
+"RO.NOTE.AIR_FORCE" = "Zone van een militaire luchtmachtbasis. Hier vliegen vereist goedkeuring van de Roemeense luchtmacht; stuur het verzoek minstens 72 uur voor de vlucht.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Tijdelijk beperkt gebied (NOTAM). Zolang het actief is, zijn dronevluchten niet toegestaan; alleen de staats- en noodvluchten die in de NOTAM staan zijn uitgezonderd.";
+"RO.NOTE.NOTAM" = "Tijdelijke activiteit in het luchtruim (NOTAM): militaire vluchten, schietoefeningen, zweefvliegen of andere droneoperaties. Lees de NOTAM-tekst en stem af met ROMATSA voordat je hier vliegt terwijl het actief is.";
+
+"RO.CONTACT" = "Contact: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ tot %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Natura 2000-gebied. Roemenië heeft geen landelijk droneverbod in beschermde gebieden, maar elk nationaal en natuurpark stelt eigen regels op grond van OUG 57/2007: het nationale park Piatra Craiului vereist bijvoorbeeld schriftelijke toestemming van de parkbeheerder, minstens 3 dagen vooraf aangevraagd, voor dronevluchten in de strikt beschermde zones. Controleer het reglement van het park of vraag de parkbeheerder voordat je vliegt.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Dronevluchten zijn verboden in deze zone, zonder procedure om toestemming aan te vragen.";
+"LV.NOTE.INFORMATION" = "Informatiezone: geen extra beperking, maar houd rekening met het gepubliceerde gevaar.";
+"LV.TEMP.WINDOW" = "Van kracht van %1$@ tot %2$@ (tijd in Riga).";
+"LV.TEMP.UPCOMING" = "Nog niet van kracht. Gepland van %1$@ tot %2$@ (tijd in Riga).";
+"LV.TEMP.HOURS" = "Geldt alleen tijdens de gepubliceerde tijden: %@ (tijd in Riga).";
+"LV.TEMP.OUTSIDE_HOURS" = "Nu niet van kracht. Geldt alleen tijdens de gepubliceerde tijden: %@ (tijd in Riga).";
+"LV.TEMP.TIME_RANGE" = "%1$@ tot %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Natura 2000-gebied. In Letland is elk Natura 2000-gebied een bijzonder beschermd natuurgebied, en veel hebben eigen regels voor vliegen: in het nationale park Ķemeri vereist elke vlucht onder 300 m schriftelijke toestemming van de natuurbeschermingsinstantie, en in andere parken en reservaten zijn lage vluchten in de strengste zones of per seizoen verboden. Slechts een deel hiervan staat in de LGS-zones, dus controleer de regels van het gebied of vraag het de natuurbeschermingsinstantie (daba.gov.lv) voordat je vliegt.";
+"RESIDENTIAL.INFO.LV" = "Letland voegt een algemene regel toe: vlieg zo min mogelijk over mensen, voertuigen in het verkeer, dieren, gebouwen en bouwwerken, en steek andermans terrein alleen zo kort mogelijk over via de veiligste route (Kabinetsbesluit nr. 248 van 2024, punt 2).";
+
+"CAA Slovenia" = "CAA Slovenië";
+"SI.DATASET.BUILT_UP" = "Bebouwde gebieden";
+"SI.BUILT_UP.NAME" = "Bebouwd gebied";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Bebouwde gebieden niet gecontroleerd";
+"SI.NOTE.BUILT_UP" = "Slovenië verbiedt vluchten in de open categorie boven bebouwd gebied (art. 14 van het nationale dronebesluit). De enige uitzondering: de drone weegt minder dan 1200 g (klasse C0, C1 of C2, of onder 250 g zonder klasse), je blijft op of onder 50 m boven de grond, vliegt alleen overdag, hebt toestemming van de eigenaar of gebruiker van de grond waarboven je vliegt, en meldt de vlucht minstens 12 uur vooraf bij de Sloveense luchtvaartautoriteit (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovenië verbiedt vluchten in de open categorie boven bebouwd gebied (art. 14 van het nationale dronebesluit). De uitzondering voor drones onder 1200 g geldt niet voor C3- of C4-drones, dus hier heb je de specifieke categorie nodig, en de vlucht moet nog steeds bij de Sloveense luchtvaartautoriteit worden gemeld (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "De laag met bebouwde gebieden van de Sloveense luchtvaartautoriteit was niet bereikbaar (alleen online beschikbaar). Vluchten in de open categorie boven gebouwen en bewoonde bouwwerken zijn in Slovenië verboden, tenzij de drone onder 1200 g weegt, op of onder 50 m blijft, overdag vliegt, de grondeigenaar toestemming geeft en de vlucht 12 uur vooraf is gemeld (uav@caa.si). Controleer voor je vliegt of je boven bebouwd gebied bent.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Beperkt gebied, actief volgens NOTAM. Controleer de actuele NOTAM's en luchtruimsluitingen van Slovenia Control voordat je vliegt, en vlieg niet terwijl het gebied actief is.";
+"SI.NOTE.DANGER_NOTAM" = "Gevaarlijk gebied, actief volgens NOTAM. Controleer de actuele NOTAM's van Slovenia Control voordat je vliegt.";
+"SI.NOTE.PROHIBITED" = "Met een drone vliegen is hier verboden, tenzij de beheerder van de zone vooraf toestemming heeft gegeven.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spanje";
+"country.cyprus" = "Cyprus";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Cyprus";
+"Aerial Photography Zones" = "Zones voor luchtfotografie";
+"Railways & Critical Infrastructure" = "Spoorwegen en vitale infrastructuur";
+"CY.MSG.OPERATOR_APPROVAL" = "Dronevluchten zijn hier alleen toegestaan met voorafgaande toestemming van de beheerder van het terrein.";
+"CY.MSG.ACCESS_CONDITIONS" = "De toegangsvoorwaarden voor deze zone staan op drones.gov.cy. Controleer ze voordat je vliegt.";
+"CY.MSG.PERMIT" = "Dronevluchten zijn hier alleen toegestaan met een speciale vergunning van de bevoegde instantie: %@.";
+"CY.MSG.COUNTER_UAS" = "Hier kunnen elektronische antidronesystemen actief zijn die een drone kunnen laten neerstorten.";
+"RESIDENTIAL.INFO.ES" = "Spanje heeft een eigen regel voor stedelijk gebied (Koninklijk Besluit 517/2024): bebouwde gebieden, waaronder woon-, bedrijfs- en industriegebieden en openbare parken en stranden, gelden als stedelijke omgeving. Voordat je daar vliegt, moet de exploitant het ministerie van Binnenlandse Zaken minstens 5 kalenderdagen vooraf op de hoogte stellen, en voor het overvliegen van gebouwen, of het onderschrijden van de minimale afstanden tot gebouwen, is toestemming van de eigenaar of beheerder nodig.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura 2000-gebied. De dronekaart van ENAIRE bevat geen natuurgebieden. In de Spaanse nationale parken is voor vliegen lager dan 3.000 m boven de grond uitdrukkelijke toestemming nodig (wet op de nationale parken 30/2014, art. 7.3), en veel regionale natuurparken verbieden of beperken drones in hun beheerplan. Vraag het na bij het park of de regionale milieudienst voordat je vliegt.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura 2000-gebied. De dronezones van de DCA bevatten geen natuurgebieden, en een landelijk droneverbod in beschermde gebieden kon voor Cyprus niet worden bevestigd. Het verstoren van wilde vogels, vooral bij broed- en rustplaatsen, is strafbaar, en bosparken kunnen eigen regels stellen. Vraag het daarom na bij het Department of Environment of het Department of Forests voordat je vliegt.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Dichtbevolkt gebied (beperkt gebied LKR316, ingesteld voor veiligheid, privacy en bescherming tegen geluid). Het beperkt vluchten in de subcategorieën A1 en A2: controleer vóór je vlucht de voorwaarden van de zone in DroneMap. Drones waarvoor geen exploitantregistratie nodig is, zijn uitgezonderd.";
+"CZ.NOTE.HOP_A3" = "Bebouwd gebied. Subcategorie A3 vereist minstens 150 m afstand tot woon-, handels-, industrie- en recreatiegebieden, dus A3-vluchten zijn hier niet mogelijk. Deze grens beperkt vluchten in A1 en A2 niet.";

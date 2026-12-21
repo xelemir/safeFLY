@@ -174,7 +174,7 @@ struct SettingsView: View {
                 // Stays when the card above is closed, so donating is always one tap away.
                 linkRow(t("Support the Developer"), symbol: "cup.and.saucer", url: SupportLink.url.absoluteString)
                 linkRow(t("App Webpage & Status"), symbol: "globe", url: "https://gruettecloud.com/safeFLY")
-                linkRow(t("Contact"), symbol: "envelope", url: "mailto:info@gruettecloud.com")
+                linkRow(t("Contact & Feedback"), symbol: "envelope", url: "mailto:info@gruettecloud.com")
                 linkRow("GitHub", symbol: "chevron.left.forwardslash.chevron.right", url: "https://github.com/xelemir/safeFLY")
                 Button {
                     droneSettings.activeTab = 0

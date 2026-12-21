@@ -244,7 +244,7 @@
 "App Setup" = "App-Einrichtung";
 "Done" = "Fertig";
 "App Webpage & Status" = "App-Webseite & Status";
-"Contact" = "Kontakt";
+"Contact & Feedback" = "Kontakt & Feedback";
 
 /* Provider Management */
 "Providers" = "Anbieter";
@@ -268,6 +268,7 @@
 "country.norway" = "Norwegen";
 "country.sweden" = "Schweden";
 "country.switzerland" = "Schweiz";
+"country.switzerland.page" = "Schweiz & Liechtenstein";
 "country.ireland" = "Irland";
 "country.estonia" = "Estland";
 "country.bulgaria" = "Bulgarien";
@@ -832,3 +833,23 @@
 "SI.NOTE.RESTRICTED_NOTAM" = "Flugbeschränkungsgebiet, aktiv laut NOTAM. Prüfe vor dem Flug die aktuellen NOTAMs und Luftraumsperrungen von Slovenia Control und fliege nicht, solange das Gebiet aktiv ist.";
 "SI.NOTE.DANGER_NOTAM" = "Gefahrengebiet, aktiv laut NOTAM. Prüfe vor dem Flug die aktuellen NOTAMs von Slovenia Control.";
 "SI.NOTE.PROHIBITED" = "Drohnenflüge sind hier verboten, außer der Betreiber der Zone hat vorher zugestimmt.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spanien";
+"country.cyprus" = "Zypern";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Zypern";
+"Aerial Photography Zones" = "Zonen für Luftaufnahmen";
+"Railways & Critical Infrastructure" = "Bahnstrecken & kritische Infrastruktur";
+"CY.MSG.OPERATOR_APPROVAL" = "Drohnenflüge sind hier nur mit vorheriger Zustimmung des Betreibers des Geländes erlaubt.";
+"CY.MSG.ACCESS_CONDITIONS" = "Die Zugangsbedingungen für diese Zone stehen auf drones.gov.cy. Prüfe sie vor dem Flug.";
+"CY.MSG.PERMIT" = "Drohnenflüge sind hier nur mit Sondergenehmigung der zuständigen Stelle erlaubt: %@.";
+"CY.MSG.COUNTER_UAS" = "Hier können elektronische Drohnenabwehrsysteme aktiv sein, die eine Drohne zum Absturz bringen können.";
+"RESIDENTIAL.INFO.ES" = "Spanien hat eine zusätzliche Regel für städtische Gebiete (Königliches Dekret 517/2024): Bebaute Gebiete, einschließlich Wohn-, Gewerbe- und Industriegebieten sowie öffentlicher Parks und Strände, gelten als städtisches Umfeld. Vor einem Flug dort muss der Betreiber das Innenministerium mindestens 5 Kalendertage vorher informieren, und für das Überfliegen von Gebäuden oder das Unterschreiten der Mindestabstände zu ihnen braucht es die Erlaubnis des Eigentümers oder Verwalters.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura-2000-Gebiet. Die Drohnenkarte von ENAIRE enthält keine Naturgebiete. In Spaniens Nationalparks braucht ein Flug unter 3.000 m über Grund eine ausdrückliche Genehmigung (Nationalparkgesetz 30/2014, Art. 7.3), und viele regionale Naturparks verbieten oder beschränken Drohnen in ihren Managementplänen. Frag vor dem Flug beim Park oder bei der regionalen Umweltbehörde nach.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura-2000-Gebiet. Die Drohnenzonen der DCA enthalten keine Naturgebiete, und ein landesweites Drohnenverbot in Schutzgebieten ließ sich für Zypern nicht bestätigen. Das Stören wildlebender Vögel, besonders an Brut- und Rastplätzen, ist strafbar, und Waldparks können eigene Regeln festlegen. Frag deshalb vor dem Flug beim Umweltamt (Department of Environment) oder bei der Forstbehörde (Department of Forests) nach.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Dicht besiedeltes Gebiet (Beschränkungsgebiet LKR316, zum Schutz von Sicherheit, Privatsphäre und vor Lärm). Es schränkt Flüge in den Unterkategorien A1 und A2 ein: Prüfe vor dem Flug die Bedingungen der Zone in DroneMap. Drohnen, für die keine Betreiberregistrierung nötig ist, sind ausgenommen.";
+"CZ.NOTE.HOP_A3" = "Besiedeltes Gebiet. Die Unterkategorie A3 verlangt mindestens 150 m Abstand zu Wohn-, Gewerbe-, Industrie- und Erholungsgebieten, A3-Flüge sind hier also nicht möglich. Flüge in A1 und A2 schränkt diese Grenze nicht ein.";

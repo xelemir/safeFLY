@@ -1,0 +1,4 @@
+/* Danish InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Vi bruger din placering til at vise geozoner og flyverestriktioner for din drone i nærheden.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Vi bruger din placering til at vise geozoner og flyverestriktioner for din drone i nærheden.";

@@ -1,10 +1,10 @@
-safeFLY zeigt dir, wo du deine Drohne fliegen darfst. Offizielle Geozonen-Daten aus 19 europäischen Ländern, Offline-Karten, Flugwetter und dein Drohnenpass in einer App.
+safeFLY zeigt dir, wo du deine Drohne fliegen darfst. Offizielle Geozonen-Daten aus 23 europäischen Ländern, Offline-Karten, Flugwetter und dein Drohnenpass in einer App.
 
 MIT SICHERHEIT FLIEGEN
 Tippe auf einen beliebigen Punkt der Karte und safeFLY erklärt die Regeln, die genau dort gelten: Flugverbotszonen, Höhenbeschränkungen, bedingte Zonen und temporäre Beschränkungen, alle direkt aus den offiziellen Drohnen-Zonendaten des jeweiligen Landes. Zu jeder Zone gibt es die Regel in klaren Worten und die Rechtsgrundlage dazu.
 
 ABDECKUNG
-Belgien, Bulgarien, Dänemark, Deutschland, Estland, Finnland, Frankreich, Irland, Island, Lettland, Luxemburg, Niederlande, Norwegen, Österreich, Rumänien, Schweden, Schweiz, Slowakei und Slowenien. Eine übersichtliche Abdeckungsanzeige graut Gebiete ohne Daten aus, sodass du immer weißt, was du siehst.
+Belgien, Bulgarien, Dänemark, Deutschland, Estland, Finnland, Frankreich, Irland, Island, Lettland, Liechtenstein, Luxemburg, Niederlande, Norwegen, Österreich, Rumänien, Schweden, Schweiz, Slowakei, Slowenien, Spanien, Tschechien und Zypern. Eine übersichtliche Abdeckungsanzeige graut Gebiete ohne Daten aus, sodass du immer weißt, was du siehst.
 
 FLUGWETTER
 Auf einen Blick sehen, ob gutes Flugwetter ist und bis wann. Wind in 10, 50, 100 und 150 m Höhe, Böen, Sichtweite, Niederschlag, Sonnenauf- und -untergang sowie eine 24-Stunden-Prognose für den richtigen Startmoment.
@@ -22,6 +22,7 @@ ALLES, WAS PILOT:INNEN BRAUCHEN
 - Naturschutz-Overlays, wo Drohnenregeln gelten
 - Schnelle Ortssuche in allen aktivierten Ländern
 - Digitaler Drohnenpass mit deiner UAV e-ID
+- In 19 Sprachen verfügbar
 
 KOSTENLOS UND OPEN SOURCE
 Alles in safeFLY ist kostenlos: jedes Land, Offline-Karten und Offline-Zonenpakete, ohne Käufe, ohne Werbung und ohne Konto. Der Code von safeFLY ist öffentlich auf GitHub, sodass ihn jeder einsehen, prüfen und dazu beitragen kann.

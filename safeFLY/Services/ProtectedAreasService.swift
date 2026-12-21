@@ -13,7 +13,9 @@
 //
 //  Ireland, Bulgaria, Slovakia, Romania and Latvia are covered on the same test: none of their aviation feeds carries the nature network (Latvia's
 //  carries 22 sites but misses park-wide rules such as Kemeri's 300 m ban), and each has a real
-//  national rule restricting flights there. Estonia and Slovenia already ship their nature drone
+//  national rule restricting flights there. Spain (ENAIRE has no nature layer, while the
+//  National Parks Law restricts overflight below 3,000 m) and Cyprus (the DCA file holds only
+//  security and infrastructure sites) join them. Estonia and Slovenia already ship their nature drone
 //  zones, and Iceland is outside Natura 2000, so those three are left out.
 //
 //  Germany, Switzerland, Czechia and Denmark already ship reserves and are excluded to avoid
@@ -86,6 +88,8 @@ final class ProtectedAreasProvider: WMSBackedProvider, @unchecked Sendable {
     nonisolated static let slovakiaID = "eu-protected-areas-sk"
     nonisolated static let romaniaID = "eu-protected-areas-ro"
     nonisolated static let latviaID = "eu-protected-areas-lv"
+    nonisolated static let spainID = "eu-protected-areas-es"
+    nonisolated static let cyprusID = "eu-protected-areas-cy"
 
     // Each country's Natura 2000 advisory, keyed by provider id. Presence in Natura 2000 does
     // not itself ban drones anywhere: the rule is national (or, in Belgium, regional) nature
@@ -99,7 +103,9 @@ final class ProtectedAreasProvider: WMSBackedProvider, @unchecked Sendable {
         bulgariaID: "EU.NOTE.PROTECTED_AREA.BG",
         slovakiaID: "EU.NOTE.PROTECTED_AREA.SK",
         romaniaID: "EU.NOTE.PROTECTED_AREA.RO",
-        latviaID: "EU.NOTE.PROTECTED_AREA.LV"
+        latviaID: "EU.NOTE.PROTECTED_AREA.LV",
+        spainID: "EU.NOTE.PROTECTED_AREA.ES",
+        cyprusID: "EU.NOTE.PROTECTED_AREA.CY"
     ]
 
     nonisolated let id: String
@@ -158,6 +164,12 @@ final class ProtectedAreasProvider: WMSBackedProvider, @unchecked Sendable {
     }
     nonisolated static func latvia() -> ProtectedAreasProvider {
         ProtectedAreasProvider(id: latviaID, country: CountryBoundaries.latvia)
+    }
+    nonisolated static func spain() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: spainID, country: CountryBoundaries.spain)
+    }
+    nonisolated static func cyprus() -> ProtectedAreasProvider {
+        ProtectedAreasProvider(id: cyprusID, country: CountryBoundaries.cyprus)
     }
 
     nonisolated var displayName: String {

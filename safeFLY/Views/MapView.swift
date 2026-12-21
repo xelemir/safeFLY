@@ -20,6 +20,8 @@ struct MapView: View {
 
     @EnvironmentObject private var providersStore: ProvidersStore
     @EnvironmentObject var droneSettings: DroneSettings
+    @EnvironmentObject private var locationManager: LocationManager
+    @Environment(\.openURL) private var openURL
     // Both camera states must hold the saved position before the first body evaluation — the
     // offline MapLibre view reads `region` in makeUIView, which can run ahead of
     // handleViewAppear — so they bootstrap from UserDefaults directly instead of DroneSettings.
@@ -29,6 +31,8 @@ struct MapView: View {
     @State private var tappedLocation: CLLocationCoordinate2D?
     @State private var showZoneInfo = false
     @State private var centerOnUser = false
+    // Set when the location button asked for permission, so granting it finishes the tap.
+    @State private var centersOnceAuthorized = false
     @State private var currentViewSize: CGSize = .zero
     @State private var updateTask: Task<Void, Never>?
     @State private var isInitialLoad = true
@@ -118,6 +122,11 @@ struct MapView: View {
         navigationStackView
             .onChange(of: droneSettings.searchedCoordinate) { _, newValue in
                 handleSearchedCoordinate(newValue)
+            }
+            .onChange(of: locationManager.isAuthorized) { _, isAuthorized in
+                guard isAuthorized, centersOnceAuthorized else { return }
+                centersOnceAuthorized = false
+                centerMapOnUser()
             }
     }
     
@@ -466,14 +475,11 @@ struct MapView: View {
         ToolbarItem(placement: .topBarTrailing) {
             Button {
                 Haptics.tap()
-                if selectedMapStyle == 3 {
-                    centerOnUser = true
-                } else {
-                    cameraPosition = .userLocation(fallback: .automatic)
-                }
+                handleLocationTap()
             } label: {
-                Image(systemName: "location")
+                Image(systemName: locationManager.isAuthorized ? "location" : "location.slash")
             }
+            .accessibilityLabel(Text("ONBOARDING.BUTTON.ACTIVATE_LOCATION"), isEnabled: !locationManager.isAuthorized)
         }
 
         ToolbarItem(placement: .topBarTrailing) {
@@ -488,7 +494,27 @@ struct MapView: View {
     }
     
     // MARK: - Helper Methods
-    
+
+    private func handleLocationTap() {
+        if locationManager.isAuthorized {
+            centerMapOnUser()
+        } else if locationManager.authorizationStatus == .notDetermined {
+            // Never asked: the Settings page has no location row yet, so show the system prompt.
+            centersOnceAuthorized = true
+            locationManager.requestPermission()
+        } else if let settingsURL = URL(string: UIApplication.openSettingsURLString) {
+            openURL(settingsURL)
+        }
+    }
+
+    private func centerMapOnUser() {
+        if selectedMapStyle == 3 {
+            centerOnUser = true
+        } else {
+            cameraPosition = .userLocation(fallback: .automatic)
+        }
+    }
+
     private func handleSheetDismiss() {
         // Marker/query-result clearing is handled eagerly in onChange(of: showZoneInfo) so
         // the pin doesn't linger through the dismiss animation; this only runs the
@@ -1317,6 +1343,7 @@ private func color(hex: String, opacity: Double) -> Color {
 #Preview {
     MapView()
         .environmentObject(DroneSettings())
+        .environmentObject(LocationManager())
         .environmentObject(ProvidersStore(registrations: BuiltInProviders.all))
         .environmentObject(OfflineMapStore())
 }

@@ -1,0 +1,4 @@
+/* Swedish InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Vi behöver din plats för att visa geozoner och flygrestriktioner för din drönare i närheten.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Vi behöver din plats för att visa geozoner och flygrestriktioner för din drönare i närheten.";

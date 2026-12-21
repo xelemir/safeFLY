@@ -164,6 +164,22 @@
 				Base,
 				de,
 				fr,
+				nl,
+				it,
+				da,
+				sv,
+				nb,
+				fi,
+				et,
+				lv,
+				bg,
+				ro,
+				sk,
+				sl,
+				is,
+				es,
+				cs,
+				el,
 			);
 			mainGroup = 0D1D6EFB2ECB5B12001017DC;
 			minimizedProjectReferenceProxies = 1;
@@ -375,7 +391,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.0.0;
+				MARKETING_VERSION = 3.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gruettecloud.droneMaps;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -418,7 +434,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 3.0.0;
+				MARKETING_VERSION = 3.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gruettecloud.droneMaps;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;

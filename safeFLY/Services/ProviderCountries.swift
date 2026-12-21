@@ -16,9 +16,17 @@ struct ProviderCountry: Identifiable, Sendable {
     let flag: String          // Emoji flag, shown in the country row.
     let nameKey: String       // Localization key for the country's display name.
     let providerIDs: [String] // Providers responsible for this country, in display order.
+    // Title of the country's own page when it covers more than the country itself (the Swiss
+    // FOCA data includes Liechtenstein). The settings row keeps the short name and single flag.
+    var pageTitleKey: String? = nil
 
     var localizedName: String {
         NSLocalizedString(nameKey, comment: "Country name in provider settings")
+    }
+
+    var localizedPageTitle: String {
+        pageTitleKey.map { NSLocalizedString($0, comment: "Country page title naming every territory it covers") }
+            ?? localizedName
     }
 }
 
@@ -35,9 +43,10 @@ enum ProviderCountries {
                         providerIDs: [BelgiumProvider.providerID, ProtectedAreasProvider.belgiumID]),
         ProviderCountry(id: "BG", flag: "🇧🇬", nameKey: "country.bulgaria",
                         providerIDs: [BulgariaProvider.providerID, ProtectedAreasProvider.bulgariaID]),
-        // Czechia (CZ) is intentionally omitted — the ŘLP ČR licence forbids derived/public
-        // use regardless of price (see BuiltInProviders in ProvidersStore). CzechService.swift
-        // remains in the repo; re-add the country row here once an agreement is secured.
+        ProviderCountry(id: "CY", flag: "🇨🇾", nameKey: "country.cyprus",
+                        providerIDs: [CyprusProvider.providerID, ProtectedAreasProvider.cyprusID]),
+        ProviderCountry(id: "CZ", flag: "🇨🇿", nameKey: "country.czech",
+                        providerIDs: [CzechProvider.providerID]),
         ProviderCountry(id: "DK", flag: "🇩🇰", nameKey: "country.denmark",
                         providerIDs: [DenmarkProvider.providerID]),
         ProviderCountry(id: "EE", flag: "🇪🇪", nameKey: "country.estonia",
@@ -66,10 +75,15 @@ enum ProviderCountries {
                         providerIDs: [SlovakiaProvider.providerID, ProtectedAreasProvider.slovakiaID]),
         ProviderCountry(id: "SI", flag: "🇸🇮", nameKey: "country.slovenia",
                         providerIDs: [SloveniaProvider.providerID]),
+        ProviderCountry(id: "ES", flag: "🇪🇸", nameKey: "country.spain",
+                        providerIDs: [SpainProvider.providerID, ProtectedAreasProvider.spainID]),
         ProviderCountry(id: "SE", flag: "🇸🇪", nameKey: "country.sweden",
                         providerIDs: [SwedenProvider.providerID, ProtectedAreasProvider.swedenID]),
+        // FOCA's drone map covers Liechtenstein too (Swiss aviation law applies there under the
+        // customs treaty), so the page says so; the row stays "Switzerland" with one flag.
         ProviderCountry(id: "CH", flag: "🇨🇭", nameKey: "country.switzerland",
-                        providerIDs: [SwitzerlandProvider.providerID])
+                        providerIDs: [SwitzerlandProvider.providerID],
+                        pageTitleKey: "country.switzerland.page")
     ]
 }
 

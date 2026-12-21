@@ -1,0 +1,4 @@
+/* Slovak InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Vašu polohu potrebujeme na zobrazenie geozón a letových obmedzení pre dron vo vašom okolí.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Vašu polohu potrebujeme na zobrazenie geozón a letových obmedzení pre dron vo vašom okolí.";

@@ -1,0 +1,4 @@
+/* Greek InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Χρειαζόμαστε την τοποθεσία σας για να σας δείξουμε τις κοντινές γεωζώνες και τους περιορισμούς πτήσεων για το drone σας.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Χρειαζόμαστε την τοποθεσία σας για να σας δείξουμε τις κοντινές γεωζώνες και τους περιορισμούς πτήσεων για το drone σας.";

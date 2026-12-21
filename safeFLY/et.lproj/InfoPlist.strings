@@ -1,0 +1,4 @@
+/* Estonian InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Vajame sinu asukohta, et näidata lähedal asuvaid geotsoone ja sinu drooni lennupiiranguid.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Vajame sinu asukohta, et näidata lähedal asuvaid geotsoone ja sinu drooni lennupiiranguid.";

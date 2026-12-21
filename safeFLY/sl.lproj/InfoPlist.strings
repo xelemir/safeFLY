@@ -1,0 +1,4 @@
+/* Slovenian InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Tvojo lokacijo potrebujemo za prikaz geocon in omejitev letenja z dronom v tvoji bližini.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Tvojo lokacijo potrebujemo za prikaz geocon in omejitev letenja z dronom v tvoji bližini.";

@@ -5,7 +5,7 @@
 //  The grey footnote under a tap result explaining what applies over housing in the countries
 //  whose authority publishes no residential geometry.
 //
-//  Only two supported countries map residential areas themselves: Germany (DIPUL ships
+//  Germany and France map residential areas themselves: Germany (DIPUL ships
 //  Wohngrundstücke under §21h LuftVO) and France (the DGAC layer carries the agglomération
 //  prohibition). Both are deliberately absent here, because they have real data and a generic
 //  reminder next to it would only muddy it.
@@ -34,6 +34,14 @@
 //  areas (Uredba 39/24, art. 14), which SloveniaProvider queries live, so it is absent here too.
 //  Latvia gets an addendum for its general duty to avoid overflying people and buildings
 //  (Cabinet Regulation 248, point 2), and Iceland for the EEA basis and its protected-area permit.
+//
+//  Spain gets an addendum for its urban-environment rule (Real Decreto 517/2024): flights in a
+//  built-up area must be notified to the Ministry of the Interior at least 5 days ahead, and
+//  overflying buildings needs the owner's permission.
+//
+//  Czechia is absent too: ŘLP's DroneMap ships the densely populated areas (HOP, the
+//  settlements and built-up land the A1/A2 rules hinge on) as its own layer, which
+//  CzechProvider queries, so a generic "housing is not mapped" footnote would contradict it.
 //
 //  Switzerland and Norway each get an addendum because they are not in the EU and the reason the
 //  EU rules still apply there is not obvious (Switzerland via its air transport agreement,
@@ -65,7 +73,9 @@ enum ResidentialRuleNotes {
         Country(coverage: CountryBoundaries.ireland, addendumKey: nil),
         Country(coverage: CountryBoundaries.latvia, addendumKey: "RESIDENTIAL.INFO.LV"),
         Country(coverage: CountryBoundaries.romania, addendumKey: nil),
-        Country(coverage: CountryBoundaries.slovakia, addendumKey: nil)
+        Country(coverage: CountryBoundaries.slovakia, addendumKey: nil),
+        Country(coverage: CountryBoundaries.spain, addendumKey: "RESIDENTIAL.INFO.ES"),
+        Country(coverage: CountryBoundaries.cyprus, addendumKey: nil)
     ]
 
     // The footnote for a tapped coordinate, or nil outside the countries this applies to

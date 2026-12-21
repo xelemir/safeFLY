@@ -32,9 +32,10 @@ class SearchManager: NSObject, ObservableObject, MKLocalSearchCompleterDelegate 
     private var completer = MKLocalSearchCompleter()
     private var activeSearch: MKLocalSearch?
 
-    // Subtitle indicators per covered country (keyed by `ProviderCountry.id`). Subtitles for
-    // German results usually show the state rather than the country, so every Bundesland is
-    // listed; everywhere else the country name (German + English + local) is enough.
+    // Fixed subtitle indicators per covered country (keyed by `ProviderCountry.id`). Subtitles
+    // for German results often show the state, so every Bundesland is listed. Country names in
+    // the app's languages come from `localizedCountryNames` below; this list only adds the
+    // local and alternative spellings Foundation does not produce.
     private static let indicatorsByCountry: [String: [String]] = [
         "DE": ["Deutschland", "Germany", "Baden-Württemberg", "Bayern", "Berlin", "Brandenburg",
                "Bremen", "Hamburg", "Hessen", "Mecklenburg-Vorpommern", "Niedersachsen",
@@ -42,38 +43,61 @@ class SearchManager: NSObject, ObservableObject, MKLocalSearchCompleterDelegate 
                "Sachsen-Anhalt", "Schleswig-Holstein", "Thüringen"],
         "FR": ["Frankreich", "France"],
         "AT": ["Österreich", "Austria"],
-        "NL": ["Niederlande", "Netherlands", "Nederland"],
+        "NL": ["Niederlande", "Netherlands", "Nederland", "Pays Bas", "Olanda"],
         // Switzerland (+ Liechtenstein, which the Swiss provider also covers)
         "CH": ["Schweiz", "Switzerland", "Suisse", "Svizzera", "Svizra", "Liechtenstein"],
         "LU": ["Luxemburg", "Luxembourg", "Lëtzebuerg"],
-        // CZ search aliases removed with its country row (licence restrictions); the provider
-        // file stays in the repo — re-add when the country returns.
+        "CZ": ["Tschechien", "Czechia", "Czech Republic", "Česko", "Česká republika",
+               "République tchèque", "República Checa", "Repubblica Ceca", "Republica Cehă",
+               "Τσεχική Δημοκρατία"],
         "BE": ["Belgien", "Belgium", "België", "Belgique"],
         "DK": ["Dänemark", "Denmark", "Danmark"],
         "SE": ["Schweden", "Sweden", "Sverige"],
         "FI": ["Finnland", "Finland", "Suomi", "Åland"],
         "NO": ["Norwegen", "Norway", "Norge", "Noreg"],
         "IE": ["Irland", "Ireland", "Éire"],
-        "EE": ["Estland", "Estonia", "Eesti"],
+        "EE": ["Estland", "Estonia", "Eesti", "Republiken Estland"],
         "BG": ["Bulgarien", "Bulgaria", "България"],
-        "PT": ["Portugal"],
         "SK": ["Slowakei", "Slovakia", "Slovensko"],
         "IS": ["Island", "Iceland", "Ísland"],
         "RO": ["Rumänien", "Romania", "România"],
         "LV": ["Lettland", "Latvia", "Latvija"],
-        "SI": ["Slowenien", "Slovenia", "Slovenija"]
+        "SI": ["Slowenien", "Slovenia", "Slovenija"],
+        "ES": ["Spanien", "Spain", "España", "Canarias", "Illes Balears", "Islas Baleares"],
+        "CY": ["Zypern", "Cyprus", "Κύπρος", "Kıbrıs"]
     ]
 
     // Indicators that also occur inside places outside the covered country ("Island" in
-    // "Long Island", "Ireland" in "Northern Ireland"), so they only count as a whole
-    // comma-separated part of the subtitle. Everything else stays a substring match, which
-    // German subtitles need ("10115 Berlin").
-    private static let wholeComponentIndicators: Set<String> = ["Island", "Ireland"]
+    // "Long Island", "Ireland" in "Northern Ireland", "Irland" in "Irlanda del Norte"), so they
+    // only count as a whole comma-separated part of the subtitle. Everything else stays a
+    // substring match, which German subtitles need ("10115 Berlin").
+    private static let wholeComponentIndicators: Set<String> = ["Island", "Ireland", "Irland"]
+
+    // Region codes behind each covered country. Liechtenstein has no provider of its own: the
+    // Swiss FOCA feed covers it, so it is searchable whenever Switzerland is.
+    private static let regionCodesByCountry: [String: [String]] = ["CH": ["CH", "LI"]]
+
+    // Apple Maps writes the country in the app's language ("Alemania", "Κύπρος", "Kypr"), so
+    // every covered country's name is generated in each language the app ships and the user
+    // prefers. Matched as a whole comma-separated part only: names like "Irlanda" also start
+    // places elsewhere ("Irlanda del Norte").
+    private static let localizedCountryNames: [String: Set<String>] = {
+        let languages = Set(Bundle.main.localizations + Locale.preferredLanguages).subtracting(["Base"])
+        var names: [String: Set<String>] = [:]
+        for country in ProviderCountries.all {
+            let codes = regionCodesByCountry[country.id] ?? [country.id]
+            names[country.id] = Set(languages.flatMap { language in
+                codes.compactMap { Locale(identifier: language).localizedString(forRegionCode: $0) }
+            })
+        }
+        return names
+    }()
 
     // Countries the search currently accepts results from. Kept in sync with the countries
     // that have at least one enabled provider, so search availability always matches the
     // countries turned on in Settings.
     private var activeIndicators: [String] = SearchManager.indicators(for: nil)
+    private var activeCountryNames: Set<String> = SearchManager.countryNames(for: nil)
 
     override init() {
         super.init()
@@ -94,8 +118,34 @@ class SearchManager: NSObject, ObservableObject, MKLocalSearchCompleterDelegate 
         return ids.flatMap { indicatorsByCountry[$0] ?? [] }
     }
 
+    private static func countryNames(for countryIDs: Set<String>?) -> Set<String> {
+        let ids = countryIDs.flatMap { $0.isEmpty ? nil : $0 } ?? Set(ProviderCountries.all.map(\.id))
+        return Set(ids.flatMap { localizedCountryNames[$0] ?? [] })
+    }
+
+    // Whether a completer subtitle ("Calle Arrecife, 35010 Las Palmas, España") lies in one of
+    // the active countries: a whole part equal to a country name, or a fixed indicator.
+    static func subtitle(_ subtitle: String, matchesIndicators indicators: [String],
+                         countryNames: Set<String>) -> Bool {
+        let components = subtitle
+            .split(separator: ",")
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+        if components.contains(where: countryNames.contains) { return true }
+        return indicators.contains { indicator in
+            wholeComponentIndicators.contains(indicator)
+                ? components.contains(indicator)
+                : subtitle.contains(indicator)
+        }
+    }
+
+    // Exposed for tests: the indicators and country names search accepts for these countries.
+    static func filterTerms(for countryIDs: Set<String>) -> (indicators: [String], countryNames: Set<String>) {
+        (indicators(for: countryIDs), countryNames(for: countryIDs))
+    }
+
     func updateEnabledCountries(_ countryIDs: Set<String>) {
         activeIndicators = SearchManager.indicators(for: countryIDs)
+        activeCountryNames = SearchManager.countryNames(for: countryIDs)
     }
 
     func updateQuery(_ query: String) {
@@ -136,14 +186,8 @@ class SearchManager: NSObject, ObservableObject, MKLocalSearchCompleterDelegate 
 
     func completerDidUpdateResults(_ completer: MKLocalSearchCompleter) {
         let filtered = completer.results.filter { completion in
-            let components = completion.subtitle
-                .split(separator: ",")
-                .map { $0.trimmingCharacters(in: .whitespaces) }
-            return activeIndicators.contains { indicator in
-                SearchManager.wholeComponentIndicators.contains(indicator)
-                    ? components.contains(indicator)
-                    : completion.subtitle.contains(indicator)
-            }
+            SearchManager.subtitle(completion.subtitle, matchesIndicators: activeIndicators,
+                                   countryNames: activeCountryNames)
         }
         suggestions = filtered.prefix(14).enumerated().map { index, completion in
             SearchSuggestion(
@@ -184,8 +228,19 @@ struct MainTabView: View {
     // Owned here so the forecast survives tab switches and can refresh on foregrounding.
     @StateObject private var weather = WeatherViewModel()
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    // The launch screen covers the app until the first provider check has answered.
+    @State private var isLaunching = Self.showsLaunchScreen
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static var showsLaunchScreen: Bool {
+        #if DEBUG
+        return !ScreenshotMode.isActive
+        #else
+        return true
+        #endif
+    }
     
     var body: some View {
         ZStack {
@@ -221,8 +276,20 @@ struct MainTabView: View {
                 OnboardingView()
                     .transition(.opacity)
             }
+
+            if isLaunching {
+                LaunchView()
+                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 1.06)))
+                    .zIndex(1)
+            }
+        }
+        .task {
+            guard isLaunching else { return }
+            await LaunchView.waitUntilReady(providersStore)
+            withAnimation(.easeOut(duration: 0.35)) { isLaunching = false }
         }
         .environmentObject(droneSettings)
+        .environmentObject(locationManager)
         .environmentObject(providersStore)
         .environmentObject(offlineMapStore)
         .environmentObject(weather)

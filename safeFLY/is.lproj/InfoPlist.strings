@@ -1,0 +1,4 @@
+/* Icelandic InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Við þurfum staðsetningu þína til að sýna landsvæði og flugtakmarkanir fyrir dróna í nágrenni þínu.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Við þurfum staðsetningu þína til að sýna landsvæði og flugtakmarkanir fyrir dróna í nágrenni þínu.";

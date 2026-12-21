@@ -1,0 +1,854 @@
+/* Greek localization for safeFLY */
+
+"Fly" = "Πτήση";
+"Settings" = "Ρυθμίσεις";
+"Search" = "Αναζήτηση";
+"Search location" = "Αναζήτηση τοποθεσίας";
+"No locations found" = "Δεν βρέθηκαν τοποθεσίες";
+"Drone Map" = "Χάρτης drone";
+"Zoom in to see geozones" = "Μεγεθύνετε τον χάρτη για να δείτε τις γεωζώνες";
+"Source geodata: %@" = "Πηγή γεωδεδομένων: %@";
+"Source geodata: No enabled providers" = "Πηγή γεωδεδομένων: κανένας ενεργός πάροχος";
+"Source geodata: No coverage in this area" = "Πηγή γεωδεδομένων: καμία κάλυψη σε αυτή την περιοχή";
+"Standard" = "Βασικός";
+"Hybrid" = "Υβριδικός";
+"Satellite" = "Δορυφορικός";
+"Map Style" = "Στυλ χάρτη";
+"Map" = "Χάρτης";
+"Weather" = "Καιρός";
+"No Restrictions" = "Χωρίς περιορισμούς";
+"Flight allowed" = "Η πτήση επιτρέπεται";
+"Checking zone information..." = "Έλεγχος πληροφοριών ζώνης...";
+"FLIGHT_PERMITTED" = "Η πτήση επιτρέπεται";
+"PERMITTED_UNDER_CONDITIONS" = "Επιτρέπεται υπό όρους";
+"FLIGHT_PROHIBITED" = "Η πτήση απαγορεύεται";
+"ALTITUDE_UP_TO" = "Έως %@";
+"ALTITUDE_FROM" = "Από %@";
+
+"FLIGHT_ALLOWED" = "Οι ζώνες εδώ επιτρέπουν πτήσεις drone.";
+
+"AERODROME_CONDITIONAL" = "Η πτήση επιτρέπεται στην 'ειδική' κατηγορία Ή με τη συγκατάθεση του ελέγχου εναέριας κυκλοφορίας, της διαχείρισης πτήσεων ή του φορέα του αεροδρομίου ή ελικοδρομίου";
+"AIRPORT_PROHIBITED" = "Η πτήση απαγορεύεται: ζώνη αερολιμένα. Επιτρέπεται μόνο στην 'ειδική' κατηγορία με κατάλληλη εκτίμηση κινδύνου";
+"CONTROL_ZONE_CLEARANCE" = "Η πτήση απαιτεί άδεια από τον έλεγχο εναέριας κυκλοφορίας";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Η πτήση επιτρέπεται αν: γίνεται στην 'ειδική' κατηγορία με εκτίμηση κινδύνου, Ή με τη συγκατάθεση του φορέα, Ή αν το ύψος είναι μικρότερο από την πλευρική απόσταση ΚΑΙ η πλευρική απόσταση είναι μεγαλύτερη από 10 m";
+"WATERWAYS_CONDITIONS" = "Η πτήση επιτρέπεται αν: ύψος ≥100 m, συντομότερη διαδρομή, αποφυγή πλοίων και εγκαταστάσεων, Ή με τη συγκατάθεση του φορέα";
+"NATURE_AUTHORITY_CONSENT" = "Η πτήση επιτρέπεται με τη συγκατάθεση της αρχής προστασίας της φύσης, Ή για μη αθλητικούς ή ψυχαγωγικούς σκοπούς σε ύψος άνω των 100 m με σεβασμό στον σκοπό προστασίας";
+"RESIDENTIAL_CONDITIONS" = "Η πτήση επιτρέπεται με τη συγκατάθεση του ιδιοκτήτη, Ή αν το drone είναι ≤0,25 kg χωρίς δυνατότητα καταγραφής, Ή σε ≥100 m αν είναι επιχειρησιακά αναγκαίο, προστατεύεται η ιδιωτικότητα και μόνο μεταξύ 6:00 και 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Προσωρινή ζώνη απαγόρευσης πτήσεων: η πτήση απαγορεύεται όσο είναι ενεργή";
+"INACTIVE_TEMP_RESTRICTION" = "Ανενεργός προσωρινός περιορισμός: δεν ισχύει τώρα, αλλά ελέγξτε τις περιόδους ενεργοποίησης";
+"RESTRICTED_ZONE_CHECK" = "Ζώνη περιορισμένων πτήσεων: ελέγξτε τους συγκεκριμένους όρους και τις απαιτούμενες άδειες";
+"MODEL_FLYING_FIELD_CAUTION" = "Κοντά σε πεδίο αερομοντελισμού: προσέξτε για να αποφύγετε συγκρούσεις, ιδίως σε πτήσεις BVLOS. Συντονιστείτε με τους τοπικούς αερομοντελιστές";
+"CONSENT_REQUIRED" = "Η πτήση επιτρέπεται με τη ρητή συγκατάθεση της αρμόδιας αρχής ή του φορέα της εγκατάστασης";
+"OUTSIDE_OPERATING_HOURS" = "Η πτήση επιτρέπεται εκτός ωρών λειτουργίας ή κολύμβησης";
+"NATIONAL_PARK_CONDITIONS" = "Η πτήση επιτρέπεται με τη συγκατάθεση της αρχής προστασίας της φύσης Ή αν το επιτρέπουν οι περιφερειακοί κανονισμοί. Οι εξαιρέσεις ύψους ΔΕΝ ισχύουν";
+"QUERY_FAILED" = "Το ερώτημα απέτυχε: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Δεν υπάρχουν ζώνες σε αυτό το σημείο. Οι γενικοί κανόνες για drone εξακολουθούν να ισχύουν.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Μπορείτε να πετάξετε εδώ αν τηρείτε τους όρους των παρακάτω ζωνών.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Τουλάχιστον μία ζώνη εδώ απαγορεύει τις πτήσεις drone.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Κανένα ενεργό επίπεδο";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Ενεργοποιήστε τουλάχιστον ένα επίπεδο χάρτη στις Ρυθμίσεις για να ελέγξετε αυτό το σημείο.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Δεν ήταν δυνατός ο έλεγχος αυτού του σημείου";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "Το safeFLY δεν έχει δεδομένα ζωνών για αυτή την περιοχή.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Δεν υπήρχαν διαθέσιμα δεδομένα ζωνών για αυτό το σημείο.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Η πηγή δεδομένων έστειλε απάντηση που το safeFLY δεν μπόρεσε να διαβάσει.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Δεν βρέθηκαν ζώνες στα δεδομένα εκτός σύνδεσης. Μπορεί να είναι ελλιπή ή παλιά, οπότε εξακολουθείτε να είστε υπεύθυνοι για τον έλεγχο των κανόνων πριν πετάξετε.";
+"Offline Data" = "Δεδομένα εκτός σύνδεσης";
+"Download Visible Map" = "Λήψη του ορατού χάρτη";
+"ZONE_FEATURE_ALTITUDE" = "Ύψος";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Νομική αναφορά";
+
+/* Type labels */
+"TYPE.FLUGPLATZ" = "Αεροδρόμιο/Ελικοδρόμιο";
+"TYPE.FLUGHAFEN" = "Αερολιμένας";
+"TYPE.KONTROLLZONE" = "Ζώνη ελέγχου";
+"TYPE.ED-R" = "Περιορισμένη περιοχή";
+"TYPE.WOHNGRUNDSTUECK" = "Οικιστική ιδιοκτησία";
+"TYPE.FREIBAD" = "Υπαίθρια πισίνα/Παραλία";
+"TYPE.INDUSTRIEANLAGE" = "Βιομηχανική εγκατάσταση";
+"TYPE.KRAFTWERK" = "Σταθμός ηλεκτροπαραγωγής";
+"TYPE.UMSPANNWERK" = "Υποσταθμός";
+"TYPE.STROMLEITUNG" = "Γραμμή ηλεκτρικού ρεύματος";
+"TYPE.WINDKRAFTANLAGE" = "Αιολικό πάρκο";
+"TYPE.JVA" = "Φυλακή";
+"TYPE.MILITAERANLAGE" = "Στρατιωτική εγκατάσταση";
+"TYPE.LABOR" = "Εργαστήριο BSL-4";
+"TYPE.BEHORDE" = "Δημόσια αρχή";
+
+/* Layer labels */
+"LAYER.flugplaetze" = "Αεροδρόμιο/Ελικοδρόμιο";
+"LAYER.flughaefen" = "Αερολιμένας";
+"LAYER.kontrollzonen" = "Ζώνη ελέγχου";
+"LAYER.flugbeschraenkungsgebiete" = "Περιορισμένη ζώνη";
+"LAYER.bundesautobahnen" = "Ομοσπονδιακός αυτοκινητόδρομος";
+"LAYER.bundesstrassen" = "Ομοσπονδιακή οδός";
+"LAYER.bahnanlagen" = "Σιδηροδρομική εγκατάσταση";
+"LAYER.binnenwasserstrassen" = "Εσωτερική πλωτή οδός";
+"LAYER.seewasserstrassen" = "Θαλάσσια πλωτή οδός";
+"LAYER.schifffahrtsanlagen" = "Ναυτιλιακή εγκατάσταση";
+"LAYER.wohngrundstuecke" = "Οικιστική ιδιοκτησία";
+"LAYER.populated_area" = "Κατοικημένη περιοχή";
+"LAYER.freibaeder" = "Υπαίθρια πισίνα/Παραλία";
+"LAYER.industrieanlagen" = "Βιομηχανική εγκατάσταση";
+"LAYER.kraftwerke" = "Σταθμός ηλεκτροπαραγωγής";
+"LAYER.umspannwerke" = "Υποσταθμός";
+"LAYER.stromleitungen" = "Γραμμή ηλεκτρικού ρεύματος";
+"LAYER.windkraftanlagen" = "Αιολικό πάρκο";
+"LAYER.justizvollzugsanstalten" = "Φυλακή/Ψυχιατρική μονάδα ασφαλείας";
+"LAYER.militaerische_anlagen" = "Στρατιωτική εγκατάσταση";
+"LAYER.labore" = "Εργαστήριο BSL-4";
+"LAYER.behoerden" = "Δημόσια αρχή";
+"LAYER.diplomatische_vertretungen" = "Διπλωματική/Προξενική αποστολή";
+"LAYER.internationale_organisationen" = "Διεθνής οργανισμός";
+"LAYER.polizei" = "Αστυνομική εγκατάσταση";
+"LAYER.sicherheitsbehoerden" = "Αρχή ασφαλείας";
+"LAYER.krankenhaeuser" = "Νοσοκομείο";
+"LAYER.nationalparks" = "Εθνικό πάρκο";
+"LAYER.naturschutzgebiete" = "Φυσικό καταφύγιο";
+"LAYER.ffh-gebiete" = "Τόπος της Οδηγίας για τους οικοτόπους";
+"LAYER.vogelschutzgebiete" = "Ζώνη προστασίας πουλιών";
+"LAYER.temporaere_betriebseinschraenkungen" = "Προσωρινή ζώνη απαγόρευσης πτήσεων";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Ανενεργή προσωρινή ζώνη απαγόρευσης πτήσεων";
+"LAYER.modellflugplaetze" = "Πεδίο αερομοντελισμού";
+"Drone Class" = "Κλάση drone";
+"UAV e-ID" = "e-ID UAS";
+"Drone Information" = "Στοιχεία drone";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Αποθηκεύστε το e-ID UAS σας (π.χ. DEU3otef849kry8h)";
+"Aviation" = "Αεροπορία";
+"Infrastructure" = "Υποδομές";
+"Restricted Areas" = "Περιορισμένες περιοχές";
+"Resources" = "Πόροι";
+"DFS DIPUL Datasource" = "Πηγή δεδομένων DFS DIPUL";
+"Version" = "Έκδοση";
+"Version %@" = "Έκδοση %@";
+"App Version %@" = "Έκδοση εφαρμογής %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien και συντελεστές του safeFLY";
+"About" = "Σχετικά";
+"Airports" = "Αερολιμένες";
+"Aerodromes" = "Αεροδρόμια";
+"Control Zones" = "Ζώνες ελέγχου";
+"Temporary Restrictions" = "Προσωρινοί περιορισμοί";
+"Expired Temporary Restrictions" = "Ληγμένοι προσωρινοί περιορισμοί";
+"Model Flying Fields" = "Πεδία αερομοντελισμού";
+"Motorways" = "Αυτοκινητόδρομοι";
+"Highways" = "Οδοί";
+"Railways" = "Σιδηρόδρομοι";
+"Waterways" = "Πλωτές οδοί";
+"Industrial Facilities" = "Βιομηχανικές εγκαταστάσεις";
+"Residential Property" = "Οικιστική ιδιοκτησία";
+"Recreational Areas" = "Περιοχές αναψυχής";
+"Government Buildings" = "Κυβερνητικά κτίρια";
+"Nature Reserves" = "Φυσικά καταφύγια";
+
+/* Weather - View */
+"Support the Developer" = "Υποστηρίξτε τον προγραμματιστή";
+"Unknown Location" = "Άγνωστη τοποθεσία";
+"No Weather Data" = "Δεν υπάρχουν δεδομένα καιρού";
+"Move the map to see weather conditions" = "Μετακινήστε τον χάρτη για να δείτε τον καιρό";
+
+/* Weather - Section Headers */
+"Hourly Forecast" = "Ωριαία πρόγνωση";
+"Detailed Information" = "Αναλυτικές πληροφορίες";
+
+/* Weather - Info Row Labels */
+"Temperature" = "Θερμοκρασία";
+"Sun" = "Ήλιος";
+"Pressure (QNH)" = "Πίεση (QNH)";
+"Cloud Cover" = "Νεφοκάλυψη";
+"Dew Point" = "Σημείο δρόσου";
+"Max Gust" = "Μέγ. ριπή";
+"Precipitation" = "Υετός";
+"Rain Chance" = "Πιθανότητα βροχής";
+"UV Index" = "Δείκτης UV";
+"Feels like %@" = "Αίσθηση %@";
+
+/* Weather - Flight Conditions */
+"Optimal flight conditions" = "Ιδανικές συνθήκες πτήσης";
+"Limited - exercise caution" = "Περιορισμένες: πετάξτε με προσοχή";
+"Flight not recommended" = "Η πτήση δεν συνιστάται";
+
+/* Weather - Condition Descriptions */
+"Clear" = "Αίθριος";
+"Mainly clear" = "Κυρίως αίθριος";
+"Partly cloudy" = "Μερική νεφοκάλυψη";
+"Overcast" = "Συννεφιά";
+"Fog" = "Ομίχλη";
+"Drizzle" = "Ψιχάλα";
+"Freezing Drizzle" = "Παγωμένη ψιχάλα";
+"Rain" = "Βροχή";
+"Freezing Rain" = "Παγωμένη βροχή";
+"Snow" = "Χιόνι";
+"Showers" = "Μπόρες";
+"Snow Showers" = "Χιονόπτωση με μπόρες";
+"Thunderstorm" = "Καταιγίδα";
+
+/* Weather - UV Levels */
+"Low" = "Χαμηλός";
+"Moderate" = "Μέτριος";
+"High" = "Υψηλός";
+"Very High" = "Πολύ υψηλός";
+"Extreme" = "Ακραίος";
+
+/* Weather - Flight Advisories */
+
+/* Weather - Wind Profile */
+"Wind Profile (AGL)" = "Προφίλ ανέμου (AGL)";
+"Gust: %.1f m/s" = "Ριπή: %.1f m/s";
+
+/* Weather - Wind Directions */
+"North" = "Βόρειος";
+"Northeast" = "Βορειοανατολικός";
+"East" = "Ανατολικός";
+"Southeast" = "Νοτιοανατολικός";
+"South" = "Νότιος";
+"Southwest" = "Νοτιοδυτικός";
+"West" = "Δυτικός";
+"Northwest" = "Βορειοδυτικός";
+
+/* Weather - Footer */
+"Weather data by Open-Meteo.com" = "Δεδομένα καιρού από το Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Δεδομένα προφίλ ανέμου από DIPUL/DFS (ICON-D2)";
+
+/* Onboarding Flow */
+"ONBOARDING.WELCOME.TITLE" = "Καλώς ήρθατε στο safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Αυτή η εισαγωγή σάς δείχνει τα σημαντικότερα εργαλεία εναέριου χώρου του safeFLY. Σύρετε προς τα αριστερά ή πατήστε 'Ξεκινήστε'.";
+
+"ONBOARDING.AIRSPACE.TITLE" = "Περισσότερες πληροφορίες";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Πατήστε στον χάρτη για να δείτε αναλυτικές πληροφορίες γεωζωνών στην τρέχουσα τοποθεσία σας.";
+
+"ONBOARDING.LOCATION.TITLE" = "Πρόσβαση στην τοποθεσία";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Επιτρέψτε την πρόσβαση στην τοποθεσία για να δείτε τις πληροφορίες εναέριου χώρου εκεί που βρίσκεστε.";
+
+"ONBOARDING.WEATHER.TITLE" = "Ειδοποιήσεις καιρού";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Στην καρτέλα Καιρός βλέπετε τις τρέχουσες συνθήκες και την πρόγνωση ανέμου σε διάφορα ύψη.";
+
+
+"ONBOARDING.READY.TITLE" = "Έτοιμοι για απογείωση";
+"ONBOARDING.READY.DESCRIPTION" = "Λάβετε υπόψη ότι το safeFLY δεν αποτελεί νομική συμβουλή και ότι οι ζώνες μπορεί να είναι ελλιπείς ή ανακριβείς. Την ευθύνη για τις πτήσεις σας την έχετε αποκλειστικά εσείς.";
+
+"ONBOARDING.BUTTON.GET_STARTED" = "Ξεκινήστε";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Ενεργοποίηση τοποθεσίας";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Πάμε για πτήση!";
+"ONBOARDING.BUTTON.CONTINUE" = "Συνέχεια";
+
+/* Settings & Core App Setup */
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Προβολή της εισαγωγής ξανά";
+"App Setup" = "Ρύθμιση εφαρμογής";
+"Done" = "Τέλος";
+"App Webpage & Status" = "Ιστοσελίδα και κατάσταση εφαρμογής";
+"Contact & Feedback" = "Επικοινωνία και σχόλια";
+
+/* Provider Management */
+"Providers" = "Πάροχοι";
+"Enable provider explanatory text" = "Ενεργοποιήστε τους παρόχους που χρειάζεστε. Τα δεδομένα πρόσθετων παρόχων μπορούν να συμπληρώνουν τα δεδομένα του κύριου παρόχου (π.χ. φυσικά καταφύγια). Ορισμένοι πάροχοι επικαλύπτονται ή αποτελούν υποσύνολο άλλων (π.χ. DIPUL και DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Διαχειριστείτε τους ενσωματωμένους γεωχωρικούς παρόχους και ρυθμίστε τα σύνολα δεδομένων τους.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Κάθε πάροχος καλύπτει διαφορετικές χώρες και αρμοδιότητες. Ενεργοποιήστε όσους χρειάζεστε για εκεί που σκοπεύετε να πετάξετε.";
+
+/* Countries (provider grouping) */
+"Countries" = "Χώρες";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Επιλέξτε χώρα για να διαχειριστείτε τους παρόχους της. Ενεργοποιήστε όσους χρειάζεστε για εκεί που σκοπεύετε να πετάξετε.";
+"Off" = "Ανενεργό";
+"country.germany" = "Γερμανία";
+"country.austria" = "Αυστρία";
+"country.belgium" = "Βέλγιο";
+"country.czech" = "Τσεχία";
+"country.denmark" = "Δανία";
+"country.finland" = "Φινλανδία";
+"country.france" = "Γαλλία";
+"country.luxembourg" = "Λουξεμβούργο";
+"country.netherlands" = "Ολλανδία";
+"country.norway" = "Νορβηγία";
+"country.sweden" = "Σουηδία";
+"country.switzerland" = "Ελβετία";
+"country.switzerland.page" = "Ελβετία και Λιχτενστάιν";
+"country.ireland" = "Ιρλανδία";
+"country.estonia" = "Εσθονία";
+"country.bulgaria" = "Βουλγαρία";
+"country.portugal" = "Πορτογαλία";
+"country.slovakia" = "Σλοβακία";
+"country.iceland" = "Ισλανδία";
+"country.romania" = "Ρουμανία";
+"country.latvia" = "Λετονία";
+"country.slovenia" = "Σλοβενία";
+"Refreshing Status..." = "Ανανέωση κατάστασης...";
+"Refresh Provider Status" = "Ανανέωση κατάστασης παρόχου";
+"Provider Status" = "Κατάσταση παρόχου";
+"Last refreshed on %@." = "Τελευταία ανανέωση: %@.";
+"Provider status has not been refreshed yet." = "Η κατάσταση του παρόχου δεν έχει ανανεωθεί ακόμη.";
+"Enable Provider" = "Ενεργοποίηση παρόχου";
+"Disabled providers do not participate in map rendering or location queries." = "Οι ανενεργοί πάροχοι δεν χρησιμοποιούνται στον χάρτη ούτε στα ερωτήματα τοποθεσίας.";
+"Enable this provider to show status and dataset options." = "Ενεργοποιήστε αυτόν τον πάροχο για να δείτε την κατάστασή του και τα σύνολα δεδομένων.";
+"Provider Datasets" = "Σύνολα δεδομένων";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Μπορείτε να αλλάξετε την επιλογή ακόμη κι αν ένα σύνολο δεδομένων δεν είναι προσωρινά διαθέσιμο.";
+"Provider References" = "Παραπομπές παρόχου";
+"Protected Areas (Europe)" = "Φυσικά καταφύγια";
+"Natura 2000 network (EEA)" = "Δίκτυο Natura 2000 (ΕΟΠ)";
+/* Fallback only: every registered instance has its own country-specific note below. */
+"EU.NOTE.PROTECTED_AREA" = "Προστατευόμενη περιοχή (Natura 2000). Οι πτήσεις drone περιορίζονται από την εθνική νομοθεσία για την προστασία της φύσης: συνήθως απαιτείται άδεια και συχνά απαγορεύονται. Ελέγξτε τους τοπικούς κανόνες πριν πετάξετε.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Τόπος Natura 2000. Στην Αυστρία η προστασία της φύσης είναι αρμοδιότητα των ομόσπονδων κρατών, οπότε ισχύουν εννέα διαφορετικά καθεστώτα. Στα εθνικά πάρκα οι πτήσεις drone συνήθως απαγορεύονται εντελώς, και σε ένα Naturschutzgebiet η γενική απαγόρευση ενόχλησης της πανίδας μπορεί να αφορά ένα drone ακόμη κι αν η Austro Control δεν δείχνει ζώνη. Την άδεια τη δίνει η αρχή προστασίας της φύσης του ομόσπονδου κράτους, της οποίας τα πρόστιμα είναι ανεξάρτητα από της Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Τόπος Natura 2000. Στη Βαλλονία απαγορεύεται κατηγορηματικά η πτήση drone πάνω από οποιοδήποτε χαρακτηρισμένο φυσικό καταφύγιο (νόμος για τη διατήρηση της φύσης της 12ης Ιουλίου 1973, άρθ. 11, όπως τροποποιήθηκε το 2019), με πρόστιμα έως 100.000 EUR. Στη Φλάνδρα απαγορεύονται οι χαμηλές πτήσεις πάνω από αναγνωρισμένα καταφύγια (Natuurdecreet άρθ. 35 §2 12°). Η skeyes δεν δημοσιεύει κανένα από τα δύο, οπότε ρωτήστε τον διαχειριστή του καταφυγίου πριν πετάξετε.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Τόπος Natura 2000. Κατ' αρχήν δεν επιτρέπεται η πτήση drone εδώ, επειδή μπορεί να ενοχλήσει προστατευόμενα είδη και οικοτόπους. Οι επαρχιακοί κανονισμοί ορίζουν τις λεπτομέρειες, και μια εξαίρεση απαιτεί οικολογική αξιολόγηση και συνήθως άδεια. Οι περιορισμοί είναι αυστηρότεροι την περίοδο αναπαραγωγής (περίπου Μάρτιος έως Αύγουστος).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Τόπος Natura 2000. Η πτήση drone μέσα σε περιοχή Natura 2000 απαιτεί άδεια, και τα εθνικά πάρκα είναι εντελώς κλειστά για drone. Τα συνήθη naturreservat δεν έχουν γενική απαγόρευση: το καθένα έχει τους δικούς του föreskrifter, οπότε ελέγξτε τους κανόνες του καταφυγίου ή ρωτήστε τη νομαρχιακή αρχή (länsstyrelsen).";
+
+/* Grey footnote under a tap result, for countries that publish no residential geometry. */
+"RESIDENTIAL.INFO.INTRO" = "Οι οικιστικές περιοχές δεν περιλαμβάνονται στα δεδομένα drone αυτής της χώρας. Γι' αυτό ελέγξτε αν η πτήση σας περνά πάνω από κατοικίες και ακολουθήστε τους παρακάτω κανόνες.";
+"RESIDENTIAL.INFO.C0" = "Το drone C0 σας (κάτω από 250 g) μπορεί να πετά πάνω από μη εμπλεκόμενα άτομα, αλλά ποτέ πάνω από συγκεντρώσεις ατόμων. Δεν ισχύει ελάχιστη απόσταση από κατοικίες.";
+"RESIDENTIAL.INFO.C1" = "Το drone C1 σας (κάτω από 900 g) δεν πρέπει ποτέ να πετά πάνω από συγκεντρώσεις ατόμων, και δεν πρέπει να πετάτε σκόπιμα πάνω από μη εμπλεκόμενα άτομα. Αν συμβεί παρ' όλα αυτά, να διαρκέσει όσο το δυνατόν λιγότερο. Δεν ισχύει ελάχιστη απόσταση από κατοικίες.";
+"RESIDENTIAL.INFO.C2" = "Το drone C2 σας (κάτω από 4 kg) πρέπει να απέχει τουλάχιστον 30 m από μη εμπλεκόμενα άτομα, ή 5 m σε λειτουργία χαμηλής ταχύτητας, και δεν πρέπει να περνά από πάνω τους. Απαιτείται το πιστοποιητικό χειριστή A2.";
+"RESIDENTIAL.INFO.C3C4" = "Το drone C3 ή C4 σας (κάτω από 25 kg) πρέπει να απέχει τουλάχιστον 150 m από οικιστικές, εμπορικές, βιομηχανικές περιοχές και περιοχές αναψυχής. Πάνω από κατοικίες δεν μένει καμία πτήση στην ανοικτή κατηγορία: θα χρειαζόσασταν επιχειρησιακή άδεια στην ειδική κατηγορία.";
+"RESIDENTIAL.INFO.DK" = "Η Δανία έχει έναν επιπλέον κανόνα. Δεν επιτρέπεται να πετάξετε πάνω από κατοικημένη ιδιωτική ιδιοκτησία, δηλαδή σπίτι με περιφραγμένο κήπο ή αυλή, χωρίς τη συγκατάθεση του ενοίκου, και πρέπει να τον ενημερώσετε εκ των προτέρων (§ 19 της δανικής bekendtgørelse για τα drone, BEK 1649). Δεν ισχύει αν περνάτε σε ύψος 100 m ή μεγαλύτερο και με τουλάχιστον 5 m/s, σε ευθεία γραμμή προς άλλο προορισμό. Οι παραβάσεις τιμωρούνται με πρόστιμο.";
+"RESIDENTIAL.INFO.CH" = "Η Ελβετία δεν είναι στην ΕΕ, αλλά υιοθέτησε αμετάβλητο τον Κανονισμό 2019/947 την 1η Ιανουαρίου 2023 μέσω της συμφωνίας αεροπορικών μεταφορών με την ΕΕ, οπότε ισχύουν τα ίδια όρια ανά κλάση.";
+"RESIDENTIAL.INFO.NO" = "Η Νορβηγία δεν είναι στην ΕΕ, αλλά μέσω της συμφωνίας ΕΟΧ εφαρμόζει πλήρως τον Κανονισμό 2019/947 (από την 1η Ιανουαρίου 2021), οπότε ισχύουν τα ίδια όρια ανά κλάση.";
+
+/* Norway (dronesoner.no) dataset titles and per-layer advisories */
+"Prohibited Zones" = "Απαγορευμένες ζώνες";
+"Caution Areas" = "Περιοχές προσοχής";
+"Controlled Airspace" = "Ελεγχόμενος εναέριος χώρος";
+"NO.NOTE.AIRPORT" = "Σε απόσταση έως 5 km από αερολιμένα. Οι πτήσεις drone απαιτούν προηγούμενη άδεια από τον έλεγχο εναέριας κυκλοφορίας.";
+"NO.NOTE.NSM" = "Περιοχή περιορισμού αισθητήρων (NSM). Απαγορεύεται η μεταφορά καμερών ή άλλων αισθητήρων χωρίς άδεια.";
+"NO.NOTE.EMBASSY" = "Ξένη πρεσβεία. Απαγορεύεται η πτήση πάνω από τον χώρο ή κοντά σε αυτόν.";
+"NO.NOTE.AIRFIELD" = "Αεροδρόμιο ή χώρος προσγείωσης. Προσέξτε την επανδρωμένη κυκλοφορία και δώστε της προτεραιότητα.";
+"NO.NOTE.CTR" = "Ελεγχόμενος εναέριος χώρος (CTR/TIZ). Επικοινωνήστε με τον έλεγχο εναέριας κυκλοφορίας πριν πετάξετε.";
+"NO.NOTE.RMZ" = "Ζώνη υποχρεωτικού ασυρμάτου και αναμεταδότη (RMZ/TMZ), κυρίως για την επανδρωμένη αεροπορία.";
+"Nature Reserves (Drone Ban)" = "Φυσικά καταφύγια (απαγόρευση drone)";
+"Nature Reserves (No Ban)" = "Φυσικά καταφύγια (χωρίς απαγόρευση)";
+"NO.NOTE.NATURE_BAN" = "Φυσικό καταφύγιο με απαγόρευση drone. Η πτήση απαγορεύεται από τον κανονισμό προστασίας της περιοχής.";
+"NO.NOTE.NATURE" = "Προστατευόμενη περιοχή χωρίς ειδική απαγόρευση για drone, αλλά η πτήση μπορεί να ενοχλήσει την πανίδα και να περιοριστεί από τη νομοθεσία προστασίας της φύσης.";
+
+/* Class-specific line appended under a German residential (Wohngrundstück) zone. §21h LuftVO
+   grants a sub-250 g exemption here; the EU open-category subcategories (A2/A3) add class-based
+   distances on top. */
+"DE.RESIDENTIAL.CLASS.C3C4" = "Για το drone C3 ή C4 σας (κάτω από 25 kg): η υποκατηγορία A3 της ανοικτής κατηγορίας απαιτεί οριζόντια απόσταση τουλάχιστον 150 m από οικιστικές, εμπορικές, βιομηχανικές περιοχές και περιοχές αναψυχής. Επειδή είναι οριζόντια, η πτήση σε μεγαλύτερο ύψος δεν την αίρει. Η εξαίρεση του §21h για ≥100 m δεν βοηθά εδώ, οπότε η υπέρπτηση δεν είναι δυνατή στην ανοικτή κατηγορία σε κανένα ύψος και απαιτεί άδεια στην ειδική κατηγορία.";
+
+/* Validity window shown under a German temporary restriction (NOTAM / §21h Abs. 3 Nr. 11).
+   %1$@ = start, %2$@ = end, both already formatted in German local time. */
+"DE.TEMP.WINDOW" = "%1$@ έως %2$@";
+
+"Active" = "Ενεργό";
+"Disabled" = "Ανενεργό";
+"Unknown" = "Άγνωστο";
+"Available" = "Διαθέσιμο";
+"Degraded" = "Με προβλήματα";
+"Unavailable" = "Μη διαθέσιμο";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Κανόνας για την κλάση του drone σας";
+"ZONE_FEATURE_TIME_WINDOW" = "Χρονικό διάστημα";
+
+/* Service Errors */
+"Invalid DIPUL URL" = "Μη έγκυρη διεύθυνση URL του DIPUL";
+"DIPUL request failed (HTTP %d)" = "Το αίτημα προς το DIPUL απέτυχε (HTTP %d)";
+"DIPUL decoding: %@" = "Αποκωδικοποίηση DIPUL: %@";
+"No DIPUL weather data available" = "Δεν υπάρχουν δεδομένα καιρού από το DIPUL";
+"Location outside DIPUL coverage (Central Europe only)" = "Η τοποθεσία είναι εκτός κάλυψης του DIPUL (μόνο Κεντρική Ευρώπη)";
+/* Netherlands (PDOK) provider */
+"Airspace" = "Εναέριος χώρος";
+"Restricted Zones" = "Περιορισμένες ζώνες";
+"Landing Sites" = "Χώροι προσγείωσης";
+
+/* DIPUL Offline Core (GeoJSON) provider */
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Γεωγραφικές ζώνες";
+"Sensitive Facilities" = "Ευαίσθητες εγκαταστάσεις";
+"Offline Package Contents" = "Περιεχόμενο πακέτου εκτός σύνδεσης";
+"DIPUL_OFFLINE_CONTENTS" = "Περιλαμβάνει μόνο τα επίπεδα που είναι κρίσιμα για την πτήση: εναέριο χώρο και ευαίσθητες εγκαταστάσεις. Για φυσικές περιοχές, μεταφορές, βιομηχανία και οικιστικές ζώνες, ενεργοποιήστε τον online πάροχο DIPUL.";
+
+/* Translation setting */
+"Translation" = "Μετάφραση";
+"Translate provider notes" = "Μετάφραση σημειώσεων παρόχων";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Μεταφράζει στη γλώσσα σας ξενόγλωσσες σημειώσεις ζωνών (π.χ. ολλανδικές). Οι συνήθεις σημειώσεις είναι ενσωματωμένες· οι υπόλοιπες χρησιμοποιούν μετάφραση στη συσκευή, που μπορεί να ζητήσει μία φορά λήψη της γλώσσας.";
+
+/* Offline Packages & Downloads */
+"Download Required" = "Απαιτείται λήψη";
+"Delete Data Package" = "Διαγραφή πακέτου δεδομένων";
+"Downloading Data..." = "Λήψη δεδομένων...";
+"Download Data Package" = "Λήψη πακέτου δεδομένων";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Το πακέτο δεδομένων εκτός σύνδεσης λήφθηκε και είναι έτοιμο. Μπορείτε να ενεργοποιήσετε ή να απενεργοποιήσετε τον πάροχο.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Κατεβάστε το πακέτο δεδομένων αυτού του παρόχου για να δείτε τους περιορισμούς. Το πακέτο θα ενημερώνεται αυτόματα όταν υπάρχουν νέα δεδομένα.";
+"Download Failed" = "Η λήψη απέτυχε";
+"Data Package last updated" = "Τελευταία ενημέρωση πακέτου";
+"Update Now" = "Ενημέρωση τώρα";
+"Updating Data..." = "Ενημέρωση δεδομένων...";
+
+/* Dutch ED-269 JSON Curated Advices */
+"NLD.NOTE.ALL_PROHIBITED" = "Σε αυτή την περιοχή δεν επιτρέπονται πτήσεις drone.";
+"NLD.NOTE.MAY_4" = "Οι πτήσεις drone απαγορεύονται στις 4 Μαΐου (Ημέρα Μνήμης).";
+"NLD.NOTE.MILITARY_ATC" = "Στρατιωτικός εναέριος χώρος. Οι πτήσεις drone απαγορεύονται χωρίς ρητή έγκριση του στρατιωτικού ελέγχου εναέριας κυκλοφορίας.";
+"NLD.NOTE.LOW_FLY_30M" = "Διαδρομή πτήσεων χαμηλού ύψους. Τα drone των υποκατηγοριών A1 ή A2 (κάτω από 4 kg) μπορούν να πετούν έως 30 μέτρα το πολύ. Τα βαρύτερα drone A3 απαγορεύονται.";
+"NLD.NOTE.CTR_NO_OPEN" = "Οι πτήσεις drone στην ανοικτή κατηγορία απαγορεύονται εδώ. Επιτρέπονται μόνο με ειδική άδεια λειτουργίας.";
+"NLD.NOTE.NO_OPEN" = "Οι συνήθεις πτήσεις drone στην ανοικτή κατηγορία απαγορεύονται εδώ.";
+
+/* Provider names in Settings */
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+/* Austria (Austro Control) provider */
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+/* Switzerland (FOCA) provider */
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Γεωγραφικοί περιορισμοί πτήσεων (FOCA)";
+
+/* Luxembourg (DAC) provider */
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "Γεωγραφικές ζώνες UAS (DAC)";
+
+/* Belgium (skeyes) provider */
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "Γεωγραφικές ζώνες UAS (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη.";
+"BE.NOTE.AUTHORISATION" = "Οι πτήσεις drone εδώ απαιτούν προηγούμενη άδεια.";
+"BE.NOTE.ALLOWED" = "Δεν ισχύει κανένας ειδικός περιορισμός για drone σε αυτή τη ζώνη.";
+
+/* Denmark (Trafikstyrelsen) provider */
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Ζώνες drone: Dronezoner (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Ζώνη κρίσιμη για την ασφάλεια πτήσεων: οι πτήσεις drone απαγορεύονται.";
+"DK.NOTE.BLUE" = "Ζώνη κρίσιμη για την ασφάλεια: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.NOTE.ORANGE" = "Περιοχή προειδοποίησης: ελέγξτε τους περιορισμούς πριν πετάξετε.";
+"DK.NOTE.NATURE" = "Φυσική περιοχή: οι πτήσεις drone μπορεί να περιορίζονται· ελέγξτε τους τοπικούς κανόνες.";
+"DK.RESTRICTED_PERIOD" = "Περίοδος περιορισμού: %@.";
+"DK.T.HEMS" = "Ελικοδρόμιο αεροδιακομιδών νοσοκομείου (HEMS): οι πτήσεις drone απαγορεύονται.";
+"DK.T.AIRPORT" = "Ζώνη ασφαλείας αερολιμένα: οι πτήσεις drone απαγορεύονται.";
+"DK.T.SEAPLANE" = "Βάση υδροπλάνων: οι πτήσεις drone απαγορεύονται.";
+"DK.T.EMBASSY" = "Πρεσβεία: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.PRISON" = "Φυλακή: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.POLICE" = "Αστυνομική εγκατάσταση: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.MILITARY" = "Στρατιωτική περιοχή: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.COURT" = "Δικαστικό κτίριο: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.PALACE" = "Βασιλικό ανάκτορο ή χώρος: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.INDUSTRY" = "Βιομηχανική εγκατάσταση υψηλού κινδύνου: οι πτήσεις drone απαγορεύονται χωρίς άδεια.";
+"DK.T.HELIPAD" = "Ελικοδρόμιο κοντά: πετάξτε με προσοχή· μπορεί να ισχύουν όροι.";
+"DK.T.PARACHUTE" = "Χώρος αλεξιπτωτισμού κοντά: πετάξτε με προσοχή· μπορεί να ισχύουν όροι.";
+"DK.T.GLIDER" = "Χώρος ανεμόπτερων κοντά: πετάξτε με προσοχή· μπορεί να ισχύουν όροι.";
+"DK.T.PRIVATE_AF" = "Ιδιωτικό αεροδρόμιο κοντά: πετάξτε με προσοχή· μπορεί να ισχύουν όροι.";
+"DK.T.NATURA_BIRD" = "Ζώνη προστασίας πουλιών Natura 2000: οι πτήσεις drone μπορεί να περιορίζονται.";
+"DK.T.NATURA_HABITAT" = "Περιοχή οικοτόπων Natura 2000: οι πτήσεις drone μπορεί να περιορίζονται.";
+"DK.T.CONSERVATION" = "Προστατευόμενη περιοχή διατήρησης: οι πτήσεις drone μπορεί να περιορίζονται.";
+"DK.T.DRONE_BAN" = "Ζώνη απαγόρευσης drone: δεν επιτρέπονται πτήσεις drone.";
+
+/* Czech Republic (ŘLP) provider */
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Ζώνες αερολιμένων";
+"Military Objects" = "Στρατιωτικά αντικείμενα";
+"Protected Areas" = "Προστατευόμενες περιοχές";
+"Power Network" = "Ηλεκτρικό δίκτυο";
+"Roads" = "Οδοί";
+"Water Sources" = "Πηγές νερού";
+"Population Height Zones" = "Ζώνες ύψους κατά πληθυσμό";
+"Nature" = "Φύση";
+"Security" = "Ασφάλεια";
+"Population" = "Πληθυσμός";
+
+/* France (DGAC) provider */
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Χάρτης περιορισμών drone (Géoportail)";
+
+/* France (DGAC) drone restriction notes */
+"FRA.RESTRICTION.PROHIBITED" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Μέγιστο ύψος πτήσης: %@ m από το έδαφος.";
+"FRA.NOTE.NOTIFICATION_900G" = "Απαιτείται προηγούμενη γνωστοποίηση για αεροσκάφη με μάζα άνω των 900 g.";
+"FRA.NOTE.AGGLOMERATION" = "Η πτήση πάνω από δημόσιο χώρο σε κατοικημένες περιοχές απαγορεύεται χωρίς άδεια της νομαρχίας (ανοικτή κατηγορία ή αερομοντέλα).";
+
+/* Luxembourg (DAC) fallback regulations */
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Ζώνη αερολιμένα. Οι πτήσεις drone απαγορεύονται για την ασφάλεια της εναέριας κυκλοφορίας.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Ζώνη αερολιμένα. Οι πτήσεις drone απαιτούν προηγούμενη άδεια ή συντονισμό με τον φορέα του αερολιμένα ή τον έλεγχο εναέριας κυκλοφορίας.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Στρατιωτική εγκατάσταση. Οι πτήσεις drone απαγορεύονται χωρίς ρητή άδεια του Στρατού του Λουξεμβούργου.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Ελικοδρόμιο νοσοκομείου. Οι πτήσεις drone απαιτούν προηγούμενο συντονισμό ή γνωστοποίηση, ώστε να μην εμποδίζονται τα ελικόπτερα επείγουσας ιατρικής βοήθειας.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Αθλητικός χώρος / γήπεδο ποδοσφαίρου. Οι πτήσεις drone απαγορεύονται για λόγους ασφάλειας και προστασίας του κοινού.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Αστυνομική εγκατάσταση. Οι πτήσεις drone απαιτούν προηγούμενη άδεια της Μεγαδουκικής Αστυνομίας.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Ευαίσθητη ζώνη. Οι πτήσεις drone απαιτούν προηγούμενη άδεια της αρμόδιας αρχής.";
+
+/* Offline Packages Status Footer */
+"Data Package last updated at %@." = "Τελευταία ενημέρωση πακέτου δεδομένων: %@.";
+"Data Package Size" = "Μέγεθος πακέτου";
+"Data Package has not been downloaded yet." = "Το πακέτο δεδομένων δεν έχει ληφθεί ακόμη.";
+
+/* Provider legal disclaimer */
+"Legal Notice" = "Νομική σημείωση";
+"PROVIDER_LEGAL_DISCLAIMER" = "Το safeFLY δεν είναι νομικός σύμβουλος. Οι ζώνες που εμφανίζονται εδώ μπορεί να είναι ελλιπείς ή ανακριβείς, και το safeFLY μπορεί να κάνει λάθος. Ελέγχετε πάντα μόνοι σας τους ισχύοντες τοπικούς κανονισμούς και τηρείτε τους πριν από κάθε πτήση. Την ευθύνη για τις πτήσεις σας την έχετε αποκλειστικά εσείς: το safeFLY δεν φέρει καμία ευθύνη για παραβάσεις του νόμου ή για ζημίες που προκύπτουν.";
+"Drone rules (Civil Aviation Authority)" = "Κανόνες για drone (αρχή πολιτικής αεροπορίας)";
+
+/* Sweden provider (LFV / Transportstyrelsen) */
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Χάρτης drone: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "Γεωγραφικές ζώνες UAS (Transportstyrelsen)";
+"UAS Geo Zones" = "Γεωγραφικές ζώνες UAS";
+"Airport & Heliport Zones" = "Ζώνες αερολιμένων και ελικοδρομίων";
+"Restricted & Danger Areas" = "Περιορισμένες και επικίνδυνες περιοχές";
+"SE.NOTE.RWY5K" = "Ζώνη προστασίας αερολιμένα (5 km γύρω από τους διαδρόμους). Οι πτήσεις drone απαιτούν άδεια από τον έλεγχο εναέριας κυκλοφορίας.";
+"SE.NOTE.HKP1K" = "Ζώνη προστασίας ελικοδρομίου (1 km). Οι πτήσεις drone απαιτούν άδεια από την υπηρεσία εναέριας κυκλοφορίας ή τον φορέα του ελικοδρομίου.";
+"SE.NOTE.RSTA" = "Περιορισμένη περιοχή (AIP). Οι πτήσεις drone απαγορεύονται χωρίς ειδική άδεια της αρμόδιας αρχής, και αυτό ισχύει για όλα τα εθνικά πάρκα της Σουηδίας.";
+"SE.NOTE.DNGA" = "Επικίνδυνη περιοχή (AIP). Εδώ μπορεί να γίνονται επικίνδυνες δραστηριότητες στις δημοσιευμένες ώρες· μην πετάτε όσο η περιοχή είναι ενεργή.";
+"SE.NOTE.CTR" = "Ζώνη ελέγχου / ζώνη πληροφοριών κυκλοφορίας. Χωρίς άδεια, τα drone έως 10 kg μπορούν να πετούν εδώ το πολύ 50 m από το έδαφος (10 m σε απόσταση έως 1 km από ελικοδρόμιο)· διαφορετικά επικοινωνήστε με τις υπηρεσίες εναέριας κυκλοφορίας.";
+"SE.NOTE.UAS" = "Γεωγραφική ζώνη UAS (Transportstyrelsen). Ελέγξτε τους όρους της ζώνης πριν πετάξετε.";
+"SE.NOTE.TEMP" = "Προσωρινή περιορισμένη ή επικίνδυνη περιοχή (AIP SUP). Η περιοχή είναι κλειστή ή επικίνδυνη όσο είναι ενεργή· ελέγξτε την περίοδο ισχύος της πριν πετάξετε.";
+"SE.TEMP.WINDOW" = "%1$@ έως %2$@";
+"SE.NOTE.NOTAM" = "Περιορισμός σύντομης προειδοποίησης (NOTAM). Διαβάστε το κείμενο του NOTAM πριν πετάξετε.";
+"SE.NOTE.NOTAM.EXTENT" = "Το περίγραμμα που εμφανίζεται είναι η κατά προσέγγιση περιοχή επιρροής του NOTAM, όχι το ακριβές όριό του. Η ακριβής περιοχή δίνεται στο κείμενο του NOTAM.";
+
+/* Finland provider (Traficom via Flyk) */
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "Γεωγραφικές ζώνες UAS (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Αεροναυτικός χάρτης Flyk";
+"UAS Geographical Zones" = "Γεωγραφικές ζώνες UAS";
+"FI.NOTE.PROHIBITED" = "Γεωγραφική ζώνη UAS όπου οι πτήσεις drone απαγορεύονται (π.χ. φυλακές, κρίσιμες υποδομές). Μην πετάτε εδώ.";
+"FI.NOTE.AUTHORISATION" = "Γεωγραφική ζώνη UAS. Οι πτήσεις drone απαιτούν άδεια ή συγκατάθεση του υπευθύνου (π.χ. των υπηρεσιών αεροναυτιλίας ή του φορέα της εγκατάστασης).";
+"FI.NOTE.NO_RESTRICTION" = "Ενημερωτική ζώνη UAS (π.χ. πεδίο αερομοντελισμού). Χωρίς ειδικό περιορισμό για drone, αλλά προσέξτε την τοπική δραστηριότητα.";
+
+/* Offline Maps */
+"Offline" = "Εκτός σύνδεσης";
+"Offline Maps" = "Χάρτες εκτός σύνδεσης";
+"Maps" = "Χάρτες";
+"Download Area" = "Λήψη περιοχής";
+"OFFLINE_MAPS_FOOTER" = "Κατεβάστε περιοχές του χάρτη για χρήση εκτός σύνδεσης. Επιλέξτε 'Εκτός σύνδεσης' ως στυλ χάρτη για να τις χρησιμοποιήσετε.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Οι περιοχές που έχετε κατεβάσει είναι διαθέσιμες όταν η συσκευή σας είναι εκτός σύνδεσης. Ο βασικός χάρτης χρησιμοποιεί το OpenFreeMap (δεδομένα OpenStreetMap). Τα επίπεδα γεωζωνών χρειάζονται πάντα σύνδεση στο διαδίκτυο.";
+"Area Name" = "Όνομα περιοχής";
+"Enter a name for this area" = "Πληκτρολογήστε ένα όνομα για αυτή την περιοχή";
+"Download" = "Λήψη";
+"Cancel" = "Ακύρωση";
+"Delete" = "Διαγραφή";
+"Delete Area" = "Διαγραφή περιοχής";
+"DELETE_AREA_CONFIRMATION" = "Θέλετε σίγουρα να διαγράψετε αυτή την περιοχή εκτός σύνδεσης; Μπορείτε να την κατεβάσετε ξανά αργότερα.";
+"Downloaded Areas" = "Ληφθείσες περιοχές";
+"Storage Used" = "Χρησιμοποιούμενος χώρος";
+"No Downloaded Areas" = "Δεν υπάρχουν ληφθείσες περιοχές";
+"Downloading..." = "Λήψη...";
+"Cancel Download" = "Ακύρωση λήψης";
+"Active Download" = "Λήψη σε εξέλιξη";
+"Unnamed Area" = "Περιοχή χωρίς όνομα";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © συντελεστές του OpenStreetMap";
+
+/* Search tab */
+"Find a town, address, or landmark to move the map there." = "Βρείτε μια πόλη, διεύθυνση ή αξιοθέατο για να μετακινηθεί ο χάρτης εκεί.";
+"Couldn't open that place" = "Δεν ήταν δυνατό το άνοιγμα αυτού του μέρους";
+"Try again or pick another result." = "Δοκιμάστε ξανά ή επιλέξτε άλλο αποτέλεσμα.";
+
+/* Weather - Flight verdict redesign */
+"Good to fly" = "Κατάλληλο για πτήση";
+"Fly with caution" = "Πετάξτε με προσοχή";
+"Not recommended" = "Δεν συνιστάται";
+"No good window in the next 24 hours" = "Κανένα καλό διάστημα τις επόμενες 24 ώρες";
+"Updated %@" = "Ενημέρωση %@";
+"Wind (%ld m)" = "Άνεμος (%ld m)";
+"Wind" = "Άνεμος";
+"Gusts" = "Ριπές";
+"Visibility" = "Ορατότητα";
+"Next 24 hours" = "Επόμενες 24 ώρες";
+"Now" = "Τώρα";
+"Wind by altitude" = "Άνεμος ανά ύψος";
+"Caution from %@ m/s" = "Προσοχή από %@ m/s";
+"Not recommended from %@ m/s" = "Δεν συνιστάται από %@ m/s";
+"Today" = "Σήμερα";
+"Try Again" = "Δοκιμάστε ξανά";
+"Local time: %@" = "Τοπική ώρα: %@";
+"TILE_SUNSET" = "Δύση ηλίου";
+"TILE_SUNRISE %@" = "Ανατολή %@";
+"TILE_MAX_GUST" = "Μέγ. ριπή";
+"TILE_RAIN" = "Βροχή";
+"TILE_RAIN_CHANCE %@" = "Πιθανότητα %@";
+"TILE_TEMPERATURE" = "Θερμ.";
+"TILE_CLOUDS" = "Νέφωση";
+
+/* Weather - flight factors and copy */
+"Wind too strong: %@ m/s at %ld m" = "Πολύ ισχυρός άνεμος: %@ m/s στα %ld m";
+"Strong wind: %@ m/s at %ld m" = "Ισχυρός άνεμος: %@ m/s στα %ld m";
+"Gusts too strong: %@ m/s" = "Πολύ ισχυρές ριπές: %@ m/s";
+"Strong gusts: %@ m/s" = "Ισχυρές ριπές: %@ m/s";
+"Poor visibility: %@ km" = "Κακή ορατότητα: %@ km";
+"Reduced visibility: %@ km" = "Μειωμένη ορατότητα: %@ km";
+"Heavy rain: %@ mm/h" = "Έντονη βροχή: %@ mm/h";
+"Rain: %@ mm/h" = "Βροχή: %@ mm/h";
+"Heavy snow" = "Έντονη χιονόπτωση";
+"Thunderstorms: do not fly" = "Καταιγίδες: μην πετάτε";
+"Freezing rain: risk of icing" = "Παγωμένη βροχή: κίνδυνος παγοποίησης";
+"Rain showers" = "Μπόρες βροχής";
+"Rain likely within the hour (%@)" = "Πιθανή βροχή μέσα στην ώρα (%@)";
+"Chance of rain within the hour: %@" = "Πιθανότητα βροχής μέσα στην ώρα: %@";
+"Chance of rain: %@" = "Πιθανότητα βροχής: %@";
+"Very cold: batteries drain faster" = "Πολύ κρύο: οι μπαταρίες αδειάζουν γρηγορότερα";
+"Very hot: risk of overheating" = "Πολύ ζέστη: κίνδυνος υπερθέρμανσης";
+"Dark: check lighting and night rules" = "Σκοτάδι: ελέγξτε τα φώτα και τους κανόνες νυχτερινής πτήσης";
+"%@ tomorrow" = "αύριο %@";
+"Until %@" = "Έως %@";
+"For the next 24 hours" = "Για τις επόμενες 24 ώρες";
+"Better from %@" = "Καλύτερα από %@";
+"Improves at %@" = "Βελτίωση από %@";
+"Watch out for" = "Προσοχή σε";
+"Rain chance" = "Πιθανότητα βροχής";
+"H:%@ L:%@" = "Μέγ.: %@ Ελάχ.: %@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Αξιολόγηση για drone %@: προσοχή από άνεμο %@ m/s, δεν συνιστάται από %@ m/s. Αλλάξτε την κλάση του drone στις Ρυθμίσεις.";
+
+/* Zone sheet */
+"Geozones found" = "Γεωζώνες που βρέθηκαν";
+/* Second title line of the zone sheet: how many geozones the verdict is made of */
+"ZONE_COUNT_NONE" = "0 γεωζώνες";
+"ZONE_COUNT_ONE" = "1 γεωζώνη";
+"ZONE_COUNT_MANY %ld" = "%ld γεωζώνες";
+"Checking this spot…" = "Έλεγχος αυτού του σημείου…";
+
+/* Weather errors and coordinate menu */
+"You're offline" = "Είστε εκτός σύνδεσης";
+"Weather unavailable" = "Ο καιρός δεν είναι διαθέσιμος";
+"Connect to the internet to load the forecast." = "Συνδεθείτε στο διαδίκτυο για να φορτωθεί η πρόγνωση.";
+"The weather service took too long to answer. Try again in a moment." = "Η υπηρεσία καιρού άργησε πολύ να απαντήσει. Δοκιμάστε ξανά σε λίγο.";
+"The weather service is busy right now. Try again in a minute." = "Η υπηρεσία καιρού είναι φορτωμένη αυτή τη στιγμή. Δοκιμάστε ξανά σε ένα λεπτό.";
+"The weather service is having problems. Try again later." = "Η υπηρεσία καιρού έχει προβλήματα. Δοκιμάστε ξανά αργότερα.";
+"The weather service sent data safeFLY couldn't read." = "Η υπηρεσία καιρού έστειλε δεδομένα που το safeFLY δεν μπόρεσε να διαβάσει.";
+"Forecast from %@" = "Πρόγνωση από %@";
+"Loading forecast" = "Φόρτωση πρόγνωσης";
+"Open in Apple Maps" = "Άνοιγμα στους Χάρτες Apple";
+"Open in Google Maps" = "Άνοιγμα στους Χάρτες Google";
+"Copy Coordinates" = "Αντιγραφή συντεταγμένων";
+"Opens the spot in a maps app or copies its coordinates" = "Ανοίγει το σημείο σε εφαρμογή χαρτών ή αντιγράφει τις συντεταγμένες του";
+
+/* Second title line of the Settings sheet */
+"SETTINGS_SUBTITLE" = "Drone και δεδομένα";
+
+/* Placeholder of the empty UAV e-ID field in Settings */
+"UAV_EID_PLACEHOLDER" = "Πατήστε για επεξεργασία";
+"PASS_SETTINGS_SUBTITLE" = "Αποθηκεύστε το e-ID UAS σας";
+
+/* Zone sheet: section with the geozones and rules at the tapped spot */
+"ZONES_SECTION_TITLE" = "Λάβετε υπόψη";
+
+/* Zone sheet: title of the card about rules over residential areas */
+"RESIDENTIAL_CARD_TITLE" = "Οικιστικές περιοχές";
+
+/* Drone pass: page title and the label printed on the pass */
+"PASS_TITLE" = "Κάρτα drone";
+
+/* Drone pass: shown in place of the e-ID when none is saved */
+"PASS_EMPTY_ID" = "Χωρίς e-ID ακόμη";
+
+/* Drone pass: drone class label */
+"PASS_CLASS" = "Κλάση";
+
+/* Drone pass: maximum take-off mass label */
+"PASS_WEIGHT" = "Μέγ. μάζα";
+
+/* Drone pass: hint under the pass */
+"PASS_TILT_HINT" = "Γείρετε το τηλέφωνο ή σύρετε την κάρτα";
+
+/* Drone pass: footnote, the pass is not an official document */
+"PASS_NOTE" = "Η κάρτα δείχνει μόνο ό,τι έχετε αποθηκεύσει εδώ. Δεν είναι επίσημο έγγραφο και δεν αντικαθιστά την εγγραφή σας.";
+
+/* Provider status row: when the status or data package was last updated, one short line (e.g. "18.12., 20:11") */
+"PROVIDER_STATUS_UPDATED %@" = "Ενημέρωση %@";
+
+/* Second title line of a country page: the zone data sources listed on it */
+"COUNTRY_PAGE_SUBTITLE" = "Πηγές δεδομένων";
+
+/* Support card title: the app is free */
+"SUPPORT_CARD_TITLE" = "Το safeFLY είναι δωρεάν";
+
+/* Support card text: why a donation helps */
+"SUPPORT_CARD_TEXT" = "Χωρίς διαφημίσεις, χωρίς συνδρομή, ανοικτού κώδικα. Σας βοηθά το safeFLY να πετάτε; Τότε μπορείτε να στηρίξετε την ανάπτυξή του με μια μικρή δωρεά.";
+
+/* Support card button that opens the donation page */
+"SUPPORT_CARD_BUTTON" = "Στηρίξτε το safeFLY";
+
+/* Support card button that hides the card for a while */
+"SUPPORT_CARD_LATER" = "Όχι τώρα";
+
+/* Accessibility label of the X that closes the support card for good */
+"SUPPORT_CARD_CLOSE" = "Κλείσιμο";
+
+/* Search page title */
+"SEARCH_TITLE" = "Αναζήτηση";
+
+/* Search page subtitle before typing */
+"SEARCH_SUBTITLE_EMPTY" = "Βρείτε ένα μέρος";
+
+/* Search page subtitle while searching */
+"SEARCH_SUBTITLE_LOADING" = "Αναζήτηση…";
+
+/* Search page subtitle: nothing found */
+"SEARCH_SUBTITLE_NONE" = "Κανένα αποτέλεσμα";
+
+/* Search page subtitle: one result */
+"SEARCH_COUNT_ONE" = "1 αποτέλεσμα";
+
+/* Search page subtitle: several results */
+"SEARCH_COUNT_MANY %ld" = "%ld αποτελέσματα";
+
+/* Search page note: the countries search covers, as a list */
+"SEARCH_COUNTRIES_NOTE %@" = "Αναζήτηση σε: %@. Ενεργοποιήστε περισσότερες χώρες στις Ρυθμίσεις.";
+
+/* Search page note when nothing was found; the query */
+"SEARCH_NONE_NOTE %@" = "Δεν βρέθηκε τίποτα για «%@». Η αναζήτηση καλύπτει τις χώρες που έχουν ενεργή πηγή δεδομένων στις Ρυθμίσεις.";
+
+/* Accessibility label of the button that empties the search field */
+"SEARCH_CLEAR" = "Καθαρισμός αναζήτησης";
+
+/* Note under the e-ID field: it stays on this iPhone */
+"EID_PRIVACY_NOTE" = "Το e-ID UAS σας αποθηκεύεται μόνο σε αυτό το iPhone. Το safeFLY δεν το βλέπει ποτέ.";
+
+/* Offline states: weather and search */
+"WEATHER_OFFLINE_CARD_TITLE" = "Λειτουργεί και εκτός σύνδεσης";
+"WEATHER_OFFLINE_CARD_TEXT" = "Οι γεωζώνες από τα ληφθέντα πακέτα δεδομένων και οι χάρτες εκτός σύνδεσης συνεχίζουν να λειτουργούν. Η πρόγνωση φορτώνεται μόνη της μόλις συνδεθείτε ξανά.";
+"SEARCH_SUBTITLE_OFFLINE" = "Χωρίς σύνδεση";
+"SEARCH_OFFLINE_TITLE" = "Είστε εκτός σύνδεσης";
+"SEARCH_OFFLINE_TEXT" = "Η αναζήτηση τοποθεσιών χρειάζεται σύνδεση στο διαδίκτυο. Μπορείτε όμως να μετακινείτε τον χάρτη μόνοι σας και να ελέγχετε γεωζώνες από τα ληφθέντα πακέτα δεδομένων.";
+
+/* Weather: more Today tiles */
+"TILE_NIGHT" = "Νύχτα από";
+"TILE_NIGHT_UNTIL %@" = "έως %@";
+"TILE_NIGHT_NONE" = "Χωρίς νύχτα";
+"TILE_NIGHT_ALL" = "Σκοτάδι όλη μέρα";
+"TILE_CLOUD_BASE %@" = "Βάση ~%@ m";
+"TILE_HUMIDITY" = "Υγρασία";
+"TILE_DEWPOINT %@" = "Σημείο δρόσου %@";
+"TILE_UV" = "Δείκτης UV";
+"UV_LOW" = "Χαμηλός";
+"UV_MODERATE" = "Μέτριος";
+"UV_HIGH" = "Υψηλός";
+"UV_VERY_HIGH" = "Πολύ υψηλός";
+"UV_EXTREME" = "Ακραίος";
+"PRESSURE_RISING" = "Ανοδική";
+"PRESSURE_FALLING" = "Πτωτική";
+"PRESSURE_FALLING_FAST" = "Πέφτει γρήγορα";
+"PRESSURE_STEADY" = "Σταθερή";
+
+/* Ireland (IAA) provider */
+/* Ireland (IrelandService.swift) */
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Ισχύει από %1$@ έως %2$@ (ώρα Ιρλανδίας).";
+"IE.NOTE.PROHIBITED" = "Γεωγραφική ζώνη UAS: οι πτήσεις drone απαγορεύονται.";
+"IE.NOTE.REQ_AUTHORISATION" = "Γεωγραφική ζώνη UAS: ισχύουν όροι, και πολλές πτήσεις χρειάζονται προηγούμενη άδεια της αρχής της ζώνης.";
+"IE.NOTE.NO_RESTRICTION" = "Ενημερωτική ζώνη: δεν χρειάζεται άδεια, αλλά προσέξτε την τοπική εναέρια κυκλοφορία.";
+
+/* Ireland: Natura 2000 overlay advisory (ProtectedAreasService, eu-protected-areas-ie) */
+"EU.NOTE.PROTECTED_AREA.IE" = "Τόπος Natura 2000. Η Ιρλανδία δεν έχει γενική απαγόρευση drone στους τόπους Natura 2000, αλλά η σκόπιμη ενόχληση προστατευόμενων πουλιών ή ζώων είναι αδίκημα (Wildlife Acts, S.I. 477/2011), ιδίως την περίοδο φωλεοποίησης. Στα εθνικά πάρκα, που επικαλύπτονται με αυτούς τους τόπους, οι ψυχαγωγικές πτήσεις drone απαγορεύονται ή χρειάζονται άδεια του NPWS. Ελέγξτε τους κανόνες του τόπου πριν πετάξετε.";
+
+/* Estonia (Transpordiamet / EANS) provider */
+/* Estonia (EE) */
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Οι πτήσεις σε αυτή τη ζώνη χρειάζονται άδεια του κατόχου της ζώνης. Υποβάλετε γραπτή αίτηση τουλάχιστον πέντε εργάσιμες ημέρες πριν από την πτήση· τα στοιχεία επικοινωνίας εμφανίζονται στον χάρτη drone της EANS.";
+"EE.NOTE.PROHIBITED" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη.";
+"EE.NOTE.INFO" = "Ενημερωτική ζώνη: εδώ είναι δυνατές πτήσεις στην ανοικτή κατηγορία· τηρείτε τους όρους της ζώνης.";
+
+/* Bulgaria (CAA Bulgaria) provider */
+/* Bulgaria (ГД ГВА) provider */
+"CAA Bulgaria" = "CAA Βουλγαρίας";
+"BG.NAME.HAIL" = "Θέση αντιχαλαζικών πυραύλων (%@)";
+"BG.NAME.MOJ" = "Εγκατάσταση του Υπουργείου Δικαιοσύνης (%@)";
+"BG.MSG.PROHIBITED" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη, εκτός αν σας έχει δώσει άδεια η βουλγαρική αρχή πολιτικής αεροπορίας (ГД ГВА).";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη, εκτός από εκείνες του οργανισμού που ζήτησε τη ζώνη.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Οι πτήσεις drone απαγορεύονται χωρίς προηγούμενη άδεια του οργανισμού που ζήτησε τη ζώνη. Οι πτήσεις τότε ακολουθούν τους όρους του.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Ζώνη ασφαλείας: οι πτήσεις drone απαγορεύονται από το έδαφος έως %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Οι πτήσεις drone απαγορεύονται από το έδαφος έως %@ m.";
+"BG.MSG.PERMIT" = "Οι πτήσεις σε αυτή τη ζώνη χρειάζονται προηγούμενη άδεια της βουλγαρικής αρχής πολιτικής αεροπορίας (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Οι πτήσεις πάνω από %@ m σε αυτή τη ζώνη χρειάζονται προηγούμενη άδεια της βουλγαρικής αρχής πολιτικής αεροπορίας (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Υποβάλετε αίτηση τουλάχιστον %@ εργάσιμες ημέρες πριν από την πτήση.";
+"BG.MSG.LEAD_DAYS" = "Υποβάλετε αίτηση τουλάχιστον %@ ημέρες πριν από την πτήση.";
+"BG.MSG.LEAD_ONE_MONTH" = "Υποβάλετε αίτηση τουλάχιστον έναν μήνα πριν από την πτήση.";
+"BG.MSG.LEAD_MONTHS" = "Υποβάλετε αίτηση τουλάχιστον %@ μήνες πριν από την πτήση.";
+"BG.MSG.NOTIFY_DAYS" = "Ενημερώστε τον υπεύθυνο επικοινωνίας της ζώνης για την προγραμματισμένη πτήση %@ ημέρες νωρίτερα.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Τόπος Natura 2000. Οι ζώνες drone της Βουλγαρίας δεν περιλαμβάνουν προστατευόμενες περιοχές. Σε ένα φυσικό καταφύγιο ο νόμος για τις προστατευόμενες περιοχές απαγορεύει όλες τις δραστηριότητες εκτός από λίγες που αναφέρονται, και οι διευθύνσεις των εθνικών πάρκων μπορούν να περιορίσουν τις πτήσεις με απόφαση, οπότε ρωτήστε τη διεύθυνση του πάρκου ή την περιφερειακή επιθεώρηση περιβάλλοντος (RIOSV) πριν πετάξετε.";
+
+/* Slovakia (Dopravný úrad) provider */
+/* Slovakia (SK): Dopravný úrad UAS geographical zones */
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Ισχύει μόνο όσο ο πύργος ελέγχου (TWR) του αερολιμένα είναι ανοιχτός.";
+"SK.TEMP.WINDOW" = "%1$@ έως %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Τόπος Natura 2000. Στα εθνικά πάρκα και τα φυσικά καταφύγια (βαθμός προστασίας 3 έως 5), κάθε πτήση χαμηλότερα από 300 m πάνω από το ψηλότερο εμπόδιο χρειάζεται προηγούμενη συγκατάθεση της αρχής προστασίας της φύσης (νόμος 543/2002, § 14 έως § 16), και αυτό περιλαμβάνει τα drone. Ελέγξτε τον βαθμό προστασίας του τόπου και ρωτήστε την περιφερειακή υπηρεσία (okresný úrad) πριν πετάξετε.";
+
+/* Iceland (Samgöngustofa) provider */
+/* Iceland (Samgöngustofa) */
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Ζώνη απαγόρευσης drone γύρω από αερολιμένα. Η πτήση εδώ χρειάζεται άδεια του φορέα του αερολιμένα (Isavia). Χωρίς αυτήν, μπορείτε να πετάτε μόνο κάτω από το ύψος των ψηλότερων εμποδίων σε απόσταση έως 50 m από το drone σας (Κανονισμός 1360/2024, άρθ. 3γ).";
+"IS.NOTE.INFRASTRUCTURE" = "Ευαίσθητη δημόσια υποδομή. Ο ισλανδικός νόμος απαγορεύει τις πτήσεις drone σε απόσταση έως 150 m από αυτήν χωρίς άδεια του ιδιοκτήτη ή του φορέα της (Κανονισμός 1360/2024, άρθ. 3α).";
+"IS.NOTE.PROTECTED_AREA" = "Προστατευόμενη περιοχή. Η χρήση drone εδώ χρειάζεται άδεια της Náttúruverndarstofnun (Υπηρεσία Προστασίας της Φύσης). Σε πολλά σημεία, όπως το Gullfoss, το Geysir και το Skógafoss, άδειες δίνονται μόνο για επαγγελματικές εργασίες, οπότε οι ψυχαγωγικές πτήσεις δεν είναι δυνατές, και σε άλλα δεν είναι δυνατές από τον Μάιο έως τα μέσα Σεπτεμβρίου. Στο Εθνικό Πάρκο Vatnajökull ορισμένες περιοχές είναι κλειστές για drone και άλλες έχουν καθορισμένες ώρες πτήσης.";
+"RESIDENTIAL.INFO.IS" = "Η Ισλανδία δεν είναι στην ΕΕ, αλλά μέσω της συμφωνίας ΕΟΧ εφαρμόζει τον Κανονισμό 2019/947 (σε ισχύ από τις 29 Νοεμβρίου 2024 με τον Κανονισμό 1360/2024), οπότε ισχύουν τα ίδια όρια ανά κλάση. Κοντά σε κατοικίες ισχύει επίσης η ισλανδική νομοθεσία για την ιδιοκτησία, την ιδιωτικότητα και την προστασία δεδομένων. Πέρα από τον χάρτη: η χρήση drone σε οποιαδήποτε προστατευόμενη περιοχή χρειάζεται άδεια της Náttúruverndarstofnun, και το Εθνικό Πάρκο Þingvellir επιτρέπει πτήσεις στην κεντρική του περιοχή μόνο πριν από τις 09:00 ή μετά τις 18:00.";
+
+/* Romania (ROMATSA) provider */
+/* Romania (ROMATSA). New keys used by RomaniaService.swift. Reused existing keys:
+   "UAS Geographical Zones", "Temporary Restrictions", "Airspace", "RESTRICTED_ZONE_CHECK". */
+
+/* Provider display name */
+"ROMATSA" = "ROMATSA";
+
+/* Advisory per kind of Romanian UAS zone */
+"RO.NOTE.AIRPORT" = "Ζώνη drone αερολιμένα. Πριν πετάξετε εδώ, επικοινωνήστε με τον πύργο της ROMATSA χρησιμοποιώντας τα στοιχεία επικοινωνίας αυτής της ζώνης.";
+"RO.NOTE.CTR" = "Ζώνη ελέγχου αερολιμένα (CTR). Οι πτήσεις στην ανοικτή κατηγορία έως 120 m πρέπει να συντονίζονται εκ των προτέρων με τον πύργο της ROMATSA· πάνω από 120 m η ζώνη θεωρείται περιορισμένη για drone.";
+"RO.NOTE.MIL_CTR" = "Ζώνη ελέγχου στρατιωτικού αεροδρομίου. Οι πτήσεις drone χρειάζονται την έγκριση της μονάδας της ρουμανικής Πολεμικής Αεροπορίας που αναφέρεται στα στοιχεία επικοινωνίας αυτής της ζώνης.";
+"RO.NOTE.MIL_NOTAM" = "Στρατιωτική περιοχή εκπαίδευσης. Όσο είναι ενεργοποιημένη με NOTAM, οι πτήσεις drone εδώ χρειάζονται άδεια. Ελέγξτε τα τρέχοντα NOTAM (επίπεδο Προσωρινοί περιορισμοί) πριν πετάξετε.";
+"RO.NOTE.MAPN" = "Περιορισμένη ζώνη του Υπουργείου Εθνικής Άμυνας (MApN). Η πτήση εδώ, καθώς και κάθε αεροφωτογράφιση ή βιντεοσκόπηση, χρειάζεται έγκριση του MApN: στείλτε το αίτημα στο aerofoto@mapn.ro τουλάχιστον 7 εργάσιμες ημέρες νωρίτερα.";
+"RO.NOTE.NUCLEAR_PLANT" = "Πυρηνικός σταθμός. Οι πτήσεις drone απαγορεύονται· μπορούν να εισέλθουν μόνο κρατικά αεροσκάφη της Ρουμανίας σε αποστολές διάσωσης, ιατρικές, αστυνόμευσης εναέριου χώρου ή πυρηνικής έκτακτης ανάγκης.";
+"RO.NOTE.NUCLEAR" = "Πυρηνική εγκατάσταση. Η πτήση εδώ χρειάζεται την έγκριση της CNCAN, της εθνικής ρυθμιστικής αρχής πυρηνικής ενέργειας (δείτε τα στοιχεία επικοινωνίας αυτής της ζώνης).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Εγκατάσταση αμυντικής βιομηχανίας. Η πτήση εδώ χρειάζεται την έγκριση του τμήματος άμυνας του Υπουργείου Οικονομίας (δείτε τα στοιχεία επικοινωνίας αυτής της ζώνης).";
+"RO.NOTE.INDUSTRY" = "Βιομηχανική εγκατάσταση. Η πτήση εδώ χρειάζεται τη συγκατάθεση του φορέα (δείτε τα στοιχεία επικοινωνίας αυτής της ζώνης).";
+"RO.NOTE.AIR_FORCE" = "Ζώνη στρατιωτικής αεροπορικής βάσης. Η πτήση εδώ χρειάζεται την έγκριση της ρουμανικής Πολεμικής Αεροπορίας· στείλτε το αίτημα τουλάχιστον 72 ώρες πριν από την πτήση.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Προσωρινή περιορισμένη περιοχή (NOTAM). Όσο είναι ενεργή, δεν επιτρέπονται πτήσεις drone· εξαιρούνται μόνο οι κρατικές πτήσεις και οι πτήσεις έκτακτης ανάγκης που αναφέρονται στο NOTAM.";
+"RO.NOTE.NOTAM" = "Προσωρινή δραστηριότητα στον εναέριο χώρο (NOTAM): στρατιωτικές πτήσεις, βολές, ανεμοπορία ή άλλες επιχειρήσεις drone. Διαβάστε το κείμενο του NOTAM και συντονιστείτε με τη ROMATSA πριν πετάξετε εδώ όσο είναι ενεργό.";
+
+/* Contact details of a zone, shown under the advisory. %@ = raw contact text from ROMATSA (phone numbers, e-mail addresses). */
+"RO.CONTACT" = "Επικοινωνία: %@";
+
+/* Validity window of a Romanian NOTAM. %1$@ = start, %2$@ = end, both in Romanian local time. */
+"RO.TEMP.WINDOW" = "%1$@ έως %2$@";
+
+/* Natura 2000 overlay for Romania (also listed in integration.md; add once). */
+"EU.NOTE.PROTECTED_AREA.RO" = "Τόπος Natura 2000. Η Ρουμανία δεν έχει εθνική απαγόρευση drone στις προστατευόμενες περιοχές, αλλά κάθε εθνικό και φυσικό πάρκο ορίζει τους δικούς του κανόνες βάσει του OUG 57/2007: το Εθνικό Πάρκο Piatra Craiului, για παράδειγμα, απαιτεί γραπτή συγκατάθεση της διοίκησης του πάρκου, που ζητείται τουλάχιστον 3 ημέρες νωρίτερα, για πτήσεις drone στις ζώνες αυστηρής προστασίας του. Ελέγξτε τον κανονισμό του πάρκου ή ρωτήστε τη διοίκησή του πριν πετάξετε.";
+
+/* Latvia (LGS) provider */
+/* Latvia (LGS UAS geographical zones) */
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Οι πτήσεις drone απαγορεύονται σε αυτή τη ζώνη, χωρίς διαδικασία για αίτηση άδειας.";
+"LV.NOTE.INFORMATION" = "Ενημερωτική ζώνη: χωρίς πρόσθετο περιορισμό, αλλά λάβετε υπόψη τον δημοσιευμένο κίνδυνο.";
+/* Shown when a prohibited band starts above ground. %@ = its floor, e.g. "120 m". */
+/* Validity window of a one-off zone, in Riga time. %1$@ = start, %2$@ = end. */
+"LV.TEMP.WINDOW" = "Ισχύει από %1$@ έως %2$@ (ώρα Ρίγας).";
+/* A zone that is not in force yet. %1$@ = start, %2$@ = end, Riga time. */
+"LV.TEMP.UPCOMING" = "Δεν ισχύει ακόμη. Προγραμματισμένη από %1$@ έως %2$@ (ώρα Ρίγας).";
+/* %@ = daily hours, e.g. "08:00 to 21:00" or "Mon, Tue, Wed, Thu, Fri 00:00 to 23:59". */
+"LV.TEMP.HOURS" = "Ισχύει μόνο στις δημοσιευμένες ώρες: %@ (ώρα Ρίγας).";
+"LV.TEMP.OUTSIDE_HOURS" = "Δεν ισχύει αυτή την ώρα. Ισχύει μόνο στις δημοσιευμένες ώρες: %@ (ώρα Ρίγας).";
+/* Time range inside the hours above. %1$@ = start time, %2$@ = end time. */
+"LV.TEMP.TIME_RANGE" = "%1$@ έως %2$@";
+
+/* For the integrator: Natura 2000 overlay advisory and residential footnote addendum */
+"EU.NOTE.PROTECTED_AREA.LV" = "Τόπος Natura 2000. Στη Λετονία κάθε τόπος Natura 2000 είναι ειδικά προστατευόμενη φυσική περιοχή, και πολλοί έχουν δικούς τους κανόνες για τις πτήσεις: στο Εθνικό Πάρκο Ķemeri κάθε πτήση κάτω από 300 m χρειάζεται γραπτή άδεια της Υπηρεσίας Προστασίας της Φύσης, και σε άλλα πάρκα και καταφύγια οι χαμηλές πτήσεις απαγορεύονται στις αυστηρότερες ζώνες ή εποχικά. Μόνο ορισμένοι περιλαμβάνονται στις ζώνες της LGS, οπότε ελέγξτε τους κανόνες του τόπου ή ρωτήστε την Υπηρεσία Προστασίας της Φύσης (daba.gov.lv) πριν πετάξετε.";
+"RESIDENTIAL.INFO.LV" = "Η Λετονία προσθέτει έναν γενικό κανόνα: αποφεύγετε όσο είναι δυνατόν πτήσεις πάνω από ανθρώπους, οχήματα σε κίνηση, ζώα, κτίρια και κατασκευές, και περνάτε πάνω από ξένες ιδιοκτησίες μόνο για τον ελάχιστο χρόνο και από την ασφαλέστερη διαδρομή (Κανονισμός Υπουργικού Συμβουλίου αρ. 248 του 2024, σημείο 2).";
+
+/* Slovenia (CAA Slovenia) provider */
+/* Slovenia (SI) */
+"CAA Slovenia" = "CAA Σλοβενίας";
+"SI.DATASET.BUILT_UP" = "Δομημένες περιοχές";
+"SI.BUILT_UP.NAME" = "Δομημένη περιοχή";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Δομημένες περιοχές χωρίς έλεγχο";
+"SI.NOTE.BUILT_UP" = "Η Σλοβενία απαγορεύει τις πτήσεις στην ανοικτή κατηγορία πάνω από δομημένες περιοχές (άρθ. 14 του εθνικού διατάγματος για τα drone). Η μόνη εξαίρεση: το drone ζυγίζει λιγότερο από 1200 g (κλάση C0, C1 ή C2, ή κάτω από 250 g χωρίς κλάση), μένετε έως 50 m από το έδαφος, πετάτε μόνο τη μέρα, έχετε τη συγκατάθεση του ιδιοκτήτη ή χρήστη της έκτασης από πάνω από την οποία πετάτε, και ενημερώνετε την CAA της Σλοβενίας για την πτήση τουλάχιστον 12 ώρες νωρίτερα (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Η Σλοβενία απαγορεύει τις πτήσεις στην ανοικτή κατηγορία πάνω από δομημένες περιοχές (άρθ. 14 του εθνικού διατάγματος για τα drone). Η εξαίρεση για drone κάτω από 1200 g δεν καλύπτει τα drone C3 ή C4, οπότε εδώ χρειάζεστε την ειδική κατηγορία, και η πτήση πρέπει πάλι να γνωστοποιηθεί στην CAA της Σλοβενίας (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Δεν ήταν δυνατή η πρόσβαση στο επίπεδο δομημένων περιοχών της CAA της Σλοβενίας (είναι διαθέσιμο μόνο online). Στη Σλοβενία οι πτήσεις στην ανοικτή κατηγορία πάνω από κτίρια και κατοικημένες κατασκευές απαγορεύονται, εκτός αν το drone ζυγίζει λιγότερο από 1200 g, μένει έως 50 m, πετά τη μέρα, έχετε τη συγκατάθεση του ιδιοκτήτη της έκτασης και η πτήση γνωστοποιείται 12 ώρες νωρίτερα (uav@caa.si). Ελέγξτε αν βρίσκεστε πάνω από δομημένη περιοχή πριν πετάξετε.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Περιορισμένη περιοχή, ενεργή όπως δημοσιεύεται με NOTAM. Ελέγξτε τα τρέχοντα NOTAM και τα κλεισίματα εναέριου χώρου της Slovenia Control πριν πετάξετε, και μην πετάτε όσο η περιοχή είναι ενεργή.";
+"SI.NOTE.DANGER_NOTAM" = "Επικίνδυνη περιοχή, ενεργή όπως δημοσιεύεται με NOTAM. Ελέγξτε τα τρέχοντα NOTAM της Slovenia Control πριν πετάξετε.";
+"SI.NOTE.PROHIBITED" = "Η πτήση drone εδώ απαγορεύεται χωρίς προηγούμενη έγκριση του φορέα της ζώνης.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Ισπανία";
+"country.cyprus" = "Κύπρος";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "ΤΠΑ Κύπρου";
+"Aerial Photography Zones" = "Ζώνες αεροφωτογράφισης";
+"Railways & Critical Infrastructure" = "Σιδηρόδρομοι και κρίσιμες υποδομές";
+"CY.MSG.OPERATOR_APPROVAL" = "Οι πτήσεις drone εδώ χρειάζονται προηγούμενη έγκριση του διαχειριστή του χώρου.";
+"CY.MSG.ACCESS_CONDITIONS" = "Οι όροι πρόσβασης σε αυτή τη ζώνη δημοσιεύονται στο drones.gov.cy. Ελέγξτε τους πριν πετάξετε.";
+"CY.MSG.PERMIT" = "Οι πτήσεις drone εδώ χρειάζονται ειδική άδεια από την αρμόδια αρχή: %@.";
+"CY.MSG.COUNTER_UAS" = "Εδώ μπορεί να λειτουργούν ηλεκτρονικά αντίμετρα κατά των drone, που μπορούν να προκαλέσουν την πτώση του drone.";
+"RESIDENTIAL.INFO.ES" = "Η Ισπανία προσθέτει εθνικό κανόνα για τις αστικές περιοχές (Βασιλικό Διάταγμα 517/2024): οι δομημένες περιοχές, μαζί με τις οικιστικές, εμπορικές και βιομηχανικές ζώνες και τα δημόσια πάρκα και τις παραλίες, θεωρούνται αστικό περιβάλλον. Πριν πετάξει εκεί, ο φορέας λειτουργίας πρέπει να ενημερώσει το Υπουργείο Εσωτερικών τουλάχιστον 5 ημερολογιακές ημέρες νωρίτερα, και η πτήση πάνω από κτίρια, ή πιο κοντά τους από τις ελάχιστες αποστάσεις, χρειάζεται άδεια του ιδιοκτήτη ή του διαχειριστή τους.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Τόπος Natura 2000. Ο χάρτης drone της ENAIRE δεν περιλαμβάνει φυσικές περιοχές. Στα εθνικά πάρκα της Ισπανίας, η πτήση χαμηλότερα από 3.000 m από το έδαφος χρειάζεται ρητή άδεια (νόμος 30/2014 για τα εθνικά πάρκα, άρθ. 7.3), και πολλά περιφερειακά φυσικά πάρκα απαγορεύουν ή περιορίζουν τα drone στα σχέδια διαχείρισής τους. Ρωτήστε το πάρκο ή την περιφερειακή υπηρεσία περιβάλλοντος πριν πετάξετε.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Τόπος Natura 2000. Οι ζώνες drone του ΤΠΑ δεν περιλαμβάνουν φυσικές περιοχές, και δεν ήταν δυνατό να επιβεβαιωθεί γενική απαγόρευση drone στις προστατευόμενες περιοχές της Κύπρου. Η ενόχληση άγριων πουλιών, ιδίως σε χώρους φωλεοποίησης και κουρνιάσματος, είναι αδίκημα, και τα δασικά πάρκα μπορούν να έχουν δικούς τους κανόνες, οπότε ρωτήστε το Τμήμα Περιβάλλοντος ή το Τμήμα Δασών πριν πετάξετε.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Πυκνοκατοικημένη περιοχή (περιορισμένη ζώνη LKR316, για λόγους ασφάλειας, ιδιωτικότητας και προστασίας από θόρυβο). Περιορίζει τις πτήσεις στις υποκατηγορίες A1 και A2: πριν πετάξετε, ελέγξτε τους όρους της ζώνης στο DroneMap. Εξαιρούνται τα drones που δεν απαιτούν καταχώριση φορέα εκμετάλλευσης.";
+"CZ.NOTE.HOP_A3" = "Κατοικημένη περιοχή. Η υποκατηγορία A3 απαιτεί απόσταση τουλάχιστον 150 m από οικιστικές, εμπορικές, βιομηχανικές περιοχές και περιοχές αναψυχής, οπότε οι πτήσεις A3 δεν είναι δυνατές εδώ. Αυτό το όριο δεν περιορίζει τις πτήσεις A1 και A2.";

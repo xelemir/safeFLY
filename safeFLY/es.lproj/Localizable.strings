@@ -1,0 +1,854 @@
+/* Spanish localization for safeFLY */
+
+"Fly" = "Volar";
+"Settings" = "Ajustes";
+"Search" = "Buscar";
+"Search location" = "Buscar lugar";
+"No locations found" = "No se encontraron lugares";
+"Drone Map" = "Mapa de drones";
+"Zoom in to see geozones" = "Acerca el mapa para ver las geozonas";
+"Source geodata: %@" = "Fuente de los geodatos: %@";
+"Source geodata: No enabled providers" = "Fuente de los geodatos: ningún proveedor activado";
+"Source geodata: No coverage in this area" = "Fuente de los geodatos: sin cobertura en esta zona";
+"Standard" = "Estándar";
+"Hybrid" = "Híbrido";
+"Satellite" = "Satélite";
+"Map Style" = "Estilo del mapa";
+"Map" = "Mapa";
+"Weather" = "Tiempo";
+"No Restrictions" = "Sin restricciones";
+"Flight allowed" = "Vuelo permitido";
+"Checking zone information..." = "Comprobando la información de la zona...";
+"FLIGHT_PERMITTED" = "Vuelo permitido";
+"PERMITTED_UNDER_CONDITIONS" = "Permitido con condiciones";
+"FLIGHT_PROHIBITED" = "Vuelo prohibido";
+"ALTITUDE_UP_TO" = "Hasta %@";
+"ALTITUDE_FROM" = "Desde %@";
+
+"FLIGHT_ALLOWED" = "Las zonas de aquí permiten volar drones.";
+
+"AERODROME_CONDITIONAL" = "Vuelo permitido si se opera en la categoría 'específica' O con el consentimiento del control de tránsito aéreo, de la gestión de vuelos o del operador del aeródromo o helipuerto";
+"AIRPORT_PROHIBITED" = "Vuelo prohibido: zona de aeropuerto. Solo se permite en la categoría 'específica' con la evaluación de riesgos correspondiente";
+"CONTROL_ZONE_CLEARANCE" = "El vuelo requiere autorización del control de tránsito aéreo";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Vuelo permitido si: se opera en la categoría 'específica' con evaluación de riesgos, O con el consentimiento del operador, O si la altura es menor que la distancia lateral Y la distancia lateral es mayor de 10 m";
+"WATERWAYS_CONDITIONS" = "Vuelo permitido si: altura ≥100 m, ruta más corta, evitando barcos e instalaciones, O con el consentimiento del operador";
+"NATURE_AUTHORITY_CONSENT" = "Vuelo permitido con el consentimiento de la autoridad de medio ambiente, O con fines no deportivos ni recreativos a más de 100 m de altura respetando el objetivo de protección";
+"RESIDENTIAL_CONDITIONS" = "Vuelo permitido con el consentimiento del propietario, O si el dron pesa ≤0,25 kg y no puede grabar, O a ≥100 m si es necesario para la operación, se protege la privacidad y solo entre las 6:00 y las 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Zona de prohibición temporal: vuelo prohibido mientras está activa";
+"INACTIVE_TEMP_RESTRICTION" = "Restricción temporal inactiva: ahora no se aplica, pero comprueba sus periodos de activación";
+"RESTRICTED_ZONE_CHECK" = "Zona de vuelo restringida: comprueba las condiciones concretas y los permisos necesarios";
+"MODEL_FLYING_FIELD_CAUTION" = "Campo de aeromodelismo cercano: ten cuidado para evitar colisiones, sobre todo en operaciones BVLOS. Coordínate con los aeromodelistas locales";
+"CONSENT_REQUIRED" = "Vuelo permitido con el consentimiento expreso de la autoridad competente o del operador de la instalación";
+"OUTSIDE_OPERATING_HOURS" = "Vuelo permitido fuera del horario de funcionamiento o de baño";
+"NATIONAL_PARK_CONDITIONS" = "Vuelo permitido con el consentimiento de la autoridad de medio ambiente O si la normativa regional lo permite. Las excepciones de altura NO se aplican";
+"QUERY_FAILED" = "Consulta fallida: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "No hay zonas en este punto. Las normas generales para drones siguen vigentes.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Puedes volar aquí si cumples las condiciones de las zonas de abajo.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Al menos una zona prohíbe aquí los vuelos de drones.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Ninguna capa activada";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Activa al menos una capa del mapa en Ajustes para comprobar este punto.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "No se pudo comprobar este punto";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY no tiene datos de zonas para esta área.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "No había datos de zonas disponibles para este punto.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "La fuente de datos envió una respuesta que safeFLY no pudo leer.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Comprueba tu conexión y vuelve a intentarlo.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "No hay zonas en tus datos sin conexión. Pueden estar incompletos o desactualizados, así que sigues siendo responsable de comprobar las normas antes de volar.";
+"Offline Data" = "Datos sin conexión";
+"Download Visible Map" = "Descargar el mapa visible";
+"ZONE_FEATURE_ALTITUDE" = "Altura";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Referencia legal";
+
+/* Type labels */
+"TYPE.FLUGPLATZ" = "Aeródromo/Helipuerto";
+"TYPE.FLUGHAFEN" = "Aeropuerto";
+"TYPE.KONTROLLZONE" = "Zona de control";
+"TYPE.ED-R" = "Zona restringida";
+"TYPE.WOHNGRUNDSTUECK" = "Propiedad residencial";
+"TYPE.FREIBAD" = "Piscina al aire libre/Playa";
+"TYPE.INDUSTRIEANLAGE" = "Instalación industrial";
+"TYPE.KRAFTWERK" = "Central eléctrica";
+"TYPE.UMSPANNWERK" = "Subestación";
+"TYPE.STROMLEITUNG" = "Línea eléctrica";
+"TYPE.WINDKRAFTANLAGE" = "Parque eólico";
+"TYPE.JVA" = "Prisión";
+"TYPE.MILITAERANLAGE" = "Instalación militar";
+"TYPE.LABOR" = "Laboratorio BSL-4";
+"TYPE.BEHORDE" = "Autoridad";
+
+/* Layer labels */
+"LAYER.flugplaetze" = "Aeródromo/Helipuerto";
+"LAYER.flughaefen" = "Aeropuerto";
+"LAYER.kontrollzonen" = "Zona de control";
+"LAYER.flugbeschraenkungsgebiete" = "Zona restringida";
+"LAYER.bundesautobahnen" = "Autopista federal";
+"LAYER.bundesstrassen" = "Carretera federal";
+"LAYER.bahnanlagen" = "Instalación ferroviaria";
+"LAYER.binnenwasserstrassen" = "Vía navegable interior";
+"LAYER.seewasserstrassen" = "Vía marítima";
+"LAYER.schifffahrtsanlagen" = "Instalación de navegación";
+"LAYER.wohngrundstuecke" = "Propiedad residencial";
+"LAYER.populated_area" = "Zona poblada";
+"LAYER.freibaeder" = "Piscina al aire libre/Playa";
+"LAYER.industrieanlagen" = "Instalación industrial";
+"LAYER.kraftwerke" = "Central eléctrica";
+"LAYER.umspannwerke" = "Subestación";
+"LAYER.stromleitungen" = "Línea eléctrica";
+"LAYER.windkraftanlagen" = "Parque eólico";
+"LAYER.justizvollzugsanstalten" = "Prisión/Unidad psiquiátrica penitenciaria";
+"LAYER.militaerische_anlagen" = "Instalación militar";
+"LAYER.labore" = "Laboratorio BSL-4";
+"LAYER.behoerden" = "Autoridad";
+"LAYER.diplomatische_vertretungen" = "Misión diplomática/consular";
+"LAYER.internationale_organisationen" = "Organización internacional";
+"LAYER.polizei" = "Instalación policial";
+"LAYER.sicherheitsbehoerden" = "Autoridad de seguridad";
+"LAYER.krankenhaeuser" = "Hospital";
+"LAYER.nationalparks" = "Parque nacional";
+"LAYER.naturschutzgebiete" = "Reserva natural";
+"LAYER.ffh-gebiete" = "Lugar de la Directiva Hábitats";
+"LAYER.vogelschutzgebiete" = "Zona de protección de aves";
+"LAYER.temporaere_betriebseinschraenkungen" = "Zona de prohibición temporal";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Zona de prohibición temporal inactiva";
+"LAYER.modellflugplaetze" = "Campo de aeromodelismo";
+"Drone Class" = "Clase del dron";
+"UAV e-ID" = "e-ID del UAS";
+"Drone Information" = "Información del dron";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Guarda tu e-ID del UAS (p. ej., DEU3otef849kry8h)";
+"Aviation" = "Aviación";
+"Infrastructure" = "Infraestructura";
+"Restricted Areas" = "Zonas restringidas";
+"Resources" = "Recursos";
+"DFS DIPUL Datasource" = "Fuente de datos DFS DIPUL";
+"Version" = "Versión";
+"Version %@" = "Versión %@";
+"App Version %@" = "Versión de la app %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien y los colaboradores de safeFLY";
+"About" = "Acerca de";
+"Airports" = "Aeropuertos";
+"Aerodromes" = "Aeródromos";
+"Control Zones" = "Zonas de control";
+"Temporary Restrictions" = "Restricciones temporales";
+"Expired Temporary Restrictions" = "Restricciones temporales caducadas";
+"Model Flying Fields" = "Campos de aeromodelismo";
+"Motorways" = "Autopistas";
+"Highways" = "Carreteras";
+"Railways" = "Ferrocarriles";
+"Waterways" = "Vías navegables";
+"Industrial Facilities" = "Instalaciones industriales";
+"Residential Property" = "Propiedad residencial";
+"Recreational Areas" = "Zonas recreativas";
+"Government Buildings" = "Edificios gubernamentales";
+"Nature Reserves" = "Reservas naturales";
+
+/* Weather - View */
+"Support the Developer" = "Apoya al desarrollador";
+"Unknown Location" = "Ubicación desconocida";
+"No Weather Data" = "Sin datos meteorológicos";
+"Move the map to see weather conditions" = "Mueve el mapa para ver el tiempo";
+
+/* Weather - Section Headers */
+"Hourly Forecast" = "Previsión por horas";
+"Detailed Information" = "Información detallada";
+
+/* Weather - Info Row Labels */
+"Temperature" = "Temperatura";
+"Sun" = "Sol";
+"Pressure (QNH)" = "Presión (QNH)";
+"Cloud Cover" = "Nubosidad";
+"Dew Point" = "Punto de rocío";
+"Max Gust" = "Racha máxima";
+"Precipitation" = "Precipitación";
+"Rain Chance" = "Probabilidad de lluvia";
+"UV Index" = "Índice UV";
+"Feels like %@" = "Sensación de %@";
+
+/* Weather - Flight Conditions */
+"Optimal flight conditions" = "Condiciones de vuelo óptimas";
+"Limited - exercise caution" = "Limitadas: vuela con precaución";
+"Flight not recommended" = "Vuelo no recomendado";
+
+/* Weather - Condition Descriptions */
+"Clear" = "Despejado";
+"Mainly clear" = "Mayormente despejado";
+"Partly cloudy" = "Parcialmente nublado";
+"Overcast" = "Cubierto";
+"Fog" = "Niebla";
+"Drizzle" = "Llovizna";
+"Freezing Drizzle" = "Llovizna helada";
+"Rain" = "Lluvia";
+"Freezing Rain" = "Lluvia helada";
+"Snow" = "Nieve";
+"Showers" = "Chubascos";
+"Snow Showers" = "Chubascos de nieve";
+"Thunderstorm" = "Tormenta";
+
+/* Weather - UV Levels */
+"Low" = "Bajo";
+"Moderate" = "Moderado";
+"High" = "Alto";
+"Very High" = "Muy alto";
+"Extreme" = "Extremo";
+
+/* Weather - Flight Advisories */
+
+/* Weather - Wind Profile */
+"Wind Profile (AGL)" = "Perfil de viento (AGL)";
+"Gust: %.1f m/s" = "Racha: %.1f m/s";
+
+/* Weather - Wind Directions */
+"North" = "Norte";
+"Northeast" = "Noreste";
+"East" = "Este";
+"Southeast" = "Sureste";
+"South" = "Sur";
+"Southwest" = "Suroeste";
+"West" = "Oeste";
+"Northwest" = "Noroeste";
+
+/* Weather - Footer */
+"Weather data by Open-Meteo.com" = "Datos meteorológicos de Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Datos del perfil de viento de DIPUL/DFS (ICON-D2)";
+
+/* Onboarding Flow */
+"ONBOARDING.WELCOME.TITLE" = "Te damos la bienvenida a safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Esta introducción te muestra las herramientas de espacio aéreo más importantes de safeFLY. Desliza a la izquierda o toca 'Empezar'.";
+
+"ONBOARDING.AIRSPACE.TITLE" = "Más información";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Toca el mapa para ver información detallada de las geozonas en tu ubicación actual.";
+
+"ONBOARDING.LOCATION.TITLE" = "Acceso a la ubicación";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Permite el acceso a la ubicación para ver la información del espacio aéreo donde estás.";
+
+"ONBOARDING.WEATHER.TITLE" = "Avisos meteorológicos";
+"ONBOARDING.WEATHER.DESCRIPTION" = "En la pestaña Tiempo puedes ver las condiciones actuales y la previsión de viento a distintas alturas.";
+
+
+"ONBOARDING.READY.TITLE" = "Todo listo para despegar";
+"ONBOARDING.READY.DESCRIPTION" = "Ten en cuenta que safeFLY no es asesoramiento legal y que las zonas pueden estar incompletas o ser inexactas. Solo tú eres responsable de tus vuelos.";
+
+"ONBOARDING.BUTTON.GET_STARTED" = "Empezar";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Activar ubicación";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "¡A volar!";
+"ONBOARDING.BUTTON.CONTINUE" = "Continuar";
+
+/* Settings & Core App Setup */
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Ver de nuevo la introducción";
+"App Setup" = "Configuración de la app";
+"Done" = "Listo";
+"App Webpage & Status" = "Web y estado de la app";
+"Contact & Feedback" = "Contacto y comentarios";
+
+/* Provider Management */
+"Providers" = "Proveedores";
+"Enable provider explanatory text" = "Activa los proveedores que necesites. Los datos de proveedores adicionales pueden complementar los del proveedor principal (p. ej., reservas naturales). Algunos proveedores se solapan o son subconjuntos de otros (p. ej., DIPUL y DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Gestiona los proveedores geoespaciales integrados y configura sus conjuntos de datos.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Cada proveedor cubre distintos países y competencias. Activa los que necesites para donde vayas a volar.";
+
+/* Countries (provider grouping) */
+"Countries" = "Países";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Elige un país para gestionar sus proveedores. Activa los que necesites para donde vayas a volar.";
+"Off" = "Desactivado";
+"country.germany" = "Alemania";
+"country.austria" = "Austria";
+"country.belgium" = "Bélgica";
+"country.czech" = "Chequia";
+"country.denmark" = "Dinamarca";
+"country.finland" = "Finlandia";
+"country.france" = "Francia";
+"country.luxembourg" = "Luxemburgo";
+"country.netherlands" = "Países Bajos";
+"country.norway" = "Noruega";
+"country.sweden" = "Suecia";
+"country.switzerland" = "Suiza";
+"country.switzerland.page" = "Suiza y Liechtenstein";
+"country.ireland" = "Irlanda";
+"country.estonia" = "Estonia";
+"country.bulgaria" = "Bulgaria";
+"country.portugal" = "Portugal";
+"country.slovakia" = "Eslovaquia";
+"country.iceland" = "Islandia";
+"country.romania" = "Rumanía";
+"country.latvia" = "Letonia";
+"country.slovenia" = "Eslovenia";
+"Refreshing Status..." = "Actualizando estado...";
+"Refresh Provider Status" = "Actualizar estado del proveedor";
+"Provider Status" = "Estado del proveedor";
+"Last refreshed on %@." = "Última actualización: %@.";
+"Provider status has not been refreshed yet." = "El estado del proveedor aún no se ha actualizado.";
+"Enable Provider" = "Activar proveedor";
+"Disabled providers do not participate in map rendering or location queries." = "Los proveedores desactivados no se usan en el mapa ni en las consultas de ubicación.";
+"Enable this provider to show status and dataset options." = "Activa este proveedor para ver su estado y sus conjuntos de datos.";
+"Provider Datasets" = "Conjuntos de datos";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Puedes cambiar la selección aunque un conjunto de datos no esté disponible temporalmente.";
+"Provider References" = "Referencias del proveedor";
+"Protected Areas (Europe)" = "Reservas naturales";
+"Natura 2000 network (EEA)" = "Red Natura 2000 (AEMA)";
+/* Fallback only: every registered instance has its own country-specific note below. */
+"EU.NOTE.PROTECTED_AREA" = "Espacio protegido (Natura 2000). Volar drones está restringido por la legislación nacional de protección de la naturaleza: normalmente se necesita un permiso y a menudo está prohibido. Comprueba las normas locales antes de volar.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Espacio Natura 2000. En Austria la protección de la naturaleza es competencia de cada estado federado, así que rigen nueve regímenes distintos. Volar drones suele estar prohibido sin más en los parques nacionales, y en un Naturschutzgebiet la prohibición general de molestar a la fauna puede afectar a un dron aunque Austro Control no muestre ninguna zona. El permiso lo da la autoridad de medio ambiente del estado federado, cuyas multas son independientes de las de Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Espacio Natura 2000. En Valonia está prohibido sin excepciones volar un dron sobre cualquier reserva natural declarada (Ley de conservación de la naturaleza de 12 de julio de 1973, art. 11, modificada en 2019), con multas de hasta 100.000 EUR. En Flandes está prohibido volar bajo sobre las reservas reconocidas (Natuurdecreet art. 35 §2 12°). skeyes no publica ninguna de las dos, así que pregunta al gestor de la reserva antes de volar.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Espacio Natura 2000. En principio no se permite volar drones aquí, porque pueden molestar a especies y hábitats protegidos. Las ordenanzas provinciales fijan los detalles, y una excepción requiere una evaluación ecológica y normalmente un permiso. Las restricciones son más estrictas en la época de cría (aproximadamente de marzo a agosto).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Espacio Natura 2000. Volar un dron dentro de un espacio Natura 2000 requiere permiso, y los parques nacionales están cerrados por completo a los drones. Los naturreservat ordinarios no tienen una prohibición general: cada uno tiene sus propias föreskrifter, así que consulta las normas de la reserva o pregunta a la administración provincial (länsstyrelsen).";
+
+/* Grey footnote under a tap result, for countries that publish no residential geometry. */
+"RESIDENTIAL.INFO.INTRO" = "Las zonas residenciales no forman parte de los datos de drones de este país. Por eso, comprueba si tu vuelo pasa por encima de viviendas y sigue las normas de abajo.";
+"RESIDENTIAL.INFO.C0" = "Tu dron C0 (menos de 250 g) puede volar sobre personas no participantes, pero nunca sobre aglomeraciones de personas. No hay distancia mínima a las viviendas.";
+"RESIDENTIAL.INFO.C1" = "Tu dron C1 (menos de 900 g) no debe volar nunca sobre aglomeraciones de personas, y no debes sobrevolar a propósito a personas no participantes. Si ocurre de todos modos, que sea lo más breve posible. No hay distancia mínima a las viviendas.";
+"RESIDENTIAL.INFO.C2" = "Tu dron C2 (menos de 4 kg) debe mantener al menos 30 m de las personas no participantes, o 5 m en modo de baja velocidad, y no debe sobrevolarlas. Necesitas el certificado de piloto a distancia A2.";
+"RESIDENTIAL.INFO.C3C4" = "Tu dron C3 o C4 (menos de 25 kg) debe mantener al menos 150 m de las zonas residenciales, comerciales, industriales y recreativas. Sobre viviendas no queda ningún vuelo posible en la categoría abierta: necesitarías una autorización operacional en la categoría específica.";
+"RESIDENTIAL.INFO.DK" = "Dinamarca tiene una norma adicional. No puedes sobrevolar una propiedad privada habitada, es decir, una casa con su jardín o patio vallado o con seto, sin el consentimiento de quien vive allí, y debes avisarle antes (§ 19 de la bekendtgørelse de drones, BEK 1649). No se aplica si cruzas a 100 m o más y a al menos 5 m/s, en línea recta de camino a otro lugar. Las infracciones se castigan con multa.";
+"RESIDENTIAL.INFO.CH" = "Suiza no está en la UE, pero adoptó sin cambios el Reglamento 2019/947 el 1 de enero de 2023 a través de su acuerdo de transporte aéreo con la UE, así que se aplican los mismos límites por clase.";
+"RESIDENTIAL.INFO.NO" = "Noruega no está en la UE, pero a través del acuerdo EEE aplica íntegramente el Reglamento 2019/947 (desde el 1 de enero de 2021), así que se aplican los mismos límites por clase.";
+
+/* Norway (dronesoner.no) dataset titles and per-layer advisories */
+"Prohibited Zones" = "Zonas prohibidas";
+"Caution Areas" = "Zonas de precaución";
+"Controlled Airspace" = "Espacio aéreo controlado";
+"NO.NOTE.AIRPORT" = "A menos de 5 km de un aeropuerto. Volar drones requiere permiso previo del control de tránsito aéreo.";
+"NO.NOTE.NSM" = "Zona con restricción de sensores (NSM). Está prohibido llevar cámaras u otros sensores sin permiso.";
+"NO.NOTE.EMBASSY" = "Embajada extranjera. Está prohibido sobrevolar el recinto o volar cerca de él.";
+"NO.NOTE.AIRFIELD" = "Aeródromo o zona de aterrizaje. Presta atención al tráfico tripulado y cédele el paso.";
+"NO.NOTE.CTR" = "Espacio aéreo controlado (CTR/TIZ). Contacta con el control de tránsito aéreo antes de volar.";
+"NO.NOTE.RMZ" = "Zona de radio y transpondedor obligatorios (RMZ/TMZ), sobre todo para la aviación tripulada.";
+"Nature Reserves (Drone Ban)" = "Reservas naturales (prohibición de drones)";
+"Nature Reserves (No Ban)" = "Reservas naturales (sin prohibición)";
+"NO.NOTE.NATURE_BAN" = "Reserva natural con prohibición de drones. Volar está prohibido por la normativa de conservación del espacio.";
+"NO.NOTE.NATURE" = "Espacio protegido sin prohibición específica de drones, pero volar puede molestar a la fauna y puede restringirse por la legislación de conservación.";
+
+/* Class-specific line appended under a German residential (Wohngrundstück) zone. §21h LuftVO
+   grants a sub-250 g exemption here; the EU open-category subcategories (A2/A3) add class-based
+   distances on top. */
+"DE.RESIDENTIAL.CLASS.C3C4" = "Para tu dron C3 o C4 (menos de 25 kg): la subcategoría abierta A3 exige al menos 150 m de distancia horizontal a zonas residenciales, comerciales, industriales y recreativas. Al ser horizontal, volar más alto no la elimina. La excepción del §21h para ≥100 m no sirve aquí, así que el sobrevuelo no es posible en la categoría abierta a ninguna altura y necesita una autorización en la categoría específica.";
+
+/* Validity window shown under a German temporary restriction (NOTAM / §21h Abs. 3 Nr. 11).
+   %1$@ = start, %2$@ = end, both already formatted in German local time. */
+"DE.TEMP.WINDOW" = "%1$@ a %2$@";
+
+"Active" = "Activo";
+"Disabled" = "Desactivado";
+"Unknown" = "Desconocido";
+"Available" = "Disponible";
+"Degraded" = "Con fallos";
+"Unavailable" = "No disponible";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Norma para tu clase de dron";
+"ZONE_FEATURE_TIME_WINDOW" = "Periodo";
+
+/* Service Errors */
+"Invalid DIPUL URL" = "URL de DIPUL no válida";
+"DIPUL request failed (HTTP %d)" = "Falló la solicitud a DIPUL (HTTP %d)";
+"DIPUL decoding: %@" = "Decodificación de DIPUL: %@";
+"No DIPUL weather data available" = "No hay datos meteorológicos de DIPUL";
+"Location outside DIPUL coverage (Central Europe only)" = "Ubicación fuera de la cobertura de DIPUL (solo Europa central)";
+/* Netherlands (PDOK) provider */
+"Airspace" = "Espacio aéreo";
+"Restricted Zones" = "Zonas restringidas";
+"Landing Sites" = "Zonas de aterrizaje";
+
+/* DIPUL Offline Core (GeoJSON) provider */
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Zonas geográficas";
+"Sensitive Facilities" = "Instalaciones sensibles";
+"Offline Package Contents" = "Contenido del paquete sin conexión";
+"DIPUL_OFFLINE_CONTENTS" = "Solo incluye las capas críticas para el vuelo: espacio aéreo e instalaciones sensibles. Para espacios naturales, transporte, industria y zonas residenciales, activa el proveedor DIPUL en línea.";
+
+/* Translation setting */
+"Translation" = "Traducción";
+"Translate provider notes" = "Traducir las notas de los proveedores";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Traduce a tu idioma las notas de zona en otros idiomas (p. ej., neerlandés). Las notas habituales vienen incluidas; las demás usan la traducción del dispositivo, que puede pedir descargar el idioma una vez.";
+
+/* Offline Packages & Downloads */
+"Download Required" = "Descarga necesaria";
+"Delete Data Package" = "Eliminar paquete de datos";
+"Downloading Data..." = "Descargando datos...";
+"Download Data Package" = "Descargar paquete de datos";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Paquete de datos sin conexión descargado y listo. Puedes activar o desactivar el proveedor.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Descarga el paquete de datos de este proveedor para ver las restricciones. El paquete se actualizará automáticamente cuando haya datos nuevos.";
+"Download Failed" = "Error de descarga";
+"Data Package last updated" = "Última actualización del paquete";
+"Update Now" = "Actualizar ahora";
+"Updating Data..." = "Actualizando datos...";
+
+/* Dutch ED-269 JSON Curated Advices */
+"NLD.NOTE.ALL_PROHIBITED" = "En esta zona no se permite ningún vuelo de drones.";
+"NLD.NOTE.MAY_4" = "Los vuelos de drones están prohibidos el 4 de mayo (Día del Recuerdo).";
+"NLD.NOTE.MILITARY_ATC" = "Espacio aéreo militar. Los vuelos de drones están prohibidos salvo con la aprobación expresa del control de tránsito aéreo militar.";
+"NLD.NOTE.LOW_FLY_30M" = "Ruta de vuelo a baja altura. Los drones de las subcategorías A1 o A2 (menos de 4 kg) pueden volar hasta 30 metros de altura como máximo. Los drones A3, más pesados, están prohibidos.";
+"NLD.NOTE.CTR_NO_OPEN" = "Aquí están prohibidos los vuelos de drones en la categoría abierta. Solo se permite volar con una autorización de operación especial.";
+"NLD.NOTE.NO_OPEN" = "Aquí están prohibidos los vuelos normales de drones en la categoría abierta.";
+
+/* Provider names in Settings */
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+/* Austria (Austro Control) provider */
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+/* Switzerland (FOCA) provider */
+"FOCA" = "OFAC";
+"Geographical flight restrictions (FOCA)" = "Restricciones geográficas de vuelo (OFAC)";
+
+/* Luxembourg (DAC) provider */
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "Zonas geográficas UAS (DAC)";
+
+/* Belgium (skeyes) provider */
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "Zonas geográficas UAS (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Los vuelos de drones están prohibidos en esta zona.";
+"BE.NOTE.AUTHORISATION" = "Los vuelos de drones aquí requieren autorización previa.";
+"BE.NOTE.ALLOWED" = "No se aplica ninguna restricción específica para drones en esta zona.";
+
+/* Denmark (Trafikstyrelsen) provider */
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Zonas de drones: Dronezoner (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Zona crítica para la seguridad de vuelo: los vuelos de drones están prohibidos.";
+"DK.NOTE.BLUE" = "Zona crítica para la seguridad: los vuelos de drones están prohibidos sin permiso.";
+"DK.NOTE.ORANGE" = "Zona de aviso: comprueba las restricciones antes de volar.";
+"DK.NOTE.NATURE" = "Espacio natural: los vuelos de drones pueden estar restringidos; comprueba las normas locales.";
+"DK.RESTRICTED_PERIOD" = "Periodo de restricción: %@.";
+"DK.T.HEMS" = "Helipuerto de emergencias de un hospital (HEMS): los vuelos de drones están prohibidos.";
+"DK.T.AIRPORT" = "Zona de seguridad de aeropuerto: los vuelos de drones están prohibidos.";
+"DK.T.SEAPLANE" = "Base de hidroaviones: los vuelos de drones están prohibidos.";
+"DK.T.EMBASSY" = "Embajada: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.PRISON" = "Prisión: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.POLICE" = "Instalación policial: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.MILITARY" = "Zona militar: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.COURT" = "Edificio judicial: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.PALACE" = "Palacio o recinto real: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.INDUSTRY" = "Instalación industrial de alto riesgo: los vuelos de drones están prohibidos sin permiso.";
+"DK.T.HELIPAD" = "Helipuerto cercano: vuela con precaución; puede haber condiciones.";
+"DK.T.PARACHUTE" = "Zona de paracaidismo cercana: vuela con precaución; puede haber condiciones.";
+"DK.T.GLIDER" = "Zona de vuelo sin motor cercana: vuela con precaución; puede haber condiciones.";
+"DK.T.PRIVATE_AF" = "Aeródromo privado cercano: vuela con precaución; puede haber condiciones.";
+"DK.T.NATURA_BIRD" = "Zona Natura 2000 de protección de aves: los vuelos de drones pueden estar restringidos.";
+"DK.T.NATURA_HABITAT" = "Zona Natura 2000 de hábitats: los vuelos de drones pueden estar restringidos.";
+"DK.T.CONSERVATION" = "Espacio de conservación protegido: los vuelos de drones pueden estar restringidos.";
+"DK.T.DRONE_BAN" = "Zona de prohibición de drones: no se permiten vuelos de drones.";
+
+/* Czech Republic (ŘLP) provider */
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Zonas de aeropuerto";
+"Military Objects" = "Objetivos militares";
+"Protected Areas" = "Espacios protegidos";
+"Power Network" = "Red eléctrica";
+"Roads" = "Carreteras";
+"Water Sources" = "Fuentes de agua";
+"Population Height Zones" = "Zonas de altura por población";
+"Nature" = "Naturaleza";
+"Security" = "Seguridad";
+"Population" = "Población";
+
+/* France (DGAC) provider */
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Mapa de restricciones para drones (Géoportail)";
+
+/* France (DGAC) drone restriction notes */
+"FRA.RESTRICTION.PROHIBITED" = "Los vuelos de drones están prohibidos en esta zona.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Altura máxima de vuelo: %@ m sobre el suelo.";
+"FRA.NOTE.NOTIFICATION_900G" = "Se requiere notificación previa para aeronaves de más de 900 g.";
+"FRA.NOTE.AGGLOMERATION" = "Está prohibido sobrevolar el espacio público en zonas urbanas sin autorización de la prefectura (categoría abierta o aeromodelos).";
+
+/* Luxembourg (DAC) fallback regulations */
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Zona de aeropuerto. Los vuelos de drones están prohibidos para garantizar la seguridad del tránsito aéreo.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Zona de aeropuerto. Los vuelos de drones requieren autorización o coordinación previa con el operador del aeropuerto o el control de tránsito aéreo.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Instalación militar. Los vuelos de drones están prohibidos salvo autorización expresa del Ejército luxemburgués.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Helipuerto de hospital. Los vuelos de drones requieren coordinación o notificación previa para no interferir con los helicópteros médicos de emergencia.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Recinto deportivo o estadio de fútbol. Los vuelos de drones están prohibidos por seguridad y para proteger al público.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Instalación policial. Los vuelos de drones requieren autorización previa de la Policía Gran Ducal.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Zona sensible. Los vuelos de drones requieren autorización previa de la autoridad competente.";
+
+/* Offline Packages Status Footer */
+"Data Package last updated at %@." = "Paquete de datos actualizado por última vez el %@.";
+"Data Package Size" = "Tamaño del paquete";
+"Data Package has not been downloaded yet." = "El paquete de datos aún no se ha descargado.";
+
+/* Provider legal disclaimer */
+"Legal Notice" = "Aviso legal";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY no es un asesor legal. Las zonas que se muestran pueden estar incompletas o ser inexactas, y safeFLY puede equivocarse. Comprueba siempre tú mismo la normativa local vigente y cúmplela antes de cada vuelo. Solo tú eres responsable de tus vuelos: safeFLY no asume ninguna responsabilidad por infracciones de la ley ni por los daños que se deriven.";
+"Drone rules (Civil Aviation Authority)" = "Normas para drones (autoridad de aviación civil)";
+
+/* Sweden provider (LFV / Transportstyrelsen) */
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Mapa de drones: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "Zonas geográficas UAS (Transportstyrelsen)";
+"UAS Geo Zones" = "Zonas geográficas UAS";
+"Airport & Heliport Zones" = "Zonas de aeropuertos y helipuertos";
+"Restricted & Danger Areas" = "Zonas restringidas y peligrosas";
+"SE.NOTE.RWY5K" = "Zona de protección del aeropuerto (5 km alrededor de las pistas). Volar drones requiere permiso del control de tránsito aéreo.";
+"SE.NOTE.HKP1K" = "Zona de protección del helipuerto (1 km). Volar drones requiere permiso del servicio de tránsito aéreo o del operador del helipuerto.";
+"SE.NOTE.RSTA" = "Zona restringida (AIP). Volar drones está prohibido sin un permiso especial de la autoridad responsable, también en todos los parques nacionales de Suecia.";
+"SE.NOTE.DNGA" = "Zona peligrosa (AIP). Aquí puede haber actividades peligrosas en los horarios publicados; evita volar mientras la zona esté activa.";
+"SE.NOTE.CTR" = "Zona de control o de información de tránsito. Sin autorización, los drones de hasta 10 kg pueden volar aquí a 50 m del suelo como máximo (10 m a menos de 1 km de un helipuerto); si no, contacta con los servicios de tránsito aéreo.";
+"SE.NOTE.UAS" = "Zona geográfica UAS (Transportstyrelsen). Comprueba las condiciones de la zona antes de volar.";
+"SE.NOTE.TEMP" = "Zona restringida o peligrosa temporal (AIP SUP). La zona está cerrada o es peligrosa mientras está activa; comprueba su periodo de validez antes de volar.";
+"SE.TEMP.WINDOW" = "%1$@ a %2$@";
+"SE.NOTE.NOTAM" = "Restricción de corta antelación (NOTAM). Consulta el texto del NOTAM antes de volar.";
+"SE.NOTE.NOTAM.EXTENT" = "El contorno mostrado es el área aproximada de influencia del NOTAM, no su límite exacto. El área precisa figura en el texto del NOTAM.";
+
+/* Finland provider (Traficom via Flyk) */
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "Zonas geográficas UAS (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Mapa aeronáutico de Flyk";
+"UAS Geographical Zones" = "Zonas geográficas UAS";
+"FI.NOTE.PROHIBITED" = "Zona geográfica UAS donde los vuelos de drones están prohibidos (p. ej., prisiones, infraestructuras críticas). No vueles aquí.";
+"FI.NOTE.AUTHORISATION" = "Zona geográfica UAS. Los vuelos de drones requieren autorización o permiso del responsable (p. ej., los servicios de navegación aérea o el operador de la instalación).";
+"FI.NOTE.NO_RESTRICTION" = "Zona UAS informativa (p. ej., un campo de aeromodelismo). Sin restricción específica para drones, pero ten en cuenta la actividad local.";
+
+/* Offline Maps */
+"Offline" = "Sin conexión";
+"Offline Maps" = "Mapas sin conexión";
+"Maps" = "Mapas";
+"Download Area" = "Descargar zona";
+"OFFLINE_MAPS_FOOTER" = "Descarga zonas del mapa para usarlas sin conexión. Elige 'Sin conexión' como estilo de mapa para usarlas.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Las zonas descargadas están disponibles cuando tu dispositivo no tiene conexión. El mapa base usa OpenFreeMap (datos de OpenStreetMap). Las capas de geozonas siguen necesitando conexión a internet.";
+"Area Name" = "Nombre de la zona";
+"Enter a name for this area" = "Escribe un nombre para esta zona";
+"Download" = "Descargar";
+"Cancel" = "Cancelar";
+"Delete" = "Eliminar";
+"Delete Area" = "Eliminar zona";
+"DELETE_AREA_CONFIRMATION" = "¿Seguro que quieres eliminar esta zona sin conexión? Puedes volver a descargarla más tarde.";
+"Downloaded Areas" = "Zonas descargadas";
+"Storage Used" = "Almacenamiento usado";
+"No Downloaded Areas" = "No hay zonas descargadas";
+"Downloading..." = "Descargando...";
+"Cancel Download" = "Cancelar descarga";
+"Active Download" = "Descarga en curso";
+"Unnamed Area" = "Zona sin nombre";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © colaboradores de OpenStreetMap";
+
+/* Search tab */
+"Find a town, address, or landmark to move the map there." = "Busca una localidad, dirección o lugar de interés para mover el mapa allí.";
+"Couldn't open that place" = "No se pudo abrir ese lugar";
+"Try again or pick another result." = "Vuelve a intentarlo o elige otro resultado.";
+
+/* Weather - Flight verdict redesign */
+"Good to fly" = "Buen tiempo para volar";
+"Fly with caution" = "Vuela con precaución";
+"Not recommended" = "No recomendado";
+"No good window in the next 24 hours" = "Ningún buen momento en las próximas 24 horas";
+"Updated %@" = "Actualizado %@";
+"Wind (%ld m)" = "Viento (%ld m)";
+"Wind" = "Viento";
+"Gusts" = "Rachas";
+"Visibility" = "Visibilidad";
+"Next 24 hours" = "Próximas 24 horas";
+"Now" = "Ahora";
+"Wind by altitude" = "Viento por altura";
+"Caution from %@ m/s" = "Precaución desde %@ m/s";
+"Not recommended from %@ m/s" = "No recomendado desde %@ m/s";
+"Today" = "Hoy";
+"Try Again" = "Reintentar";
+"Local time: %@" = "Hora local: %@";
+"TILE_SUNSET" = "Puesta de sol";
+"TILE_SUNRISE %@" = "Salida del sol %@";
+"TILE_MAX_GUST" = "Racha máx.";
+"TILE_RAIN" = "Lluvia";
+"TILE_RAIN_CHANCE %@" = "Probabilidad %@";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Nubes";
+
+/* Weather - flight factors and copy */
+"Wind too strong: %@ m/s at %ld m" = "Viento demasiado fuerte: %@ m/s a %ld m";
+"Strong wind: %@ m/s at %ld m" = "Viento fuerte: %@ m/s a %ld m";
+"Gusts too strong: %@ m/s" = "Rachas demasiado fuertes: %@ m/s";
+"Strong gusts: %@ m/s" = "Rachas fuertes: %@ m/s";
+"Poor visibility: %@ km" = "Mala visibilidad: %@ km";
+"Reduced visibility: %@ km" = "Visibilidad reducida: %@ km";
+"Heavy rain: %@ mm/h" = "Lluvia intensa: %@ mm/h";
+"Rain: %@ mm/h" = "Lluvia: %@ mm/h";
+"Heavy snow" = "Nevada intensa";
+"Thunderstorms: do not fly" = "Tormentas: no vueles";
+"Freezing rain: risk of icing" = "Lluvia helada: riesgo de engelamiento";
+"Rain showers" = "Chubascos";
+"Rain likely within the hour (%@)" = "Probable lluvia en la próxima hora (%@)";
+"Chance of rain within the hour: %@" = "Probabilidad de lluvia en la próxima hora: %@";
+"Chance of rain: %@" = "Probabilidad de lluvia: %@";
+"Very cold: batteries drain faster" = "Mucho frío: las baterías se agotan antes";
+"Very hot: risk of overheating" = "Mucho calor: riesgo de sobrecalentamiento";
+"Dark: check lighting and night rules" = "Oscuro: comprueba las luces y las normas nocturnas";
+"%@ tomorrow" = "mañana %@";
+"Until %@" = "Hasta las %@";
+"For the next 24 hours" = "Durante las próximas 24 horas";
+"Better from %@" = "Mejor desde %@";
+"Improves at %@" = "Mejora desde %@";
+"Watch out for" = "Cuidado con";
+"Rain chance" = "Probabilidad de lluvia";
+"H:%@ L:%@" = "Máx. %@ Mín. %@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Valorado para drones %@: precaución desde %@ m/s de viento, no recomendado desde %@ m/s. Cambia la clase del dron en Ajustes.";
+
+/* Zone sheet */
+"Geozones found" = "Geozonas encontradas";
+/* Second title line of the zone sheet: how many geozones the verdict is made of */
+"ZONE_COUNT_NONE" = "0 geozonas";
+"ZONE_COUNT_ONE" = "1 geozona";
+"ZONE_COUNT_MANY %ld" = "%ld geozonas";
+"Checking this spot…" = "Comprobando este punto…";
+
+/* Weather errors and coordinate menu */
+"You're offline" = "No tienes conexión";
+"Weather unavailable" = "Tiempo no disponible";
+"Connect to the internet to load the forecast." = "Conéctate a internet para cargar la previsión.";
+"The weather service took too long to answer. Try again in a moment." = "El servicio meteorológico tardó demasiado en responder. Vuelve a intentarlo en un momento.";
+"The weather service is busy right now. Try again in a minute." = "El servicio meteorológico está saturado ahora mismo. Vuelve a intentarlo en un minuto.";
+"The weather service is having problems. Try again later." = "El servicio meteorológico tiene problemas. Vuelve a intentarlo más tarde.";
+"The weather service sent data safeFLY couldn't read." = "El servicio meteorológico envió datos que safeFLY no pudo leer.";
+"Forecast from %@" = "Previsión de %@";
+"Loading forecast" = "Cargando la previsión";
+"Open in Apple Maps" = "Abrir en Apple Maps";
+"Open in Google Maps" = "Abrir en Google Maps";
+"Copy Coordinates" = "Copiar coordenadas";
+"Opens the spot in a maps app or copies its coordinates" = "Abre el punto en una app de mapas o copia sus coordenadas";
+
+/* Second title line of the Settings sheet */
+"SETTINGS_SUBTITLE" = "Dron y datos";
+
+/* Placeholder of the empty UAV e-ID field in Settings */
+"UAV_EID_PLACEHOLDER" = "Toca para editar";
+"PASS_SETTINGS_SUBTITLE" = "Guarda tu e-ID del UAS";
+
+/* Zone sheet: section with the geozones and rules at the tapped spot */
+"ZONES_SECTION_TITLE" = "Ten en cuenta";
+
+/* Zone sheet: title of the card about rules over residential areas */
+"RESIDENTIAL_CARD_TITLE" = "Zonas residenciales";
+
+/* Drone pass: page title and the label printed on the pass */
+"PASS_TITLE" = "Pase de dron";
+
+/* Drone pass: shown in place of the e-ID when none is saved */
+"PASS_EMPTY_ID" = "Aún sin e-ID";
+
+/* Drone pass: drone class label */
+"PASS_CLASS" = "Clase";
+
+/* Drone pass: maximum take-off mass label */
+"PASS_WEIGHT" = "Masa máx.";
+
+/* Drone pass: hint under the pass */
+"PASS_TILT_HINT" = "Inclina el teléfono o arrastra el pase";
+
+/* Drone pass: footnote, the pass is not an official document */
+"PASS_NOTE" = "El pase solo muestra lo que has guardado aquí. No es un documento oficial y no sustituye tu registro.";
+
+/* Provider status row: when the status or data package was last updated, one short line (e.g. "18.12., 20:11") */
+"PROVIDER_STATUS_UPDATED %@" = "Actualizado %@";
+
+/* Second title line of a country page: the zone data sources listed on it */
+"COUNTRY_PAGE_SUBTITLE" = "Fuentes de datos";
+
+/* Support card title: the app is free */
+"SUPPORT_CARD_TITLE" = "safeFLY es gratis";
+
+/* Support card text: why a donation helps */
+"SUPPORT_CARD_TEXT" = "Sin anuncios, sin suscripción, de código abierto. ¿safeFLY te ayuda a volar? Entonces puedes apoyar su desarrollo con un pequeño donativo.";
+
+/* Support card button that opens the donation page */
+"SUPPORT_CARD_BUTTON" = "Apoyar safeFLY";
+
+/* Support card button that hides the card for a while */
+"SUPPORT_CARD_LATER" = "Ahora no";
+
+/* Accessibility label of the X that closes the support card for good */
+"SUPPORT_CARD_CLOSE" = "Cerrar";
+
+/* Search page title */
+"SEARCH_TITLE" = "Buscar";
+
+/* Search page subtitle before typing */
+"SEARCH_SUBTITLE_EMPTY" = "Encuentra un lugar";
+
+/* Search page subtitle while searching */
+"SEARCH_SUBTITLE_LOADING" = "Buscando…";
+
+/* Search page subtitle: nothing found */
+"SEARCH_SUBTITLE_NONE" = "Sin resultados";
+
+/* Search page subtitle: one result */
+"SEARCH_COUNT_ONE" = "1 resultado";
+
+/* Search page subtitle: several results */
+"SEARCH_COUNT_MANY %ld" = "%ld resultados";
+
+/* Search page note: the countries search covers, as a list */
+"SEARCH_COUNTRIES_NOTE %@" = "Buscando en: %@. Activa más países en Ajustes.";
+
+/* Search page note when nothing was found; the query */
+"SEARCH_NONE_NOTE %@" = "No se encontró nada para “%@”. La búsqueda cubre los países que tienen una fuente de datos activada en Ajustes.";
+
+/* Accessibility label of the button that empties the search field */
+"SEARCH_CLEAR" = "Borrar búsqueda";
+
+/* Note under the e-ID field: it stays on this iPhone */
+"EID_PRIVACY_NOTE" = "Tu e-ID del UAS solo se guarda en este iPhone. safeFLY nunca lo ve.";
+
+/* Offline states: weather and search */
+"WEATHER_OFFLINE_CARD_TITLE" = "Sigue funcionando sin conexión";
+"WEATHER_OFFLINE_CARD_TEXT" = "Las geozonas de los paquetes de datos descargados y tus mapas sin conexión siguen funcionando. La previsión se carga sola cuando vuelvas a tener conexión.";
+"SEARCH_SUBTITLE_OFFLINE" = "Sin conexión";
+"SEARCH_OFFLINE_TITLE" = "No tienes conexión";
+"SEARCH_OFFLINE_TEXT" = "La búsqueda de lugares necesita conexión a internet. Aun así puedes mover el mapa tú mismo y comprobar las geozonas de los paquetes de datos descargados.";
+
+/* Weather: more Today tiles */
+"TILE_NIGHT" = "Noche desde";
+"TILE_NIGHT_UNTIL %@" = "hasta las %@";
+"TILE_NIGHT_NONE" = "Sin noche";
+"TILE_NIGHT_ALL" = "Oscuro todo el día";
+"TILE_CLOUD_BASE %@" = "Base ~%@ m";
+"TILE_HUMIDITY" = "Humedad";
+"TILE_DEWPOINT %@" = "Punto de rocío %@";
+"TILE_UV" = "Índice UV";
+"UV_LOW" = "Bajo";
+"UV_MODERATE" = "Moderado";
+"UV_HIGH" = "Alto";
+"UV_VERY_HIGH" = "Muy alto";
+"UV_EXTREME" = "Extremo";
+"PRESSURE_RISING" = "Subiendo";
+"PRESSURE_FALLING" = "Bajando";
+"PRESSURE_FALLING_FAST" = "Bajando rápido";
+"PRESSURE_STEADY" = "Estable";
+
+/* Ireland (IAA) provider */
+/* Ireland (IrelandService.swift) */
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Se aplica del %1$@ al %2$@ (hora de Irlanda).";
+"IE.NOTE.PROHIBITED" = "Zona geográfica UAS: los vuelos de drones están prohibidos.";
+"IE.NOTE.REQ_AUTHORISATION" = "Zona geográfica UAS: hay condiciones, y muchos vuelos necesitan permiso previo de la autoridad de la zona.";
+"IE.NOTE.NO_RESTRICTION" = "Zona informativa: no se necesita permiso, pero ten en cuenta el tránsito aéreo local.";
+
+/* Ireland: Natura 2000 overlay advisory (ProtectedAreasService, eu-protected-areas-ie) */
+"EU.NOTE.PROTECTED_AREA.IE" = "Espacio Natura 2000. Irlanda no tiene una prohibición general de drones en los espacios Natura 2000, pero molestar a propósito a aves o animales protegidos es un delito (Wildlife Acts, S.I. 477/2011), sobre todo en época de nidificación. En los parques nacionales, que se solapan con estos espacios, volar drones por ocio está prohibido o necesita un permiso del NPWS. Comprueba las normas del lugar antes de volar.";
+
+/* Estonia (Transpordiamet / EANS) provider */
+/* Estonia (EE) */
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Los vuelos en esta zona necesitan permiso del titular de la zona. Solicítalo por escrito al menos cinco días hábiles antes del vuelo; el contacto aparece en el mapa de drones de EANS.";
+"EE.NOTE.PROHIBITED" = "Los vuelos de drones están prohibidos en esta zona.";
+"EE.NOTE.INFO" = "Zona informativa: aquí se puede volar en la categoría abierta; respeta las condiciones de la zona.";
+
+/* Bulgaria (CAA Bulgaria) provider */
+/* Bulgaria (ГД ГВА) provider */
+"CAA Bulgaria" = "CAA Bulgaria";
+"BG.NAME.HAIL" = "Base de cohetes antigranizo (%@)";
+"BG.NAME.MOJ" = "Instalación del Ministerio de Justicia (%@)";
+"BG.MSG.PROHIBITED" = "Los vuelos de drones están prohibidos en esta zona.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Los vuelos de drones están prohibidos en esta zona salvo que la autoridad de aviación civil búlgara (ГД ГВА) te haya dado permiso.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Los vuelos de drones están prohibidos en esta zona, salvo los de la organización que solicitó la zona.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Los vuelos de drones están prohibidos salvo permiso previo de la organización que solicitó la zona. En ese caso, los vuelos siguen sus condiciones.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Zona de seguridad: los vuelos de drones están prohibidos desde el suelo hasta %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Los vuelos de drones están prohibidos desde el suelo hasta %@ m.";
+"BG.MSG.PERMIT" = "Los vuelos en esta zona necesitan permiso previo de la autoridad de aviación civil búlgara (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Los vuelos por encima de %@ m en esta zona necesitan permiso previo de la autoridad de aviación civil búlgara (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Solicítalo al menos %@ días hábiles antes del vuelo.";
+"BG.MSG.LEAD_DAYS" = "Solicítalo al menos %@ días antes del vuelo.";
+"BG.MSG.LEAD_ONE_MONTH" = "Solicítalo al menos un mes antes del vuelo.";
+"BG.MSG.LEAD_MONTHS" = "Solicítalo al menos %@ meses antes del vuelo.";
+"BG.MSG.NOTIFY_DAYS" = "Avisa del vuelo previsto a la persona de contacto de la zona con %@ días de antelación.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Espacio Natura 2000. Las zonas de drones de Bulgaria no incluyen los espacios protegidos. En una reserva natural, la Ley de Espacios Protegidos prohíbe todas las actividades salvo unas pocas enumeradas, y las direcciones de los parques nacionales pueden restringir los vuelos por orden, así que consulta con la dirección del parque o con la inspección regional de medio ambiente (RIOSV) antes de volar.";
+
+/* Slovakia (Dopravný úrad) provider */
+/* Slovakia (SK): Dopravný úrad UAS geographical zones */
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Solo se aplica mientras la torre de control (TWR) del aeropuerto está abierta.";
+"SK.TEMP.WINDOW" = "%1$@ a %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Espacio Natura 2000. En los parques nacionales y las reservas naturales (grado de protección 3 a 5), cualquier vuelo a menos de 300 m sobre el obstáculo más alto necesita el consentimiento previo de la autoridad de protección de la naturaleza (Ley 543/2002, § 14 a § 16), y eso incluye los drones. Comprueba el grado de protección del lugar y pregunta a la oficina de distrito (okresný úrad) antes de volar.";
+
+/* Iceland (Samgöngustofa) provider */
+/* Iceland (Samgöngustofa) */
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Zona de prohibición de drones alrededor de un aeropuerto. Volar aquí necesita el permiso del operador del aeropuerto (Isavia). Sin él, solo puedes volar por debajo de la altura de los obstáculos más altos a menos de 50 m de tu dron (Reglamento 1360/2024, art. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Infraestructura pública sensible. La ley islandesa prohíbe volar drones a menos de 150 m de ella sin el permiso de su propietario u operador (Reglamento 1360/2024, art. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Espacio protegido. Usar drones aquí necesita un permiso de Náttúruverndarstofnun (Agencia de Conservación de la Naturaleza). En muchos lugares, como Gullfoss, Geysir y Skógafoss, solo se conceden permisos para trabajos comerciales, así que los vuelos recreativos no son posibles, y en otros no son posibles de mayo a mediados de septiembre. En el Parque Nacional de Vatnajökull algunas zonas están cerradas a los drones y otras tienen horarios de vuelo fijos.";
+"RESIDENTIAL.INFO.IS" = "Islandia no está en la UE, pero a través del acuerdo EEE aplica el Reglamento 2019/947 (vigente desde el 29 de noviembre de 2024 mediante el Reglamento 1360/2024), así que se aplican los mismos límites por clase. Cerca de viviendas también rigen las leyes islandesas de propiedad, privacidad y protección de datos. Fuera del mapa: usar drones en cualquier espacio protegido necesita un permiso de Náttúruverndarstofnun, y el Parque Nacional de Þingvellir solo permite volar antes de las 09:00 o después de las 18:00 en su zona central.";
+
+/* Romania (ROMATSA) provider */
+/* Romania (ROMATSA). New keys used by RomaniaService.swift. Reused existing keys:
+   "UAS Geographical Zones", "Temporary Restrictions", "Airspace", "RESTRICTED_ZONE_CHECK". */
+
+/* Provider display name */
+"ROMATSA" = "ROMATSA";
+
+/* Advisory per kind of Romanian UAS zone */
+"RO.NOTE.AIRPORT" = "Zona de drones de aeropuerto. Antes de volar aquí, contacta con la torre de ROMATSA usando los datos de contacto de esta zona.";
+"RO.NOTE.CTR" = "Zona de control de aeropuerto (CTR). Los vuelos en la categoría abierta hasta 120 m deben coordinarse antes con la torre de ROMATSA; por encima de 120 m la zona se considera restringida para drones.";
+"RO.NOTE.MIL_CTR" = "Zona de control de un aeródromo militar. Los vuelos de drones necesitan la aprobación de la unidad de la Fuerza Aérea rumana indicada en los datos de contacto de esta zona.";
+"RO.NOTE.MIL_NOTAM" = "Zona de entrenamiento militar. Mientras esté activada por NOTAM, los vuelos de drones aquí necesitan autorización. Consulta los NOTAM vigentes (capa Restricciones temporales) antes de volar.";
+"RO.NOTE.MAPN" = "Zona restringida del Ministerio de Defensa Nacional (MApN). Volar aquí, y cualquier fotografía o grabación aérea, necesita la aprobación del MApN: envía la solicitud a aerofoto@mapn.ro al menos 7 días hábiles antes.";
+"RO.NOTE.NUCLEAR_PLANT" = "Central nuclear. Los vuelos de drones están prohibidos; solo pueden entrar aeronaves del Estado rumano en misiones de rescate, médicas, de policía aérea o de emergencia nuclear.";
+"RO.NOTE.NUCLEAR" = "Instalación nuclear. Volar aquí necesita la aprobación de CNCAN, el regulador nuclear nacional (ver los datos de contacto de esta zona).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Instalación de la industria de defensa. Volar aquí necesita la aprobación del departamento de defensa del Ministerio de Economía (ver los datos de contacto de esta zona).";
+"RO.NOTE.INDUSTRY" = "Instalación industrial. Volar aquí necesita el consentimiento del operador (ver los datos de contacto de esta zona).";
+"RO.NOTE.AIR_FORCE" = "Zona de base aérea militar. Volar aquí necesita la aprobación de la Fuerza Aérea rumana; envía la solicitud al menos 72 horas antes del vuelo.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Zona restringida temporal (NOTAM). Mientras esté activa, no se permiten vuelos de drones; solo están exentos los vuelos estatales y de emergencia indicados en el NOTAM.";
+"RO.NOTE.NOTAM" = "Actividad temporal en el espacio aéreo (NOTAM): vuelos militares, tiro, vuelo sin motor u otras operaciones con drones. Lee el texto del NOTAM y coordínate con ROMATSA antes de volar aquí mientras esté activa.";
+
+/* Contact details of a zone, shown under the advisory. %@ = raw contact text from ROMATSA (phone numbers, e-mail addresses). */
+"RO.CONTACT" = "Contacto: %@";
+
+/* Validity window of a Romanian NOTAM. %1$@ = start, %2$@ = end, both in Romanian local time. */
+"RO.TEMP.WINDOW" = "%1$@ a %2$@";
+
+/* Natura 2000 overlay for Romania (also listed in integration.md; add once). */
+"EU.NOTE.PROTECTED_AREA.RO" = "Espacio Natura 2000. Rumanía no tiene una prohibición nacional de drones en los espacios protegidos, pero cada parque nacional y natural fija sus propias normas según la OUG 57/2007: el Parque Nacional Piatra Craiului, por ejemplo, exige el consentimiento escrito de la administración del parque, solicitado al menos 3 días antes, para volar drones en sus zonas de protección estricta. Consulta el reglamento del parque o pregunta a su administración antes de volar.";
+
+/* Latvia (LGS) provider */
+/* Latvia (LGS UAS geographical zones) */
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Los vuelos de drones están prohibidos en esta zona, sin ningún procedimiento para pedir autorización.";
+"LV.NOTE.INFORMATION" = "Zona informativa: sin restricción adicional, pero ten en cuenta el peligro publicado.";
+/* Shown when a prohibited band starts above ground. %@ = its floor, e.g. "120 m". */
+/* Validity window of a one-off zone, in Riga time. %1$@ = start, %2$@ = end. */
+"LV.TEMP.WINDOW" = "Vigente del %1$@ al %2$@ (hora de Riga).";
+/* A zone that is not in force yet. %1$@ = start, %2$@ = end, Riga time. */
+"LV.TEMP.UPCOMING" = "Aún no está vigente. Prevista del %1$@ al %2$@ (hora de Riga).";
+/* %@ = daily hours, e.g. "08:00 to 21:00" or "Mon, Tue, Wed, Thu, Fri 00:00 to 23:59". */
+"LV.TEMP.HOURS" = "Solo se aplica en su horario publicado: %@ (hora de Riga).";
+"LV.TEMP.OUTSIDE_HOURS" = "No está vigente a esta hora. Solo se aplica en su horario publicado: %@ (hora de Riga).";
+/* Time range inside the hours above. %1$@ = start time, %2$@ = end time. */
+"LV.TEMP.TIME_RANGE" = "%1$@ a %2$@";
+
+/* For the integrator: Natura 2000 overlay advisory and residential footnote addendum */
+"EU.NOTE.PROTECTED_AREA.LV" = "Espacio Natura 2000. En Letonia cada espacio Natura 2000 es un territorio natural especialmente protegido, y muchos tienen sus propias normas sobre el vuelo: en el Parque Nacional de Ķemeri cualquier vuelo por debajo de 300 m necesita permiso escrito de la Agencia de Conservación de la Naturaleza, y en otros parques y reservas los vuelos bajos están prohibidos en las zonas más estrictas o por temporadas. Solo algunos figuran en las zonas de LGS, así que consulta las normas del lugar o pregunta a la Agencia de Conservación de la Naturaleza (daba.gov.lv) antes de volar.";
+"RESIDENTIAL.INFO.LV" = "Letonia añade una norma general: evita en lo posible volar sobre personas, vehículos en circulación, animales, edificios y estructuras, y cruza propiedades ajenas solo el tiempo mínimo y por la ruta más segura (Reglamento del Gabinete n.º 248 de 2024, punto 2).";
+
+/* Slovenia (CAA Slovenia) provider */
+/* Slovenia (SI) */
+"CAA Slovenia" = "CAA Slovenia";
+"SI.DATASET.BUILT_UP" = "Zonas edificadas";
+"SI.BUILT_UP.NAME" = "Zona edificada";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Zonas edificadas sin comprobar";
+"SI.NOTE.BUILT_UP" = "Eslovenia prohíbe los vuelos en la categoría abierta sobre zonas edificadas (art. 14 del decreto nacional de drones). La única excepción: el dron pesa menos de 1200 g (clase C0, C1 o C2, o menos de 250 g sin clase), no superas los 50 m sobre el suelo, vuelas solo de día, tienes el consentimiento del propietario u ocupante del terreno que sobrevuelas y comunicas el vuelo a la CAA de Eslovenia con al menos 12 horas de antelación (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Eslovenia prohíbe los vuelos en la categoría abierta sobre zonas edificadas (art. 14 del decreto nacional de drones). La excepción para drones de menos de 1200 g no cubre los drones C3 o C4, así que aquí necesitas la categoría específica, y además hay que comunicar el vuelo a la CAA de Eslovenia (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "No se pudo acceder a la capa de zonas edificadas de la CAA de Eslovenia (solo está disponible en línea). En Eslovenia están prohibidos los vuelos en la categoría abierta sobre edificios y estructuras habitadas, salvo que el dron pese menos de 1200 g, no supere los 50 m, vuele de día, tenga el consentimiento del propietario del terreno y el vuelo se comunique con 12 horas de antelación (uav@caa.si). Comprueba si estás sobre una zona edificada antes de volar.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Zona restringida, activa según lo publicado por NOTAM. Consulta los NOTAM y cierres del espacio aéreo vigentes de Slovenia Control antes de volar, y no vueles mientras la zona esté activa.";
+"SI.NOTE.DANGER_NOTAM" = "Zona peligrosa, activa según lo publicado por NOTAM. Consulta los NOTAM vigentes de Slovenia Control antes de volar.";
+"SI.NOTE.PROHIBITED" = "Aquí está prohibido volar drones salvo aprobación previa del operador de la zona.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "España";
+"country.cyprus" = "Chipre";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Chipre";
+"Aerial Photography Zones" = "Zonas de fotografía aérea";
+"Railways & Critical Infrastructure" = "Ferrocarriles e infraestructuras críticas";
+"CY.MSG.OPERATOR_APPROVAL" = "Los vuelos de drones aquí necesitan la aprobación previa del operador de la instalación.";
+"CY.MSG.ACCESS_CONDITIONS" = "Las condiciones de acceso a esta zona se publican en drones.gov.cy. Consúltalas antes de volar.";
+"CY.MSG.PERMIT" = "Los vuelos de drones aquí necesitan un permiso especial de la autoridad responsable: %@.";
+"CY.MSG.COUNTER_UAS" = "Aquí puede haber sistemas electrónicos antidrones activos que pueden derribar un dron.";
+"RESIDENTIAL.INFO.ES" = "España añade una norma nacional para zonas urbanas (Real Decreto 517/2024): las zonas edificadas, incluidas las residenciales, comerciales e industriales y los parques y playas públicos, se consideran entorno urbano. Antes de volar allí, el operador debe comunicarlo al Ministerio del Interior con al menos 5 días naturales de antelación, y sobrevolar edificios, o acercarse a ellos más que las distancias mínimas, necesita el permiso de su propietario o administrador.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Espacio Natura 2000. El mapa de drones de ENAIRE no incluye los espacios naturales. En los parques nacionales de España, volar a menos de 3.000 m sobre el suelo necesita autorización expresa (Ley 30/2014 de Parques Nacionales, art. 7.3), y muchos parques naturales autonómicos prohíben o limitan los drones en sus planes de gestión. Consulta con el parque o con la consejería de medio ambiente de la comunidad autónoma antes de volar.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Espacio Natura 2000. Las zonas de drones de la DCA no incluyen los espacios naturales, y no se ha podido confirmar ninguna prohibición general de drones en los espacios protegidos de Chipre. Molestar a las aves silvestres, sobre todo en lugares de nidificación y descanso, es una infracción, y los parques forestales pueden fijar sus propias normas, así que consulta con el Department of Environment o el Department of Forests antes de volar.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Zona densamente poblada (zona restringida LKR316, creada por seguridad, privacidad y protección frente al ruido). Restringe los vuelos de las subcategorías A1 y A2: antes de volar, consulta las condiciones de la zona en DroneMap. Quedan exentos los drones que no requieren registro de operador.";
+"CZ.NOTE.HOP_A3" = "Zona habitada. La subcategoría A3 exige al menos 150 m de las zonas residenciales, comerciales, industriales y recreativas, así que aquí no es posible volar en A3. Este límite no afecta a los vuelos A1 y A2.";

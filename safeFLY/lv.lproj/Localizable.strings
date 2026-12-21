@@ -1,0 +1,718 @@
+/* Latvian localization for safeFLY */
+
+"Fly" = "Lidot";
+"Settings" = "Iestatījumi";
+"Search" = "Meklēt";
+"Search location" = "Meklēt vietu";
+"No locations found" = "Vietas nav atrastas";
+"Drone Map" = "Dronu karte";
+"Zoom in to see geozones" = "Pietuviniet, lai redzētu ģeozonas";
+"Source geodata: %@" = "Ģeodatu avots: %@";
+"Source geodata: No enabled providers" = "Ģeodatu avots: nav ieslēgtu nodrošinātāju";
+"Source geodata: No coverage in this area" = "Ģeodatu avots: šajā apgabalā nav pārklājuma";
+"Standard" = "Standarta";
+"Hybrid" = "Hibrīda";
+"Satellite" = "Satelīts";
+"Map Style" = "Kartes stils";
+"Map" = "Karte";
+"Weather" = "Laikapstākļi";
+"No Restrictions" = "Nav ierobežojumu";
+"Flight allowed" = "Lidojums atļauts";
+"Checking zone information..." = "Pārbauda zonas informāciju...";
+"FLIGHT_PERMITTED" = "Lidojums atļauts";
+"PERMITTED_UNDER_CONDITIONS" = "Atļauts ar nosacījumiem";
+"FLIGHT_PROHIBITED" = "Lidojums aizliegts";
+"ALTITUDE_UP_TO" = "Līdz %@";
+"ALTITUDE_FROM" = "No %@";
+
+"FLIGHT_ALLOWED" = "Šeit esošās zonas atļauj dronu lidojumus.";
+
+"AERODROME_CONDITIONAL" = "Lidojums atļauts īpašajā kategorijā VAI ar gaisa satiksmes vadības, lidojumu vadības vai lidlauka/helikopteru laukuma operatora piekrišanu";
+"AIRPORT_PROHIBITED" = "Lidojums aizliegts: lidostas zona. Atļauts tikai īpašajā kategorijā ar atbilstošu riska novērtējumu";
+"CONTROL_ZONE_CLEARANCE" = "Lidojumam nepieciešama gaisa satiksmes vadības atļauja";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Lidojums atļauts, ja: tas notiek īpašajā kategorijā ar riska novērtējumu, VAI ar pārvaldītāja piekrišanu, VAI ja augstums < sānu attālums UN sānu attālums > 10 m";
+"WATERWAYS_CONDITIONS" = "Lidojums atļauts, ja: augstums ≥100 m, īsākais maršruts, izvairoties no kuģiem/iekārtām, VAI ar pārvaldītāja piekrišanu";
+"NATURE_AUTHORITY_CONSENT" = "Lidojums atļauts ar dabas aizsardzības iestādes piekrišanu VAI ne sporta/atpūtas nolūkos augstāk par 100 m, ievērojot aizsardzības mērķi";
+"RESIDENTIAL_CONDITIONS" = "Lidojums atļauts ar īpašnieka piekrišanu, VAI ja drons sver ≤0,25 kg un tam nav ierakstīšanas ierīces, VAI ≥100 m augstumā, ja tas darbības dēļ nepieciešams, privātums ir aizsargāts un tikai no 6.00 līdz 22.00";
+"TEMP_NO_FLY_PROHIBITED" = "Pagaidu lidojumu aizlieguma zona: lidojumi aizliegti aktīvajā periodā";
+"INACTIVE_TEMP_RESTRICTION" = "Neaktīvs pagaidu ierobežojums: pašlaik nav spēkā, bet pārbaudiet aktivizēšanas periodus";
+"RESTRICTED_ZONE_CHECK" = "Lidojumu ierobežojuma zona: pārbaudiet konkrētos nosacījumus un nepieciešamās atļaujas";
+"MODEL_FLYING_FIELD_CAUTION" = "Tuvumā ir modeļu lidlauks: esiet uzmanīgi, lai izvairītos no sadursmēm, īpaši BVLOS lidojumos. Saskaņojiet ar vietējiem pilotiem";
+"CONSENT_REQUIRED" = "Lidojums atļauts ar kompetentās iestādes vai objekta operatora skaidru piekrišanu";
+"OUTSIDE_OPERATING_HOURS" = "Lidojums atļauts ārpus darba/peldēšanās laika";
+"NATIONAL_PARK_CONDITIONS" = "Lidojums atļauts ar dabas aizsardzības iestādes piekrišanu VAI ja to atļauj reģionālie noteikumi. Augstuma izņēmumi NEDARBOJAS";
+"QUERY_FAILED" = "Vaicājums neizdevās: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Šajā vietā zonas netika atrastas. Vispārīgie dronu noteikumi joprojām ir spēkā.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Šeit varat lidot, ja izpildāt tālāk norādīto zonu nosacījumus.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Vismaz viena šeit esošā zona aizliedz dronu lidojumus.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Nav ieslēgtu slāņu";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Iestatījumos ieslēdziet vismaz vienu kartes slāni, lai pārbaudītu šo vietu.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Neizdevās pārbaudīt šo vietu";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY nav zonu datu par šo apgabalu.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Šai vietai nebija pieejamu zonu datu.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Datu avots nosūtīja atbildi, ko safeFLY nevarēja nolasīt.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Pārbaudiet savienojumu un mēģiniet vēlreiz.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Jūsu bezsaistes datos zonas netika atrastas. Tie var būt nepilnīgi vai novecojuši, tāpēc jūs joprojām esat atbildīgi par noteikumu pārbaudi pirms lidojuma.";
+"Offline Data" = "Bezsaistes dati";
+"Download Visible Map" = "Lejupielādēt redzamo karti";
+"ZONE_FEATURE_ALTITUDE" = "Augstums";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Juridiskais pamats";
+
+"TYPE.FLUGPLATZ" = "Lidlauks/helikopteru laukums";
+"TYPE.FLUGHAFEN" = "Lidosta";
+"TYPE.KONTROLLZONE" = "Kontroles zona";
+"TYPE.ED-R" = "Ierobežota zona";
+"TYPE.WOHNGRUNDSTUECK" = "Dzīvojamais īpašums";
+"TYPE.FREIBAD" = "Āra peldbaseins/pludmale";
+"TYPE.INDUSTRIEANLAGE" = "Rūpniecisks objekts";
+"TYPE.KRAFTWERK" = "Elektrostacija";
+"TYPE.UMSPANNWERK" = "Apakšstacija";
+"TYPE.STROMLEITUNG" = "Elektrolīnija";
+"TYPE.WINDKRAFTANLAGE" = "Vēja parks";
+"TYPE.JVA" = "Cietums";
+"TYPE.MILITAERANLAGE" = "Militārs objekts";
+"TYPE.LABOR" = "BSL-4 laboratorija";
+"TYPE.BEHORDE" = "Iestāde";
+
+"LAYER.flugplaetze" = "Lidlauks/helikopteru laukums";
+"LAYER.flughaefen" = "Lidosta";
+"LAYER.kontrollzonen" = "Kontroles zona";
+"LAYER.flugbeschraenkungsgebiete" = "Lidojumu ierobežojuma zona";
+"LAYER.bundesautobahnen" = "Automaģistrāle";
+"LAYER.bundesstrassen" = "Galvenais autoceļš";
+"LAYER.bahnanlagen" = "Dzelzceļa infrastruktūra";
+"LAYER.binnenwasserstrassen" = "Iekšzemes ūdensceļš";
+"LAYER.seewasserstrassen" = "Jūras ceļš";
+"LAYER.schifffahrtsanlagen" = "Kuģošanas infrastruktūra";
+"LAYER.wohngrundstuecke" = "Dzīvojamais īpašums";
+"LAYER.populated_area" = "Apdzīvota teritorija";
+"LAYER.freibaeder" = "Āra peldbaseins/pludmale";
+"LAYER.industrieanlagen" = "Rūpniecisks objekts";
+"LAYER.kraftwerke" = "Elektrostacija";
+"LAYER.umspannwerke" = "Apakšstacija";
+"LAYER.stromleitungen" = "Elektrolīnija";
+"LAYER.windkraftanlagen" = "Vēja parks";
+"LAYER.justizvollzugsanstalten" = "Cietums/slēgta psihiatriskā iestāde";
+"LAYER.militaerische_anlagen" = "Militārs objekts";
+"LAYER.labore" = "BSL-4 laboratorija";
+"LAYER.behoerden" = "Iestāde";
+"LAYER.diplomatische_vertretungen" = "Diplomātiskā/konsulārā pārstāvniecība";
+"LAYER.internationale_organisationen" = "Starptautiska organizācija";
+"LAYER.polizei" = "Policijas īpašums";
+"LAYER.sicherheitsbehoerden" = "Drošības iestāde";
+"LAYER.krankenhaeuser" = "Slimnīca";
+"LAYER.nationalparks" = "Nacionālais parks";
+"LAYER.naturschutzgebiete" = "Dabas rezervāts";
+"LAYER.ffh-gebiete" = "Biotopu direktīvas teritorija";
+"LAYER.vogelschutzgebiete" = "Putnu aizsardzības teritorija";
+"LAYER.temporaere_betriebseinschraenkungen" = "Pagaidu lidojumu aizlieguma zona";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Neaktīva pagaidu lidojumu aizlieguma zona";
+"LAYER.modellflugplaetze" = "Modeļu lidlauks";
+"Drone Class" = "Drona klase";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Drona informācija";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Saglabājiet savu UAV e-ID (piem., DEU3otef849kry8h)";
+"Aviation" = "Aviācija";
+"Infrastructure" = "Infrastruktūra";
+"Restricted Areas" = "Ierobežotas teritorijas";
+"Resources" = "Resursi";
+"DFS DIPUL Datasource" = "DFS DIPUL datu avots";
+"Version" = "Versija";
+"Version %@" = "Versija %@";
+"App Version %@" = "Lietotnes versija %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien un safeFLY līdzautori";
+"About" = "Par";
+"Airports" = "Lidostas";
+"Aerodromes" = "Lidlauki";
+"Control Zones" = "Kontroles zonas";
+"Temporary Restrictions" = "Pagaidu ierobežojumi";
+"Expired Temporary Restrictions" = "Beigušies pagaidu ierobežojumi";
+"Model Flying Fields" = "Modeļu lidlauki";
+"Motorways" = "Automaģistrāles";
+"Highways" = "Galvenie autoceļi";
+"Railways" = "Dzelzceļi";
+"Waterways" = "Ūdensceļi";
+"Industrial Facilities" = "Rūpnieciski objekti";
+"Residential Property" = "Dzīvojamie īpašumi";
+"Recreational Areas" = "Atpūtas teritorijas";
+"Government Buildings" = "Valsts iestāžu ēkas";
+"Nature Reserves" = "Dabas rezervāti";
+
+"Support the Developer" = "Atbalstīt izstrādātāju";
+"Unknown Location" = "Nezināma vieta";
+"No Weather Data" = "Nav laikapstākļu datu";
+"Move the map to see weather conditions" = "Pārvietojiet karti, lai redzētu laikapstākļus";
+
+"Hourly Forecast" = "Prognoze pa stundām";
+"Detailed Information" = "Sīkāka informācija";
+
+"Temperature" = "Temperatūra";
+"Sun" = "Saule";
+"Pressure (QNH)" = "Spiediens (QNH)";
+"Cloud Cover" = "Mākoņainība";
+"Dew Point" = "Rasas punkts";
+"Max Gust" = "Maks. brāzma";
+"Precipitation" = "Nokrišņi";
+"Rain Chance" = "Lietus iespējamība";
+"UV Index" = "UV indekss";
+"Feels like %@" = "Sajūta kā %@";
+
+"Optimal flight conditions" = "Optimāli lidošanas apstākļi";
+"Limited - exercise caution" = "Ierobežoti: esiet uzmanīgi";
+"Flight not recommended" = "Lidot nav ieteicams";
+
+"Clear" = "Skaidrs";
+"Mainly clear" = "Pārsvarā skaidrs";
+"Partly cloudy" = "Daļēji mākoņains";
+"Overcast" = "Apmācies";
+"Fog" = "Migla";
+"Drizzle" = "Smidzina";
+"Freezing Drizzle" = "Smidzina, apledo";
+"Rain" = "Lietus";
+"Freezing Rain" = "Lietus, apledo";
+"Snow" = "Sniegs";
+"Showers" = "Gāzes";
+"Snow Showers" = "Sniega gāzes";
+"Thunderstorm" = "Pērkona negaiss";
+
+"Low" = "Zems";
+"Moderate" = "Mērens";
+"High" = "Augsts";
+"Very High" = "Ļoti augsts";
+"Extreme" = "Ekstrēms";
+
+"Wind Profile (AGL)" = "Vēja profils (AGL)";
+"Gust: %.1f m/s" = "Brāzma: %.1f m/s";
+
+"North" = "Ziemeļi";
+"Northeast" = "Ziemeļaustrumi";
+"East" = "Austrumi";
+"Southeast" = "Dienvidaustrumi";
+"South" = "Dienvidi";
+"Southwest" = "Dienvidrietumi";
+"West" = "Rietumi";
+"Northwest" = "Ziemeļrietumi";
+
+"Weather data by Open-Meteo.com" = "Laikapstākļu dati: Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Vēja profils: DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Laipni lūdzam safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Šis ievads parāda svarīgākos safeFLY gaisa telpas rīkus. Pavelciet pa kreisi vai pieskarieties 'Sākt'.";
+"ONBOARDING.AIRSPACE.TITLE" = "Vairāk informācijas";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Pieskarieties kartei, lai redzētu detalizētu ģeozonu informāciju par šo vietu.";
+"ONBOARDING.LOCATION.TITLE" = "Piekļuve atrašanās vietai";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Atļaujiet piekļuvi atrašanās vietai, lai redzētu gaisa telpas informāciju jūsu pašreizējā vietā.";
+"ONBOARDING.WEATHER.TITLE" = "Laikapstākļu ieteikumi";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Cilnē Laikapstākļi varat redzēt pašreizējos laikapstākļus un vēja prognozes dažādos augstumos.";
+"ONBOARDING.READY.TITLE" = "Gatavs pacelties";
+"ONBOARDING.READY.DESCRIPTION" = "Lūdzu, ņemiet vērā, ka safeFLY nav juridisks padoms un zonas var būt nepilnīgas vai neprecīzas. Jūs vieni esat atbildīgi par saviem lidojumiem.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Sākt";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Ieslēgt atrašanās vietu";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Lidojam!";
+"ONBOARDING.BUTTON.CONTINUE" = "Turpināt";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Rādīt ievadu vēlreiz";
+"App Setup" = "Lietotnes iestatīšana";
+"Done" = "Gatavs";
+"App Webpage & Status" = "Tīmekļa vietne un statuss";
+"Contact & Feedback" = "Kontakti un atsauksmes";
+
+"Providers" = "Nodrošinātāji";
+"Enable provider explanatory text" = "Ieslēdziet vajadzīgos nodrošinātājus. Papildu nodrošinātāju dati var papildināt galvenā nodrošinātāja datus (piem., dabas rezervāti). Daži nodrošinātāji pārklājas vai ir citu apakškopas (piem., DIPUL un DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Pārvaldiet iebūvētos ģeodatu nodrošinātājus un iestatiet to datu kopas.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Dažādi nodrošinātāji aptver dažādas valstis un atbildības jomas. Ieslēdziet tos, kas vajadzīgi tur, kur plānojat lidot.";
+
+"Countries" = "Valstis";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Izvēlieties valsti, lai pārvaldītu tās nodrošinātājus. Ieslēdziet tos, kas vajadzīgi tur, kur plānojat lidot.";
+"Off" = "Izslēgts";
+"country.germany" = "Vācija";
+"country.austria" = "Austrija";
+"country.belgium" = "Beļģija";
+"country.czech" = "Čehija";
+"country.denmark" = "Dānija";
+"country.finland" = "Somija";
+"country.france" = "Francija";
+"country.luxembourg" = "Luksemburga";
+"country.netherlands" = "Nīderlande";
+"country.norway" = "Norvēģija";
+"country.sweden" = "Zviedrija";
+"country.switzerland" = "Šveice";
+"country.switzerland.page" = "Šveice un Lihtenšteina";
+"country.ireland" = "Īrija";
+"country.estonia" = "Igaunija";
+"country.bulgaria" = "Bulgārija";
+"country.portugal" = "Portugāle";
+"country.slovakia" = "Slovākija";
+"country.iceland" = "Islande";
+"country.romania" = "Rumānija";
+"country.latvia" = "Latvija";
+"country.slovenia" = "Slovēnija";
+"Refreshing Status..." = "Atsvaidzina statusu...";
+"Refresh Provider Status" = "Atsvaidzināt nodrošinātāju statusu";
+"Provider Status" = "Nodrošinātāja statuss";
+"Last refreshed on %@." = "Pēdējoreiz atsvaidzināts %@.";
+"Provider status has not been refreshed yet." = "Nodrošinātāja statuss vēl nav atsvaidzināts.";
+"Enable Provider" = "Ieslēgt nodrošinātāju";
+"Disabled providers do not participate in map rendering or location queries." = "Izslēgtie nodrošinātāji netiek rādīti kartē un netiek izmantoti vietu pārbaudē.";
+"Enable this provider to show status and dataset options." = "Ieslēdziet šo nodrošinātāju, lai redzētu statusu un datu kopu iespējas.";
+"Provider Datasets" = "Nodrošinātāja datu kopas";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Datu kopu izvēli var mainīt arī tad, ja kāda datu kopa īslaicīgi nav pieejama.";
+"Provider References" = "Nodrošinātāja avoti";
+"Protected Areas (Europe)" = "Dabas rezervāti";
+"Natura 2000 network (EEA)" = "Natura 2000 tīkls (EVA)";
+"EU.NOTE.PROTECTED_AREA" = "Aizsargājama teritorija (Natura 2000). Dronu lidojumus ierobežo valsts dabas aizsardzības tiesību akti: parasti nepieciešama atļauja, un bieži lidot ir aizliegts. Pirms lidojuma pārbaudiet vietējos noteikumus.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Natura 2000 teritorija. Austrijā dabas aizsardzība ir federālo zemju kompetencē, tāpēc ir spēkā deviņi atšķirīgi režīmi. Nacionālajos parkos droni parasti ir pilnībā aizliegti, un Naturschutzgebiet teritorijā vispārējais aizliegums traucēt savvaļas dzīvniekus var attiekties arī uz dronu, pat ja Austro Control zonu nerāda. Atļauju izsniedz federālās zemes dabas aizsardzības iestāde, kuras sodi ir atsevišķi no Austro Control sodiem.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Natura 2000 teritorija. Valonijā lidot ar dronu virs jebkura noteikta dabas rezervāta ir pilnībā aizliegts (1973. gada 12. jūlija Dabas aizsardzības likums, 11. pants, grozīts 2019. gadā), sods līdz 100 000 EUR. Flandrijā zemi lidojumi virs atzītiem rezervātiem ir aizliegti (Natuurdecreet 35. panta 2. punkta 12. apakšpunkts). skeyes nepublicē ne vienu, ne otru, tāpēc pirms lidojuma jautājiet rezervāta apsaimniekotājam.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Natura 2000 teritorija. Lidot ar dronu šeit principā nav atļauts, jo tas var traucēt aizsargājamās sugas un dzīvotnes. Sīkāk to nosaka provinču noteikumi, un izņēmumam nepieciešams ekoloģisks novērtējums un parasti atļauja. Ierobežojumi ir visstingrākie ligzdošanas sezonā (aptuveni no marta līdz augustam).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Natura 2000 teritorija. Dronu lidojumiem Natura 2000 teritorijā nepieciešama atļauja, un nacionālie parki droniem ir pilnībā slēgti. Parastajiem naturreservat nav vispārēja aizlieguma: katram ir savi föreskrifter, tāpēc pārbaudiet rezervāta noteikumus vai jautājiet lēnes pārvaldei (länsstyrelsen).";
+
+"RESIDENTIAL.INFO.INTRO" = "Dzīvojamās teritorijas nav iekļautas šīs valsts dronu datos. Tāpēc pārbaudiet, vai jūsu lidojums notiek virs dzīvojamā īpašuma, un ievērojiet tālāk norādītos noteikumus.";
+"RESIDENTIAL.INFO.C0" = "Jūsu C0 drons (līdz 250 g) drīkst lidot virs nesaistītām personām, bet nekad virs cilvēku pulcēšanās. Minimālais attālums līdz mājokļiem nav noteikts.";
+"RESIDENTIAL.INFO.C1" = "Jūsu C1 drons (līdz 900 g) nekad nedrīkst lidot virs cilvēku pulcēšanās, un jūs nedrīkstat apzināti lidot virs nesaistītām personām. Ja tas tomēr notiek, dariet to pēc iespējas īsāk. Minimālais attālums līdz mājokļiem nav noteikts.";
+"RESIDENTIAL.INFO.C2" = "Jūsu C2 dronam (līdz 4 kg) jāievēro vismaz 30 m attālums no nesaistītām personām vai 5 m lēnā ātruma režīmā, un tas nedrīkst lidot virs tām. Tam nepieciešama A2 tālvadības pilota apliecība.";
+"RESIDENTIAL.INFO.C3C4" = "Jūsu C3 vai C4 dronam (līdz 25 kg) jāievēro vismaz 150 m attālums no dzīvojamām, komerciālām, rūpnieciskām un atpūtas teritorijām. Virs apbūves lidojums atklātajā kategorijā tātad nav iespējams: nepieciešama darbības atļauja īpašajā kategorijā.";
+"RESIDENTIAL.INFO.DK" = "Dānijā ir papildu noteikums. Jūs nedrīkstat lidot virs apdzīvota privāta īpašuma, proti, mājas ar iežogotu vai dzīvžoga ieskautu dārzu vai pagalmu, bez iemītnieka piekrišanas, un jums par to jāpaziņo iepriekš (drone-bekendtgørelse BEK 1649, 19. §). Tas neattiecas uz šķērsošanu 100 m vai lielākā augstumā ar ātrumu vismaz 5 m/s taisnā līnijā ceļā uz citu vietu. Par pārkāpumiem uzliek naudas sodu.";
+"RESIDENTIAL.INFO.CH" = "Šveice nav ES dalībvalsts, bet ar gaisa transporta nolīgumu ar ES tā 2023. gada 1. janvārī nemainītu pārņēma Regulu 2019/947, tāpēc ir spēkā tie paši klašu ierobežojumi.";
+"RESIDENTIAL.INFO.NO" = "Norvēģija nav ES dalībvalsts, bet ar EEZ līgumu pilnībā piemēro Regulu 2019/947 (kopš 2021. gada 1. janvāra), tāpēc ir spēkā tie paši klašu ierobežojumi.";
+
+"Prohibited Zones" = "Aizliegtās zonas";
+"Caution Areas" = "Piesardzības teritorijas";
+"Controlled Airspace" = "Kontrolējamā gaisa telpa";
+"NO.NOTE.AIRPORT" = "5 km rādiusā no lidostas. Dronu lidojumiem nepieciešama iepriekšēja gaisa satiksmes vadības atļauja.";
+"NO.NOTE.NSM" = "Sensoru ierobežojuma teritorija (NSM). Kameru vai citu sensoru nēsāšana bez atļaujas ir aizliegta.";
+"NO.NOTE.EMBASSY" = "Ārvalsts vēstniecība. Lidot virs teritorijas vai tās tuvumā ir aizliegts.";
+"NO.NOTE.AIRFIELD" = "Lidlauks vai nolaišanās vieta. Pievērsiet uzmanību pilotējamai satiksmei un dodiet tai ceļu.";
+"NO.NOTE.CTR" = "Kontrolējamā gaisa telpa (CTR/TIZ). Pirms lidojuma sazinieties ar gaisa satiksmes vadību.";
+"NO.NOTE.RMZ" = "Obligātā radio un transpondera zona (RMZ/TMZ), galvenokārt pilotējamai aviācijai.";
+"Nature Reserves (Drone Ban)" = "Dabas rezervāti (dronu aizliegums)";
+"Nature Reserves (No Ban)" = "Dabas rezervāti (bez aizlieguma)";
+"NO.NOTE.NATURE_BAN" = "Dabas rezervāts ar dronu aizliegumu. Lidot ir aizliegts saskaņā ar teritorijas aizsardzības noteikumiem.";
+"NO.NOTE.NATURE" = "Aizsargājama teritorija bez īpaša dronu aizlieguma, taču lidojums var traucēt savvaļas dzīvniekus un to var ierobežot dabas aizsardzības tiesību akti.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "Jūsu C3 vai C4 dronam (līdz 25 kg): atklātās kategorijas A3 apakškategorijā nepieciešams vismaz 150 m horizontāls attālums no dzīvojamām, komerciālām, rūpnieciskām un atpūtas teritorijām. Tā kā attālums ir horizontāls, lidošana augstāk nepalīdz. §21h izņēmums ≥100 m augstumam šeit nepalīdz, tāpēc pārlidošana atklātajā kategorijā nav iespējama nevienā augstumā un ir vajadzīga atļauja īpašajā kategorijā.";
+
+"DE.TEMP.WINDOW" = "%1$@ līdz %2$@";
+
+"Active" = "Aktīvs";
+"Disabled" = "Izslēgts";
+"Unknown" = "Nezināms";
+"Available" = "Pieejams";
+"Degraded" = "Ierobežots";
+"Unavailable" = "Nav pieejams";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Noteikums jūsu drona klasei";
+"ZONE_FEATURE_TIME_WINDOW" = "Darbības laiks";
+
+"Invalid DIPUL URL" = "Nederīgs DIPUL URL";
+"DIPUL request failed (HTTP %d)" = "DIPUL pieprasījums neizdevās (HTTP %d)";
+"DIPUL decoding: %@" = "DIPUL atkodēšana: %@";
+"No DIPUL weather data available" = "DIPUL laikapstākļu dati nav pieejami";
+"Location outside DIPUL coverage (Central Europe only)" = "Vieta ārpus DIPUL pārklājuma (tikai Centrāleiropa)";
+"Airspace" = "Gaisa telpa";
+"Restricted Zones" = "Ierobežotās zonas";
+"Landing Sites" = "Nolaišanās vietas";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Ģeogrāfiskās zonas";
+"Sensitive Facilities" = "Jutīgi objekti";
+"Offline Package Contents" = "Bezsaistes pakotnes saturs";
+"DIPUL_OFFLINE_CONTENTS" = "Ietver tikai lidojumam kritiskos slāņus: gaisa telpu un jutīgus objektus. Dabas teritorijām, satiksmei, rūpniecībai un dzīvojamajām zonām ieslēdziet tiešsaistes DIPUL nodrošinātāju.";
+
+"Translation" = "Tulkošana";
+"Translate provider notes" = "Tulkot nodrošinātāju piezīmes";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Tulko svešvalodu zonu piezīmes (piem., nīderlandiešu valodā) jūsu valodā. Biežākās piezīmes ir iebūvētas; citas tiek tulkotas ierīcē, kam var būt nepieciešama vienreizēja valodas lejupielāde.";
+
+"Download Required" = "Nepieciešama lejupielāde";
+"Delete Data Package" = "Dzēst datu pakotni";
+"Downloading Data..." = "Lejupielādē datus...";
+"Download Data Package" = "Lejupielādēt datu pakotni";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Bezsaistes datu pakotne ir lejupielādēta un gatava. Varat nodrošinātāju ieslēgt vai izslēgt.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Lejupielādējiet šī nodrošinātāja datu pakotni, lai redzētu ierobežojumus. Pakotne tiks automātiski atjaunināta, kad būs pieejami jauni dati.";
+"Download Failed" = "Lejupielāde neizdevās";
+"Data Package last updated" = "Datu pakotne pēdējoreiz atjaunināta";
+"Update Now" = "Atjaunināt tagad";
+"Updating Data..." = "Atjaunina datus...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "Šajā teritorijā dronu lidojumi nav atļauti.";
+"NLD.NOTE.MAY_4" = "Dronu lidojumi ir aizliegti 4. maijā (Piemiņas dienā).";
+"NLD.NOTE.MILITARY_ATC" = "Militārā gaisa telpa. Dronu lidojumi ir aizliegti bez skaidras militārās gaisa satiksmes vadības atļaujas.";
+"NLD.NOTE.LOW_FLY_30M" = "Zemo lidojumu maršruts. A1 vai A2 kategorijas droni (līdz 4 kg) drīkst lidot ne augstāk par 30 metriem. Smagāki A3 droni ir aizliegti.";
+"NLD.NOTE.CTR_NO_OPEN" = "Dronu lidojumi atklātajā kategorijā šeit ir aizliegti. Lidot atļauts tikai ar īpašu darbības atļauju.";
+"NLD.NOTE.NO_OPEN" = "Parastie dronu lidojumi atklātajā kategorijā šeit ir aizliegti.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Ģeogrāfiskie lidojumu ierobežojumi (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "UAS ģeogrāfiskās zonas (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "UAS ģeogrāfiskās zonas (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Šajā zonā dronu lidojumi ir aizliegti.";
+"BE.NOTE.AUTHORISATION" = "Dronu lidojumiem šeit nepieciešama iepriekšēja atļauja.";
+"BE.NOTE.ALLOWED" = "Šai zonai nav īpašu dronu ierobežojumu.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Dronu zonas (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Lidojumu drošībai kritiska zona: dronu lidojumi ir aizliegti.";
+"DK.NOTE.BLUE" = "Drošībai kritiska zona: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.NOTE.ORANGE" = "Uzmanības teritorija: pirms lidojuma pārbaudiet ierobežojumus.";
+"DK.NOTE.NATURE" = "Dabas teritorija: dronu lidojumi var būt ierobežoti; pārbaudiet vietējos noteikumus.";
+"DK.RESTRICTED_PERIOD" = "Ierobežojuma periods: %@.";
+"DK.T.HEMS" = "Slimnīcas neatliekamās palīdzības helikopteru laukums (HEMS): dronu lidojumi ir aizliegti.";
+"DK.T.AIRPORT" = "Lidostas drošības zona: dronu lidojumi ir aizliegti.";
+"DK.T.SEAPLANE" = "Hidroplānu bāze: dronu lidojumi ir aizliegti.";
+"DK.T.EMBASSY" = "Vēstniecība: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.PRISON" = "Cietums: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.POLICE" = "Policijas īpašums: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.MILITARY" = "Militāra teritorija: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.COURT" = "Tiesas ēka: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.PALACE" = "Karaliskā pils vai tās teritorija: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.INDUSTRY" = "Augsta riska rūpniecības objekts: dronu lidojumi bez atļaujas ir aizliegti.";
+"DK.T.HELIPAD" = "Tuvumā ir helikopteru laukums: lidojiet uzmanīgi; var būt spēkā nosacījumi.";
+"DK.T.PARACHUTE" = "Tuvumā ir izpletņlēcēju vieta: lidojiet uzmanīgi; var būt spēkā nosacījumi.";
+"DK.T.GLIDER" = "Tuvumā ir planieru lidlauks: lidojiet uzmanīgi; var būt spēkā nosacījumi.";
+"DK.T.PRIVATE_AF" = "Tuvumā ir privāts lidlauks: lidojiet uzmanīgi; var būt spēkā nosacījumi.";
+"DK.T.NATURA_BIRD" = "Natura 2000 putnu aizsardzības teritorija: dronu lidojumi var būt ierobežoti.";
+"DK.T.NATURA_HABITAT" = "Natura 2000 biotopu teritorija: dronu lidojumi var būt ierobežoti.";
+"DK.T.CONSERVATION" = "Aizsargājama dabas teritorija: dronu lidojumi var būt ierobežoti.";
+"DK.T.DRONE_BAN" = "Dronu aizlieguma zona: dronu lidojumi nav atļauti.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Lidostu zonas";
+"Military Objects" = "Militāri objekti";
+"Protected Areas" = "Aizsargājamās teritorijas";
+"Power Network" = "Elektrotīkls";
+"Roads" = "Ceļi";
+"Water Sources" = "Ūdens avoti";
+"Population Height Zones" = "Apdzīvotu vietu augstuma zonas";
+"Nature" = "Daba";
+"Security" = "Drošība";
+"Population" = "Iedzīvotāji";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Dronu ierobežojumu karte (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Šajā zonā dronu lidojumi ir aizliegti.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Maksimālais lidojuma augstums: %@ m virs zemes.";
+"FRA.NOTE.NOTIFICATION_900G" = "Gaisa kuģiem, kas sver vairāk par 900 g, nepieciešams iepriekšējs paziņojums.";
+"FRA.NOTE.AGGLOMERATION" = "Lidot virs publiskām vietām apdzīvotās vietās bez prefektūras atļaujas ir aizliegts (atklātā kategorija vai lidmodeļi).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Lidostas zona. Dronu lidojumi ir aizliegti gaisa satiksmes drošības nolūkos.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Lidostas zona. Dronu lidojumiem nepieciešama iepriekšēja atļauja vai saskaņošana ar lidostas operatoru vai gaisa satiksmes vadību.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Militārs objekts. Dronu lidojumi ir aizliegti bez skaidras Luksemburgas armijas atļaujas.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Slimnīcas helikopteru laukums. Dronu lidojumiem nepieciešama iepriekšēja saskaņošana vai paziņojums, lai netraucētu medicīniskos helikopterus.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Sporta objekts/futbola stadions. Dronu lidojumi ir aizliegti drošības un skatītāju aizsardzības nolūkos.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Policijas objekts. Dronu lidojumiem nepieciešama iepriekšēja Lielhercogistes policijas atļauja.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Jutīga zona. Dronu lidojumiem nepieciešama iepriekšēja kompetentās iestādes atļauja.";
+
+"Data Package last updated at %@." = "Datu pakotne pēdējoreiz atjaunināta %@.";
+"Data Package Size" = "Datu pakotnes lielums";
+"Data Package has not been downloaded yet." = "Datu pakotne vēl nav lejupielādēta.";
+
+"Legal Notice" = "Juridisks paziņojums";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY nav juridisks konsultants. Šeit parādītās zonas var būt nepilnīgas vai neprecīzas, un safeFLY var kļūdīties. Pirms katra lidojuma vienmēr paši pārbaudiet spēkā esošos vietējos noteikumus un ievērojiet tos. Jūs vieni esat atbildīgi par saviem lidojumiem: safeFLY neuzņemas atbildību par likumu pārkāpumiem vai jebkādiem no tiem izrietošiem zaudējumiem.";
+"Drone rules (Civil Aviation Authority)" = "Dronu noteikumi (civilās aviācijas iestāde)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Dronu karte: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "UAS ģeogrāfiskās zonas (Transportstyrelsen)";
+"UAS Geo Zones" = "UAS ģeozonas";
+"Airport & Heliport Zones" = "Lidostu un helikopteru lidlauku zonas";
+"Restricted & Danger Areas" = "Ierobežotās un bīstamās zonas";
+"SE.NOTE.RWY5K" = "Lidostas aizsardzības zona (5 km ap skrejceļiem). Dronu lidojumiem nepieciešama gaisa satiksmes vadības atļauja.";
+"SE.NOTE.HKP1K" = "Helikopteru lidlauka aizsardzības zona (1 km). Dronu lidojumiem nepieciešama helikopteru lidlauka gaisa satiksmes dienesta vai operatora atļauja.";
+"SE.NOTE.RSTA" = "Ierobežotā zona (AIP). Dronu lidojumi ir aizliegti bez atbildīgās iestādes īpašas atļaujas; tas attiecas arī uz visiem Zviedrijas nacionālajiem parkiem.";
+"SE.NOTE.DNGA" = "Bīstamā zona (AIP). Publicētajos laikos šeit var notikt bīstamas darbības; nelidojiet, kamēr zona ir aktīva.";
+"SE.NOTE.CTR" = "Kontroles zona/satiksmes informācijas zona. Bez atļaujas droni līdz 10 kg šeit drīkst lidot ne augstāk par 50 m virs zemes (10 m 1 km rādiusā no helikopteru lidlauka); pretējā gadījumā sazinieties ar gaisa satiksmes dienestu.";
+"SE.NOTE.UAS" = "UAS ģeogrāfiskā zona (Transportstyrelsen). Pirms lidojuma pārbaudiet zonas nosacījumus.";
+"SE.NOTE.TEMP" = "Pagaidu ierobežotā vai bīstamā zona (AIP SUP). Kamēr tā ir aktīva, zona ir slēgta vai bīstama; pirms lidojuma pārbaudiet tās darbības laiku.";
+"SE.TEMP.WINDOW" = "%1$@ līdz %2$@";
+"SE.NOTE.NOTAM" = "Īstermiņa ierobežojums (NOTAM). Pirms lidojuma izlasiet NOTAM tekstu.";
+"SE.NOTE.NOTAM.EXTENT" = "Parādītā kontūra ir NOTAM aptuvenā ietekmes zona, nevis tā precīzā robeža. Precīza teritorija ir norādīta NOTAM tekstā.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "UAS ģeogrāfiskās zonas (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Flyk aviācijas karte";
+"UAS Geographical Zones" = "UAS ģeogrāfiskās zonas";
+"FI.NOTE.PROHIBITED" = "UAS ģeogrāfiskā zona, kurā dronu lidojumi ir aizliegti (piem., cietumi, kritiskā infrastruktūra). Šeit nelidojiet.";
+"FI.NOTE.AUTHORISATION" = "UAS ģeogrāfiskā zona. Dronu lidojumiem nepieciešama atbildīgās puses atļauja (piem., aeronavigācijas dienesta vai objekta operatora).";
+"FI.NOTE.NO_RESTRICTION" = "Informatīva UAS zona (piem., modeļu lidlauks). Nav īpašu dronu ierobežojumu, bet ņemiet vērā vietējās aktivitātes.";
+
+"Offline" = "Bezsaiste";
+"Offline Maps" = "Bezsaistes kartes";
+"Maps" = "Kartes";
+"Download Area" = "Lejupielādēt apgabalu";
+"OFFLINE_MAPS_FOOTER" = "Lejupielādējiet kartes apgabalus lietošanai bezsaistē. Lai tos izmantotu, kā kartes stilu izvēlieties 'Bezsaiste'.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Lejupielādētie apgabali ir pieejami, kad ierīce ir bezsaistē. Pamatkarte izmanto OpenFreeMap (OpenStreetMap dati). Ģeozonu slāņiem joprojām nepieciešams interneta savienojums.";
+"Area Name" = "Apgabala nosaukums";
+"Enter a name for this area" = "Ievadiet šī apgabala nosaukumu";
+"Download" = "Lejupielādēt";
+"Cancel" = "Atcelt";
+"Delete" = "Dzēst";
+"Delete Area" = "Dzēst apgabalu";
+"DELETE_AREA_CONFIRMATION" = "Vai tiešām vēlaties dzēst šo bezsaistes apgabalu? Vēlāk to varēsiet lejupielādēt vēlreiz.";
+"Downloaded Areas" = "Lejupielādētie apgabali";
+"Storage Used" = "Izmantotā krātuve";
+"No Downloaded Areas" = "Nav lejupielādētu apgabalu";
+"Downloading..." = "Lejupielādē...";
+"Cancel Download" = "Atcelt lejupielādi";
+"Active Download" = "Aktīva lejupielāde";
+"Unnamed Area" = "Apgabals bez nosaukuma";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © OpenStreetMap līdzautori";
+
+"Find a town, address, or landmark to move the map there." = "Atrodiet pilsētu, adresi vai apskates objektu, lai pārvietotu karti uz turieni.";
+"Couldn't open that place" = "Neizdevās atvērt šo vietu";
+"Try again or pick another result." = "Mēģiniet vēlreiz vai izvēlieties citu rezultātu.";
+
+"Good to fly" = "Labi apstākļi lidošanai";
+"Fly with caution" = "Lidojiet uzmanīgi";
+"Not recommended" = "Nav ieteicams";
+"No good window in the next 24 hours" = "Nākamajās 24 stundās nav piemērota laika";
+"Updated %@" = "Atjaunināts %@";
+"Wind (%ld m)" = "Vējš (%ld m)";
+"Wind" = "Vējš";
+"Gusts" = "Brāzmas";
+"Visibility" = "Redzamība";
+"Next 24 hours" = "Nākamās 24 stundas";
+"Now" = "Tagad";
+"Wind by altitude" = "Vējš pēc augstuma";
+"Caution from %@ m/s" = "Piesardzība no %@ m/s";
+"Not recommended from %@ m/s" = "Nav ieteicams no %@ m/s";
+"Today" = "Šodien";
+"Try Again" = "Mēģināt vēlreiz";
+"Local time: %@" = "Vietējais laiks: %@";
+"TILE_SUNSET" = "Saulriets";
+"TILE_SUNRISE %@" = "Saullēkts %@";
+"TILE_MAX_GUST" = "Maks. brāzma";
+"TILE_RAIN" = "Lietus";
+"TILE_RAIN_CHANCE %@" = "Iespējamība %@";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Mākoņi";
+
+"Wind too strong: %@ m/s at %ld m" = "Pārāk stiprs vējš: %@ m/s %ld m augstumā";
+"Strong wind: %@ m/s at %ld m" = "Stiprs vējš: %@ m/s %ld m augstumā";
+"Gusts too strong: %@ m/s" = "Pārāk stipras brāzmas: %@ m/s";
+"Strong gusts: %@ m/s" = "Stipras brāzmas: %@ m/s";
+"Poor visibility: %@ km" = "Slikta redzamība: %@ km";
+"Reduced visibility: %@ km" = "Samazināta redzamība: %@ km";
+"Heavy rain: %@ mm/h" = "Stiprs lietus: %@ mm/h";
+"Rain: %@ mm/h" = "Lietus: %@ mm/h";
+"Heavy snow" = "Stiprs sniegs";
+"Thunderstorms: do not fly" = "Pērkona negaiss: nelidojiet";
+"Freezing rain: risk of icing" = "Lietus ar apledojumu: apledošanas risks";
+"Rain showers" = "Lietusgāzes";
+"Rain likely within the hour (%@)" = "Stundas laikā iespējams lietus (%@)";
+"Chance of rain within the hour: %@" = "Lietus iespējamība stundas laikā: %@";
+"Chance of rain: %@" = "Lietus iespējamība: %@";
+"Very cold: batteries drain faster" = "Ļoti auksts: akumulatori izlādējas ātrāk";
+"Very hot: risk of overheating" = "Ļoti karsts: pārkaršanas risks";
+"Dark: check lighting and night rules" = "Tumšs: pārbaudiet apgaismojumu un nakts lidojumu noteikumus";
+"%@ tomorrow" = "rīt %@";
+"Until %@" = "Līdz %@";
+"For the next 24 hours" = "Nākamās 24 stundas";
+"Better from %@" = "Labāk no %@";
+"Improves at %@" = "Uzlabosies %@";
+"Watch out for" = "Uzmanieties no";
+"Rain chance" = "Lietus iespējamība";
+"H:%@ L:%@" = "Maks.: %@ Min.: %@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Novērtēts %@ droniem: piesardzība no %@ m/s vēja, nav ieteicams no %@ m/s. Mainiet drona klasi iestatījumos.";
+
+"Geozones found" = "Atrastās ģeozonas";
+"ZONE_COUNT_NONE" = "0 ģeozonu";
+"ZONE_COUNT_ONE" = "1 ģeozona";
+"ZONE_COUNT_MANY %ld" = "Ģeozonas: %ld";
+"Checking this spot…" = "Pārbauda šo vietu…";
+
+"You're offline" = "Jūs esat bezsaistē";
+"Weather unavailable" = "Laikapstākļi nav pieejami";
+"Connect to the internet to load the forecast." = "Izveidojiet savienojumu ar internetu, lai ielādētu prognozi.";
+"The weather service took too long to answer. Try again in a moment." = "Laikapstākļu pakalpojums atbildēja pārāk lēni. Pēc brīža mēģiniet vēlreiz.";
+"The weather service is busy right now. Try again in a minute." = "Laikapstākļu pakalpojums pašlaik ir aizņemts. Mēģiniet vēlreiz pēc minūtes.";
+"The weather service is having problems. Try again later." = "Laikapstākļu pakalpojumam ir problēmas. Mēģiniet vēlāk.";
+"The weather service sent data safeFLY couldn't read." = "Laikapstākļu pakalpojums nosūtīja datus, ko safeFLY nevarēja nolasīt.";
+"Forecast from %@" = "Prognoze no %@";
+"Loading forecast" = "Ielādē prognozi";
+"Open in Apple Maps" = "Atvērt lietotnē Kartes";
+"Open in Google Maps" = "Atvērt Google Maps";
+"Copy Coordinates" = "Kopēt koordinātas";
+"Opens the spot in a maps app or copies its coordinates" = "Atver vietu karšu lietotnē vai kopē tās koordinātas";
+
+"SETTINGS_SUBTITLE" = "Drons un dati";
+
+"UAV_EID_PLACEHOLDER" = "Pieskarieties, lai rediģētu";
+"PASS_SETTINGS_SUBTITLE" = "Saglabājiet savu UAV e-ID";
+
+"ZONES_SECTION_TITLE" = "Ņemiet vērā";
+
+"RESIDENTIAL_CARD_TITLE" = "Dzīvojamās teritorijas";
+
+"PASS_TITLE" = "Drona apliecība";
+"PASS_EMPTY_ID" = "Vēl nav e-ID";
+"PASS_CLASS" = "Klase";
+"PASS_WEIGHT" = "Maks. masa";
+"PASS_TILT_HINT" = "Sašķiebiet tālruni vai velciet apliecību";
+"PASS_NOTE" = "Apliecība rāda tikai to, ko šeit saglabājāt. Tas nav oficiāls dokuments un neaizstāj jūsu reģistrāciju.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Atjaunināts %@";
+"COUNTRY_PAGE_SUBTITLE" = "Datu avoti";
+
+"SUPPORT_CARD_TITLE" = "safeFLY ir bezmaksas";
+"SUPPORT_CARD_TEXT" = "Bez reklāmām, bez abonementa, atvērtais pirmkods. Vai safeFLY jums palīdz lidot? Tad varat atbalstīt izstrādi ar nelielu ziedojumu.";
+"SUPPORT_CARD_BUTTON" = "Atbalstīt safeFLY";
+"SUPPORT_CARD_LATER" = "Ne tagad";
+"SUPPORT_CARD_CLOSE" = "Aizvērt";
+
+"SEARCH_TITLE" = "Meklēt";
+"SEARCH_SUBTITLE_EMPTY" = "Atrodiet vietu";
+"SEARCH_SUBTITLE_LOADING" = "Meklē…";
+"SEARCH_SUBTITLE_NONE" = "Nav rezultātu";
+"SEARCH_COUNT_ONE" = "1 rezultāts";
+"SEARCH_COUNT_MANY %ld" = "Rezultāti: %ld";
+"SEARCH_COUNTRIES_NOTE %@" = "Meklē šeit: %@. Iestatījumos ieslēdziet vairāk valstu.";
+"SEARCH_NONE_NOTE %@" = "Vaicājumam “%@” nekas netika atrasts. Meklēšana aptver valstis, kurām iestatījumos ir ieslēgts datu avots.";
+"SEARCH_CLEAR" = "Notīrīt meklēšanu";
+
+"EID_PRIVACY_NOTE" = "Jūsu UAV e-ID tiek saglabāts tikai šajā iPhone. safeFLY to nekad neredz.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Darbojas arī bezsaistē";
+"WEATHER_OFFLINE_CARD_TEXT" = "Lejupielādēto datu pakotņu ģeozonas un jūsu bezsaistes kartes turpina darboties. Prognoze ielādēsies pati, tiklīdz būsiet atkal tiešsaistē.";
+"SEARCH_SUBTITLE_OFFLINE" = "Nav savienojuma";
+"SEARCH_OFFLINE_TITLE" = "Jūs esat bezsaistē";
+"SEARCH_OFFLINE_TEXT" = "Vietu meklēšanai nepieciešams interneta savienojums. Joprojām varat paši pārvietot karti un pārbaudīt ģeozonas no lejupielādētajām datu pakotnēm.";
+
+"TILE_NIGHT" = "Nakts no";
+"TILE_NIGHT_UNTIL %@" = "līdz %@";
+"TILE_NIGHT_NONE" = "Nav nakts";
+"TILE_NIGHT_ALL" = "Tumšs visu dienu";
+"TILE_CLOUD_BASE %@" = "Mākoņu apakša ~%@ m";
+"TILE_HUMIDITY" = "Mitrums";
+"TILE_DEWPOINT %@" = "Rasas punkts %@";
+"TILE_UV" = "UV indekss";
+"UV_LOW" = "Zems";
+"UV_MODERATE" = "Mērens";
+"UV_HIGH" = "Augsts";
+"UV_VERY_HIGH" = "Ļoti augsts";
+"UV_EXTREME" = "Ekstrēms";
+"PRESSURE_RISING" = "Pieaug";
+"PRESSURE_FALLING" = "Krītas";
+"PRESSURE_FALLING_FAST" = "Strauji krītas";
+"PRESSURE_STEADY" = "Stabils";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Spēkā no %1$@ līdz %2$@ (Īrijas laiks).";
+"IE.NOTE.PROHIBITED" = "UAS ģeogrāfiskā zona: dronu lidojumi ir aizliegti.";
+"IE.NOTE.REQ_AUTHORISATION" = "UAS ģeogrāfiskā zona: ir spēkā nosacījumi, un daudziem lidojumiem nepieciešama iepriekšēja zonas iestādes atļauja.";
+"IE.NOTE.NO_RESTRICTION" = "Informācijas zona: atļauja nav nepieciešama, bet ņemiet vērā vietējo gaisa satiksmi.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Natura 2000 teritorija. Īrijā Natura 2000 teritorijās nav vispārēja dronu aizlieguma, taču apzināta aizsargājamu putnu vai dzīvnieku traucēšana ir pārkāpums (Wildlife Acts, S.I. 477/2011), īpaši ligzdošanas sezonā. Nacionālajos parkos, kas pārklājas ar šīm teritorijām, atpūtas dronu lidojumi ir aizliegti vai tiem nepieciešama NPWS atļauja. Pirms lidojuma pārbaudiet teritorijas noteikumus.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Lidojumiem šajā zonā nepieciešama zonas turētāja atļauja. Piesakieties rakstiski vismaz piecas darba dienas pirms lidojuma; kontaktinformācija ir redzama EANS dronu kartē.";
+"EE.NOTE.PROHIBITED" = "Šajā zonā dronu lidojumi ir aizliegti.";
+"EE.NOTE.INFO" = "Informācijas zona: šeit iespējami lidojumi atklātajā kategorijā; ievērojiet zonas nosacījumus.";
+
+"CAA Bulgaria" = "Bulgārijas CAA";
+"BG.NAME.HAIL" = "Krusas apkarošanas raķešu palaišanas vieta (%@)";
+"BG.NAME.MOJ" = "Tieslietu ministrijas objekts (%@)";
+"BG.MSG.PROHIBITED" = "Šajā zonā dronu lidojumi ir aizliegti.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Šajā zonā dronu lidojumi ir aizliegti, ja vien Bulgārijas civilās aviācijas iestāde (ГД ГВА) nav devusi jums atļauju.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Šajā zonā dronu lidojumi ir aizliegti, izņemot tās organizācijas lidojumus, kura pieprasīja zonu.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Dronu lidojumi ir aizliegti, ja vien organizācija, kas pieprasīja zonu, iepriekš nedod atļauju. Tad lidojumi notiek saskaņā ar tās nosacījumiem.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Drošības zona: dronu lidojumi ir aizliegti no zemes līdz %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Dronu lidojumi ir aizliegti no zemes līdz %@ m.";
+"BG.MSG.PERMIT" = "Lidojumiem šajā zonā nepieciešama iepriekšēja Bulgārijas civilās aviācijas iestādes (ГД ГВА) atļauja.";
+"BG.MSG.PERMIT_ABOVE" = "Lidojumiem augstāk par %@ m šajā zonā nepieciešama iepriekšēja Bulgārijas civilās aviācijas iestādes (ГД ГВА) atļauja.";
+"BG.MSG.LEAD_WORKING_DAYS" = "Piesakieties vismaz %@ darba dienas pirms lidojuma.";
+"BG.MSG.LEAD_DAYS" = "Piesakieties vismaz %@ dienas pirms lidojuma.";
+"BG.MSG.LEAD_ONE_MONTH" = "Piesakieties vismaz mēnesi pirms lidojuma.";
+"BG.MSG.LEAD_MONTHS" = "Piesakieties vismaz %@ mēnešus pirms lidojuma.";
+"BG.MSG.NOTIFY_DAYS" = "Paziņojiet zonas kontaktpersonai par plānoto lidojumu %@ dienas iepriekš.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Natura 2000 teritorija. Bulgārijas dronu zonās nav iekļautas aizsargājamās teritorijas. Dabas rezervātā Aizsargājamo teritoriju likums aizliedz visas darbības, izņemot dažas uzskaitītās, un nacionālo parku direkcijas var ierobežot lidojumus ar rīkojumu, tāpēc pirms lidojuma sazinieties ar parka direkciju vai reģionālo vides inspekciju (RIOSV).";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Spēkā tikai tad, kad lidostas vadības tornis (TWR) ir atvērts.";
+"SK.TEMP.WINDOW" = "%1$@ līdz %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Natura 2000 teritorija. Nacionālajos parkos un dabas rezervātos (3. līdz 5. aizsardzības pakāpe) jebkuram lidojumam zemāk par 300 m virs augstākā šķēršļa nepieciešama iepriekšēja dabas aizsardzības iestādes piekrišana (Likums 543/2002, 14. līdz 16. §), un tas attiecas arī uz droniem. Pārbaudiet teritorijas aizsardzības pakāpi un pirms lidojuma jautājiet apriņķa birojam (okresný úrad).";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Dronu aizlieguma zona ap lidostu. Lai šeit lidotu, nepieciešama lidostas operatora (Isavia) atļauja. Bez tās drīkstat lidot tikai zemāk par augstākajiem šķēršļiem 50 m rādiusā no jūsu drona (Regula 1360/2024, 3c pants).";
+"IS.NOTE.INFRASTRUCTURE" = "Jutīga publiskā infrastruktūra. Islandes likums aizliedz dronu lidojumus 150 m rādiusā no tās bez īpašnieka vai operatora atļaujas (Regula 1360/2024, 3a pants).";
+"IS.NOTE.PROTECTED_AREA" = "Aizsargājama teritorija. Dronu lietošanai šeit nepieciešama Náttúruverndarstofnun (Dabas aizsardzības aģentūras) atļauja. Daudzās vietās, piemēram, Gullfoss, Geysir un Skógafoss, atļaujas izsniedz tikai komerciāliem darbiem, tāpēc atpūtas lidojumi nav iespējami, bet citās tie nav iespējami no maija līdz septembra vidum. Vatnajökull nacionālajā parkā dažas teritorijas droniem ir slēgtas, bet citās ir noteikts lidošanas laiks.";
+"RESIDENTIAL.INFO.IS" = "Islande nav ES dalībvalsts, bet ar EEZ līgumu piemēro Regulu 2019/947 (spēkā kopš 2024. gada 29. novembra ar Regulu 1360/2024), tāpēc ir spēkā tie paši klašu ierobežojumi. Mājokļu tuvumā piemēro arī Islandes īpašuma, privātuma un datu aizsardzības tiesību aktus. Papildus kartei: dronu lietošanai jebkurā aizsargājamā teritorijā nepieciešama Náttúruverndarstofnun atļauja, un Þingvellir nacionālā parka centrālajā daļā lidot atļauts tikai pirms 9.00 vai pēc 18.00.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Lidostas dronu zona. Pirms lidojuma šeit sazinieties ar ROMATSA torni, izmantojot šīs zonas kontaktinformāciju.";
+"RO.NOTE.CTR" = "Lidostas kontroles zona (CTR). Lidojumi atklātajā kategorijā līdz 120 m iepriekš jāsaskaņo ar ROMATSA torni; virs 120 m zona droniem tiek uzskatīta par ierobežotu.";
+"RO.NOTE.MIL_CTR" = "Militārā lidlauka kontroles zona. Dronu lidojumiem nepieciešams šīs zonas kontaktinformācijā norādītās Rumānijas Gaisa spēku vienības apstiprinājums.";
+"RO.NOTE.MIL_NOTAM" = "Militāro mācību teritorija. Kamēr tā ir aktivizēta ar NOTAM, dronu lidojumiem šeit nepieciešama atļauja. Pirms lidojuma pārbaudiet aktuālos NOTAM (slānis Pagaidu ierobežojumi).";
+"RO.NOTE.MAPN" = "Aizsardzības ministrijas (MApN) ierobežotā zona. Lidošanai šeit, kā arī jebkādai aerofotografēšanai vai filmēšanai nepieciešams MApN apstiprinājums: nosūtiet pieprasījumu uz aerofoto@mapn.ro vismaz 7 darba dienas iepriekš.";
+"RO.NOTE.NUCLEAR_PLANT" = "Atomelektrostacija. Dronu lidojumi ir aizliegti; ielidot drīkst tikai Rumānijas valsts gaisa kuģi glābšanas, medicīniskās, gaisa policijas vai kodolavārijas misijās.";
+"RO.NOTE.NUCLEAR" = "Kodolobjekts. Lidošanai šeit nepieciešams valsts kodoldrošības regulatora CNCAN apstiprinājums (skatiet šīs zonas kontaktinformāciju).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Aizsardzības nozares objekts. Lidošanai šeit nepieciešams Ekonomikas ministrijas aizsardzības departamenta apstiprinājums (skatiet šīs zonas kontaktinformāciju).";
+"RO.NOTE.INDUSTRY" = "Rūpniecisks objekts. Lidošanai šeit nepieciešama operatora piekrišana (skatiet šīs zonas kontaktinformāciju).";
+"RO.NOTE.AIR_FORCE" = "Militārās aviobāzes zona. Lidošanai šeit nepieciešams Rumānijas Gaisa spēku apstiprinājums; nosūtiet pieprasījumu vismaz 72 stundas pirms lidojuma.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Pagaidu ierobežotā zona (NOTAM). Kamēr tā ir aktīva, dronu lidojumi nav atļauti; izņēmums ir tikai NOTAM norādītie valsts un ārkārtas lidojumi.";
+"RO.NOTE.NOTAM" = "Pagaidu darbības gaisa telpā (NOTAM): militāri lidojumi, šaušana, planēšana vai citas dronu operācijas. Izlasiet NOTAM tekstu un saskaņojiet ar ROMATSA, pirms lidojat šeit, kamēr tas ir spēkā.";
+
+"RO.CONTACT" = "Kontakti: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ līdz %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Natura 2000 teritorija. Rumānijā nav valsts mēroga dronu aizlieguma aizsargājamās teritorijās, bet katrs nacionālais un dabas parks saskaņā ar OUG 57/2007 nosaka savus noteikumus: piemēram, Piatra Craiului nacionālais parks dronu lidojumiem stingri aizsargājamās zonās pieprasa parka administrācijas rakstisku piekrišanu, kas jāpieprasa vismaz 3 dienas iepriekš. Pirms lidojuma pārbaudiet parka noteikumus vai jautājiet tā administrācijai.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Šajā zonā dronu lidojumi ir aizliegti, un atļauju pieprasīt nav iespējams.";
+"LV.NOTE.INFORMATION" = "Informācijas zona: nav papildu ierobežojumu, bet ņemiet vērā publicēto bīstamību.";
+"LV.TEMP.WINDOW" = "Spēkā no %1$@ līdz %2$@ (Rīgas laiks).";
+"LV.TEMP.UPCOMING" = "Vēl nav spēkā. Plānots no %1$@ līdz %2$@ (Rīgas laiks).";
+"LV.TEMP.HOURS" = "Spēkā tikai publicētajā laikā: %@ (Rīgas laiks).";
+"LV.TEMP.OUTSIDE_HOURS" = "Šajā laikā nav spēkā. Spēkā tikai publicētajā laikā: %@ (Rīgas laiks).";
+"LV.TEMP.TIME_RANGE" = "%1$@ līdz %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Natura 2000 teritorija. Latvijā katra Natura 2000 teritorija ir īpaši aizsargājama dabas teritorija, un daudzām ir savi lidošanas noteikumi: Ķemeru nacionālajā parkā jebkuram lidojumam zemāk par 300 m nepieciešama Dabas aizsardzības pārvaldes rakstiska atļauja, bet citos parkos un rezervātos zemi lidojumi ir aizliegti stingrākajās zonās vai noteiktās sezonās. Tikai daļa no tiem ir iekļauta LGS zonās, tāpēc pirms lidojuma pārbaudiet teritorijas noteikumus vai jautājiet Dabas aizsardzības pārvaldei (daba.gov.lv).";
+"RESIDENTIAL.INFO.LV" = "Latvijā ir papildu vispārīgs noteikums: pēc iespējas izvairieties lidot virs cilvēkiem, satiksmē esošiem transportlīdzekļiem, dzīvniekiem, ēkām un būvēm, un citu īpašumus šķērsojiet tikai pēc iespējas īsāku laiku pa drošāko maršrutu (Ministru kabineta 2024. gada noteikumi Nr. 248, 2. punkts).";
+
+"CAA Slovenia" = "Slovēnijas CAA";
+"SI.DATASET.BUILT_UP" = "Apbūvētas teritorijas";
+"SI.BUILT_UP.NAME" = "Apbūvēta teritorija";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Apbūvētas teritorijas nav pārbaudītas";
+"SI.NOTE.BUILT_UP" = "Slovēnija aizliedz lidojumus atklātajā kategorijā virs apbūvētām teritorijām (valsts dronu noteikumu 14. pants). Vienīgais izņēmums: drons sver mazāk par 1200 g (C0, C1 vai C2 klase vai līdz 250 g bez klases), jūs lidojat ne augstāk par 50 m virs zemes, tikai dienas laikā, jums ir tās zemes īpašnieka vai lietotāja piekrišana, virs kuras lidojat, un jūs paziņojat par lidojumu Slovēnijas CAA vismaz 12 stundas iepriekš (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovēnija aizliedz lidojumus atklātajā kategorijā virs apbūvētām teritorijām (valsts dronu noteikumu 14. pants). Izņēmums droniem līdz 1200 g neattiecas uz C3 vai C4 droniem, tāpēc šeit nepieciešama īpašā kategorija, un par lidojumu tik un tā jāpaziņo Slovēnijas CAA (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Slovēnijas CAA apbūvēto teritoriju slānis nebija sasniedzams (tas pieejams tikai tiešsaistē). Slovēnijā lidojumi atklātajā kategorijā virs ēkām un apdzīvotām būvēm ir aizliegti, izņemot gadījumus, kad drons sver mazāk par 1200 g, lido ne augstāk par 50 m, dienas laikā, ar zemes īpašnieka piekrišanu un par lidojumu ir paziņots 12 stundas iepriekš (uav@caa.si). Pirms lidojuma pārbaudiet, vai atrodaties virs apbūvētas teritorijas.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Ierobežotā zona, aktīva saskaņā ar NOTAM. Pirms lidojuma pārbaudiet aktuālos Slovenia Control NOTAM un gaisa telpas slēgšanu, un nelidojiet, kamēr zona ir aktīva.";
+"SI.NOTE.DANGER_NOTAM" = "Bīstamā zona, aktīva saskaņā ar NOTAM. Pirms lidojuma pārbaudiet aktuālos Slovenia Control NOTAM.";
+"SI.NOTE.PROHIBITED" = "Lidot ar dronu šeit ir aizliegts, ja vien zonas operators nav devis iepriekšēju apstiprinājumu.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spānija";
+"country.cyprus" = "Kipra";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Kipra";
+"Aerial Photography Zones" = "Aerofotografēšanas zonas";
+"Railways & Critical Infrastructure" = "Dzelzceļi un kritiskā infrastruktūra";
+"CY.MSG.OPERATOR_APPROVAL" = "Dronu lidojumiem šeit nepieciešams objekta pārvaldītāja iepriekšējs apstiprinājums.";
+"CY.MSG.ACCESS_CONDITIONS" = "Šīs zonas piekļuves nosacījumi ir publicēti vietnē drones.gov.cy. Pirms lidojuma pārbaudiet tos.";
+"CY.MSG.PERMIT" = "Dronu lidojumiem šeit nepieciešama atbildīgās iestādes īpaša atļauja: %@.";
+"CY.MSG.COUNTER_UAS" = "Šeit var darboties elektroniskas pretdronu sistēmas, kas var notriekt dronu.";
+"RESIDENTIAL.INFO.ES" = "Spānijā ir valsts noteikums pilsētvidei (Karaliskais dekrēts 517/2024): apbūvētas teritorijas, arī dzīvojamās, komerciālās un rūpnieciskās zonas, kā arī publiski parki un pludmales, tiek uzskatītas par pilsētvidi. Pirms lidojuma tur operatoram vismaz 5 kalendārās dienas iepriekš jāinformē Iekšlietu ministrija, un lidojumam virs ēkām vai tuvāk par minimālajiem attālumiem līdz tām nepieciešama īpašnieka vai pārvaldnieka atļauja.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura 2000 teritorija. ENAIRE dronu kartē nav dabas teritoriju. Spānijas nacionālajos parkos lidojumam zemāk par 3000 m virs zemes nepieciešama skaidri izteikta atļauja (Nacionālo parku likums 30/2014, 7.3. pants), un daudzi reģionālie dabas parki savos apsaimniekošanas plānos aizliedz vai ierobežo dronus. Pirms lidojuma jautājiet parkam vai reģionālajai vides iestādei.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura 2000 teritorija. DCA dronu zonās nav dabas teritoriju, un Kiprā nevarēja apstiprināt valsts mēroga dronu aizliegumu aizsargājamās teritorijās. Savvaļas putnu traucēšana, īpaši ligzdošanas un atpūtas vietās, ir pārkāpums, un meža parki var noteikt savus noteikumus, tāpēc pirms lidojuma jautājiet Department of Environment vai Department of Forests.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Blīvi apdzīvota teritorija (ierobežotā zona LKR316, izveidota drošības, privātuma un trokšņa aizsardzības dēļ). Tā ierobežo lidojumus apakškategorijās A1 un A2: pirms lidojuma pārbaudiet zonas nosacījumus DroneMap. Droni, kuriem nav nepieciešama operatora reģistrācija, ir atbrīvoti.";
+"CZ.NOTE.HOP_A3" = "Apdzīvota teritorija. Apakškategorijā A3 jāievēro vismaz 150 m attālums no dzīvojamām, komerciālām, rūpnieciskām un atpūtas teritorijām, tāpēc A3 lidojumi šeit nav iespējami. Šī robeža neierobežo A1 un A2 lidojumus.";

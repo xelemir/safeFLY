@@ -242,7 +242,7 @@
 "App Setup" = "App Setup";
 "Done" = "Done";
 "App Webpage & Status" = "App Webpage & Status";
-"Contact" = "Contact";
+"Contact & Feedback" = "Contact & Feedback";
 
 /* Provider Management */
 "Providers" = "Providers";
@@ -266,6 +266,7 @@
 "country.norway" = "Norway";
 "country.sweden" = "Sweden";
 "country.switzerland" = "Switzerland";
+"country.switzerland.page" = "Switzerland & Liechtenstein";
 "country.ireland" = "Ireland";
 "country.estonia" = "Estonia";
 "country.bulgaria" = "Bulgaria";
@@ -831,3 +832,23 @@
 "SI.NOTE.RESTRICTED_NOTAM" = "Restricted area, active as published by NOTAM. Check the current NOTAMs and airspace closures from Slovenia Control before flying, and do not fly while the area is active.";
 "SI.NOTE.DANGER_NOTAM" = "Danger area, active as published by NOTAM. Check the current NOTAMs from Slovenia Control before flying.";
 "SI.NOTE.PROHIBITED" = "Flying a drone is prohibited here unless the zone's operator has given prior approval.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spain";
+"country.cyprus" = "Cyprus";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Cyprus";
+"Aerial Photography Zones" = "Aerial Photography Zones";
+"Railways & Critical Infrastructure" = "Railways & Critical Infrastructure";
+"CY.MSG.OPERATOR_APPROVAL" = "Drone flights here need prior approval from the site's operator.";
+"CY.MSG.ACCESS_CONDITIONS" = "The access conditions for this zone are published on drones.gov.cy. Check them before flying.";
+"CY.MSG.PERMIT" = "Drone flights here need special permission from the responsible authority: %@.";
+"CY.MSG.COUNTER_UAS" = "Electronic counter-drone systems may be active here and can bring a drone down.";
+"RESIDENTIAL.INFO.ES" = "Spain adds a national rule for urban areas (Royal Decree 517/2024): built-up areas, including residential, commercial and industrial zones and public parks and beaches, count as an urban environment. Before flying there, the operator must notify the Ministry of the Interior at least 5 calendar days ahead, and flying over buildings, or closer to them than the minimum distances, needs permission from their owner or manager.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura 2000 site. ENAIRE's drone map does not include nature areas. In Spain's national parks, flying lower than 3,000 m above the ground needs express authorisation (National Parks Law 30/2014, art. 7.3), and many regional natural parks ban or restrict drones in their management plans. Check with the park or the regional environment department before flying.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura 2000 site. The DCA's drone zones do not include nature areas, and no Cyprus-wide drone ban in protected areas could be confirmed. Disturbing wild birds, especially at nesting and roosting sites, is an offence, and forest parks can set their own rules, so check with the Department of Environment or the Department of Forests before flying.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Densely populated area (restricted area LKR316, set up for safety, privacy and noise protection). It restricts flights in the A1 and A2 subcategories: check the zone's conditions in DroneMap before you fly. Drones that need no operator registration are exempt.";
+"CZ.NOTE.HOP_A3" = "Settled area. Subcategory A3 requires at least 150 m from residential, commercial, industrial and recreational areas, so A3 flights are not possible here. This boundary does not limit A1 and A2 flights.";

@@ -243,7 +243,7 @@
 "App Setup" = "Configuration de l'app";
 "Done" = "Terminé";
 "App Webpage & Status" = "Site web & Statut de l'application";
-"Contact" = "Contact";
+"Contact & Feedback" = "Contact & Commentaires";
 
 /* Provider Management */
 "Providers" = "Fournisseurs";
@@ -267,6 +267,7 @@
 "country.norway" = "Norvège";
 "country.sweden" = "Suède";
 "country.switzerland" = "Suisse";
+"country.switzerland.page" = "Suisse et Liechtenstein";
 "country.ireland" = "Irlande";
 "country.estonia" = "Estonie";
 "country.bulgaria" = "Bulgarie";
@@ -829,3 +830,23 @@
 "SI.NOTE.RESTRICTED_NOTAM" = "Zone réglementée, active selon les NOTAM. Consultez les NOTAM et fermetures d'espace aérien en vigueur de Slovenia Control avant de voler, et ne volez pas tant que la zone est active.";
 "SI.NOTE.DANGER_NOTAM" = "Zone dangereuse, active selon les NOTAM. Consultez les NOTAM en vigueur de Slovenia Control avant de voler.";
 "SI.NOTE.PROHIBITED" = "Le vol de drone est interdit ici, sauf accord préalable de l'exploitant de la zone.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Espagne";
+"country.cyprus" = "Chypre";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Chypre";
+"Aerial Photography Zones" = "Zones de prise de vue aérienne";
+"Railways & Critical Infrastructure" = "Voies ferrées et infrastructures critiques";
+"CY.MSG.OPERATOR_APPROVAL" = "Les vols de drone ici nécessitent l'accord préalable de l'exploitant du site.";
+"CY.MSG.ACCESS_CONDITIONS" = "Les conditions d'accès à cette zone sont publiées sur drones.gov.cy. Consultez-les avant de voler.";
+"CY.MSG.PERMIT" = "Les vols de drone ici nécessitent une autorisation spéciale de l'autorité compétente : %@.";
+"CY.MSG.COUNTER_UAS" = "Des systèmes électroniques anti-drones peuvent être actifs ici et faire tomber un drone.";
+"RESIDENTIAL.INFO.ES" = "L'Espagne ajoute une règle nationale pour les zones urbaines (décret royal 517/2024) : les zones bâties, y compris les zones résidentielles, commerciales et industrielles ainsi que les parcs et plages publics, constituent un environnement urbain. Avant d'y voler, l'exploitant doit prévenir le ministère de l'Intérieur au moins 5 jours calendaires à l'avance, et survoler des bâtiments, ou s'en approcher en deçà des distances minimales, nécessite l'autorisation de leur propriétaire ou gestionnaire.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Site Natura 2000. La carte drones d'ENAIRE n'inclut pas les espaces naturels. Dans les parcs nationaux espagnols, voler à moins de 3 000 m au-dessus du sol nécessite une autorisation expresse (loi 30/2014 sur les parcs nationaux, art. 7.3), et de nombreux parcs naturels régionaux interdisent ou limitent les drones dans leur plan de gestion. Renseignez-vous auprès du parc ou du service régional de l'environnement avant de voler.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Site Natura 2000. Les zones drones de la DCA n'incluent pas les espaces naturels, et aucune interdiction générale des drones dans les zones protégées n'a pu être confirmée à Chypre. Déranger les oiseaux sauvages, en particulier sur les sites de nidification et de repos, est une infraction, et les parcs forestiers peuvent fixer leurs propres règles : renseignez-vous auprès du Department of Environment ou du Department of Forests avant de voler.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Zone densément peuplée (zone réglementée LKR316, établie pour la sécurité, la vie privée et la protection contre le bruit). Elle restreint les vols des sous-catégories A1 et A2 : vérifiez les conditions de la zone dans DroneMap avant de voler. Les drones qui ne nécessitent pas d'enregistrement de l'exploitant sont exemptés.";
+"CZ.NOTE.HOP_A3" = "Zone habitée. La sous-catégorie A3 exige au moins 150 m des zones résidentielles, commerciales, industrielles ou de loisirs, les vols A3 sont donc impossibles ici. Cette limite ne restreint pas les vols A1 et A2.";

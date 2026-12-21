@@ -1,0 +1,718 @@
+/* Romanian localization for safeFLY */
+
+"Fly" = "Zbor";
+"Settings" = "Setări";
+"Search" = "Căutare";
+"Search location" = "Caută un loc";
+"No locations found" = "Nu s-au găsit locuri";
+"Drone Map" = "Hartă drone";
+"Zoom in to see geozones" = "Mărește harta pentru a vedea geozonele";
+"Source geodata: %@" = "Sursa geodatelor: %@";
+"Source geodata: No enabled providers" = "Sursa geodatelor: niciun furnizor activat";
+"Source geodata: No coverage in this area" = "Sursa geodatelor: nicio acoperire în această zonă";
+"Standard" = "Standard";
+"Hybrid" = "Hibrid";
+"Satellite" = "Satelit";
+"Map Style" = "Stil hartă";
+"Map" = "Hartă";
+"Weather" = "Vreme";
+"No Restrictions" = "Fără restricții";
+"Flight allowed" = "Zbor permis";
+"Checking zone information..." = "Se verifică informațiile despre zonă...";
+"FLIGHT_PERMITTED" = "Zbor permis";
+"PERMITTED_UNDER_CONDITIONS" = "Permis în anumite condiții";
+"FLIGHT_PROHIBITED" = "Zbor interzis";
+"ALTITUDE_UP_TO" = "Până la %@";
+"ALTITUDE_FROM" = "De la %@";
+
+"FLIGHT_ALLOWED" = "Zonele de aici permit zborul cu drona.";
+
+"AERODROME_CONDITIONAL" = "Zbor permis în categoria „specific” SAU cu acordul controlului traficului aerian, al conducerii zborurilor sau al operatorului aerodromului/heliportului";
+"AIRPORT_PROHIBITED" = "Zbor interzis: zonă de aeroport. Permis doar în categoria „specific” cu o evaluare corespunzătoare a riscului";
+"CONTROL_ZONE_CLEARANCE" = "Zborul necesită autorizare de la controlul traficului aerian";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Zbor permis dacă: se efectuează în categoria „specific” cu evaluarea riscului, SAU cu acordul administratorului, SAU dacă înălțimea < distanța laterală ȘI distanța laterală > 10 m";
+"WATERWAYS_CONDITIONS" = "Zbor permis dacă: înălțime ≥100 m, cel mai scurt traseu, evitând navele/instalațiile, SAU cu acordul administratorului";
+"NATURE_AUTHORITY_CONSENT" = "Zbor permis cu acordul autorității de protecție a naturii, SAU în alte scopuri decât sport/agrement la peste 100 m înălțime, respectând scopul protecției";
+"RESIDENTIAL_CONDITIONS" = "Zbor permis cu acordul proprietarului, SAU dacă drona are ≤0,25 kg și nu are dispozitiv de înregistrare, SAU la ≥100 m dacă este necesar operațional, cu protejarea vieții private și doar între 6:00 și 22:00";
+"TEMP_NO_FLY_PROHIBITED" = "Zonă temporară de interdicție a zborului: zbor interzis în perioada activă";
+"INACTIVE_TEMP_RESTRICTION" = "Restricție temporară inactivă: momentan nu se aplică, dar verifică perioadele de activare";
+"RESTRICTED_ZONE_CHECK" = "Zonă de zbor restricționată: verifică condițiile specifice și autorizațiile necesare";
+"MODEL_FLYING_FIELD_CAUTION" = "Teren de aeromodelism în apropiere: fii atent să eviți coliziunile, mai ales la zborurile BVLOS. Coordonează-te cu piloții locali";
+"CONSENT_REQUIRED" = "Zbor permis cu acordul explicit al autorității competente sau al operatorului instalației";
+"OUTSIDE_OPERATING_HOURS" = "Zbor permis în afara programului de funcționare/scăldat";
+"NATIONAL_PARK_CONDITIONS" = "Zbor permis cu acordul autorității de protecție a naturii SAU dacă regulile regionale permit. Excepțiile de înălțime NU se aplică";
+"QUERY_FAILED" = "Interogarea a eșuat: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Nu s-au găsit zone în acest loc. Regulile generale pentru drone rămân valabile.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Poți zbura aici dacă îndeplinești condițiile zonelor de mai jos.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Cel puțin o zonă de aici interzice zborul cu drona.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Niciun strat activat";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Activează cel puțin un strat al hărții în Setări pentru a verifica acest loc.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Locul nu a putut fi verificat";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY nu are date despre zone pentru această regiune.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Nu au fost disponibile date despre zone pentru acest loc.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Sursa de date a trimis un răspuns pe care safeFLY nu l-a putut citi.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Verifică-ți conexiunea și încearcă din nou.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Nu s-au găsit zone în datele tale offline. Pot fi incomplete sau învechite, așa că rămâi responsabil să verifici regulile înainte de zbor.";
+"Offline Data" = "Date offline";
+"Download Visible Map" = "Descarcă harta vizibilă";
+"ZONE_FEATURE_ALTITUDE" = "Înălțime";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Temei legal";
+
+"TYPE.FLUGPLATZ" = "Aerodrom/heliport";
+"TYPE.FLUGHAFEN" = "Aeroport";
+"TYPE.KONTROLLZONE" = "Zonă de control";
+"TYPE.ED-R" = "Zonă restricționată";
+"TYPE.WOHNGRUNDSTUECK" = "Proprietate rezidențială";
+"TYPE.FREIBAD" = "Ștrand/plajă";
+"TYPE.INDUSTRIEANLAGE" = "Instalație industrială";
+"TYPE.KRAFTWERK" = "Centrală electrică";
+"TYPE.UMSPANNWERK" = "Stație de transformare";
+"TYPE.STROMLEITUNG" = "Linie electrică";
+"TYPE.WINDKRAFTANLAGE" = "Parc eolian";
+"TYPE.JVA" = "Penitenciar";
+"TYPE.MILITAERANLAGE" = "Instalație militară";
+"TYPE.LABOR" = "Laborator BSL-4";
+"TYPE.BEHORDE" = "Autoritate";
+
+"LAYER.flugplaetze" = "Aerodrom/heliport";
+"LAYER.flughaefen" = "Aeroport";
+"LAYER.kontrollzonen" = "Zonă de control";
+"LAYER.flugbeschraenkungsgebiete" = "Zonă de zbor restricționată";
+"LAYER.bundesautobahnen" = "Autostradă";
+"LAYER.bundesstrassen" = "Drum național";
+"LAYER.bahnanlagen" = "Instalație feroviară";
+"LAYER.binnenwasserstrassen" = "Cale navigabilă interioară";
+"LAYER.seewasserstrassen" = "Cale navigabilă maritimă";
+"LAYER.schifffahrtsanlagen" = "Instalație de navigație";
+"LAYER.wohngrundstuecke" = "Proprietate rezidențială";
+"LAYER.populated_area" = "Zonă locuită";
+"LAYER.freibaeder" = "Ștrand/plajă";
+"LAYER.industrieanlagen" = "Instalație industrială";
+"LAYER.kraftwerke" = "Centrală electrică";
+"LAYER.umspannwerke" = "Stație de transformare";
+"LAYER.stromleitungen" = "Linie electrică";
+"LAYER.windkraftanlagen" = "Parc eolian";
+"LAYER.justizvollzugsanstalten" = "Penitenciar/unitate psihiatrică securizată";
+"LAYER.militaerische_anlagen" = "Instalație militară";
+"LAYER.labore" = "Laborator BSL-4";
+"LAYER.behoerden" = "Autoritate";
+"LAYER.diplomatische_vertretungen" = "Misiune diplomatică/consulară";
+"LAYER.internationale_organisationen" = "Organizație internațională";
+"LAYER.polizei" = "Proprietate a poliției";
+"LAYER.sicherheitsbehoerden" = "Autoritate de securitate";
+"LAYER.krankenhaeuser" = "Spital";
+"LAYER.nationalparks" = "Parc național";
+"LAYER.naturschutzgebiete" = "Rezervație naturală";
+"LAYER.ffh-gebiete" = "Sit al Directivei Habitate";
+"LAYER.vogelschutzgebiete" = "Arie de protecție avifaunistică";
+"LAYER.temporaere_betriebseinschraenkungen" = "Zonă temporară de interdicție a zborului";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Zonă temporară de interdicție a zborului inactivă";
+"LAYER.modellflugplaetze" = "Teren de aeromodelism";
+"Drone Class" = "Clasa dronei";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Informații despre dronă";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Salvează UAV e-ID-ul tău (de ex. DEU3otef849kry8h)";
+"Aviation" = "Aviație";
+"Infrastructure" = "Infrastructură";
+"Restricted Areas" = "Zone restricționate";
+"Resources" = "Resurse";
+"DFS DIPUL Datasource" = "Sursa de date DFS DIPUL";
+"Version" = "Versiune";
+"Version %@" = "Versiunea %@";
+"App Version %@" = "Versiunea aplicației %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien și contribuitorii safeFLY";
+"About" = "Despre";
+"Airports" = "Aeroporturi";
+"Aerodromes" = "Aerodromuri";
+"Control Zones" = "Zone de control";
+"Temporary Restrictions" = "Restricții temporare";
+"Expired Temporary Restrictions" = "Restricții temporare expirate";
+"Model Flying Fields" = "Terenuri de aeromodelism";
+"Motorways" = "Autostrăzi";
+"Highways" = "Drumuri naționale";
+"Railways" = "Căi ferate";
+"Waterways" = "Căi navigabile";
+"Industrial Facilities" = "Instalații industriale";
+"Residential Property" = "Proprietăți rezidențiale";
+"Recreational Areas" = "Zone de agrement";
+"Government Buildings" = "Clădiri guvernamentale";
+"Nature Reserves" = "Rezervații naturale";
+
+"Support the Developer" = "Susține dezvoltatorul";
+"Unknown Location" = "Loc necunoscut";
+"No Weather Data" = "Nu există date meteo";
+"Move the map to see weather conditions" = "Mută harta pentru a vedea vremea";
+
+"Hourly Forecast" = "Prognoză orară";
+"Detailed Information" = "Detalii";
+
+"Temperature" = "Temperatură";
+"Sun" = "Soare";
+"Pressure (QNH)" = "Presiune (QNH)";
+"Cloud Cover" = "Nebulozitate";
+"Dew Point" = "Punct de rouă";
+"Max Gust" = "Rafală max.";
+"Precipitation" = "Precipitații";
+"Rain Chance" = "Probabilitate de ploaie";
+"UV Index" = "Indice UV";
+"Feels like %@" = "Se simte ca %@";
+
+"Optimal flight conditions" = "Condiții de zbor optime";
+"Limited - exercise caution" = "Limitate: fii prudent";
+"Flight not recommended" = "Zborul nu este recomandat";
+
+"Clear" = "Senin";
+"Mainly clear" = "Predominant senin";
+"Partly cloudy" = "Parțial noros";
+"Overcast" = "Înnorat";
+"Fog" = "Ceață";
+"Drizzle" = "Burniță";
+"Freezing Drizzle" = "Burniță înghețată";
+"Rain" = "Ploaie";
+"Freezing Rain" = "Ploaie înghețată";
+"Snow" = "Ninsoare";
+"Showers" = "Averse";
+"Snow Showers" = "Averse de ninsoare";
+"Thunderstorm" = "Furtună";
+
+"Low" = "Scăzut";
+"Moderate" = "Moderat";
+"High" = "Ridicat";
+"Very High" = "Foarte ridicat";
+"Extreme" = "Extrem";
+
+"Wind Profile (AGL)" = "Profilul vântului (AGL)";
+"Gust: %.1f m/s" = "Rafală: %.1f m/s";
+
+"North" = "Nord";
+"Northeast" = "Nord-est";
+"East" = "Est";
+"Southeast" = "Sud-est";
+"South" = "Sud";
+"Southwest" = "Sud-vest";
+"West" = "Vest";
+"Northwest" = "Nord-vest";
+
+"Weather data by Open-Meteo.com" = "Date meteo de la Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Profilul vântului de la DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Bun venit în safeFLY";
+"ONBOARDING.WELCOME.DESCRIPTION" = "Această introducere îți arată cele mai importante instrumente pentru spațiul aerian din safeFLY. Glisează spre stânga sau atinge „Începe”.";
+"ONBOARDING.AIRSPACE.TITLE" = "Mai multe informații";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Atinge harta pentru a vedea informații detaliate despre geozonele din acel loc.";
+"ONBOARDING.LOCATION.TITLE" = "Acces la localizare";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Permite accesul la localizare pentru a vedea informațiile despre spațiul aerian de unde te afli.";
+"ONBOARDING.WEATHER.TITLE" = "Recomandări meteo";
+"ONBOARDING.WEATHER.DESCRIPTION" = "În fila Vreme poți vedea vremea actuală și prognozele vântului la diferite înălțimi.";
+"ONBOARDING.READY.TITLE" = "Gata de decolare";
+"ONBOARDING.READY.DESCRIPTION" = "Reține că safeFLY nu este consultanță juridică, iar zonele pot fi incomplete sau inexacte. Ești singurul responsabil pentru zborurile tale.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Începe";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Activează localizarea";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Hai să zburăm!";
+"ONBOARDING.BUTTON.CONTINUE" = "Continuă";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Arată din nou introducerea";
+"App Setup" = "Configurarea aplicației";
+"Done" = "Gata";
+"App Webpage & Status" = "Site web și stare";
+"Contact & Feedback" = "Contact și feedback";
+
+"Providers" = "Furnizori";
+"Enable provider explanatory text" = "Activează furnizorii de care ai nevoie. Datele suplimentare pot completa datele furnizorului principal (de ex. rezervații naturale). Unii furnizori se suprapun sau sunt subseturi ale altora (de ex. DIPUL și DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Gestionează furnizorii de geodate integrați și configurează seturile lor de date.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Furnizori diferiți acoperă țări și responsabilități diferite. Activează-i pe cei de care ai nevoie acolo unde vrei să zbori.";
+
+"Countries" = "Țări";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Alege o țară pentru a-i gestiona furnizorii. Activează-i pe cei de care ai nevoie acolo unde vrei să zbori.";
+"Off" = "Dezactivat";
+"country.germany" = "Germania";
+"country.austria" = "Austria";
+"country.belgium" = "Belgia";
+"country.czech" = "Cehia";
+"country.denmark" = "Danemarca";
+"country.finland" = "Finlanda";
+"country.france" = "Franța";
+"country.luxembourg" = "Luxemburg";
+"country.netherlands" = "Țările de Jos";
+"country.norway" = "Norvegia";
+"country.sweden" = "Suedia";
+"country.switzerland" = "Elveția";
+"country.switzerland.page" = "Elveția și Liechtenstein";
+"country.ireland" = "Irlanda";
+"country.estonia" = "Estonia";
+"country.bulgaria" = "Bulgaria";
+"country.portugal" = "Portugalia";
+"country.slovakia" = "Slovacia";
+"country.iceland" = "Islanda";
+"country.romania" = "România";
+"country.latvia" = "Letonia";
+"country.slovenia" = "Slovenia";
+"Refreshing Status..." = "Se actualizează starea...";
+"Refresh Provider Status" = "Actualizează starea furnizorilor";
+"Provider Status" = "Starea furnizorului";
+"Last refreshed on %@." = "Ultima actualizare: %@.";
+"Provider status has not been refreshed yet." = "Starea furnizorului nu a fost încă actualizată.";
+"Enable Provider" = "Activează furnizorul";
+"Disabled providers do not participate in map rendering or location queries." = "Furnizorii dezactivați nu apar pe hartă și nu sunt folosiți la verificarea locurilor.";
+"Enable this provider to show status and dataset options." = "Activează acest furnizor pentru a vedea starea și opțiunile seturilor de date.";
+"Provider Datasets" = "Seturile de date ale furnizorului";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Poți modifica selecția seturilor de date chiar dacă un set este temporar indisponibil.";
+"Provider References" = "Sursele furnizorului";
+"Protected Areas (Europe)" = "Rezervații naturale";
+"Natura 2000 network (EEA)" = "Rețeaua Natura 2000 (AEM)";
+"EU.NOTE.PROTECTED_AREA" = "Arie protejată (Natura 2000). Zborul cu drona este restricționat de legislația națională privind protecția naturii: de obicei este necesară o autorizație și adesea este interzis. Verifică regulile locale înainte de zbor.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Sit Natura 2000. În Austria protecția naturii este de competența landurilor, așa că se aplică nouă regimuri diferite. În parcurile naționale dronele sunt în general interzise complet, iar într-un Naturschutzgebiet interdicția generală de a deranja fauna poate viza și o dronă, chiar acolo unde Austro Control nu arată nicio zonă. Autorizația o dă autoritatea de protecție a naturii a landului, ale cărei amenzi sunt separate de cele ale Austro Control.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Sit Natura 2000. În Valonia, zborul cu drona deasupra oricărei rezervații naturale desemnate este complet interzis (Legea conservării naturii din 12 iulie 1973, art. 11, modificată în 2019), cu amenzi de până la 100.000 EUR. În Flandra, zborul la joasă înălțime deasupra rezervațiilor recunoscute este interzis (Natuurdecreet art. 35 §2 12°). skeyes nu le publică pe niciuna, așa că întreabă administratorul rezervației înainte de zbor.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Sit Natura 2000. Zborul cu drona aici nu este, în principiu, permis, deoarece poate deranja speciile și habitatele protejate. Detaliile sunt stabilite prin regulamente provinciale, iar o derogare necesită o evaluare ecologică și, de obicei, o autorizație. Restricțiile sunt cele mai stricte în sezonul de cuibărit (aproximativ martie-august).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Sit Natura 2000. Zborul cu drona într-un sit Natura 2000 necesită autorizație, iar parcurile naționale sunt complet închise dronelor. Rezervațiile obișnuite (naturreservat) nu au o interdicție generală: fiecare are propriile föreskrifter, așa că verifică regulile rezervației sau întreabă administrația județeană (länsstyrelsen).";
+
+"RESIDENTIAL.INFO.INTRO" = "Zonele rezidențiale nu fac parte din datele despre drone ale acestei țări. Verifică așadar dacă zborul tău trece peste o proprietate rezidențială și respectă regulile de mai jos.";
+"RESIDENTIAL.INFO.C0" = "Drona ta C0 (sub 250 g) poate zbura deasupra persoanelor neimplicate, dar niciodată deasupra adunărilor de persoane. Nu există o distanță minimă față de locuințe.";
+"RESIDENTIAL.INFO.C1" = "Drona ta C1 (sub 900 g) nu trebuie să zboare niciodată deasupra adunărilor de persoane și nu ai voie să survolezi intenționat persoane neimplicate. Dacă totuși se întâmplă, fă-o cât mai scurt posibil. Nu există o distanță minimă față de locuințe.";
+"RESIDENTIAL.INFO.C2" = "Drona ta C2 (sub 4 kg) trebuie să păstreze cel puțin 30 m față de persoanele neimplicate, sau 5 m în modul de viteză redusă, și nu trebuie să zboare deasupra lor. Pentru asta ai nevoie de certificatul de pilot la distanță A2.";
+"RESIDENTIAL.INFO.C3C4" = "Drona ta C3 sau C4 (sub 25 kg) trebuie să păstreze cel puțin 150 m față de zonele rezidențiale, comerciale, industriale și de agrement. Deasupra zonelor construite nu este deci posibil niciun zbor în categoria deschisă: ai nevoie de o autorizație de operare în categoria specifică.";
+"RESIDENTIAL.INFO.DK" = "Danemarca are o regulă suplimentară. Nu ai voie să zbori deasupra unei proprietăți private locuite, adică o casă cu grădina sau curtea ei îngrădită sau mărginită de gard viu, fără acordul ocupantului, și trebuie să-l anunți dinainte (§ 19 din drone-bekendtgørelse, BEK 1649). Regula nu se aplică dacă traversezi la 100 m sau mai sus și cu cel puțin 5 m/s, în linie dreaptă, în drum spre altă destinație. Încălcările se sancționează cu amendă.";
+"RESIDENTIAL.INFO.CH" = "Elveția nu face parte din UE, dar a adoptat nemodificat Regulamentul 2019/947 la 1 ianuarie 2023 prin acordul său privind transportul aerian cu UE, așa că se aplică aceleași limite de clasă.";
+"RESIDENTIAL.INFO.NO" = "Norvegia nu face parte din UE, dar prin Acordul SEE aplică integral Regulamentul 2019/947 (din 1 ianuarie 2021), așa că se aplică aceleași limite de clasă.";
+
+"Prohibited Zones" = "Zone interzise";
+"Caution Areas" = "Zone de atenție";
+"Controlled Airspace" = "Spațiu aerian controlat";
+"NO.NOTE.AIRPORT" = "La mai puțin de 5 km de un aeroport. Zborurile cu drona necesită aprobarea prealabilă a controlului traficului aerian.";
+"NO.NOTE.NSM" = "Zonă cu restricții pentru senzori (NSM). Este interzis să transporți camere sau alți senzori fără autorizație.";
+"NO.NOTE.EMBASSY" = "Ambasadă străină. Este interzis să zbori deasupra sau în apropierea incintei.";
+"NO.NOTE.AIRFIELD" = "Aerodrom sau loc de aterizare. Fii atent la traficul cu pilot și cedează-i trecerea.";
+"NO.NOTE.CTR" = "Spațiu aerian controlat (CTR/TIZ). Contactează controlul traficului aerian înainte de zbor.";
+"NO.NOTE.RMZ" = "Zonă cu radio și transponder obligatorii (RMZ/TMZ), în principal pentru aviația cu pilot.";
+"Nature Reserves (Drone Ban)" = "Rezervații naturale (interdicție drone)";
+"Nature Reserves (No Ban)" = "Rezervații naturale (fără interdicție)";
+"NO.NOTE.NATURE_BAN" = "Rezervație naturală cu interdicție pentru drone. Zborul este interzis conform regulamentului de protecție al ariei.";
+"NO.NOTE.NATURE" = "Arie protejată fără interdicție specifică pentru drone, dar zborul poate deranja fauna și poate fi restricționat de legislația privind protecția naturii.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "Pentru drona ta C3 sau C4 (sub 25 kg): categoria deschisă A3 cere cel puțin 150 m distanță orizontală față de zonele rezidențiale, comerciale, industriale și de agrement. Fiind orizontală, zborul mai sus nu ajută. Excepția §21h pentru ≥100 m nu ajută aici, așa că survolul nu este posibil în categoria deschisă la nicio înălțime și necesită o autorizație în categoria specifică.";
+
+"DE.TEMP.WINDOW" = "%1$@ - %2$@";
+
+"Active" = "Activ";
+"Disabled" = "Dezactivat";
+"Unknown" = "Necunoscut";
+"Available" = "Disponibil";
+"Degraded" = "Limitat";
+"Unavailable" = "Indisponibil";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Regula pentru clasa dronei tale";
+"ZONE_FEATURE_TIME_WINDOW" = "Interval de valabilitate";
+
+"Invalid DIPUL URL" = "URL DIPUL nevalid";
+"DIPUL request failed (HTTP %d)" = "Cererea DIPUL a eșuat (HTTP %d)";
+"DIPUL decoding: %@" = "Decodare DIPUL: %@";
+"No DIPUL weather data available" = "Nu există date meteo DIPUL disponibile";
+"Location outside DIPUL coverage (Central Europe only)" = "Loc în afara acoperirii DIPUL (doar Europa Centrală)";
+"Airspace" = "Spațiu aerian";
+"Restricted Zones" = "Zone restricționate";
+"Landing Sites" = "Locuri de aterizare";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Zone geografice";
+"Sensitive Facilities" = "Obiective sensibile";
+"Offline Package Contents" = "Conținutul pachetului offline";
+"DIPUL_OFFLINE_CONTENTS" = "Conține doar straturile critice pentru zbor: spațiul aerian și obiectivele sensibile. Pentru zone naturale, transport, industrie și zone rezidențiale, activează furnizorul online DIPUL.";
+
+"Translation" = "Traducere";
+"Translate provider notes" = "Tradu notele furnizorilor";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Traduce în limba ta notele zonelor scrise în alte limbi (de ex. neerlandeză). Notele uzuale sunt incluse; celelalte sunt traduse pe dispozitiv, ceea ce poate necesita o descărcare unică a limbii.";
+
+"Download Required" = "Descărcare necesară";
+"Delete Data Package" = "Șterge pachetul de date";
+"Downloading Data..." = "Se descarcă datele...";
+"Download Data Package" = "Descarcă pachetul de date";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Pachetul de date offline este descărcat și gata. Poți activa sau dezactiva furnizorul.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Descarcă pachetul de date al acestui furnizor pentru a vedea restricțiile. Pachetul se actualizează automat când apar date noi.";
+"Download Failed" = "Descărcarea a eșuat";
+"Data Package last updated" = "Ultima actualizare a pachetului";
+"Update Now" = "Actualizează acum";
+"Updating Data..." = "Se actualizează datele...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "În această zonă nu sunt permise zboruri cu drona.";
+"NLD.NOTE.MAY_4" = "Zborurile cu drona sunt interzise pe 4 mai (Ziua Comemorării).";
+"NLD.NOTE.MILITARY_ATC" = "Spațiu aerian militar. Zborurile cu drona sunt interzise fără aprobarea explicită a controlului militar al traficului aerian.";
+"NLD.NOTE.LOW_FLY_30M" = "Rută de zbor la joasă înălțime. Dronele din categoria A1 sau A2 (sub 4 kg) pot zbura până la cel mult 30 de metri. Dronele A3 mai grele sunt interzise.";
+"NLD.NOTE.CTR_NO_OPEN" = "Zborurile cu drona în categoria deschisă sunt interzise aici. Zborul este permis doar cu o autorizație de operare specială.";
+"NLD.NOTE.NO_OPEN" = "Zborurile obișnuite cu drona în categoria deschisă sunt interzise aici.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Restricții geografice de zbor (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "Zone geografice UAS (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "Zone geografice UAS (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Zborurile cu drona sunt interzise în această zonă.";
+"BE.NOTE.AUTHORISATION" = "Zborurile cu drona necesită aici o autorizație prealabilă.";
+"BE.NOTE.ALLOWED" = "Pentru această zonă nu se aplică nicio restricție specifică pentru drone.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Zone pentru drone (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Zonă critică pentru siguranța zborurilor: zborurile cu drona sunt interzise.";
+"DK.NOTE.BLUE" = "Zonă critică pentru securitate: zborurile cu drona sunt interzise fără autorizație.";
+"DK.NOTE.ORANGE" = "Zonă de atenție: verifică restricțiile înainte de zbor.";
+"DK.NOTE.NATURE" = "Zonă naturală: zborurile cu drona pot fi restricționate; verifică regulile locale.";
+"DK.RESTRICTED_PERIOD" = "Perioada restricției: %@.";
+"DK.T.HEMS" = "Heliport de urgență al spitalului (HEMS): zborurile cu drona sunt interzise.";
+"DK.T.AIRPORT" = "Zonă de siguranță a aeroportului: zborurile cu drona sunt interzise.";
+"DK.T.SEAPLANE" = "Bază pentru hidroavioane: zborurile cu drona sunt interzise.";
+"DK.T.EMBASSY" = "Ambasadă: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.PRISON" = "Penitenciar: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.POLICE" = "Proprietate a poliției: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.MILITARY" = "Zonă militară: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.COURT" = "Clădire a instanței: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.PALACE" = "Palat regal sau domeniul acestuia: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.INDUSTRY" = "Sit industrial cu risc ridicat: zborurile cu drona sunt interzise fără autorizație.";
+"DK.T.HELIPAD" = "Heliport în apropiere: zboară cu prudență; se pot aplica condiții.";
+"DK.T.PARACHUTE" = "Loc de parașutism în apropiere: zboară cu prudență; se pot aplica condiții.";
+"DK.T.GLIDER" = "Teren de zbor fără motor în apropiere: zboară cu prudență; se pot aplica condiții.";
+"DK.T.PRIVATE_AF" = "Aerodrom privat în apropiere: zboară cu prudență; se pot aplica condiții.";
+"DK.T.NATURA_BIRD" = "Arie Natura 2000 de protecție a păsărilor: zborurile cu drona pot fi restricționate.";
+"DK.T.NATURA_HABITAT" = "Sit Natura 2000 de habitate: zborurile cu drona pot fi restricționate.";
+"DK.T.CONSERVATION" = "Arie naturală protejată: zborurile cu drona pot fi restricționate.";
+"DK.T.DRONE_BAN" = "Zonă de interdicție pentru drone: zborurile cu drona nu sunt permise.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Zone aeroportuare";
+"Military Objects" = "Obiective militare";
+"Protected Areas" = "Arii protejate";
+"Power Network" = "Rețea electrică";
+"Roads" = "Drumuri";
+"Water Sources" = "Surse de apă";
+"Population Height Zones" = "Zone de înălțime pentru localități";
+"Nature" = "Natură";
+"Security" = "Securitate";
+"Population" = "Populație";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Harta restricțiilor pentru drone (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Zborurile cu drona sunt interzise în această zonă.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Înălțime maximă de zbor: %@ m deasupra solului.";
+"FRA.NOTE.NOTIFICATION_900G" = "Pentru aeronavele cu o masă de peste 900 g este necesară o notificare prealabilă.";
+"FRA.NOTE.AGGLOMERATION" = "Zborul deasupra spațiului public din localități este interzis fără autorizația prefecturii (categoria deschisă sau aeromodele).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Zonă de aeroport. Zborurile cu drona sunt interzise pentru siguranța traficului aerian.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Zonă de aeroport. Zborurile cu drona necesită autorizare sau coordonare prealabilă cu operatorul aeroportului sau controlul traficului aerian.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Instalație militară. Zborurile cu drona sunt interzise fără autorizația explicită a Armatei Luxemburgului.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Heliport de spital. Zborurile cu drona necesită coordonare sau notificare prealabilă pentru a nu stânjeni elicopterele medicale de urgență.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Bază sportivă/stadion de fotbal. Zborurile cu drona sunt interzise pentru siguranță și protecția publicului.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Instalație a poliției. Zborurile cu drona necesită autorizarea prealabilă a Poliției Marelui Ducat.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Zonă sensibilă. Zborurile cu drona necesită autorizarea prealabilă a autorității competente.";
+
+"Data Package last updated at %@." = "Pachetul de date a fost actualizat ultima dată la %@.";
+"Data Package Size" = "Dimensiunea pachetului de date";
+"Data Package has not been downloaded yet." = "Pachetul de date nu a fost încă descărcat.";
+
+"Legal Notice" = "Notă juridică";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY nu este consilier juridic. Zonele afișate aici pot fi incomplete sau inexacte, iar safeFLY poate greși. Verifică întotdeauna tu însuți regulile locale în vigoare înainte de fiecare zbor și respectă-le. Ești singurul responsabil pentru zborurile tale: safeFLY nu își asumă nicio răspundere pentru încălcarea legii sau pentru eventualele daune.";
+"Drone rules (Civil Aviation Authority)" = "Reguli pentru drone (autoritatea aeronautică civilă)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Harta dronelor: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "Zone geografice UAS (Transportstyrelsen)";
+"UAS Geo Zones" = "Geozone UAS";
+"Airport & Heliport Zones" = "Zone de aeroport și heliport";
+"Restricted & Danger Areas" = "Zone restricționate și periculoase";
+"SE.NOTE.RWY5K" = "Zonă de protecție a aeroportului (5 km în jurul pistelor). Zborurile cu drona necesită aprobarea controlului traficului aerian.";
+"SE.NOTE.HKP1K" = "Zonă de protecție a heliportului (1 km). Zborurile cu drona necesită aprobarea serviciului de trafic aerian sau a operatorului heliportului.";
+"SE.NOTE.RSTA" = "Zonă restricționată (AIP). Zborurile cu drona sunt interzise fără o autorizație specială de la autoritatea responsabilă; aceasta include toate parcurile naționale din Suedia.";
+"SE.NOTE.DNGA" = "Zonă periculoasă (AIP). În orele publicate aici pot avea loc activități periculoase; nu zbura cât timp zona este activă.";
+"SE.NOTE.CTR" = "Zonă de control/zonă de informare a traficului. Fără autorizare, dronele de până la 10 kg pot zbura aici la cel mult 50 m deasupra solului (10 m pe o rază de 1 km de un heliport); altfel contactează serviciile de trafic aerian.";
+"SE.NOTE.UAS" = "Zonă geografică UAS (Transportstyrelsen). Verifică condițiile zonei înainte de zbor.";
+"SE.NOTE.TEMP" = "Zonă temporară restricționată sau periculoasă (AIP SUP). Zona este închisă sau periculoasă cât timp e activă; verifică intervalul de valabilitate înainte de zbor.";
+"SE.TEMP.WINDOW" = "%1$@ - %2$@";
+"SE.NOTE.NOTAM" = "Restricție cu preaviz scurt (NOTAM). Citește textul NOTAM înainte de zbor.";
+"SE.NOTE.NOTAM.EXTENT" = "Conturul afișat este zona aproximativă de influență a NOTAM-ului, nu limita sa exactă. Zona precisă este dată în textul NOTAM.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "Zone geografice UAS (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Harta aeronautică Flyk";
+"UAS Geographical Zones" = "Zone geografice UAS";
+"FI.NOTE.PROHIBITED" = "Zonă geografică UAS în care zborurile cu drona sunt interzise (de ex. penitenciare, infrastructură critică). Nu zbura aici.";
+"FI.NOTE.AUTHORISATION" = "Zonă geografică UAS. Zborurile cu drona necesită autorizare sau permisiunea părții responsabile (de ex. serviciile de navigație aeriană sau operatorul locului).";
+"FI.NOTE.NO_RESTRICTION" = "Zonă UAS informativă (de ex. un teren de aeromodelism). Nicio restricție specifică pentru drone, dar fii atent la activitatea locală.";
+
+"Offline" = "Offline";
+"Offline Maps" = "Hărți offline";
+"Maps" = "Hărți";
+"Download Area" = "Descarcă zona";
+"OFFLINE_MAPS_FOOTER" = "Descarcă zone de hartă pentru utilizare offline. Alege „Offline” ca stil de hartă pentru a le folosi.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Zonele descărcate sunt disponibile când dispozitivul este offline. Harta de bază folosește OpenFreeMap (date OpenStreetMap). Straturile de geozone necesită în continuare o conexiune la internet.";
+"Area Name" = "Numele zonei";
+"Enter a name for this area" = "Introdu un nume pentru această zonă";
+"Download" = "Descarcă";
+"Cancel" = "Anulează";
+"Delete" = "Șterge";
+"Delete Area" = "Șterge zona";
+"DELETE_AREA_CONFIRMATION" = "Sigur vrei să ștergi această zonă offline? O poți descărca din nou mai târziu.";
+"Downloaded Areas" = "Zone descărcate";
+"Storage Used" = "Spațiu utilizat";
+"No Downloaded Areas" = "Nicio zonă descărcată";
+"Downloading..." = "Se descarcă...";
+"Cancel Download" = "Anulează descărcarea";
+"Active Download" = "Descărcare în curs";
+"Unnamed Area" = "Zonă fără nume";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © contribuitorii OpenStreetMap";
+
+"Find a town, address, or landmark to move the map there." = "Caută o localitate, o adresă sau un reper pentru a muta harta acolo.";
+"Couldn't open that place" = "Locul nu a putut fi deschis";
+"Try again or pick another result." = "Încearcă din nou sau alege alt rezultat.";
+
+"Good to fly" = "Bun de zbor";
+"Fly with caution" = "Zboară cu prudență";
+"Not recommended" = "Nerecomandat";
+"No good window in the next 24 hours" = "Niciun interval bun în următoarele 24 de ore";
+"Updated %@" = "Actualizat %@";
+"Wind (%ld m)" = "Vânt (%ld m)";
+"Wind" = "Vânt";
+"Gusts" = "Rafale";
+"Visibility" = "Vizibilitate";
+"Next 24 hours" = "Următoarele 24 de ore";
+"Now" = "Acum";
+"Wind by altitude" = "Vântul pe înălțimi";
+"Caution from %@ m/s" = "Prudență de la %@ m/s";
+"Not recommended from %@ m/s" = "Nerecomandat de la %@ m/s";
+"Today" = "Azi";
+"Try Again" = "Încearcă din nou";
+"Local time: %@" = "Ora locală: %@";
+"TILE_SUNSET" = "Apus";
+"TILE_SUNRISE %@" = "Răsărit %@";
+"TILE_MAX_GUST" = "Rafală max.";
+"TILE_RAIN" = "Ploaie";
+"TILE_RAIN_CHANCE %@" = "Probabilitate %@";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Nori";
+
+"Wind too strong: %@ m/s at %ld m" = "Vânt prea puternic: %@ m/s la %ld m";
+"Strong wind: %@ m/s at %ld m" = "Vânt puternic: %@ m/s la %ld m";
+"Gusts too strong: %@ m/s" = "Rafale prea puternice: %@ m/s";
+"Strong gusts: %@ m/s" = "Rafale puternice: %@ m/s";
+"Poor visibility: %@ km" = "Vizibilitate slabă: %@ km";
+"Reduced visibility: %@ km" = "Vizibilitate redusă: %@ km";
+"Heavy rain: %@ mm/h" = "Ploaie abundentă: %@ mm/h";
+"Rain: %@ mm/h" = "Ploaie: %@ mm/h";
+"Heavy snow" = "Ninsoare abundentă";
+"Thunderstorms: do not fly" = "Furtuni: nu zbura";
+"Freezing rain: risk of icing" = "Ploaie înghețată: risc de givraj";
+"Rain showers" = "Averse de ploaie";
+"Rain likely within the hour (%@)" = "Ploaie probabilă în următoarea oră (%@)";
+"Chance of rain within the hour: %@" = "Probabilitate de ploaie în următoarea oră: %@";
+"Chance of rain: %@" = "Probabilitate de ploaie: %@";
+"Very cold: batteries drain faster" = "Foarte frig: bateriile se descarcă mai repede";
+"Very hot: risk of overheating" = "Foarte cald: risc de supraîncălzire";
+"Dark: check lighting and night rules" = "Întuneric: verifică luminile și regulile de zbor pe timp de noapte";
+"%@ tomorrow" = "mâine, %@";
+"Until %@" = "Până la %@";
+"For the next 24 hours" = "Pentru următoarele 24 de ore";
+"Better from %@" = "Mai bine de la %@";
+"Improves at %@" = "Se îmbunătățește de la %@";
+"Watch out for" = "Atenție la";
+"Rain chance" = "Probabilitate de ploaie";
+"H:%@ L:%@" = "Max.: %@ Min.: %@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Evaluat pentru drone %@: prudență de la %@ m/s vânt, nerecomandat de la %@ m/s. Schimbă clasa dronei în Setări.";
+
+"Geozones found" = "Geozone găsite";
+"ZONE_COUNT_NONE" = "0 geozone";
+"ZONE_COUNT_ONE" = "1 geozonă";
+"ZONE_COUNT_MANY %ld" = "Geozone: %ld";
+"Checking this spot…" = "Se verifică acest loc…";
+
+"You're offline" = "Ești offline";
+"Weather unavailable" = "Vremea nu este disponibilă";
+"Connect to the internet to load the forecast." = "Conectează-te la internet pentru a încărca prognoza.";
+"The weather service took too long to answer. Try again in a moment." = "Serviciul meteo a răspuns prea greu. Încearcă din nou în câteva momente.";
+"The weather service is busy right now. Try again in a minute." = "Serviciul meteo este ocupat acum. Încearcă din nou peste un minut.";
+"The weather service is having problems. Try again later." = "Serviciul meteo are probleme. Încearcă din nou mai târziu.";
+"The weather service sent data safeFLY couldn't read." = "Serviciul meteo a trimis date pe care safeFLY nu le-a putut citi.";
+"Forecast from %@" = "Prognoză de la %@";
+"Loading forecast" = "Se încarcă prognoza";
+"Open in Apple Maps" = "Deschide în Hărți";
+"Open in Google Maps" = "Deschide în Google Maps";
+"Copy Coordinates" = "Copiază coordonatele";
+"Opens the spot in a maps app or copies its coordinates" = "Deschide locul într-o aplicație de hărți sau îi copiază coordonatele";
+
+"SETTINGS_SUBTITLE" = "Dronă și date";
+
+"UAV_EID_PLACEHOLDER" = "Atinge pentru a edita";
+"PASS_SETTINGS_SUBTITLE" = "Salvează UAV e-ID-ul tău";
+
+"ZONES_SECTION_TITLE" = "De reținut";
+
+"RESIDENTIAL_CARD_TITLE" = "Zone rezidențiale";
+
+"PASS_TITLE" = "Permis dronă";
+"PASS_EMPTY_ID" = "Încă nu ai e-ID";
+"PASS_CLASS" = "Clasă";
+"PASS_WEIGHT" = "Masă max.";
+"PASS_TILT_HINT" = "Înclină telefonul sau trage de permis";
+"PASS_NOTE" = "Permisul arată doar ce ai salvat aici. Nu este un document oficial și nu îți înlocuiește înregistrarea.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Actualizat %@";
+"COUNTRY_PAGE_SUBTITLE" = "Surse de date";
+
+"SUPPORT_CARD_TITLE" = "safeFLY este gratuit";
+"SUPPORT_CARD_TEXT" = "Fără reclame, fără abonament, open source. Te ajută safeFLY să zbori? Atunci poți susține dezvoltarea cu o mică donație.";
+"SUPPORT_CARD_BUTTON" = "Susține safeFLY";
+"SUPPORT_CARD_LATER" = "Nu acum";
+"SUPPORT_CARD_CLOSE" = "Închide";
+
+"SEARCH_TITLE" = "Căutare";
+"SEARCH_SUBTITLE_EMPTY" = "Găsește un loc";
+"SEARCH_SUBTITLE_LOADING" = "Se caută…";
+"SEARCH_SUBTITLE_NONE" = "Niciun rezultat";
+"SEARCH_COUNT_ONE" = "1 rezultat";
+"SEARCH_COUNT_MANY %ld" = "Rezultate: %ld";
+"SEARCH_COUNTRIES_NOTE %@" = "Se caută în: %@. Activează mai multe țări în Setări.";
+"SEARCH_NONE_NOTE %@" = "Nu s-a găsit nimic pentru „%@”. Căutarea acoperă țările care au o sursă de date activată în Setări.";
+"SEARCH_CLEAR" = "Șterge căutarea";
+
+"EID_PRIVACY_NOTE" = "UAV e-ID-ul tău este salvat doar pe acest iPhone. safeFLY nu îl vede niciodată.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Funcționează și offline";
+"WEATHER_OFFLINE_CARD_TEXT" = "Geozonele din pachetele de date descărcate și hărțile tale offline funcționează în continuare. Prognoza se încarcă singură când revii online.";
+"SEARCH_SUBTITLE_OFFLINE" = "Fără conexiune";
+"SEARCH_OFFLINE_TITLE" = "Ești offline";
+"SEARCH_OFFLINE_TEXT" = "Căutarea locurilor necesită o conexiune la internet. Poți totuși să muți singur harta și să verifici geozonele din pachetele de date descărcate.";
+
+"TILE_NIGHT" = "Noapte de la";
+"TILE_NIGHT_UNTIL %@" = "până la %@";
+"TILE_NIGHT_NONE" = "Fără noapte";
+"TILE_NIGHT_ALL" = "Întuneric toată ziua";
+"TILE_CLOUD_BASE %@" = "Baza norilor ~%@ m";
+"TILE_HUMIDITY" = "Umiditate";
+"TILE_DEWPOINT %@" = "Punct de rouă %@";
+"TILE_UV" = "Indice UV";
+"UV_LOW" = "Scăzut";
+"UV_MODERATE" = "Moderat";
+"UV_HIGH" = "Ridicat";
+"UV_VERY_HIGH" = "Foarte ridicat";
+"UV_EXTREME" = "Extrem";
+"PRESSURE_RISING" = "În creștere";
+"PRESSURE_FALLING" = "În scădere";
+"PRESSURE_FALLING_FAST" = "În scădere rapidă";
+"PRESSURE_STEADY" = "Stabilă";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Se aplică de la %1$@ până la %2$@ (ora Irlandei).";
+"IE.NOTE.PROHIBITED" = "Zonă geografică UAS: zborurile cu drona sunt interzise.";
+"IE.NOTE.REQ_AUTHORISATION" = "Zonă geografică UAS: se aplică condiții, iar multe zboruri necesită permisiunea prealabilă a autorității zonei.";
+"IE.NOTE.NO_RESTRICTION" = "Zonă de informare: nu este nevoie de permisiune, dar fii atent la traficul aerian local.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Sit Natura 2000. Irlanda nu are o interdicție generală pentru drone în siturile Natura 2000, dar deranjarea intenționată a păsărilor sau animalelor protejate este infracțiune (Wildlife Acts, S.I. 477/2011), mai ales în sezonul de cuibărit. În parcurile naționale, care se suprapun cu aceste situri, zborul recreativ cu drona este interzis sau necesită o autorizație NPWS. Verifică regulile sitului înainte de zbor.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Zborurile în această zonă necesită permisiunea deținătorului zonei. Solicit-o în scris cu cel puțin cinci zile lucrătoare înainte de zbor; contactul apare pe harta dronelor EANS.";
+"EE.NOTE.PROHIBITED" = "Zborurile cu drona sunt interzise în această zonă.";
+"EE.NOTE.INFO" = "Zonă de informare: aici sunt posibile zboruri în categoria deschisă; respectă condițiile zonei.";
+
+"CAA Bulgaria" = "CAA Bulgaria";
+"BG.NAME.HAIL" = "Punct de lansare a rachetelor antigrindină (%@)";
+"BG.NAME.MOJ" = "Obiectiv al Ministerului Justiției (%@)";
+"BG.MSG.PROHIBITED" = "Zborurile cu drona sunt interzise în această zonă.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Zborurile cu drona sunt interzise în această zonă, cu excepția cazului în care autoritatea aeronautică bulgară (ГД ГВА) ți-a dat permisiunea.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Zborurile cu drona sunt interzise în această zonă, cu excepția celor ale organizației care a solicitat zona.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Zborurile cu drona sunt interzise, cu excepția cazului în care organizația care a solicitat zona dă permisiunea în prealabil. Zborurile respectă atunci condițiile ei.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Zonă de securitate: zborurile cu drona sunt interzise de la sol până la %@ m.";
+"BG.MSG.PROHIBITED_UP_TO" = "Zborurile cu drona sunt interzise de la sol până la %@ m.";
+"BG.MSG.PERMIT" = "Zborurile în această zonă necesită permisiunea prealabilă a autorității aeronautice bulgare (ГД ГВА).";
+"BG.MSG.PERMIT_ABOVE" = "Zborurile peste %@ m în această zonă necesită permisiunea prealabilă a autorității aeronautice bulgare (ГД ГВА).";
+"BG.MSG.LEAD_WORKING_DAYS" = "Depune cererea cu cel puțin %@ zile lucrătoare înainte de zbor.";
+"BG.MSG.LEAD_DAYS" = "Depune cererea cu cel puțin %@ zile înainte de zbor.";
+"BG.MSG.LEAD_ONE_MONTH" = "Depune cererea cu cel puțin o lună înainte de zbor.";
+"BG.MSG.LEAD_MONTHS" = "Depune cererea cu cel puțin %@ luni înainte de zbor.";
+"BG.MSG.NOTIFY_DAYS" = "Anunță persoana de contact a zonei despre zborul planificat cu %@ zile înainte.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Sit Natura 2000. Zonele pentru drone din Bulgaria nu includ ariile protejate. Într-o rezervație naturală, Legea ariilor protejate interzice toate activitățile cu excepția câtorva enumerate, iar direcțiile parcurilor naționale pot restricționa zborurile prin ordin, așa că verifică la direcția parcului sau la inspectoratul regional de mediu (RIOSV) înainte de zbor.";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Se aplică doar cât timp turnul de control (TWR) al aeroportului este deschis.";
+"SK.TEMP.WINDOW" = "%1$@ - %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Sit Natura 2000. În parcurile naționale și rezervațiile naturale (grad de protecție 3-5), orice zbor la mai puțin de 300 m deasupra celui mai înalt obstacol necesită acordul prealabil al autorității de protecție a naturii (Legea 543/2002, § 14-16), inclusiv pentru drone. Verifică gradul de protecție al sitului și întreabă biroul districtual (okresný úrad) înainte de zbor.";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Zonă de interdicție pentru drone în jurul unui aeroport. Zborul aici necesită permisiunea operatorului aeroportului (Isavia). Fără ea poți zbura doar mai jos decât cele mai înalte obstacole pe o rază de 50 m de drona ta (Regulamentul 1360/2024, art. 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Infrastructură publică sensibilă. Legea islandeză interzice zborurile cu drona pe o rază de 150 m de aceasta fără permisiunea proprietarului sau operatorului (Regulamentul 1360/2024, art. 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Arie protejată. Utilizarea dronei aici necesită o autorizație de la Náttúruverndarstofnun (Agenția pentru Conservarea Naturii). În multe locuri, precum Gullfoss, Geysir și Skógafoss, autorizațiile se acordă doar pentru activități comerciale, deci zborurile recreative nu sunt posibile, iar în altele nu sunt posibile din mai până la mijlocul lui septembrie. În Parcul Național Vatnajökull unele zone sunt închise dronelor, iar altele au ore de zbor stabilite.";
+"RESIDENTIAL.INFO.IS" = "Islanda nu face parte din UE, dar prin Acordul SEE aplică Regulamentul 2019/947 (în vigoare din 29 noiembrie 2024 prin Regulamentul 1360/2024), așa că se aplică aceleași limite de clasă. Lângă locuințe se aplică și legislația islandeză privind proprietatea, viața privată și protecția datelor. Dincolo de hartă: utilizarea dronei în orice arie protejată necesită o autorizație de la Náttúruverndarstofnun, iar Parcul Național Þingvellir permite zborurile în zona centrală doar înainte de 09:00 sau după 18:00.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Zonă pentru drone a aeroportului. Înainte de a zbura aici, contactează turnul ROMATSA folosind datele de contact ale acestei zone.";
+"RO.NOTE.CTR" = "Zonă de control a aeroportului (CTR). Zborurile în categoria deschisă până la 120 m trebuie coordonate în prealabil cu turnul ROMATSA; peste 120 m zona este considerată restricționată pentru drone.";
+"RO.NOTE.MIL_CTR" = "Zonă de control a unui aerodrom militar. Zborurile cu drona necesită aprobarea unității Forțelor Aeriene Române menționate în datele de contact ale acestei zone.";
+"RO.NOTE.MIL_NOTAM" = "Zonă de instrucție militară. Cât timp este activată prin NOTAM, zborurile cu drona aici necesită autorizare. Verifică NOTAM-urile în vigoare (stratul Restricții temporare) înainte de zbor.";
+"RO.NOTE.MAPN" = "Zonă restricționată a Ministerului Apărării Naționale (MApN). Zborul aici, precum și orice fotografiere sau filmare aeriană, necesită aprobarea MApN: trimite cererea la aerofoto@mapn.ro cu cel puțin 7 zile lucrătoare înainte.";
+"RO.NOTE.NUCLEAR_PLANT" = "Centrală nucleară. Zborurile cu drona sunt interzise; pot intra doar aeronave de stat românești în misiuni de salvare, medicale, de poliție aeriană sau de urgență nucleară.";
+"RO.NOTE.NUCLEAR" = "Instalație nucleară. Zborul aici necesită aprobarea CNCAN, autoritatea națională de reglementare nucleară (vezi datele de contact ale acestei zone).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Obiectiv al industriei de apărare. Zborul aici necesită aprobarea departamentului de apărare din Ministerul Economiei (vezi datele de contact ale acestei zone).";
+"RO.NOTE.INDUSTRY" = "Obiectiv industrial. Zborul aici necesită acordul operatorului (vezi datele de contact ale acestei zone).";
+"RO.NOTE.AIR_FORCE" = "Zonă a unei baze aeriene militare. Zborul aici necesită aprobarea Forțelor Aeriene Române; trimite cererea cu cel puțin 72 de ore înainte de zbor.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Zonă temporar restricționată (NOTAM). Cât timp este activă, zborurile cu drona nu sunt permise; sunt exceptate doar zborurile de stat și de urgență menționate în NOTAM.";
+"RO.NOTE.NOTAM" = "Activitate temporară în spațiul aerian (NOTAM): zboruri militare, trageri, zbor fără motor sau alte operațiuni cu drone. Citește textul NOTAM și coordonează-te cu ROMATSA înainte de a zbura aici cât timp este activ.";
+
+"RO.CONTACT" = "Contact: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ - %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Sit Natura 2000. România nu are o interdicție națională pentru drone în ariile protejate, dar fiecare parc național și natural își stabilește propriile reguli conform OUG 57/2007: de exemplu, Parcul Național Piatra Craiului cere acordul scris al administrației parcului, solicitat cu cel puțin 3 zile înainte, pentru zborurile cu drona în zonele de protecție strictă. Verifică regulamentul parcului sau întreabă administrația înainte de zbor.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Zborurile cu drona sunt interzise în această zonă și nu există nicio procedură de solicitare a autorizației.";
+"LV.NOTE.INFORMATION" = "Zonă de informare: nicio restricție suplimentară, dar ține cont de pericolul publicat.";
+"LV.TEMP.WINDOW" = "În vigoare de la %1$@ până la %2$@ (ora Rigăi).";
+"LV.TEMP.UPCOMING" = "Încă nu este în vigoare. Programată de la %1$@ până la %2$@ (ora Rigăi).";
+"LV.TEMP.HOURS" = "Se aplică doar în orele publicate: %@ (ora Rigăi).";
+"LV.TEMP.OUTSIDE_HOURS" = "Nu este în vigoare la această oră. Se aplică doar în orele publicate: %@ (ora Rigăi).";
+"LV.TEMP.TIME_RANGE" = "%1$@ - %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Sit Natura 2000. În Letonia fiecare sit Natura 2000 este un teritoriu natural special protejat, iar multe au propriile reguli de zbor: în Parcul Național Ķemeri orice zbor sub 300 m necesită permisiunea scrisă a Agenției pentru Conservarea Naturii, iar în alte parcuri și rezervații zborurile joase sunt interzise în zonele cele mai stricte sau sezonier. Doar o parte dintre acestea apar în zonele LGS, așa că verifică regulile sitului sau întreabă Agenția pentru Conservarea Naturii (daba.gov.lv) înainte de zbor.";
+"RESIDENTIAL.INFO.LV" = "Letonia adaugă o regulă generală: evită pe cât posibil să zbori deasupra oamenilor, vehiculelor în trafic, animalelor, clădirilor și construcțiilor și traversează proprietățile altora doar cât mai scurt timp, pe ruta cea mai sigură (Hotărârea Cabinetului de Miniștri nr. 248 din 2024, punctul 2).";
+
+"CAA Slovenia" = "CAA Slovenia";
+"SI.DATASET.BUILT_UP" = "Zone construite";
+"SI.BUILT_UP.NAME" = "Zonă construită";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Zone construite neverificate";
+"SI.NOTE.BUILT_UP" = "Slovenia interzice zborurile în categoria deschisă deasupra zonelor construite (art. 14 din decretul național privind dronele). Singura excepție: drona cântărește sub 1200 g (clasa C0, C1 sau C2, sau sub 250 g fără clasă), rămâi la cel mult 50 m deasupra solului, zbori doar ziua, ai acordul proprietarului sau ocupantului terenului pe care îl survolezi și anunți zborul la CAA Slovenia cu cel puțin 12 ore înainte (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Slovenia interzice zborurile în categoria deschisă deasupra zonelor construite (art. 14 din decretul național privind dronele). Excepția pentru dronele sub 1200 g nu acoperă dronele C3 sau C4, așa că aici ai nevoie de categoria specifică, iar zborul trebuie totuși anunțat la CAA Slovenia (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Stratul cu zonele construite al CAA Slovenia nu a putut fi accesat (este disponibil doar online). În Slovenia zborurile în categoria deschisă deasupra clădirilor și construcțiilor locuite sunt interzise, cu excepția cazului în care drona are sub 1200 g, rămâne la cel mult 50 m, zboară ziua, are acordul proprietarului terenului și zborul a fost anunțat cu 12 ore înainte (uav@caa.si). Verifică dacă te afli deasupra unei zone construite înainte de zbor.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Zonă restricționată, activă conform NOTAM. Verifică NOTAM-urile în vigoare și închiderile spațiului aerian de la Slovenia Control înainte de zbor și nu zbura cât timp zona este activă.";
+"SI.NOTE.DANGER_NOTAM" = "Zonă periculoasă, activă conform NOTAM. Verifică NOTAM-urile în vigoare de la Slovenia Control înainte de zbor.";
+"SI.NOTE.PROHIBITED" = "Zborul cu drona este interzis aici, cu excepția cazului în care operatorul zonei a dat aprobarea în prealabil.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Spania";
+"country.cyprus" = "Cipru";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Cipru";
+"Aerial Photography Zones" = "Zone de fotografiere aeriană";
+"Railways & Critical Infrastructure" = "Căi ferate și infrastructură critică";
+"CY.MSG.OPERATOR_APPROVAL" = "Zborurile cu drona aici necesită aprobarea prealabilă a operatorului obiectivului.";
+"CY.MSG.ACCESS_CONDITIONS" = "Condițiile de acces pentru această zonă sunt publicate pe drones.gov.cy. Verifică-le înainte de zbor.";
+"CY.MSG.PERMIT" = "Zborurile cu drona aici necesită o permisiune specială de la autoritatea competentă: %@.";
+"CY.MSG.COUNTER_UAS" = "Aici pot funcționa sisteme electronice anti-dronă care pot doborî o dronă.";
+"RESIDENTIAL.INFO.ES" = "Spania adaugă o regulă națională pentru zonele urbane (Decretul Regal 517/2024): zonele construite, inclusiv zonele rezidențiale, comerciale și industriale, precum și parcurile și plajele publice, sunt considerate mediu urban. Înainte de a zbura acolo, operatorul trebuie să notifice Ministerul de Interne cu cel puțin 5 zile calendaristice înainte, iar survolarea clădirilor, sau apropierea de ele sub distanțele minime, necesită permisiunea proprietarului sau a administratorului.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Sit Natura 2000. Harta pentru drone a ENAIRE nu include ariile naturale. În parcurile naționale din Spania, zborul la mai puțin de 3.000 m deasupra solului necesită o autorizare expresă (Legea parcurilor naționale 30/2014, art. 7.3), iar multe parcuri naturale regionale interzic sau limitează dronele în planurile lor de management. Întreabă parcul sau autoritatea regională de mediu înainte de zbor.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Sit Natura 2000. Zonele pentru drone ale DCA nu includ ariile naturale și nu s-a putut confirma o interdicție generală pentru drone în ariile protejate din Cipru. Deranjarea păsărilor sălbatice, mai ales în locurile de cuibărit și de odihnă, este o infracțiune, iar parcurile forestiere își pot stabili propriile reguli, așa că întreabă Department of Environment sau Department of Forests înainte de zbor.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Zonă dens populată (zonă restricționată LKR316, instituită pentru siguranță, viață privată și protecție împotriva zgomotului). Restricționează zborurile din subcategoriile A1 și A2: înainte de zbor, verifică condițiile zonei în DroneMap. Sunt exceptate dronele care nu necesită înregistrarea operatorului.";
+"CZ.NOTE.HOP_A3" = "Zonă locuită. Subcategoria A3 cere cel puțin 150 m față de zonele rezidențiale, comerciale, industriale și de agrement, deci zborurile A3 nu sunt posibile aici. Această limită nu restricționează zborurile A1 și A2.";

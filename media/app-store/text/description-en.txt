@@ -1,10 +1,10 @@
-safeFLY shows you where you're allowed to fly your drone. Official geozone data from 19 European countries, offline maps, flight weather and your drone pass in one app.
+safeFLY shows you where you're allowed to fly your drone. Official geozone data from 23 European countries, offline maps, flight weather and your drone pass in one app.
 
 FLY WITH CONFIDENCE
 Tap anywhere on the map and safeFLY explains the rules at that exact spot: no-fly zones, altitude limits, conditional areas and temporary restrictions, all drawn directly from each country's official drone-zone data. Every zone comes with its rule in plain language and the legal source behind it.
 
 COVERAGE
-Austria, Belgium, Bulgaria, Denmark, Estonia, Finland, France, Germany, Iceland, Ireland, Latvia, Luxembourg, Netherlands, Norway, Romania, Slovakia, Slovenia, Sweden and Switzerland. A clear coverage overview dims areas without data, so you always know what you're looking at.
+Austria, Belgium, Bulgaria, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Iceland, Ireland, Latvia, Liechtenstein, Luxembourg, Netherlands, Norway, Romania, Slovakia, Slovenia, Spain, Sweden and Switzerland. A clear coverage overview dims areas without data, so you always know what you're looking at.
 
 FLIGHT WEATHER
 See at a glance whether it's good to fly and until when. Wind at 10, 50, 100 and 150 m, gusts, visibility, precipitation, sunrise and sunset, plus a 24-hour forecast to pick the right moment.
@@ -22,6 +22,7 @@ EVERYTHING A PILOT NEEDS
 - Nature-reserve overlays where drone restrictions apply
 - Fast location search across all enabled countries
 - Digital drone pass with your UAV e-ID
+- Available in 19 languages
 
 FREE AND OPEN SOURCE
 Everything in safeFLY is free: every country, offline maps and offline zone packages, with no purchases, no ads and no account. safeFLY's code is public on GitHub, so anyone can view, audit and contribute.

@@ -1,0 +1,4 @@
+/* Czech InfoPlist localization */
+
+NSLocationWhenInUseUsageDescription = "Vaši polohu potřebujeme, abychom vám ukázali geozóny a omezení letů pro váš dron v okolí.";
+NSLocationAlwaysAndWhenInUseUsageDescription = "Vaši polohu potřebujeme, abychom vám ukázali geozóny a omezení letů pro váš dron v okolí.";

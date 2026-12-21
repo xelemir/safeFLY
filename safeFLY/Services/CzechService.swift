@@ -18,6 +18,9 @@ struct CzechFeatureInfoRecord: ProviderRawRecord {
     let detail: String?
     let category: ZoneCategory
     let verdict: FlightAssessmentOutcome
+    // Localized rule text and its legal basis, for the layers whose rule is known.
+    var note: String? = nil
+    var legalReference: String? = nil
 
     nonisolated var providerID: String { CzechProvider.providerID }
 }
@@ -142,11 +145,11 @@ final class CzechProvider: GeospatialProvider, @unchecked Sendable {
         case "Zeleznice_buffer_5m", "Zeleznice_buffer_60m": return (.railway, .conditional)
         // Drinking-water reservoirs/sources: only with the water authority's consent.
         case "nadzemni_zdroje_pitne_vody": return (.restrictedArea, .conditional)
-        // Densely populated areas (A1/A2): conditions apply (flight plan, distance to people).
-        // A population-density class of the terrain, not a residential no-fly zone.
+        // Densely populated areas, restricted area LKR316 (HOP): built from enlarged building
+        // footprints; it restricts A1 and A2 flights (registration-free drones are exempt).
         case "CZ_HOP_A1A2": return (.populatedArea, .conditional)
-        // Sparsely populated (A3) and the raw population grid are informational only.
-        case "EU_HOP_A3", "GHS_POP_period_2025": return (.populatedArea, .allowed)
+        // Settled areas for A3: the EASA 150 m separation (UAS.OPEN.040) rules A3 out here.
+        case "EU_HOP_A3": return (.populatedArea, .conditional)
         default: return fallback
         }
     }
@@ -320,7 +323,11 @@ final class CzechProvider: GeospatialProvider, @unchecked Sendable {
             return []
         }
 
-        return results.map { result in
+        return results.compactMap { result in
+            // The HOPs service also carries GHS_POP, a population raster: identify answers every
+            // point with a pixel colour (transparent where nobody lives), so it is not a zone and
+            // would put a "populated area" tile on every tap. The HOP polygons are the real data.
+            guard !Self.ignoredLayers.contains(result.layerName ?? "") else { return nil }
             let attributes = result.attributes ?? [:]
             let name = ["nazev2", "nazev", "NAZEV", "Name", "name", "popis"]
                 .compactMap { attributes[$0]?.stringValue }
@@ -334,8 +341,32 @@ final class CzechProvider: GeospatialProvider, @unchecked Sendable {
                 name: name,
                 detail: result.layerName,
                 category: classification.category,
-                verdict: classification.verdict
+                verdict: classification.verdict,
+                note: Self.noteKey(layerName: result.layerName).map {
+                    NSLocalizedString($0, comment: "Czech populated-area rule")
+                },
+                legalReference: Self.legalReference(layerName: result.layerName,
+                                                    measure: attributes["OOP"]?.stringValue)
             )
+        }
+    }
+
+    nonisolated private static let ignoredLayers: Set<String> = ["GHS_POP_period_2025"]
+
+    nonisolated private static func noteKey(layerName: String?) -> String? {
+        switch layerName {
+        case "CZ_HOP_A1A2": return "CZ.NOTE.HOP_A1A2"
+        case "EU_HOP_A3": return "CZ.NOTE.HOP_A3"
+        default: return nil
+        }
+    }
+
+    // The densely populated areas carry their measure of general nature ("LKR316") as data.
+    nonisolated private static func legalReference(layerName: String?, measure: String?) -> String? {
+        switch layerName {
+        case "CZ_HOP_A1A2": return "ÚCL, OOP \(measure ?? "LKR316")"
+        case "EU_HOP_A3": return "Regulation (EU) 2019/947, UAS.OPEN.040"
+        default: return nil
         }
     }
 }
@@ -351,10 +382,10 @@ struct CzechZoneNormalizer: ZoneFeatureNormalizing, Sendable {
                 restrictionLevel: czechRecord.verdict,
                 name: czechRecord.name,
                 sourceDeclaredType: czechRecord.detail,
-                sourceDeclaredRestriction: nil,
+                sourceDeclaredRestriction: czechRecord.note,
                 lowerLimit: nil,
                 upperLimit: nil,
-                legalReference: nil,
+                legalReference: czechRecord.legalReference,
                 source: SourceProvenance(providerID: czechRecord.providerID, sourceLayerID: czechRecord.serviceID),
                 restrictionSourceLanguage: nil
             )

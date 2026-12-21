@@ -17,9 +17,10 @@ enum BuiltInProviders {
         ProviderRegistration(provider: DIPULOfflineProvider(), normalizer: DIPULOfflineZoneNormalizer()),
         ProviderRegistration(provider: FranceProvider(), normalizer: FranceZoneNormalizer()),
         ProviderRegistration(provider: SwitzerlandProvider(), normalizer: SwitzerlandZoneNormalizer()),
-        // Czechia (ŘLP ČR DroneMap) is intentionally NOT registered: its terms prohibit
-        // derived/public use regardless of the app being free. CzechService.swift is kept in
-        // the repo so it can be re-registered the moment a written agreement is in place.
+        // Czechia (ŘLP ČR DroneMap) ships its own nature, power, rail and road layers, so it needs
+        // no EU nature backfill. Licence note: the ŘLP ČR terms restrict derived/public use; it is
+        // registered at the owner's request, with the open question tracked outside the code.
+        ProviderRegistration(provider: CzechProvider(), normalizer: CzechZoneNormalizer()),
         // Sweden (LFV Drönarkartan) is plain CC BY 4.0 per LFV's own product specification at
         // daim.lfv.se/echarts/dronechart/API/ ("For licence terms ... see the following Creative
         // Commons licence: creativecommons.org/licenses/by/4.0/"). No NC and no ND clause, so
@@ -41,6 +42,10 @@ enum BuiltInProviders {
         ProviderRegistration(provider: LatviaProvider(), normalizer: LatviaZoneNormalizer()),
         ProviderRegistration(provider: RomaniaProvider(), normalizer: RomaniaZoneNormalizer()),
         ProviderRegistration(provider: SlovakiaProvider(), normalizer: SlovakiaZoneNormalizer()),
+        // Spain (ENAIRE, live ArcGIS) and Cyprus (DCA, offline ED-269 file) carry no nature
+        // reserves either; both are backfilled by the EU layer below.
+        ProviderRegistration(provider: SpainProvider(), normalizer: SpainZoneNormalizer()),
+        ProviderRegistration(provider: CyprusProvider(), normalizer: CyprusZoneNormalizer()),
         // The countries whose national feed carries no nature reserves, grouped at the bottom,
         // with the EU nature-reserve layer that backfills them placed last of all.
         ProviderRegistration(provider: AustriaProvider(), normalizer: AustriaZoneNormalizer()),
@@ -55,7 +60,9 @@ enum BuiltInProviders {
         ProviderRegistration(provider: ProtectedAreasProvider.bulgaria(), normalizer: ProtectedAreasZoneNormalizer()),
         ProviderRegistration(provider: ProtectedAreasProvider.slovakia(), normalizer: ProtectedAreasZoneNormalizer()),
         ProviderRegistration(provider: ProtectedAreasProvider.romania(), normalizer: ProtectedAreasZoneNormalizer()),
-        ProviderRegistration(provider: ProtectedAreasProvider.latvia(), normalizer: ProtectedAreasZoneNormalizer())
+        ProviderRegistration(provider: ProtectedAreasProvider.latvia(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.spain(), normalizer: ProtectedAreasZoneNormalizer()),
+        ProviderRegistration(provider: ProtectedAreasProvider.cyprus(), normalizer: ProtectedAreasZoneNormalizer())
     ]
 }
 
@@ -66,6 +73,9 @@ final class ProvidersStore: ObservableObject {
     @Published private(set) var zoneQueryResult: ZoneQueryResult?
     @Published private(set) var isLoading = false
     @Published private(set) var configurationRevision = 0
+    // Flips once the launch-time status probe has answered (or had nothing to probe). The
+    // launch screen waits on it so the map opens with real provider states, not "unknown".
+    @Published private(set) var hasFinishedInitialStatusRefresh = false
     @Published var enabledProviderIDs: Set<String> {
         didSet {
             invalidateRenderGeneration()
@@ -93,6 +103,7 @@ final class ProvidersStore: ObservableObject {
 
         Task {
             await refreshAllStatuses()
+            hasFinishedInitialStatusRefresh = true
         }
     }
 

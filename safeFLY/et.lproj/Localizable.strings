@@ -1,0 +1,718 @@
+/* Estonian localization for safeFLY */
+
+"Fly" = "Lenda";
+"Settings" = "Seaded";
+"Search" = "Otsi";
+"Search location" = "Otsi kohta";
+"No locations found" = "Kohti ei leitud";
+"Drone Map" = "Droonikaart";
+"Zoom in to see geozones" = "Suumi sisse, et näha geotsoone";
+"Source geodata: %@" = "Ruumiandmete allikas: %@";
+"Source geodata: No enabled providers" = "Ruumiandmete allikas: ühtegi pakkujat pole sisse lülitatud";
+"Source geodata: No coverage in this area" = "Ruumiandmete allikas: selles piirkonnas pole katvust";
+"Standard" = "Tavaline";
+"Hybrid" = "Hübriid";
+"Satellite" = "Satelliit";
+"Map Style" = "Kaardi stiil";
+"Map" = "Kaart";
+"Weather" = "Ilm";
+"No Restrictions" = "Piiranguid pole";
+"Flight allowed" = "Lendamine lubatud";
+"Checking zone information..." = "Tsooniteabe kontrollimine...";
+"FLIGHT_PERMITTED" = "Lendamine lubatud";
+"PERMITTED_UNDER_CONDITIONS" = "Lubatud tingimustel";
+"FLIGHT_PROHIBITED" = "Lendamine keelatud";
+"ALTITUDE_UP_TO" = "Kuni %@";
+"ALTITUDE_FROM" = "Alates %@";
+
+"FLIGHT_ALLOWED" = "Siinsed tsoonid lubavad droonilende.";
+
+"AERODROME_CONDITIONAL" = "Lendamine lubatud erikategoorias VÕI lennujuhtimise, lennujuhatuse või lennuvälja/kopteriplatsi käitaja nõusolekul";
+"AIRPORT_PROHIBITED" = "Lendamine keelatud: lennujaama tsoon. Lubatud ainult erikategoorias sobiva riskihinnanguga";
+"CONTROL_ZONE_CLEARANCE" = "Lendamiseks on vaja lennujuhtimise luba";
+"MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Lendamine lubatud, kui: lennatakse erikategoorias riskihinnanguga, VÕI haldaja nõusolekul, VÕI kui kõrgus < külgkaugus JA külgkaugus > 10 m";
+"WATERWAYS_CONDITIONS" = "Lendamine lubatud, kui: kõrgus ≥100 m, lühim marsruut, laevadest/rajatistest eemal, VÕI haldaja nõusolekul";
+"NATURE_AUTHORITY_CONSENT" = "Lendamine lubatud looduskaitseasutuse nõusolekul, VÕI muul kui spordi-/vabaajaeesmärgil üle 100 m kõrgusel kaitse-eesmärki arvestades";
+"RESIDENTIAL_CONDITIONS" = "Lendamine lubatud omaniku nõusolekul, VÕI kui droon kaalub ≤0,25 kg ja sellel pole salvestusseadet, VÕI ≥100 m kõrgusel, kui see on tegevuse jaoks vajalik, privaatsus on kaitstud ja ainult kell 6.00–22.00";
+"TEMP_NO_FLY_PROHIBITED" = "Ajutine lennukeelutsoon: lendamine keelatud aktiivsel ajal";
+"INACTIVE_TEMP_RESTRICTION" = "Mitteaktiivne ajutine piirang: praegu ei kehti, kuid kontrolli aktiveerimisaegu";
+"RESTRICTED_ZONE_CHECK" = "Piiranguga lennuala: kontrolli konkreetseid tingimusi ja vajalikke lube";
+"MODEL_FLYING_FIELD_CAUTION" = "Lähedal on mudellennuväli: ole ettevaatlik, et vältida kokkupõrkeid, eriti BVLOS-lendudel. Lepi kohalike lendajatega kokku";
+"CONSENT_REQUIRED" = "Lendamine lubatud pädeva asutuse või rajatise käitaja selgesõnalisel nõusolekul";
+"OUTSIDE_OPERATING_HOURS" = "Lendamine lubatud väljaspool lahtiolekuaegu/ujumisaegu";
+"NATIONAL_PARK_CONDITIONS" = "Lendamine lubatud looduskaitseasutuse nõusolekul VÕI kui piirkondlikud reeglid seda lubavad. Kõrguse erandid EI kehti";
+"QUERY_FAILED" = "Päring ebaõnnestus: %@";
+
+"ZONE_RESULT_CLEAR_MESSAGE" = "Siit kohast tsoone ei leitud. Üldised drooniseadused kehtivad endiselt.";
+"ZONE_RESULT_CONDITIONAL_MESSAGE" = "Võid siin lennata, kui täidad allpool toodud tsoonide tingimused.";
+"ZONE_RESULT_PROHIBITED_MESSAGE" = "Vähemalt üks siinne tsoon keelab droonilennud.";
+"ZONE_RESULT_NOT_ASSESSED_TITLE" = "Ükski kiht pole sisse lülitatud";
+"ZONE_RESULT_NO_LAYERS_MESSAGE" = "Lülita seadetes sisse vähemalt üks kaardikiht, et seda kohta kontrollida.";
+"ZONE_RESULT_UNAVAILABLE_TITLE" = "Seda kohta ei õnnestunud kontrollida";
+"ZONE_RESULT_OUTSIDE_COVERAGE_MESSAGE" = "safeFLY-l pole selle piirkonna kohta tsooniandmeid.";
+"ZONE_RESULT_NO_DATA_MESSAGE" = "Selle koha kohta polnud tsooniandmeid saadaval.";
+"ZONE_RESULT_INVALID_RESPONSE_MESSAGE" = "Andmeallikas saatis vastuse, mida safeFLY ei suutnud lugeda.";
+"ZONE_RESULT_REQUEST_FAILED_MESSAGE" = "Kontrolli ühendust ja proovi uuesti.";
+"ZONE_RESULT_OFFLINE_CLEAR_MESSAGE" = "Võrguühenduseta andmetest tsoone ei leitud. Need võivad olla puudulikud või aegunud, seega vastutad ise reeglite kontrollimise eest enne lendu.";
+"Offline Data" = "Võrguühenduseta andmed";
+"Download Visible Map" = "Laadi nähtav kaart alla";
+"ZONE_FEATURE_ALTITUDE" = "Kõrgus";
+"ZONE_FEATURE_LEGAL_REFERENCE" = "Õiguslik alus";
+
+"TYPE.FLUGPLATZ" = "Lennuväli/kopteriplats";
+"TYPE.FLUGHAFEN" = "Lennujaam";
+"TYPE.KONTROLLZONE" = "Kontrolltsoon";
+"TYPE.ED-R" = "Piiranguala";
+"TYPE.WOHNGRUNDSTUECK" = "Elamukinnistu";
+"TYPE.FREIBAD" = "Välibassein/rand";
+"TYPE.INDUSTRIEANLAGE" = "Tööstusrajatis";
+"TYPE.KRAFTWERK" = "Elektrijaam";
+"TYPE.UMSPANNWERK" = "Alajaam";
+"TYPE.STROMLEITUNG" = "Elektriliin";
+"TYPE.WINDKRAFTANLAGE" = "Tuulepark";
+"TYPE.JVA" = "Vangla";
+"TYPE.MILITAERANLAGE" = "Sõjaväerajatis";
+"TYPE.LABOR" = "BSL-4 labor";
+"TYPE.BEHORDE" = "Ametiasutus";
+
+"LAYER.flugplaetze" = "Lennuväli/kopteriplats";
+"LAYER.flughaefen" = "Lennujaam";
+"LAYER.kontrollzonen" = "Kontrolltsoon";
+"LAYER.flugbeschraenkungsgebiete" = "Piiranguga lennuala";
+"LAYER.bundesautobahnen" = "Kiirtee";
+"LAYER.bundesstrassen" = "Põhimaantee";
+"LAYER.bahnanlagen" = "Raudteerajatis";
+"LAYER.binnenwasserstrassen" = "Siseveetee";
+"LAYER.seewasserstrassen" = "Meretee";
+"LAYER.schifffahrtsanlagen" = "Laevandusrajatis";
+"LAYER.wohngrundstuecke" = "Elamukinnistu";
+"LAYER.populated_area" = "Asustatud ala";
+"LAYER.freibaeder" = "Välibassein/rand";
+"LAYER.industrieanlagen" = "Tööstusrajatis";
+"LAYER.kraftwerke" = "Elektrijaam";
+"LAYER.umspannwerke" = "Alajaam";
+"LAYER.stromleitungen" = "Elektriliin";
+"LAYER.windkraftanlagen" = "Tuulepark";
+"LAYER.justizvollzugsanstalten" = "Vangla/kinnine psühhiaatriaosakond";
+"LAYER.militaerische_anlagen" = "Sõjaväerajatis";
+"LAYER.labore" = "BSL-4 labor";
+"LAYER.behoerden" = "Ametiasutus";
+"LAYER.diplomatische_vertretungen" = "Diplomaatiline/konsulaarne esindus";
+"LAYER.internationale_organisationen" = "Rahvusvaheline organisatsioon";
+"LAYER.polizei" = "Politsei kinnistu";
+"LAYER.sicherheitsbehoerden" = "Julgeolekuasutus";
+"LAYER.krankenhaeuser" = "Haigla";
+"LAYER.nationalparks" = "Rahvuspark";
+"LAYER.naturschutzgebiete" = "Looduskaitseala";
+"LAYER.ffh-gebiete" = "Loodusdirektiivi ala";
+"LAYER.vogelschutzgebiete" = "Linnuala";
+"LAYER.temporaere_betriebseinschraenkungen" = "Ajutine lennukeelutsoon";
+"LAYER.inaktive_temporaere_betriebseinschraenkungen" = "Mitteaktiivne ajutine lennukeelutsoon";
+"LAYER.modellflugplaetze" = "Mudellennuväli";
+"Drone Class" = "Drooni klass";
+"UAV e-ID" = "UAV e-ID";
+"Drone Information" = "Drooni andmed";
+"Save your UAV e-ID (e.g., DEU3otef849kry8h)" = "Salvesta oma UAV e-ID (nt DEU3otef849kry8h)";
+"Aviation" = "Lennundus";
+"Infrastructure" = "Taristu";
+"Restricted Areas" = "Piirangualad";
+"Resources" = "Allikad";
+"DFS DIPUL Datasource" = "DFS DIPUL andmeallikas";
+"Version" = "Versioon";
+"Version %@" = "Versioon %@";
+"App Version %@" = "Rakenduse versioon %@";
+"© %@ Jan Grüttefien and safeFLY contributors" = "© %@ Jan Grüttefien ja safeFLY kaasautorid";
+"About" = "Teave";
+"Airports" = "Lennujaamad";
+"Aerodromes" = "Lennuväljad";
+"Control Zones" = "Kontrolltsoonid";
+"Temporary Restrictions" = "Ajutised piirangud";
+"Expired Temporary Restrictions" = "Aegunud ajutised piirangud";
+"Model Flying Fields" = "Mudellennuväljad";
+"Motorways" = "Kiirteed";
+"Highways" = "Põhimaanteed";
+"Railways" = "Raudteed";
+"Waterways" = "Veeteed";
+"Industrial Facilities" = "Tööstusrajatised";
+"Residential Property" = "Elamukinnistud";
+"Recreational Areas" = "Puhkealad";
+"Government Buildings" = "Riigiasutuste hooned";
+"Nature Reserves" = "Looduskaitsealad";
+
+"Support the Developer" = "Toeta arendajat";
+"Unknown Location" = "Tundmatu koht";
+"No Weather Data" = "Ilmaandmed puuduvad";
+"Move the map to see weather conditions" = "Liiguta kaarti, et näha ilma";
+
+"Hourly Forecast" = "Tunniprognoos";
+"Detailed Information" = "Üksikasjad";
+
+"Temperature" = "Temperatuur";
+"Sun" = "Päike";
+"Pressure (QNH)" = "Õhurõhk (QNH)";
+"Cloud Cover" = "Pilvisus";
+"Dew Point" = "Kastepunkt";
+"Max Gust" = "Suurim iil";
+"Precipitation" = "Sademed";
+"Rain Chance" = "Vihma tõenäosus";
+"UV Index" = "UV-indeks";
+"Feels like %@" = "Tundub nagu %@";
+
+"Optimal flight conditions" = "Parimad lennutingimused";
+"Limited - exercise caution" = "Piiratud: ole ettevaatlik";
+"Flight not recommended" = "Lendamine pole soovitatav";
+
+"Clear" = "Selge";
+"Mainly clear" = "Peamiselt selge";
+"Partly cloudy" = "Vahelduv pilvisus";
+"Overcast" = "Pilves";
+"Fog" = "Udu";
+"Drizzle" = "Uduvihm";
+"Freezing Drizzle" = "Jäätuv uduvihm";
+"Rain" = "Vihm";
+"Freezing Rain" = "Jäätuv vihm";
+"Snow" = "Lumi";
+"Showers" = "Hoovihm";
+"Snow Showers" = "Hooglumi";
+"Thunderstorm" = "Äike";
+
+"Low" = "Madal";
+"Moderate" = "Mõõdukas";
+"High" = "Kõrge";
+"Very High" = "Väga kõrge";
+"Extreme" = "Äärmuslik";
+
+"Wind Profile (AGL)" = "Tuuleprofiil (AGL)";
+"Gust: %.1f m/s" = "Iil: %.1f m/s";
+
+"North" = "Põhi";
+"Northeast" = "Kirre";
+"East" = "Ida";
+"Southeast" = "Kagu";
+"South" = "Lõuna";
+"Southwest" = "Edel";
+"West" = "Lääs";
+"Northwest" = "Loe";
+
+"Weather data by Open-Meteo.com" = "Ilmaandmed: Open-Meteo.com";
+"Wind profile data by DIPUL/DFS (ICON-D2)" = "Tuuleprofiil: DIPUL/DFS (ICON-D2)";
+
+"ONBOARDING.WELCOME.TITLE" = "Tere tulemast safeFLY-sse";
+"ONBOARDING.WELCOME.DESCRIPTION" = "See tutvustus näitab sulle safeFLY olulisemaid õhuruumi tööriistu. Libista vasakule või puuduta 'Alusta'.";
+"ONBOARDING.AIRSPACE.TITLE" = "Rohkem teavet";
+"ONBOARDING.AIRSPACE.DESCRIPTION" = "Puuduta kaarti, et näha selle koha üksikasjalikku geotsoonide teavet.";
+"ONBOARDING.LOCATION.TITLE" = "Asukoha juurdepääs";
+"ONBOARDING.LOCATION.DESCRIPTION" = "Luba asukoha juurdepääs, et näha oma praeguse asukoha õhuruumi teavet.";
+"ONBOARDING.WEATHER.TITLE" = "Ilmanõuanded";
+"ONBOARDING.WEATHER.DESCRIPTION" = "Ilma vahekaardil näed praegust ilma ja tuuleprognoose eri kõrgustel.";
+"ONBOARDING.READY.TITLE" = "Valmis õhkutõusuks";
+"ONBOARDING.READY.DESCRIPTION" = "Pea meeles, et safeFLY ei ole õigusnõustamine ja tsoonid võivad olla puudulikud või ebatäpsed. Vastutad oma lendude eest ainuisikuliselt.";
+"ONBOARDING.BUTTON.GET_STARTED" = "Alusta";
+"ONBOARDING.BUTTON.ACTIVATE_LOCATION" = "Lülita asukoht sisse";
+"ONBOARDING.BUTTON.SAFE_FLIGHT" = "Lendame!";
+"ONBOARDING.BUTTON.CONTINUE" = "Jätka";
+
+"C0 - <250g" = "C0 - <250g";
+"C1 - <900g" = "C1 - <900g";
+"C2 - <4kg" = "C2 - <4kg";
+"C3 - <25kg" = "C3 - <25kg";
+"C4 - <25kg" = "C4 - <25kg";
+"Play App Introduction Again" = "Näita tutvustust uuesti";
+"App Setup" = "Rakenduse seadistus";
+"Done" = "Valmis";
+"App Webpage & Status" = "Veebileht ja olek";
+"Contact & Feedback" = "Kontakt ja tagasiside";
+
+"Providers" = "Pakkujad";
+"Enable provider explanatory text" = "Lülita sisse vajalikud pakkujad. Lisapakkujate andmed võivad täiendada põhipakkuja andmeid (nt looduskaitsealad). Mõned pakkujad kattuvad või on teiste alamhulgad (nt DIPUL ja DIPUL Offline).";
+"Manage built-in geospatial providers and configure their provider-specific datasets." = "Halda sisseehitatud ruumiandmete pakkujaid ja nende andmekogumeid.";
+"Different providers cover different countries and responsibilities. Enable the ones you need for where you plan to fly." = "Eri pakkujad katavad eri riike ja vastutusalasid. Lülita sisse need, mida vajad seal, kus kavatsed lennata.";
+
+"Countries" = "Riigid";
+"Pick a country to manage the providers that cover it. Enable the ones you need for where you plan to fly." = "Vali riik, et hallata selle pakkujaid. Lülita sisse need, mida vajad seal, kus kavatsed lennata.";
+"Off" = "Väljas";
+"country.germany" = "Saksamaa";
+"country.austria" = "Austria";
+"country.belgium" = "Belgia";
+"country.czech" = "Tšehhi";
+"country.denmark" = "Taani";
+"country.finland" = "Soome";
+"country.france" = "Prantsusmaa";
+"country.luxembourg" = "Luksemburg";
+"country.netherlands" = "Holland";
+"country.norway" = "Norra";
+"country.sweden" = "Rootsi";
+"country.switzerland" = "Šveits";
+"country.switzerland.page" = "Šveits ja Liechtenstein";
+"country.ireland" = "Iirimaa";
+"country.estonia" = "Eesti";
+"country.bulgaria" = "Bulgaaria";
+"country.portugal" = "Portugal";
+"country.slovakia" = "Slovakkia";
+"country.iceland" = "Island";
+"country.romania" = "Rumeenia";
+"country.latvia" = "Läti";
+"country.slovenia" = "Sloveenia";
+"Refreshing Status..." = "Oleku värskendamine...";
+"Refresh Provider Status" = "Värskenda pakkujate olekut";
+"Provider Status" = "Pakkuja olek";
+"Last refreshed on %@." = "Viimati värskendatud %@.";
+"Provider status has not been refreshed yet." = "Pakkuja olekut pole veel värskendatud.";
+"Enable Provider" = "Lülita pakkuja sisse";
+"Disabled providers do not participate in map rendering or location queries." = "Väljalülitatud pakkujaid kaardil ei näidata ja kohtade kontrollimisel ei kasutata.";
+"Enable this provider to show status and dataset options." = "Lülita see pakkuja sisse, et näha olekut ja andmekogumite valikuid.";
+"Provider Datasets" = "Pakkuja andmekogumid";
+"Dataset selection remains editable even when a dataset is temporarily unavailable." = "Andmekogumite valikut saab muuta ka siis, kui mõni andmekogum on ajutiselt kättesaamatu.";
+"Provider References" = "Pakkuja allikad";
+"Protected Areas (Europe)" = "Looduskaitsealad";
+"Natura 2000 network (EEA)" = "Natura 2000 võrgustik (EEA)";
+"EU.NOTE.PROTECTED_AREA" = "Kaitseala (Natura 2000). Droonilende piirab riiklik looduskaitseseadus: tavaliselt on vaja luba ja sageli on lendamine keelatud. Kontrolli enne lendu kohalikke reegleid.";
+
+"EU.NOTE.PROTECTED_AREA.AT" = "Natura 2000 ala. Austrias on looduskaitse liidumaade pädevuses, seega kehtib üheksa erinevat korda. Rahvusparkides on droonid üldjuhul täielikult keelatud ning Naturschutzgebiet-alal võib loomade häirimise üldkeeld puudutada ka drooni, isegi kui Austro Control tsooni ei näita. Loa annab liidumaa looduskaitseasutus, kelle trahvid on Austro Controli omadest eraldi.";
+"EU.NOTE.PROTECTED_AREA.BE" = "Natura 2000 ala. Valloonias on drooniga lendamine üle mis tahes määratud looduskaitseala täielikult keelatud (12. juuli 1973 looduskaitseseadus, art 11, muudetud 2019), trahv kuni 100 000 eurot. Flandrias on madallend üle tunnustatud kaitsealade keelatud (Natuurdecreet art 35 §2 12°). skeyes ei avalda kumbagi, seega küsi enne lendu kaitseala haldajalt.";
+"EU.NOTE.PROTECTED_AREA.NL" = "Natura 2000 ala. Drooniga lendamine pole siin põhimõtteliselt lubatud, sest see võib häirida kaitstud liike ja elupaiku. Üksikasjad määravad provintside määrused ning erand nõuab ökoloogilist hinnangut ja tavaliselt luba. Piirangud on kõige rangemad pesitsusajal (umbes märtsist augustini).";
+"EU.NOTE.PROTECTED_AREA.SE" = "Natura 2000 ala. Droonilend Natura 2000 alal vajab luba ja rahvuspargid on droonidele täielikult suletud. Tavalistel naturreservat-aladel üldkeeldu pole: igaühel on oma föreskrifter, seega kontrolli kaitseala reegleid või küsi maavalitsuselt (länsstyrelsen).";
+
+"RESIDENTIAL.INFO.INTRO" = "Elamualad ei kuulu selle riigi drooniandmete hulka. Kontrolli seega, kas su lend kulgeb üle elamukinnistu, ja järgi allolevaid reegleid.";
+"RESIDENTIAL.INFO.C0" = "Sinu C0-droon (alla 250 g) võib lennata üle kõrvaliste isikute, kuid mitte kunagi üle rahvakogunemise. Minimaalset kaugust elamutest ei ole.";
+"RESIDENTIAL.INFO.C1" = "Sinu C1-droon (alla 900 g) ei tohi kunagi lennata üle rahvakogunemise ja sa ei tohi teadlikult lennata üle kõrvaliste isikute. Kui see siiski juhtub, tee see võimalikult lühidalt. Minimaalset kaugust elamutest ei ole.";
+"RESIDENTIAL.INFO.C2" = "Sinu C2-droon (alla 4 kg) peab hoidma kõrvalistest isikutest vähemalt 30 m kaugust, aeglase kiiruse režiimis 5 m, ega tohi nende kohal lennata. Selleks on vaja A2 kaugpiloodi tunnistust.";
+"RESIDENTIAL.INFO.C3C4" = "Sinu C3- või C4-droon (alla 25 kg) peab hoidma vähemalt 150 m kaugust elamu-, äri-, tööstus- ja puhkealadest. Hoonestuse kohal avatud kategoorias lennata seega ei saa: vajad erikategooria käitamisluba.";
+"RESIDENTIAL.INFO.DK" = "Taanis kehtib lisareegel. Asustatud erakinnistu, st aiaga või hekiga piiratud aia või õuega maja, kohal ei tohi lennata ilma elaniku nõusolekuta ning pead teda eelnevalt teavitama (drone-bekendtgørelse BEK 1649, § 19). See ei kehti, kui lendad 100 m kõrgusel või kõrgemal ja vähemalt 5 m/s kiirusega otsejoones teel mujale. Rikkumise eest määratakse trahv.";
+"RESIDENTIAL.INFO.CH" = "Šveits ei ole ELi liige, kuid võttis määruse 2019/947 muutmata kujul üle 1. jaanuaril 2023 ELiga sõlmitud lennutranspordilepingu kaudu, seega kehtivad samad klassipiirangud.";
+"RESIDENTIAL.INFO.NO" = "Norra ei ole ELi liige, kuid kohaldab EMP lepingu kaudu määrust 2019/947 täielikult (alates 1. jaanuarist 2021), seega kehtivad samad klassipiirangud.";
+
+"Prohibited Zones" = "Keelutsoonid";
+"Caution Areas" = "Ettevaatusalad";
+"Controlled Airspace" = "Kontrollitav õhuruum";
+"NO.NOTE.AIRPORT" = "Lennujaamast kuni 5 km kaugusel. Droonilennuks on vaja lennujuhtimise eelnevat luba.";
+"NO.NOTE.NSM" = "Andurite piiranguga ala (NSM). Kaamerate või muude andurite kaasavõtmine on ilma loata keelatud.";
+"NO.NOTE.EMBASSY" = "Välisriigi saatkond. Territooriumi kohal või selle lähedal lendamine on keelatud.";
+"NO.NOTE.AIRFIELD" = "Lennuväli või maandumiskoht. Jälgi mehitatud liiklust ja anna sellele teed.";
+"NO.NOTE.CTR" = "Kontrollitav õhuruum (CTR/TIZ). Võta enne lendu ühendust lennujuhtimisega.";
+"NO.NOTE.RMZ" = "Raadio- ja transpondrikohustusega tsoon (RMZ/TMZ), peamiselt mehitatud lennunduse jaoks.";
+"Nature Reserves (Drone Ban)" = "Looduskaitsealad (droonikeeld)";
+"Nature Reserves (No Ban)" = "Looduskaitsealad (keeluta)";
+"NO.NOTE.NATURE_BAN" = "Droonikeeluga looduskaitseala. Lendamine on ala kaitse-eeskirja alusel keelatud.";
+"NO.NOTE.NATURE" = "Kaitseala ilma eraldi droonikeeluta, kuid lendamine võib häirida loomi ja seda võidakse looduskaitseseaduse alusel piirata.";
+
+"DE.RESIDENTIAL.CLASS.C3C4" = "Sinu C3- või C4-drooni (alla 25 kg) puhul: avatud kategooria A3 nõuab vähemalt 150 m horisontaalset kaugust elamu-, äri-, tööstus- ja puhkealadest. Kuna kaugus on horisontaalne, ei aita kõrgemal lendamine. §21h ≥100 m erand siin ei aita, seega ülelend pole avatud kategoorias ühelgi kõrgusel võimalik ja vajab erikategooria luba.";
+
+"DE.TEMP.WINDOW" = "%1$@ kuni %2$@";
+
+"Active" = "Aktiivne";
+"Disabled" = "Väljas";
+"Unknown" = "Teadmata";
+"Available" = "Saadaval";
+"Degraded" = "Piiratud";
+"Unavailable" = "Pole saadaval";
+"ZONE_FEATURE_DRONE_CLASS_RULE" = "Reegel sinu drooniklassile";
+"ZONE_FEATURE_TIME_WINDOW" = "Kehtivusaeg";
+
+"Invalid DIPUL URL" = "Vigane DIPUL URL";
+"DIPUL request failed (HTTP %d)" = "DIPUL päring ebaõnnestus (HTTP %d)";
+"DIPUL decoding: %@" = "DIPUL dekodeerimine: %@";
+"No DIPUL weather data available" = "DIPUL ilmaandmeid pole saadaval";
+"Location outside DIPUL coverage (Central Europe only)" = "Koht on väljaspool DIPUL katvust (ainult Kesk-Euroopa)";
+"Airspace" = "Õhuruum";
+"Restricted Zones" = "Piirangutsoonid";
+"Landing Sites" = "Maandumiskohad";
+
+"DIPUL Offline Core" = "DIPUL Offline Core";
+"Geographic Zones" = "Geograafilised tsoonid";
+"Sensitive Facilities" = "Tundlikud rajatised";
+"Offline Package Contents" = "Võrguühenduseta paketi sisu";
+"DIPUL_OFFLINE_CONTENTS" = "Sisaldab ainult lennu jaoks kriitilisi kihte: õhuruum ja tundlikud rajatised. Loodusalade, liikluse, tööstuse ja elamualade jaoks lülita sisse veebipõhine DIPUL pakkuja.";
+
+"Translation" = "Tõlge";
+"Translate provider notes" = "Tõlgi pakkujate märkused";
+"Translates foreign-language zone notes (e.g. Dutch) into your language. Common notes are built in; others use on-device translation, which may prompt a one-time language download." = "Tõlgib võõrkeelsed tsoonimärkused (nt hollandi keeles) sinu keelde. Levinud märkused on sisse ehitatud; teised tõlgitakse seadmes, mis võib nõuda keele ühekordset allalaadimist.";
+
+"Download Required" = "Vajalik allalaadimine";
+"Delete Data Package" = "Kustuta andmepakett";
+"Downloading Data..." = "Andmete allalaadimine...";
+"Download Data Package" = "Laadi andmepakett alla";
+"Offline data package downloaded and ready. You can enable or disable the provider." = "Võrguühenduseta andmepakett on alla laaditud ja valmis. Saad pakkuja sisse või välja lülitada.";
+"Download this provider's data package to view restrictions. The package will be updated automatically when new data is available." = "Laadi alla selle pakkuja andmepakett, et näha piiranguid. Pakett uueneb automaatselt, kui uusi andmeid on saadaval.";
+"Download Failed" = "Allalaadimine ebaõnnestus";
+"Data Package last updated" = "Andmepakett viimati uuendatud";
+"Update Now" = "Uuenda kohe";
+"Updating Data..." = "Andmete uuendamine...";
+
+"NLD.NOTE.ALL_PROHIBITED" = "Selles piirkonnas pole droonilennud lubatud.";
+"NLD.NOTE.MAY_4" = "Droonilennud on 4. mail (mälestuspäeval) keelatud.";
+"NLD.NOTE.MILITARY_ATC" = "Sõjaväe õhuruum. Droonilennud on keelatud ilma sõjaväe lennujuhtimise selgesõnalise loata.";
+"NLD.NOTE.LOW_FLY_30M" = "Madallennu marsruut. A1- või A2-kategooria droonid (alla 4 kg) võivad lennata kuni 30 meetri kõrgusel. Raskemad A3-droonid on keelatud.";
+"NLD.NOTE.CTR_NO_OPEN" = "Avatud kategooria droonilennud on siin keelatud. Lendamine on lubatud ainult eraldi käitamisloaga.";
+"NLD.NOTE.NO_OPEN" = "Tavalised avatud kategooria droonilennud on siin keelatud.";
+
+"DIPUL" = "DIPUL";
+"LVNL/IenW" = "LVNL/IenW";
+
+"Austro Control" = "Austro Control";
+"Austro Control Dronespace" = "Austro Control Dronespace";
+
+"FOCA" = "FOCA";
+"Geographical flight restrictions (FOCA)" = "Geograafilised lennupiirangud (FOCA)";
+
+"DAC" = "DAC";
+"UAS Geographical Zones (DAC)" = "UAS-geotsoonid (DAC)";
+
+"skeyes" = "skeyes";
+"UAS Geographical Zones (skeyes DroneGuide)" = "UAS-geotsoonid (skeyes DroneGuide)";
+"BE.NOTE.PROHIBITED" = "Droonilennud on selles tsoonis keelatud.";
+"BE.NOTE.AUTHORISATION" = "Droonilennud vajavad siin eelnevat luba.";
+"BE.NOTE.ALLOWED" = "Sellele tsoonile ei kehti eraldi droonipiirangut.";
+
+"Trafikstyrelsen" = "Trafikstyrelsen";
+"Dronezoner (Trafikstyrelsen)" = "Droonitsoonid (Trafikstyrelsen)";
+"DK.NOTE.RED" = "Lennuohutuse seisukohalt kriitiline tsoon: droonilennud on keelatud.";
+"DK.NOTE.BLUE" = "Julgeoleku seisukohalt kriitiline tsoon: droonilennud on ilma loata keelatud.";
+"DK.NOTE.ORANGE" = "Tähelepanuala: kontrolli enne lendu piiranguid.";
+"DK.NOTE.NATURE" = "Loodusala: droonilende võidakse piirata; kontrolli kohalikke reegleid.";
+"DK.RESTRICTED_PERIOD" = "Piirangu periood: %@.";
+"DK.T.HEMS" = "Haigla kiirabikopteri maandumisplats (HEMS): droonilennud on keelatud.";
+"DK.T.AIRPORT" = "Lennujaama ohutustsoon: droonilennud on keelatud.";
+"DK.T.SEAPLANE" = "Vesilennukite baas: droonilennud on keelatud.";
+"DK.T.EMBASSY" = "Saatkond: droonilennud on ilma loata keelatud.";
+"DK.T.PRISON" = "Vangla: droonilennud on ilma loata keelatud.";
+"DK.T.POLICE" = "Politsei kinnistu: droonilennud on ilma loata keelatud.";
+"DK.T.MILITARY" = "Sõjaväeala: droonilennud on ilma loata keelatud.";
+"DK.T.COURT" = "Kohtuhoone: droonilennud on ilma loata keelatud.";
+"DK.T.PALACE" = "Kuninglik loss või lossi territoorium: droonilennud on ilma loata keelatud.";
+"DK.T.INDUSTRY" = "Kõrge riskiga tööstusala: droonilennud on ilma loata keelatud.";
+"DK.T.HELIPAD" = "Lähedal on kopteriplats: lenda ettevaatlikult; võivad kehtida tingimused.";
+"DK.T.PARACHUTE" = "Lähedal on langevarjuhüpete ala: lenda ettevaatlikult; võivad kehtida tingimused.";
+"DK.T.GLIDER" = "Lähedal on purilennuväli: lenda ettevaatlikult; võivad kehtida tingimused.";
+"DK.T.PRIVATE_AF" = "Lähedal on eralennuväli: lenda ettevaatlikult; võivad kehtida tingimused.";
+"DK.T.NATURA_BIRD" = "Natura 2000 linnuala: droonilende võidakse piirata.";
+"DK.T.NATURA_HABITAT" = "Natura 2000 loodusala: droonilende võidakse piirata.";
+"DK.T.CONSERVATION" = "Kaitstav loodusala: droonilende võidakse piirata.";
+"DK.T.DRONE_BAN" = "Droonikeelutsoon: droonilennud pole lubatud.";
+
+"ŘLP" = "ŘLP";
+"DroneMap (ŘLP ČR)" = "DroneMap (ŘLP ČR)";
+"Airport Zones" = "Lennujaamade tsoonid";
+"Military Objects" = "Sõjaväeobjektid";
+"Protected Areas" = "Kaitsealad";
+"Power Network" = "Elektrivõrk";
+"Roads" = "Teed";
+"Water Sources" = "Veeallikad";
+"Population Height Zones" = "Asustuse kõrgustsoonid";
+"Nature" = "Loodus";
+"Security" = "Julgeolek";
+"Population" = "Rahvastik";
+
+"DGAC" = "DGAC";
+"Carte des restrictions drones (Géoportail)" = "Droonipiirangute kaart (Géoportail)";
+
+"FRA.RESTRICTION.PROHIBITED" = "Droonilennud on selles tsoonis keelatud.";
+"FRA.RESTRICTION.MAX_HEIGHT" = "Suurim lennukõrgus: %@ m maapinnast.";
+"FRA.NOTE.NOTIFICATION_900G" = "Üle 900 g õhusõidukite puhul on vajalik eelnev teavitus.";
+"FRA.NOTE.AGGLOMERATION" = "Asulates avaliku ruumi kohal lendamine on ilma prefektuuri loata keelatud (avatud kategooria või mudellennukid).";
+
+"LUX.NOTE.AIRPORT_PROHIBITED" = "Lennujaama tsoon. Droonilennud on lennuohutuse tagamiseks keelatud.";
+"LUX.NOTE.AIRPORT_CONDITIONAL" = "Lennujaama tsoon. Droonilennud vajavad eelnevat luba või kooskõlastust lennujaama käitaja või lennujuhtimisega.";
+"LUX.NOTE.MILITARY_REQ_AUTHORISATION" = "Sõjaväerajatis. Droonilennud on keelatud ilma Luksemburgi armee selgesõnalise loata.";
+"LUX.NOTE.HOSPITAL_HELIPAD" = "Haigla kopteriplats. Droonilennud vajavad eelnevat kooskõlastust või teavitust, et mitte segada kiirabikoptereid.";
+"LUX.NOTE.STADIUM_PROHIBITED" = "Spordirajatis/jalgpallistaadion. Droonilennud on ohutuse ja pealtvaatajate kaitse tõttu keelatud.";
+"LUX.NOTE.POLICE_REQ_AUTHORISATION" = "Politseirajatis. Droonilennud vajavad suurhertsogiriigi politsei eelnevat luba.";
+"LUX.NOTE.SENSITIVE_REQ_AUTHORISATION" = "Tundlik tsoon. Droonilennud vajavad pädeva asutuse eelnevat luba.";
+
+"Data Package last updated at %@." = "Andmepakett uuendati viimati %@.";
+"Data Package Size" = "Andmepaketi suurus";
+"Data Package has not been downloaded yet." = "Andmepaketti pole veel alla laaditud.";
+
+"Legal Notice" = "Õiguslik teave";
+"PROVIDER_LEGAL_DISCLAIMER" = "safeFLY ei ole õigusnõustaja. Siin näidatud tsoonid võivad olla puudulikud või ebatäpsed ja safeFLY võib eksida. Kontrolli enne iga lendu alati ise kehtivaid kohalikke reegleid ja järgi neid. Vastutad oma lendude eest ainuisikuliselt: safeFLY ei vastuta seaduserikkumiste ega neist tulenevate kahjude eest.";
+"Drone rules (Civil Aviation Authority)" = "Droonireeglid (lennundusamet)";
+
+"LFV / Transportstyrelsen" = "LFV / Transportstyrelsen";
+"Drönarkartan (LFV)" = "Droonikaart: Drönarkartan (LFV)";
+"UAS Geographical Zones (Transportstyrelsen)" = "UAS-geotsoonid (Transportstyrelsen)";
+"UAS Geo Zones" = "UAS-geotsoonid";
+"Airport & Heliport Zones" = "Lennujaamade ja kopteriväljakute tsoonid";
+"Restricted & Danger Areas" = "Piirangu- ja ohualad";
+"SE.NOTE.RWY5K" = "Lennujaama kaitsetsoon (5 km ümber lennuradade). Droonilennud vajavad lennujuhtimise luba.";
+"SE.NOTE.HKP1K" = "Kopteriväljaku kaitsetsoon (1 km). Droonilennud vajavad kopteriväljaku lennuliiklusteeninduse või käitaja luba.";
+"SE.NOTE.RSTA" = "Piiranguala (AIP). Droonilennud on keelatud ilma vastutava asutuse eriloata; see kehtib ka kõigi Rootsi rahvusparkide kohta.";
+"SE.NOTE.DNGA" = "Ohuala (AIP). Avaldatud aegadel võib siin toimuda ohtlik tegevus; ära lenda, kui ala on aktiivne.";
+"SE.NOTE.CTR" = "Kontrolltsoon/lennuinfotsoon. Ilma loata võivad kuni 10 kg droonid lennata siin kõige rohkem 50 m kõrgusel maapinnast (10 m kopteriväljakust 1 km raadiuses); muul juhul võta ühendust lennuliiklusteenindusega.";
+"SE.NOTE.UAS" = "UAS-geotsoon (Transportstyrelsen). Kontrolli enne lendu tsooni tingimusi.";
+"SE.NOTE.TEMP" = "Ajutine piirangu- või ohuala (AIP SUP). Ala on aktiivsena suletud või ohtlik; kontrolli enne lendu kehtivusaega.";
+"SE.TEMP.WINDOW" = "%1$@ kuni %2$@";
+"SE.NOTE.NOTAM" = "Lühiajaline piirang (NOTAM). Loe enne lendu NOTAM-i teksti.";
+"SE.NOTE.NOTAM.EXTENT" = "Näidatud piirjoon on NOTAM-i ligikaudne mõjuala, mitte täpne piir. Täpne ala on kirjas NOTAM-i tekstis.";
+
+"Traficom" = "Traficom";
+"UAS Geographical Zones (Droneinfo/Traficom)" = "UAS-geotsoonid (Droneinfo/Traficom)";
+"Flyk Aviation Map" = "Flyk lennunduskaart";
+"UAS Geographical Zones" = "UAS-geotsoonid";
+"FI.NOTE.PROHIBITED" = "UAS-geotsoon, kus droonilennud on keelatud (nt vanglad, elutähtis taristu). Ära lenda siin.";
+"FI.NOTE.AUTHORISATION" = "UAS-geotsoon. Droonilennud vajavad vastutava osapoole luba (nt aeronavigatsiooniteenus või koha käitaja).";
+"FI.NOTE.NO_RESTRICTION" = "Teavitav UAS-tsoon (nt mudellennuväli). Eraldi droonipiirangut pole, kuid arvesta kohaliku tegevusega.";
+
+"Offline" = "Võrguühenduseta";
+"Offline Maps" = "Võrguühenduseta kaardid";
+"Maps" = "Kaardid";
+"Download Area" = "Laadi ala alla";
+"OFFLINE_MAPS_FOOTER" = "Laadi kaardialasid alla võrguühenduseta kasutamiseks. Nende kasutamiseks vali kaardi stiiliks 'Võrguühenduseta'.";
+"OFFLINE_MAPS_INFO_FOOTER" = "Allalaaditud alad on saadaval ka siis, kui seade on võrguühenduseta. Aluskaart kasutab OpenFreeMapi (OpenStreetMapi andmed). Geotsoonide kihid vajavad endiselt internetiühendust.";
+"Area Name" = "Ala nimi";
+"Enter a name for this area" = "Sisesta alale nimi";
+"Download" = "Laadi alla";
+"Cancel" = "Tühista";
+"Delete" = "Kustuta";
+"Delete Area" = "Kustuta ala";
+"DELETE_AREA_CONFIRMATION" = "Kas soovid kindlasti selle võrguühenduseta ala kustutada? Saad selle hiljem uuesti alla laadida.";
+"Downloaded Areas" = "Allalaaditud alad";
+"Storage Used" = "Kasutatud salvestusruum";
+"No Downloaded Areas" = "Allalaaditud alasid pole";
+"Downloading..." = "Allalaadimine...";
+"Cancel Download" = "Tühista allalaadimine";
+"Active Download" = "Käimasolev allalaadimine";
+"Unnamed Area" = "Nimetu ala";
+"OFFLINE_MAP_ATTRIBUTION" = "© OpenFreeMap © OpenMapTiles © OpenStreetMapi kaastöötajad";
+
+"Find a town, address, or landmark to move the map there." = "Otsi linna, aadressi või vaatamisväärsust, et kaart sinna viia.";
+"Couldn't open that place" = "Seda kohta ei õnnestunud avada";
+"Try again or pick another result." = "Proovi uuesti või vali mõni muu tulemus.";
+
+"Good to fly" = "Hea lennuilm";
+"Fly with caution" = "Lenda ettevaatlikult";
+"Not recommended" = "Pole soovitatav";
+"No good window in the next 24 hours" = "Järgmise 24 tunni jooksul head lennuaega pole";
+"Updated %@" = "Uuendatud %@";
+"Wind (%ld m)" = "Tuul (%ld m)";
+"Wind" = "Tuul";
+"Gusts" = "Iilid";
+"Visibility" = "Nähtavus";
+"Next 24 hours" = "Järgmised 24 tundi";
+"Now" = "Praegu";
+"Wind by altitude" = "Tuul kõrguse järgi";
+"Caution from %@ m/s" = "Ettevaatust alates %@ m/s";
+"Not recommended from %@ m/s" = "Pole soovitatav alates %@ m/s";
+"Today" = "Täna";
+"Try Again" = "Proovi uuesti";
+"Local time: %@" = "Kohalik aeg: %@";
+"TILE_SUNSET" = "Päikeseloojang";
+"TILE_SUNRISE %@" = "Päikesetõus %@";
+"TILE_MAX_GUST" = "Suurim iil";
+"TILE_RAIN" = "Vihm";
+"TILE_RAIN_CHANCE %@" = "Tõenäosus %@";
+"TILE_TEMPERATURE" = "Temp.";
+"TILE_CLOUDS" = "Pilved";
+
+"Wind too strong: %@ m/s at %ld m" = "Tuul liiga tugev: %@ m/s %ld m kõrgusel";
+"Strong wind: %@ m/s at %ld m" = "Tugev tuul: %@ m/s %ld m kõrgusel";
+"Gusts too strong: %@ m/s" = "Iilid liiga tugevad: %@ m/s";
+"Strong gusts: %@ m/s" = "Tugevad iilid: %@ m/s";
+"Poor visibility: %@ km" = "Halb nähtavus: %@ km";
+"Reduced visibility: %@ km" = "Vähenenud nähtavus: %@ km";
+"Heavy rain: %@ mm/h" = "Tugev vihm: %@ mm/h";
+"Rain: %@ mm/h" = "Vihm: %@ mm/h";
+"Heavy snow" = "Tugev lumesadu";
+"Thunderstorms: do not fly" = "Äike: ära lenda";
+"Freezing rain: risk of icing" = "Jäätuv vihm: jäätumise oht";
+"Rain showers" = "Hoovihmad";
+"Rain likely within the hour (%@)" = "Tunni jooksul tõenäoliselt vihma (%@)";
+"Chance of rain within the hour: %@" = "Vihma tõenäosus tunni jooksul: %@";
+"Chance of rain: %@" = "Vihma tõenäosus: %@";
+"Very cold: batteries drain faster" = "Väga külm: akud tühjenevad kiiremini";
+"Very hot: risk of overheating" = "Väga palav: ülekuumenemise oht";
+"Dark: check lighting and night rules" = "Pime: kontrolli tulesid ja öölennu reegleid";
+"%@ tomorrow" = "homme %@";
+"Until %@" = "Kuni %@";
+"For the next 24 hours" = "Järgmised 24 tundi";
+"Better from %@" = "Parem alates %@";
+"Improves at %@" = "Paraneb alates %@";
+"Watch out for" = "Pane tähele";
+"Rain chance" = "Vihma tõenäosus";
+"H:%@ L:%@" = "K:%@ M:%@";
+"Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings." = "Hinnatud %@-droonidele: ettevaatust alates %@ m/s tuulest, pole soovitatav alates %@ m/s. Muuda drooniklassi seadetes.";
+
+"Geozones found" = "Leitud geotsoonid";
+"ZONE_COUNT_NONE" = "0 geotsooni";
+"ZONE_COUNT_ONE" = "1 geotsoon";
+"ZONE_COUNT_MANY %ld" = "%ld geotsooni";
+"Checking this spot…" = "Selle koha kontrollimine…";
+
+"You're offline" = "Oled võrguühenduseta";
+"Weather unavailable" = "Ilm pole saadaval";
+"Connect to the internet to load the forecast." = "Prognoosi laadimiseks loo internetiühendus.";
+"The weather service took too long to answer. Try again in a moment." = "Ilmateenus vastas liiga aeglaselt. Proovi hetke pärast uuesti.";
+"The weather service is busy right now. Try again in a minute." = "Ilmateenus on praegu hõivatud. Proovi minuti pärast uuesti.";
+"The weather service is having problems. Try again later." = "Ilmateenusel on probleeme. Proovi hiljem uuesti.";
+"The weather service sent data safeFLY couldn't read." = "Ilmateenus saatis andmeid, mida safeFLY ei suutnud lugeda.";
+"Forecast from %@" = "Prognoos seisuga %@";
+"Loading forecast" = "Prognoosi laadimine";
+"Open in Apple Maps" = "Ava rakenduses Kaardid";
+"Open in Google Maps" = "Ava Google Mapsis";
+"Copy Coordinates" = "Kopeeri koordinaadid";
+"Opens the spot in a maps app or copies its coordinates" = "Avab koha kaardirakenduses või kopeerib selle koordinaadid";
+
+"SETTINGS_SUBTITLE" = "Droon ja andmed";
+
+"UAV_EID_PLACEHOLDER" = "Puuduta muutmiseks";
+"PASS_SETTINGS_SUBTITLE" = "Salvesta oma UAV e-ID";
+
+"ZONES_SECTION_TITLE" = "Pea meeles";
+
+"RESIDENTIAL_CARD_TITLE" = "Elamualad";
+
+"PASS_TITLE" = "Droonipass";
+"PASS_EMPTY_ID" = "e-ID veel puudub";
+"PASS_CLASS" = "Klass";
+"PASS_WEIGHT" = "Max mass";
+"PASS_TILT_HINT" = "Kalluta telefoni või lohista passi";
+"PASS_NOTE" = "Pass näitab ainult seda, mille siia salvestasid. See ei ole ametlik dokument ega asenda sinu registreerimist.";
+
+"PROVIDER_STATUS_UPDATED %@" = "Uuendatud %@";
+"COUNTRY_PAGE_SUBTITLE" = "Andmeallikad";
+
+"SUPPORT_CARD_TITLE" = "safeFLY on tasuta";
+"SUPPORT_CARD_TEXT" = "Reklaamideta, tellimuseta, avatud lähtekoodiga. Kas safeFLY aitab sind lendamisel? Siis saad arendust toetada väikese annetusega.";
+"SUPPORT_CARD_BUTTON" = "Toeta safeFLY-d";
+"SUPPORT_CARD_LATER" = "Mitte praegu";
+"SUPPORT_CARD_CLOSE" = "Sulge";
+
+"SEARCH_TITLE" = "Otsi";
+"SEARCH_SUBTITLE_EMPTY" = "Leia koht";
+"SEARCH_SUBTITLE_LOADING" = "Otsimine…";
+"SEARCH_SUBTITLE_NONE" = "Tulemusi pole";
+"SEARCH_COUNT_ONE" = "1 tulemus";
+"SEARCH_COUNT_MANY %ld" = "%ld tulemust";
+"SEARCH_COUNTRIES_NOTE %@" = "Otsitakse riikidest: %@. Lülita seadetes sisse rohkem riike.";
+"SEARCH_NONE_NOTE %@" = "Päringule „%@” ei leitud midagi. Otsing hõlmab riike, millel on seadetes andmeallikas sisse lülitatud.";
+"SEARCH_CLEAR" = "Tühjenda otsing";
+
+"EID_PRIVACY_NOTE" = "Sinu UAV e-ID salvestatakse ainult sellesse iPhone'i. safeFLY ei näe seda kunagi.";
+
+"WEATHER_OFFLINE_CARD_TITLE" = "Töötab ka võrguühenduseta";
+"WEATHER_OFFLINE_CARD_TEXT" = "Allalaaditud andmepakettide geotsoonid ja sinu võrguühenduseta kaardid töötavad edasi. Prognoos laaditakse ise, kui oled taas võrgus.";
+"SEARCH_SUBTITLE_OFFLINE" = "Ühendus puudub";
+"SEARCH_OFFLINE_TITLE" = "Oled võrguühenduseta";
+"SEARCH_OFFLINE_TEXT" = "Kohtade otsing vajab internetiühendust. Saad endiselt kaarti ise liigutada ja kontrollida geotsoone allalaaditud andmepakettidest.";
+
+"TILE_NIGHT" = "Öö alates";
+"TILE_NIGHT_UNTIL %@" = "kuni %@";
+"TILE_NIGHT_NONE" = "Ööd pole";
+"TILE_NIGHT_ALL" = "Pime kogu päeva";
+"TILE_CLOUD_BASE %@" = "Pilvede alus ~%@ m";
+"TILE_HUMIDITY" = "Niiskus";
+"TILE_DEWPOINT %@" = "Kastepunkt %@";
+"TILE_UV" = "UV-indeks";
+"UV_LOW" = "Madal";
+"UV_MODERATE" = "Mõõdukas";
+"UV_HIGH" = "Kõrge";
+"UV_VERY_HIGH" = "Väga kõrge";
+"UV_EXTREME" = "Äärmuslik";
+"PRESSURE_RISING" = "Tõuseb";
+"PRESSURE_FALLING" = "Langeb";
+"PRESSURE_FALLING_FAST" = "Langeb kiiresti";
+"PRESSURE_STEADY" = "Püsiv";
+
+"IAA" = "IAA";
+"IE.TEMP.WINDOW" = "Kehtib %1$@ kuni %2$@ (Iirimaa aeg).";
+"IE.NOTE.PROHIBITED" = "UAS-geotsoon: droonilennud on keelatud.";
+"IE.NOTE.REQ_AUTHORISATION" = "UAS-geotsoon: kehtivad tingimused ja paljud lennud vajavad tsooni asutuse eelnevat luba.";
+"IE.NOTE.NO_RESTRICTION" = "Teabetsoon: luba pole vaja, kuid arvesta kohaliku lennuliiklusega.";
+
+"EU.NOTE.PROTECTED_AREA.IE" = "Natura 2000 ala. Iirimaal ei ole Natura 2000 aladel üldist droonikeeldu, kuid kaitstud lindude või loomade tahtlik häirimine on süütegu (Wildlife Acts, S.I. 477/2011), eriti pesitsusajal. Rahvusparkides, mis nende aladega kattuvad, on harrastuslik droonilend keelatud või vajab NPWS-i luba. Kontrolli enne lendu ala reegleid.";
+
+"Transpordiamet" = "Transpordiamet";
+"EE.NOTE.PERMISSION" = "Selles tsoonis lendamiseks on vaja tsooni valdaja luba. Esita taotlus kirjalikult vähemalt viis tööpäeva enne lendu; kontakt on näha EANS-i droonikaardil.";
+"EE.NOTE.PROHIBITED" = "Droonilennud on selles tsoonis keelatud.";
+"EE.NOTE.INFO" = "Teabetsoon: avatud kategooria lennud on siin võimalikud, järgi tsooni tingimusi.";
+
+"CAA Bulgaria" = "Bulgaaria lennuamet";
+"BG.NAME.HAIL" = "Rahetõrjerakettide stardiplats (%@)";
+"BG.NAME.MOJ" = "Justiitsministeeriumi rajatis (%@)";
+"BG.MSG.PROHIBITED" = "Droonilennud on selles tsoonis keelatud.";
+"BG.MSG.PROHIBITED_WITHOUT_PERMIT" = "Droonilennud on selles tsoonis keelatud, kui Bulgaaria lennuamet (ГД ГВА) pole sulle luba andnud.";
+"BG.MSG.PROHIBITED_EXCEPT_OWNER" = "Droonilennud on selles tsoonis keelatud, välja arvatud tsooni taotlenud organisatsiooni lennud.";
+"BG.MSG.PROHIBITED_UNLESS_OWNER_PERMIT" = "Droonilennud on keelatud, kui tsooni taotlenud organisatsioon ei anna eelnevat luba. Lennud järgivad siis selle tingimusi.";
+"BG.MSG.SECURITY_PROHIBITED_UP_TO" = "Julgeolekutsoon: droonilennud on keelatud maapinnast kuni %@ m kõrguseni.";
+"BG.MSG.PROHIBITED_UP_TO" = "Droonilennud on keelatud maapinnast kuni %@ m kõrguseni.";
+"BG.MSG.PERMIT" = "Selles tsoonis lendamiseks on vaja Bulgaaria lennuameti (ГД ГВА) eelnevat luba.";
+"BG.MSG.PERMIT_ABOVE" = "Selles tsoonis üle %@ m lendamiseks on vaja Bulgaaria lennuameti (ГД ГВА) eelnevat luba.";
+"BG.MSG.LEAD_WORKING_DAYS" = "Esita taotlus vähemalt %@ tööpäeva enne lendu.";
+"BG.MSG.LEAD_DAYS" = "Esita taotlus vähemalt %@ päeva enne lendu.";
+"BG.MSG.LEAD_ONE_MONTH" = "Esita taotlus vähemalt üks kuu enne lendu.";
+"BG.MSG.LEAD_MONTHS" = "Esita taotlus vähemalt %@ kuud enne lendu.";
+"BG.MSG.NOTIFY_DAYS" = "Teavita tsooni kontaktisikut kavandatud lennust %@ päeva ette.";
+"EU.NOTE.PROTECTED_AREA.BG" = "Natura 2000 ala. Bulgaaria droonitsoonid ei hõlma kaitsealasid. Looduskaitsealal keelab kaitsealade seadus kõik tegevused peale mõne loetletu ning rahvusparkide direktoraadid võivad lende korraldusega piirata, seega küsi enne lendu pargi direktoraadilt või piirkondlikult keskkonnainspektsioonilt (RIOSV).";
+
+"Dopravný úrad" = "Dopravný úrad";
+"SK.NOTE.TWR_HOURS" = "Kehtib ainult siis, kui lennujaama juhtimistorn (TWR) on avatud.";
+"SK.TEMP.WINDOW" = "%1$@ kuni %2$@";
+"EU.NOTE.PROTECTED_AREA.SK" = "Natura 2000 ala. Rahvusparkides ja looduskaitsealadel (kaitseaste 3 kuni 5) vajab iga lend madalamal kui 300 m kõrgeimast takistusest looduskaitseasutuse eelnevat nõusolekut (seadus 543/2002, § 14 kuni § 16), ka droonid. Kontrolli ala kaitseastet ja küsi enne lendu ringkonnaametilt (okresný úrad).";
+
+"Samgöngustofa" = "Samgöngustofa";
+"IS.NOTE.AIRPORT" = "Droonikeelutsoon lennujaama ümber. Siin lendamiseks on vaja lennujaama käitaja (Isavia) luba. Ilma selleta võid lennata ainult madalamal kui kõrgeimad takistused sinu droonist 50 m raadiuses (määrus 1360/2024, art 3c).";
+"IS.NOTE.INFRASTRUCTURE" = "Tundlik avalik taristu. Islandi seadus keelab droonilennud sellest 150 m raadiuses ilma omaniku või käitaja loata (määrus 1360/2024, art 3a).";
+"IS.NOTE.PROTECTED_AREA" = "Kaitseala. Drooni kasutamiseks on siin vaja Náttúruverndarstofnuni (looduskaitseamet) luba. Paljudes kohtades, nagu Gullfoss, Geysir ja Skógafoss, antakse luba ainult äritegevuseks, seega harrastuslennud pole võimalikud, ja mujal pole need võimalikud maist septembri keskpaigani. Vatnajökulli rahvuspargis on mõned alad droonidele suletud ja teistel on kindlad lennuajad.";
+"RESIDENTIAL.INFO.IS" = "Island ei ole ELi liige, kuid kohaldab EMP lepingu kaudu määrust 2019/947 (jõus alates 29. novembrist 2024 määruse 1360/2024 alusel), seega kehtivad samad klassipiirangud. Elamute lähedal kehtivad ka Islandi omandi-, privaatsus- ja andmekaitseseadused. Lisaks kaardile: drooni kasutamine mis tahes kaitsealal vajab Náttúruverndarstofnuni luba ja Þingvelliri rahvuspargi keskosas võib lennata ainult enne kella 9.00 või pärast kella 18.00.";
+
+"ROMATSA" = "ROMATSA";
+"RO.NOTE.AIRPORT" = "Lennujaama droonitsoon. Võta enne siin lendamist ühendust ROMATSA torniga selle tsooni kontaktandmete kaudu.";
+"RO.NOTE.CTR" = "Lennujaama kontrolltsoon (CTR). Avatud kategooria lennud kuni 120 m tuleb eelnevalt ROMATSA torniga kooskõlastada; üle 120 m loetakse tsoon droonidele piirangualaks.";
+"RO.NOTE.MIL_CTR" = "Sõjaväelennuvälja kontrolltsoon. Droonilennud vajavad selle tsooni kontaktandmetes nimetatud Rumeenia õhuväe üksuse heakskiitu.";
+"RO.NOTE.MIL_NOTAM" = "Sõjaväe õppeala. Kui see on NOTAM-iga aktiveeritud, vajavad droonilennud siin luba. Kontrolli enne lendu kehtivaid NOTAM-e (kiht Ajutised piirangud).";
+"RO.NOTE.MAPN" = "Riigikaitseministeeriumi (MApN) piirangutsoon. Siin lendamine ja igasugune aerofotograafia või filmimine vajab MApN-i heakskiitu: saada taotlus aadressile aerofoto@mapn.ro vähemalt 7 tööpäeva ette.";
+"RO.NOTE.NUCLEAR_PLANT" = "Tuumaelektrijaam. Droonilennud on keelatud; sisse võivad lennata ainult Rumeenia riiklikud õhusõidukid pääste-, meditsiini-, õhupolitsei- või tuumahädaolukorra ülesannetel.";
+"RO.NOTE.NUCLEAR" = "Tuumarajatis. Siin lendamine vajab riikliku tuumajärelevalveasutuse CNCAN heakskiitu (vt selle tsooni kontaktandmeid).";
+"RO.NOTE.DEFENCE_INDUSTRY" = "Kaitsetööstuse rajatis. Siin lendamine vajab majandusministeeriumi kaitseosakonna heakskiitu (vt selle tsooni kontaktandmeid).";
+"RO.NOTE.INDUSTRY" = "Tööstusrajatis. Siin lendamine vajab käitaja nõusolekut (vt selle tsooni kontaktandmeid).";
+"RO.NOTE.AIR_FORCE" = "Sõjaväe lennubaasi tsoon. Siin lendamine vajab Rumeenia õhuväe heakskiitu; saada taotlus vähemalt 72 tundi enne lendu.";
+"RO.NOTE.NOTAM_RESTRICTED" = "Ajutine piiranguala (NOTAM). Kui see on aktiivne, pole droonilennud lubatud; erandiks on ainult NOTAM-is nimetatud riiklikud ja hädaolukorra lennud.";
+"RO.NOTE.NOTAM" = "Ajutine tegevus õhuruumis (NOTAM): sõjaväelennud, laskmine, purilend või muud droonioperatsioonid. Loe NOTAM-i teksti ja kooskõlasta ROMATSA-ga enne, kui siin selle kehtimise ajal lendad.";
+
+"RO.CONTACT" = "Kontakt: %@";
+
+"RO.TEMP.WINDOW" = "%1$@ kuni %2$@";
+
+"EU.NOTE.PROTECTED_AREA.RO" = "Natura 2000 ala. Rumeenias ei ole kaitsealadel üleriigilist droonikeeldu, kuid iga rahvus- ja looduspark kehtestab OUG 57/2007 alusel oma reeglid: näiteks Piatra Craiului rahvuspark nõuab droonilendudeks rangelt kaitstud tsoonides pargi administratsiooni kirjalikku nõusolekut, mida tuleb taotleda vähemalt 3 päeva ette. Kontrolli enne lendu pargi eeskirja või küsi administratsioonilt.";
+
+"LGS" = "LGS";
+"LV.NOTE.PROHIBITED" = "Droonilennud on selles tsoonis keelatud ja luba taotleda pole võimalik.";
+"LV.NOTE.INFORMATION" = "Teabetsoon: lisapiirangut pole, kuid arvesta avaldatud ohuga.";
+"LV.TEMP.WINDOW" = "Kehtib %1$@ kuni %2$@ (Riia aeg).";
+"LV.TEMP.UPCOMING" = "Veel ei kehti. Kavandatud %1$@ kuni %2$@ (Riia aeg).";
+"LV.TEMP.HOURS" = "Kehtib ainult avaldatud aegadel: %@ (Riia aeg).";
+"LV.TEMP.OUTSIDE_HOURS" = "Praegu ei kehti. Kehtib ainult avaldatud aegadel: %@ (Riia aeg).";
+"LV.TEMP.TIME_RANGE" = "%1$@ kuni %2$@";
+
+"EU.NOTE.PROTECTED_AREA.LV" = "Natura 2000 ala. Lätis on iga Natura 2000 ala eriti kaitstav loodusala ja paljudel on oma lennureeglid: Ķemeri rahvuspargis vajab iga lend alla 300 m looduskaitseameti kirjalikku luba ning teistes parkides ja kaitsealadel on madallennud kõige rangemates tsoonides või hooajaliselt keelatud. Ainult osa neist on LGS-i tsoonides, seega kontrolli ala reegleid või küsi enne lendu looduskaitseametilt (daba.gov.lv).";
+"RESIDENTIAL.INFO.LV" = "Läti lisab üldreegli: väldi võimaluse korral lendamist inimeste, liikluses olevate sõidukite, loomade, hoonete ja rajatiste kohal ning ületa teiste kinnistuid ainult võimalikult lühikest aega kõige ohutumat teed pidi (Ministrite Kabineti 2024. aasta määrus nr 248, punkt 2).";
+
+"CAA Slovenia" = "Sloveenia lennuamet";
+"SI.DATASET.BUILT_UP" = "Hoonestatud alad";
+"SI.BUILT_UP.NAME" = "Hoonestatud ala";
+"SI.BUILT_UP.UNCHECKED.NAME" = "Hoonestatud alasid ei kontrollitud";
+"SI.NOTE.BUILT_UP" = "Sloveenia keelab avatud kategooria lennud hoonestatud alade kohal (riikliku droonimääruse art 14). Ainus erand: droon kaalub alla 1200 g (klass C0, C1 või C2 või alla 250 g ilma klassita), püsid maapinnast kuni 50 m kõrgusel, lendad ainult päeval, sul on maa omaniku või valdaja nõusolek ja teavitad lennust Sloveenia lennuametit vähemalt 12 tundi ette (uav@caa.si).";
+"SI.NOTE.BUILT_UP_C3C4" = "Sloveenia keelab avatud kategooria lennud hoonestatud alade kohal (riikliku droonimääruse art 14). Alla 1200 g droonide erand ei kehti C3- ega C4-droonidele, seega vajad siin erikategooriat ja lennust tuleb ikkagi teavitada Sloveenia lennuametit (uav@caa.si).";
+"SI.NOTE.BUILT_UP_UNCHECKED" = "Sloveenia lennuameti hoonestatud alade kihti ei õnnestunud kätte saada (see on saadaval ainult veebis). Avatud kategooria lennud hoonete ja asustatud rajatiste kohal on Sloveenias keelatud, välja arvatud juhul, kui droon kaalub alla 1200 g, püsib kuni 50 m kõrgusel, lendab päeval, maaomanik on andnud nõusoleku ja lennust on teavitatud 12 tundi ette (uav@caa.si). Kontrolli enne lendu, kas oled hoonestatud ala kohal.";
+"SI.NOTE.RESTRICTED_NOTAM" = "Piiranguala, aktiivne NOTAM-i järgi. Kontrolli enne lendu Slovenia Controli kehtivaid NOTAM-e ja õhuruumi sulgemisi ning ära lenda, kui ala on aktiivne.";
+"SI.NOTE.DANGER_NOTAM" = "Ohuala, aktiivne NOTAM-i järgi. Kontrolli enne lendu Slovenia Controli kehtivaid NOTAM-e.";
+"SI.NOTE.PROHIBITED" = "Drooniga lendamine on siin keelatud, kui tsooni käitaja pole andnud eelnevat heakskiitu.";
+
+
+/* Spain (ENAIRE) and Cyprus (DCA) */
+"country.spain" = "Hispaania";
+"country.cyprus" = "Küpros";
+"ENAIRE" = "ENAIRE";
+"DCA Cyprus" = "DCA Küpros";
+"Aerial Photography Zones" = "Aerofotograafia tsoonid";
+"Railways & Critical Infrastructure" = "Raudteed ja elutähtis taristu";
+"CY.MSG.OPERATOR_APPROVAL" = "Droonilennud on siin lubatud ainult ala haldaja eelneva nõusolekuga.";
+"CY.MSG.ACCESS_CONDITIONS" = "Selle tsooni juurdepääsutingimused on avaldatud lehel drones.gov.cy. Kontrolli neid enne lendu.";
+"CY.MSG.PERMIT" = "Droonilennud on siin lubatud ainult pädeva asutuse eriloaga: %@.";
+"CY.MSG.COUNTER_UAS" = "Siin võivad töötada elektroonilised droonitõrjesüsteemid, mis võivad drooni alla tuua.";
+"RESIDENTIAL.INFO.ES" = "Hispaanias kehtib linnaalade kohta riiklik reegel (kuninglik dekreet 517/2024): hoonestatud alad, sealhulgas elu-, äri- ja tööstusalad ning avalikud pargid ja rannad, loetakse linnakeskkonnaks. Enne seal lendamist peab käitaja teavitama siseministeeriumi vähemalt 5 kalendripäeva ette, ja hoonete kohal lendamiseks või neile miinimumkaugusest lähemale minekuks on vaja omaniku või haldaja luba.";
+"EU.NOTE.PROTECTED_AREA.ES" = "Natura 2000 ala. ENAIRE droonikaart ei sisalda loodusalasid. Hispaania rahvusparkides on alla 3000 m kõrgusel maapinnast lendamiseks vaja selgesõnalist luba (rahvusparkide seadus 30/2014, art 7.3), ja paljud piirkondlikud looduspargid keelavad või piiravad droone oma kaitsekorralduskavades. Küsi enne lendu pargist või piirkondlikust keskkonnaametist.";
+"EU.NOTE.PROTECTED_AREA.CY" = "Natura 2000 ala. DCA droonitsoonid ei sisalda loodusalasid ja Küprosel ei õnnestunud kinnitada üleriigilist droonikeeldu kaitsealadel. Looduslike lindude häirimine, eriti pesitsus- ja puhkepaikades, on õigusrikkumine ja metsapargid võivad kehtestada oma reeglid, seega küsi enne lendu Department of Environmentilt või Department of Forestsilt.";
+
+/* Czechia: populated areas (ŘLP HOPs service) */
+"CZ.NOTE.HOP_A1A2" = "Tihedalt asustatud ala (piiranguala LKR316, loodud ohutuse, privaatsuse ja mürakaitse huvides). See piirab lende alamkategooriates A1 ja A2: kontrolli enne lendu tsooni tingimusi DroneMapis. Droonid, mille puhul käitaja registreerimist ei nõuta, on erandiga.";
+"CZ.NOTE.HOP_A3" = "Asustatud ala. Alamkategooria A3 nõuab vähemalt 150 m kaugust elamu-, äri-, tööstus- ja puhkealadest, seega A3-lennud pole siin võimalikud. See piir ei piira A1- ja A2-lende.";
