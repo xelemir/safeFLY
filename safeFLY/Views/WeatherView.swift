@@ -89,6 +89,8 @@ struct FlightInputs {
     var weathercode: Int
     var temperature: Double
     var isNight: Bool
+    /// Planetary Kp index; nil without NOAA data.
+    var kp: Int? = nil
 }
 
 struct FlightFactor: Hashable {
@@ -189,6 +191,11 @@ struct FlightAssessment {
             add(.marginal, "thermometer.sun.fill", NSLocalizedString("Very hot: risk of overheating", comment: "Flight factor: hot temperature"))
         }
 
+        // Caution at most: a storm makes GPS less dependable, but never rules out a flight.
+        if let kp = i.kp, kp >= KpForecast.cautionThreshold {
+            add(.marginal, "location.slash.fill", NSLocalizedString("KP_STORM", comment: "Flight factor: a geomagnetic storm (Kp 6 or higher)"))
+        }
+
         if i.isNight {
             add(.marginal, "moon.stars.fill", NSLocalizedString("Dark: check lighting and night rules", comment: "Flight factor: flying after dark"))
         }
@@ -286,6 +293,7 @@ struct WeatherView: View {
     @Environment(\.colorScheme) private var colorScheme
     @ObservedObject private var network = NetworkMonitor.shared
     @State private var selectedHour = 0
+    @State private var showsKpInfo = false
 
     private var timeZone: TimeZone { viewModel.timeZone }
 
@@ -601,10 +609,15 @@ struct WeatherView: View {
                 .font(.dsCardTitle)
             }
 
-            HStack(alignment: .top, spacing: 0) {
-                hourStat(windTitle, value: wind.map { "\(WeatherFormat.speed($0)) m/s" } ?? "–")
-                hourStat(NSLocalizedString("Gusts", comment: "Wind gusts metric"), value: forecast.windgust.map { "\(WeatherFormat.speed($0)) m/s" } ?? "–")
-                hourStat(NSLocalizedString("Rain chance", comment: "Probability of precipitation in a forecast hour"), value: forecast.precipProbability.map { WeatherFormat.percent($0) } ?? "–")
+            Grid(alignment: .topLeading, horizontalSpacing: 12, verticalSpacing: 16) {
+                GridRow {
+                    hourStat(windTitle, value: wind.map { "\(WeatherFormat.speed($0)) m/s" } ?? "–")
+                    hourStat(NSLocalizedString("Gusts", comment: "Wind gusts metric"), value: forecast.windgust.map { "\(WeatherFormat.speed($0)) m/s" } ?? "–")
+                }
+                GridRow {
+                    hourStat(NSLocalizedString("Rain chance", comment: "Probability of precipitation in a forecast hour"), value: forecast.precipProbability.map { WeatherFormat.percent($0) } ?? "–")
+                    kpStat(viewModel.kpForecast?.value(at: forecast.time))
+                }
             }
 
             // For later hours, name the main reason behind the colour. "Now" already lists
@@ -621,6 +634,50 @@ struct WeatherView: View {
             }
         }
         .animation(.easeOut(duration: 0.2), value: hour.id)
+    }
+
+    /// Laid out like `hourStat`, with an info button that explains what the number means.
+    private func kpStat(_ kp: Int?) -> some View {
+        let title = NSLocalizedString("TILE_KP", comment: "Kp index (geomagnetic activity) title")
+        let isStorm = kp.map { $0 >= KpForecast.cautionThreshold } ?? false
+        let value = kp.map(String.init) ?? "–"
+
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack(spacing: 6) {
+                Text(title)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .accessibilityHidden(true)
+                Button {
+                    showsKpInfo = true
+                } label: {
+                    Image(systemName: "info.circle")
+                        // A full-size touch target without pushing the row apart.
+                        .padding(14)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .padding(-14)
+                .accessibilityLabel(NSLocalizedString("KP_INFO_BUTTON", comment: "Accessibility label of the info button next to the Kp index"))
+            }
+            .font(.dsCaption)
+            .foregroundStyle(DS.Palette.secondaryInk)
+
+            HStack(spacing: 4) {
+                Text(value)
+                    .monospacedDigit()
+                if isStorm {
+                    Image(systemName: FlightCondition.marginal.symbol)
+                        .foregroundStyle(FlightCondition.marginal.color)
+                }
+            }
+            .font(.dsLabel.weight(.semibold))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(title)
+            .accessibilityValue([value, isStorm ? FlightCondition.marginal.title : nil].compactMap { $0 }.joined(separator: ", "))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .sheet(isPresented: $showsKpInfo) { KpInfoView() }
     }
 
     private func hourStat(_ title: String, value: String) -> some View {
@@ -913,6 +970,12 @@ struct WeatherView: View {
                         .multilineTextAlignment(.leading)
                 }
             }
+            if viewModel.kpForecast != nil {
+                Link(destination: URL(string: "https://www.swpc.noaa.gov/products/planetary-k-index")!) {
+                    Text(NSLocalizedString("Kp index by NOAA SWPC", comment: "NOAA Space Weather Prediction Center attribution"))
+                        .multilineTextAlignment(.leading)
+                }
+            }
         }
         .font(.dsCaption)
         .foregroundStyle(DS.Palette.secondaryInk)
@@ -1128,20 +1191,47 @@ private struct WeatherSkeletonView: View {
         }
     }
 
+    /// Mirrors the 24 h card: the band with "Now" selected and its hour labels, the selected
+    /// hour's title and temperature, then its four values two by two.
     private var bandCard: some View {
         VStack(alignment: .leading, spacing: 24) {
-            HStack(spacing: 2) {
-                ForEach(0..<24, id: \.self) { _ in
-                    SkeletonBlock(height: 28, cornerRadius: 3)
-                }
-            }
-            HStack(spacing: 0) {
-                ForEach(0..<3, id: \.self) { _ in
-                    VStack(alignment: .leading, spacing: 8) {
-                        SkeletonBlock(width: 64, height: 11)
-                        SkeletonBlock(width: 52, height: 16)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 2) {
+                    ForEach(0..<24, id: \.self) { index in
+                        SkeletonBlock(height: index == 0 ? 40 : 28, cornerRadius: 3)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                HStack(spacing: 0) {
+                    ForEach(0..<4, id: \.self) { _ in
+                        SkeletonBlock(width: 32, height: 10)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .frame(height: 16)
+            }
+
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        SkeletonBlock(width: 60, height: 16)
+                        SkeletonBlock(width: 110, height: 13)
+                    }
+                    Spacer()
+                    SkeletonBlock(width: 56, height: 18)
+                }
+                .frame(height: 44)
+
+                ForEach(0..<2, id: \.self) { _ in
+                    HStack(spacing: 12) {
+                        ForEach(0..<2, id: \.self) { _ in
+                            VStack(alignment: .leading, spacing: 8) {
+                                SkeletonBlock(width: 64, height: 11)
+                                SkeletonBlock(width: 52, height: 16)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                    .frame(height: 42)
                 }
             }
         }
@@ -1365,6 +1455,8 @@ final class WeatherViewModel: ObservableObject {
     @Published var nightEnd: Date?
     /// How much the pressure changes over the next three hours, in hPa.
     @Published var pressureTrend: Double?
+    /// Planetary Kp index, the same everywhere, so it outlives a change of location.
+    @Published private(set) var kpForecast: KpForecast?
 
     // Absolute sunrise/sunset instants for each forecast day, used for day/night per hour.
     private var sunriseTimes: [Date] = []
@@ -1399,6 +1491,8 @@ final class WeatherViewModel: ObservableObject {
     /// Where the forecast on screen is for. Only set by a successful fetch.
     private var lastFetchedCoordinate: CLLocationCoordinate2D?
     private var fetchTask: Task<Void, Never>?
+    private var kpTask: Task<Void, Never>?
+    private var kpFetchedAt: Date?
     /// Bumped by every fetch; a fetch only writes its result while it is still the newest.
     private var generation = 0
 
@@ -1406,9 +1500,11 @@ final class WeatherViewModel: ObservableObject {
     /// Set by the screenshot mode so live fetches never replace the demo forecast.
     var isShowingFixture = false
 
-    func apply(fixture weather: WeatherResponse, dipul: DIPULWeatherData?, locationName: String, coordinate: CLLocationCoordinate2D? = nil) {
+    func apply(fixture weather: WeatherResponse, dipul: DIPULWeatherData?, kp: KpForecast? = nil, locationName: String, coordinate: CLLocationCoordinate2D? = nil) {
         isShowingFixture = true
         fetchTask?.cancel()
+        kpTask?.cancel()
+        kpForecast = kp
         if let coordinate { lastCoordinate = coordinate }
         currentWeather = weather
         dipulWeather = dipul
@@ -1506,6 +1602,19 @@ final class WeatherViewModel: ObservableObject {
         return task
     }
 
+    /// Best effort and on its own, so a slow NOAA server never holds up the forecast. After a
+    /// failure the previous data stays: its predictions reach days ahead.
+    private func updateKpIfNeeded() {
+        if let kpFetchedAt, WeatherClock.now.timeIntervalSince(kpFetchedAt) < 15 * 60 { return }
+        guard kpTask == nil else { return }
+        kpTask = Task { @MainActor in
+            defer { kpTask = nil }
+            guard let forecast = try? await KpIndexService.fetch(), !Task.isCancelled else { return }
+            kpForecast = forecast
+            kpFetchedAt = WeatherClock.now
+        }
+    }
+
     private func isSameSpot(_ a: CLLocationCoordinate2D?, _ b: CLLocationCoordinate2D) -> Bool {
         guard let a else { return false }
         return CLLocation(latitude: a.latitude, longitude: a.longitude)
@@ -1523,6 +1632,8 @@ final class WeatherViewModel: ObservableObject {
         if !isRefresh {
             isLoading = true
         }
+
+        updateKpIfNeeded()
 
         // Start DIPUL drone-weather fetch concurrently with Open-Meteo (best-effort, no failure on error)
         let dipulTask = Task { () -> DIPULWeatherData? in
@@ -1942,7 +2053,8 @@ final class WeatherViewModel: ObservableObject {
             precipChanceIsNextHour: true,
             weathercode: weather.currentWeather.weathercode,
             temperature: dipulCurrent?.temperatureCelsius ?? weather.currentWeather.temperature,
-            isNight: isCurrentlyNight()
+            isNight: isCurrentlyNight(),
+            kp: kpForecast?.value(at: WeatherClock.now)
         )
     }
 
@@ -1958,7 +2070,8 @@ final class WeatherViewModel: ObservableObject {
             precipChanceIsNextHour: false,
             weathercode: hour.weathercode ?? 0,
             temperature: hour.temperature ?? 15,
-            isNight: isNightTime(at: hour.time)
+            isNight: isNightTime(at: hour.time),
+            kp: kpForecast?.value(at: hour.time)
         )
     }
 

@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Blīvi apdzīvota teritorija (ierobežotā zona LKR316, izveidota drošības, privātuma un trokšņa aizsardzības dēļ). Tā ierobežo lidojumus apakškategorijās A1 un A2: pirms lidojuma pārbaudiet zonas nosacījumus DroneMap. Droni, kuriem nav nepieciešama operatora reģistrācija, ir atbrīvoti.";
 "CZ.NOTE.HOP_A3" = "Apdzīvota teritorija. Apakškategorijā A3 jāievēro vismaz 150 m attālums no dzīvojamām, komerciālām, rūpnieciskām un atpūtas teritorijām, tāpēc A3 lidojumi šeit nav iespējami. Šī robeža neierobežo A1 un A2 lidojumus.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp indekss";
+"KP_STORM" = "Ģeomagnētiskā vētra: GPS un kompass var būt mazāk uzticami";
+"Kp index by NOAA SWPC" = "Kp indekss: NOAA SWPC";
+"KP_INFO_BUTTON" = "Par Kp indeksu";
+"KP_INFO_SUBTITLE" = "Ģeomagnētiskā aktivitāte";
+"KP_INFO_WHAT" = "Kp indekss no 0 līdz 9 rāda, cik stipri Saule traucē Zemes magnētisko lauku. Tā ir viena vērtība visai planētai, ko atjaunina ik pēc trim stundām.";
+"KP_INFO_SCALE" = "No 0 līdz 3 ir mierīgi, 4 ir nemierīgi, bet no 5 tā ir ģeomagnētiskā vētra.";
+"KP_INFO_FLIGHT" = "Vētras laikā GPS var būt neprecīzāks un kompass traucēts, tāpēc drons var dreifēt. Pirms pacelšanās sagaidiet labu GPS signālu un ievērojiet lielāku attālumu no šķēršļiem.";
+"KP_INFO_SOURCE" = "Vērtības un prognoze: NOAA. No Kp 6 safeFLY iesaka ievērot piesardzību.";

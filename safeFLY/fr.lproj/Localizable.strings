@@ -850,3 +850,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Zone densément peuplée (zone réglementée LKR316, établie pour la sécurité, la vie privée et la protection contre le bruit). Elle restreint les vols des sous-catégories A1 et A2 : vérifiez les conditions de la zone dans DroneMap avant de voler. Les drones qui ne nécessitent pas d'enregistrement de l'exploitant sont exemptés.";
 "CZ.NOTE.HOP_A3" = "Zone habitée. La sous-catégorie A3 exige au moins 150 m des zones résidentielles, commerciales, industrielles ou de loisirs, les vols A3 sont donc impossibles ici. Cette limite ne restreint pas les vols A1 et A2.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Indice Kp";
+"KP_STORM" = "Tempête géomagnétique : le GPS et la boussole peuvent être moins fiables";
+"Kp index by NOAA SWPC" = "Indice Kp fourni par NOAA SWPC";
+"KP_INFO_BUTTON" = "À propos de l'indice Kp";
+"KP_INFO_SUBTITLE" = "Activité géomagnétique";
+"KP_INFO_WHAT" = "L'indice Kp indique de 0 à 9 à quel point le soleil perturbe le champ magnétique terrestre. C'est une valeur unique pour toute la planète, actualisée toutes les trois heures.";
+"KP_INFO_SCALE" = "De 0 à 3, c'est calme ; 4, c'est agité ; à partir de 5, c'est une tempête géomagnétique.";
+"KP_INFO_FLIGHT" = "Pendant une tempête, le GPS peut être moins précis et la boussole perturbée : votre drone peut dériver. Attendez un bon signal GPS avant de décoller et gardez plus de distance avec les obstacles.";
+"KP_INFO_SOURCE" = "Valeurs et prévisions de la NOAA. À partir de Kp 6, safeFLY conseille la prudence.";

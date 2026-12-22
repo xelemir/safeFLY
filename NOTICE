@@ -57,3 +57,5 @@ Weather data:
   - DFS Deutsche Flugsicherung GmbH: aeronautical weather (UTM weather
     service, ICON-D2 model)
   - Open-Meteo (https://open-meteo.com): general weather forecast
+  - NOAA Space Weather Prediction Center (https://www.swpc.noaa.gov):
+    planetary Kp index

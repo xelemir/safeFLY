@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Gosto naseljeno območje (omejeno območje LKR316, določeno zaradi varnosti, zasebnosti in zaščite pred hrupom). Omejuje lete v podkategorijah A1 in A2: pred letom preveri pogoje območja v DroneMap. Izvzeti so droni, za katere registracija operaterja ni potrebna.";
 "CZ.NOTE.HOP_A3" = "Naseljeno območje. Podkategorija A3 zahteva vsaj 150 m od stanovanjskih, poslovnih, industrijskih in rekreacijskih območij, zato leti v A3 tukaj niso mogoči. Ta meja ne omejuje letov v A1 in A2.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp-indeks";
+"KP_STORM" = "Geomagnetna nevihta: GPS in kompas sta lahko manj zanesljiva";
+"Kp index by NOAA SWPC" = "Kp-indeks: NOAA SWPC";
+"KP_INFO_BUTTON" = "O Kp-indeksu";
+"KP_INFO_SUBTITLE" = "Geomagnetna aktivnost";
+"KP_INFO_WHAT" = "Kp-indeks od 0 do 9 kaže, kako močno Sonce moti Zemljino magnetno polje. To je ena vrednost za ves planet, posodobljena vsake tri ure.";
+"KP_INFO_SCALE" = "0 do 3 je mirno, 4 je nemirno, od 5 naprej pa je geomagnetna nevihta.";
+"KP_INFO_FLIGHT" = "Med nevihto je lahko GPS manj natančen in kompas moten, zato lahko dron zanaša. Pred vzletom počakaj na dober signal GPS in ohranjaj večjo razdaljo do ovir.";
+"KP_INFO_SOURCE" = "Vrednosti in napoved: NOAA. Od Kp 6 naprej safeFLY svetuje previdnost.";

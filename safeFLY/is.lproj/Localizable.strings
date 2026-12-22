@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Þéttbýlt svæði (haftasvæði LKR316, sett vegna öryggis, persónuverndar og hávaðavarna). Það takmarkar flug í undirflokkum A1 og A2: kannaðu skilyrði svæðisins í DroneMap áður en þú flýgur. Drónar sem þurfa ekki skráningu rekstraraðila eru undanþegnir.";
 "CZ.NOTE.HOP_A3" = "Byggt svæði. Undirflokkur A3 krefst minnst 150 m fjarlægðar frá íbúðar-, verslunar-, iðnaðar- og útivistarsvæðum, svo A3-flug er ekki mögulegt hér. Þessi mörk takmarka ekki flug í A1 og A2.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp-stuðull";
+"KP_STORM" = "Segulstormur: GPS og áttaviti geta verið óáreiðanlegri";
+"Kp index by NOAA SWPC" = "Kp-stuðull frá NOAA SWPC";
+"KP_INFO_BUTTON" = "Um Kp-stuðulinn";
+"KP_INFO_SUBTITLE" = "Segulvirkni";
+"KP_INFO_WHAT" = "Kp-stuðullinn sýnir frá 0 upp í 9 hversu mikið sólin truflar segulsvið jarðar. Þetta er eitt gildi fyrir alla jörðina, uppfært á þriggja tíma fresti.";
+"KP_INFO_SCALE" = "0 til 3 er rólegt, 4 er órólegt og 5 eða meira er segulstormur.";
+"KP_INFO_FLIGHT" = "Í segulstormi getur GPS verið ónákvæmara og áttavitinn truflast, svo dróninn getur rekið af leið. Bíddu eftir góðu GPS-merki fyrir flugtak og hafðu meiri fjarlægð frá hindrunum.";
+"KP_INFO_SOURCE" = "Gildi og spá frá NOAA. Frá Kp 6 ráðleggur safeFLY aðgát.";

@@ -249,10 +249,6 @@ struct MapView: View {
                     .ignoresSafeArea()
                 }
                 
-                if providersStore.isLoading {
-                    loadingView
-                }
-
                 if shouldShowGeozones {
                     attributionView
                 }
@@ -389,14 +385,6 @@ struct MapView: View {
                     .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
             }
             Spacer()
-        }
-    }
-    
-    private var loadingView: some View {
-        GeometryReader { geometry in
-            ProgressView()
-                .scaleEffect(1.6)
-                .position(x: geometry.size.width / 2, y: geometry.size.height * 0.25)
         }
     }
     

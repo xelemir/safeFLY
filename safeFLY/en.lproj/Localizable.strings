@@ -852,3 +852,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Densely populated area (restricted area LKR316, set up for safety, privacy and noise protection). It restricts flights in the A1 and A2 subcategories: check the zone's conditions in DroneMap before you fly. Drones that need no operator registration are exempt.";
 "CZ.NOTE.HOP_A3" = "Settled area. Subcategory A3 requires at least 150 m from residential, commercial, industrial and recreational areas, so A3 flights are not possible here. This boundary does not limit A1 and A2 flights.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp index";
+"KP_STORM" = "Geomagnetic storm: GPS and compass can be less reliable";
+"Kp index by NOAA SWPC" = "Kp index by NOAA SWPC";
+"KP_INFO_BUTTON" = "About the Kp index";
+"KP_INFO_SUBTITLE" = "Geomagnetic activity";
+"KP_INFO_WHAT" = "The Kp index shows from 0 to 9 how strongly the sun is disturbing the Earth's magnetic field. It is one value for the whole planet, updated every three hours.";
+"KP_INFO_SCALE" = "0 to 3 is calm, 4 is unsettled, and 5 or more is a geomagnetic storm.";
+"KP_INFO_FLIGHT" = "In a storm, GPS can be less accurate and the compass can be disturbed, so your drone may drift. Wait for a good GPS signal before takeoff and keep extra distance from obstacles.";
+"KP_INFO_SOURCE" = "Values and forecast by NOAA. From Kp 6, safeFLY advises caution.";

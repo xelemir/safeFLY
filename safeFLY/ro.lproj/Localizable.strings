@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Zonă dens populată (zonă restricționată LKR316, instituită pentru siguranță, viață privată și protecție împotriva zgomotului). Restricționează zborurile din subcategoriile A1 și A2: înainte de zbor, verifică condițiile zonei în DroneMap. Sunt exceptate dronele care nu necesită înregistrarea operatorului.";
 "CZ.NOTE.HOP_A3" = "Zonă locuită. Subcategoria A3 cere cel puțin 150 m față de zonele rezidențiale, comerciale, industriale și de agrement, deci zborurile A3 nu sunt posibile aici. Această limită nu restricționează zborurile A1 și A2.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Indice Kp";
+"KP_STORM" = "Furtună geomagnetică: GPS-ul și busola pot fi mai puțin fiabile";
+"Kp index by NOAA SWPC" = "Indice Kp de la NOAA SWPC";
+"KP_INFO_BUTTON" = "Despre indicele Kp";
+"KP_INFO_SUBTITLE" = "Activitate geomagnetică";
+"KP_INFO_WHAT" = "Indicele Kp arată de la 0 la 9 cât de puternic perturbă soarele câmpul magnetic al Pământului. Este o singură valoare pentru toată planeta, actualizată la fiecare trei ore.";
+"KP_INFO_SCALE" = "De la 0 la 3 este calm, 4 este agitat, iar de la 5 în sus este furtună geomagnetică.";
+"KP_INFO_FLIGHT" = "Într-o furtună, GPS-ul poate fi mai puțin precis și busola perturbată, așa că drona poate devia. Așteaptă un semnal GPS bun înainte de decolare și păstrează o distanță mai mare față de obstacole.";
+"KP_INFO_SOURCE" = "Valori și prognoză de la NOAA. De la Kp 6, safeFLY recomandă prudență.";

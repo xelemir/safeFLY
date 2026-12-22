@@ -23,6 +23,7 @@
 //  -SFScreenshotSupport          Show the donation card at the top of Settings.
 //                                Without it, screenshots never show that card.
 //  -SFScreenshotNoDIPUL          With -SFScreenshotWeather: no DIPUL data (Open-Meteo wind profile).
+//  -SFScreenshotKp 6             With -SFScreenshotWeather: Kp index from 21:00 to midnight.
 //  -SFScreenshotOffline          Act as if there were no internet connection (search, weather).
 //
 
@@ -209,10 +210,20 @@ enum ScreenshotMode {
         }
         let dipul = DIPULWeatherData(calculationTime: now, latitude: 48.7758, longitude: 9.1829, forecasts: forecasts)
 
+        // Quiet by default; -SFScreenshotKp 6 forecasts a storm for tonight.
+        let kpPeak = value(after: "-SFScreenshotKp").flatMap(Double.init) ?? 3
+        let kp = KpForecast(periods: (0..<16).map { index in
+            KpForecast.Period(
+                start: midnight.addingTimeInterval(Double(index) * KpForecast.Period.duration),
+                kp: index == 7 ? kpPeak : 2
+            )
+        })
+
         // -SFScreenshotNoDIPUL: as outside DIPUL's coverage, with Open-Meteo's wind profile.
         weather.apply(
             fixture: response,
             dipul: arguments.contains("-SFScreenshotNoDIPUL") ? nil : dipul,
+            kp: kp,
             locationName: "Stuttgart, Baden-Württemberg",
             coordinate: CLLocationCoordinate2D(latitude: 48.7758, longitude: 9.1829)
         )

@@ -852,3 +852,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Zona densamente poblada (zona restringida LKR316, creada por seguridad, privacidad y protección frente al ruido). Restringe los vuelos de las subcategorías A1 y A2: antes de volar, consulta las condiciones de la zona en DroneMap. Quedan exentos los drones que no requieren registro de operador.";
 "CZ.NOTE.HOP_A3" = "Zona habitada. La subcategoría A3 exige al menos 150 m de las zonas residenciales, comerciales, industriales y recreativas, así que aquí no es posible volar en A3. Este límite no afecta a los vuelos A1 y A2.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Índice Kp";
+"KP_STORM" = "Tormenta geomagnética: el GPS y la brújula pueden ser menos fiables";
+"Kp index by NOAA SWPC" = "Índice Kp de NOAA SWPC";
+"KP_INFO_BUTTON" = "Acerca del índice Kp";
+"KP_INFO_SUBTITLE" = "Actividad geomagnética";
+"KP_INFO_WHAT" = "El índice Kp muestra de 0 a 9 con qué fuerza el sol altera el campo magnético de la Tierra. Es un único valor para todo el planeta y se actualiza cada tres horas.";
+"KP_INFO_SCALE" = "De 0 a 3 hay calma, 4 es inestable y a partir de 5 es una tormenta geomagnética.";
+"KP_INFO_FLIGHT" = "En una tormenta, el GPS puede ser menos preciso y la brújula puede alterarse, así que tu dron puede desviarse. Espera a tener buena señal GPS antes de despegar y mantén más distancia con los obstáculos.";
+"KP_INFO_SOURCE" = "Valores y previsión de la NOAA. A partir de Kp 6, safeFLY recomienda precaución.";

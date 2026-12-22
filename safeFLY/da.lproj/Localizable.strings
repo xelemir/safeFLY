@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Tæt befolket område (restriktionsområde LKR316, oprettet af hensyn til sikkerhed, privatliv og støj). Det begrænser flyvninger i underkategorierne A1 og A2: tjek zonens betingelser i DroneMap, før du flyver. Droner, der ikke kræver operatørregistrering, er undtaget.";
 "CZ.NOTE.HOP_A3" = "Bebygget område. Underkategori A3 kræver mindst 150 m afstand til bolig-, erhvervs-, industri- og rekreative områder, så A3-flyvninger er ikke mulige her. Grænsen begrænser ikke flyvninger i A1 og A2.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp-indeks";
+"KP_STORM" = "Geomagnetisk storm: GPS og kompas kan være mindre pålidelige";
+"Kp index by NOAA SWPC" = "Kp-indeks fra NOAA SWPC";
+"KP_INFO_BUTTON" = "Om Kp-indekset";
+"KP_INFO_SUBTITLE" = "Geomagnetisk aktivitet";
+"KP_INFO_WHAT" = "Kp-indekset viser fra 0 til 9, hvor kraftigt solen forstyrrer Jordens magnetfelt. Det er én værdi for hele planeten, som opdateres hver tredje time.";
+"KP_INFO_SCALE" = "0 til 3 er roligt, 4 er uroligt, og fra 5 er det en geomagnetisk storm.";
+"KP_INFO_FLIGHT" = "Under en storm kan GPS være mindre præcis og kompasset forstyrret, så din drone kan drive. Vent på et godt GPS-signal før start, og hold større afstand til forhindringer.";
+"KP_INFO_SOURCE" = "Værdier og prognose fra NOAA. Fra Kp 6 råder safeFLY til forsigtighed.";

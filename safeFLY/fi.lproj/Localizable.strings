@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Tiheästi asuttu alue (rajoitusalue LKR316, perustettu turvallisuuden, yksityisyyden ja melusuojelun vuoksi). Se rajoittaa lentoja alaluokissa A1 ja A2: tarkista alueen ehdot DroneMapista ennen lentoa. Droonit, joille ei tarvita operaattorin rekisteröintiä, on vapautettu.";
 "CZ.NOTE.HOP_A3" = "Asuttu alue. Alaluokka A3 edellyttää vähintään 150 m etäisyyttä asuin-, liike-, teollisuus- ja virkistysalueisiin, joten A3-lennot eivät ole täällä mahdollisia. Tämä raja ei rajoita A1- ja A2-lentoja.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp-indeksi";
+"KP_STORM" = "Geomagneettinen myrsky: GPS ja kompassi voivat olla epäluotettavampia";
+"Kp index by NOAA SWPC" = "Kp-indeksi: NOAA SWPC";
+"KP_INFO_BUTTON" = "Tietoa Kp-indeksistä";
+"KP_INFO_SUBTITLE" = "Geomagneettinen aktiivisuus";
+"KP_INFO_WHAT" = "Kp-indeksi kertoo asteikolla 0–9, kuinka voimakkaasti aurinko häiritsee Maan magneettikenttää. Se on yksi arvo koko planeetalle ja päivittyy kolmen tunnin välein.";
+"KP_INFO_SCALE" = "0–3 on rauhallista, 4 levotonta ja 5 tai enemmän on geomagneettinen myrsky.";
+"KP_INFO_FLIGHT" = "Myrskyn aikana GPS voi olla epätarkempi ja kompassi häiriintyä, joten drooni voi ajelehtia. Odota hyvää GPS-signaalia ennen lentoonlähtöä ja pidä enemmän etäisyyttä esteisiin.";
+"KP_INFO_SOURCE" = "Arvot ja ennuste: NOAA. Kp-arvosta 6 alkaen safeFLY kehottaa varovaisuuteen.";

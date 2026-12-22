@@ -852,3 +852,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Hustě osídlený prostor (omezený prostor LKR316, zřízený kvůli bezpečnosti, ochraně soukromí a ochraně před hlukem). Omezuje lety v podkategoriích A1 a A2: před letem si ověřte podmínky zóny v DroneMap. Vyjmuta jsou bezpilotní letadla, u nichž se nevyžaduje registrace provozovatele.";
 "CZ.NOTE.HOP_A3" = "Osídlený prostor. Podkategorie A3 vyžaduje odstup nejméně 150 m od obytných, obchodních, průmyslových a rekreačních oblastí, lety v A3 zde proto nejsou možné. Lety v A1 a A2 tato hranice neomezuje.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp index";
+"KP_STORM" = "Geomagnetická bouře: GPS a kompas mohou být méně spolehlivé";
+"Kp index by NOAA SWPC" = "Kp index: NOAA SWPC";
+"KP_INFO_BUTTON" = "O Kp indexu";
+"KP_INFO_SUBTITLE" = "Geomagnetická aktivita";
+"KP_INFO_WHAT" = "Kp index ukazuje od 0 do 9, jak silně Slunce narušuje magnetické pole Země. Je to jedna hodnota pro celou planetu, aktualizovaná každé tři hodiny.";
+"KP_INFO_SCALE" = "0 až 3 je klid, 4 je neklid a od 5 jde o geomagnetickou bouři.";
+"KP_INFO_FLIGHT" = "Při bouři může být GPS méně přesná a kompas rušený, takže dron může odplouvat. Před startem počkejte na dobrý signál GPS a držte větší odstup od překážek.";
+"KP_INFO_SOURCE" = "Hodnoty a předpověď: NOAA. Od Kp 6 safeFLY doporučuje opatrnost.";

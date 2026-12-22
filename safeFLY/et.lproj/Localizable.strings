@@ -716,3 +716,14 @@
 /* Czechia: populated areas (ŘLP HOPs service) */
 "CZ.NOTE.HOP_A1A2" = "Tihedalt asustatud ala (piiranguala LKR316, loodud ohutuse, privaatsuse ja mürakaitse huvides). See piirab lende alamkategooriates A1 ja A2: kontrolli enne lendu tsooni tingimusi DroneMapis. Droonid, mille puhul käitaja registreerimist ei nõuta, on erandiga.";
 "CZ.NOTE.HOP_A3" = "Asustatud ala. Alamkategooria A3 nõuab vähemalt 150 m kaugust elamu-, äri-, tööstus- ja puhkealadest, seega A3-lennud pole siin võimalikud. See piir ei piira A1- ja A2-lende.";
+
+/* Weather: Kp index (NOAA SWPC) */
+"TILE_KP" = "Kp-indeks";
+"KP_STORM" = "Geomagnettorm: GPS ja kompass võivad olla ebausaldusväärsemad";
+"Kp index by NOAA SWPC" = "Kp-indeks: NOAA SWPC";
+"KP_INFO_BUTTON" = "Kp-indeksist";
+"KP_INFO_SUBTITLE" = "Geomagnetiline aktiivsus";
+"KP_INFO_WHAT" = "Kp-indeks näitab skaalal 0 kuni 9, kui tugevalt Päike Maa magnetvälja häirib. See on üks väärtus kogu planeedi kohta ja uueneb iga kolme tunni järel.";
+"KP_INFO_SCALE" = "0 kuni 3 on rahulik, 4 on rahutu ning alates 5 on tegu geomagnettormiga.";
+"KP_INFO_FLIGHT" = "Tormi ajal võib GPS olla ebatäpsem ja kompass häiritud, mistõttu droon võib triivida. Oota enne starti head GPS-signaali ja hoia takistustest suuremat vahemaad.";
+"KP_INFO_SOURCE" = "Väärtused ja prognoos: NOAA. Alates Kp 6 soovitab safeFLY ettevaatust.";

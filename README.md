@@ -67,6 +67,7 @@ Aeronautical weather tailored to drone operations, with a 24-hour hourly forecas
 - **Gusts** at 10 m AGL
 - **QNH** (pressure), **temperature**, **humidity**
 - **Cloud cover** and **rain / snow** precipitation
+- **Kp index** (geomagnetic activity, which can affect GPS), hour by hour
 
 General forecast data falls back to Open-Meteo where the DFS coverage area
 doesn't apply.
@@ -119,6 +120,7 @@ safeFLY only queries public endpoints; it does not redistribute their data.
 | **OpenFreeMap** (Liberty style) | Global | offline base map tiles |
 | **DFS Deutsche Flugsicherung** | Germany 🇩🇪 | aeronautical weather (UTM service, ICON-D2) |
 | **Open-Meteo** ([open-meteo.com](https://open-meteo.com)) | Global | general weather forecast |
+| **NOAA SWPC** ([swpc.noaa.gov](https://www.swpc.noaa.gov)) | Global | planetary Kp index |
 
 These services are not affiliated with this project and retain all rights to
 their respective data.
