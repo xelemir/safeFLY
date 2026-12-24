@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Flyvning tilladt i kategorien 'specifik' ELLER med samtykke fra flyvekontrollen, flyveledelsen eller operatøren af flyvepladsen/helikopterlandingspladsen";
 "AIRPORT_PROHIBITED" = "Flyvning forbudt: lufthavnszone. Kun tilladt i kategorien 'specifik' med en passende risikovurdering";
 "CONTROL_ZONE_CLEARANCE" = "Flyvning kræver klarering fra flyvekontrollen";
+"DE.CTR.ZONE1" = "Indre zone: Enhver droneflyvning kræver en individuel klarering uanset højde. Søg i god tid.";
+"DE.CTR.ZONE23" = "Op til %d m gælder der automatisk en generel klarering, hvis du opfylder alle betingelser i den bestemmelse, der er nævnt her. Højden regnes fra jorden eller fra lufthavnens højde, og den laveste grænse gælder. Højere flyvning kræver en individuel klarering.";
+"DE.CTR.ZONE4" = "Op til 100 m over jorden gælder der automatisk en generel klarering, hvis du opfylder alle betingelser i den bestemmelse, der er nævnt her. Ligger terrænet højere end lufthavnen, er grænsen lavere: 100 m over lufthavnens højde, dog mindst 50 m over jorden. Højere flyvning kræver en individuel klarering.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Flyvning tilladt hvis: udført i kategorien 'specifik' med risikovurdering, ELLER med samtykke fra den ansvarlige, ELLER hvis højden < sideafstanden OG sideafstanden > 10 m";
 "WATERWAYS_CONDITIONS" = "Flyvning tilladt hvis: højde ≥100 m, korteste rute, uden om skibe/anlæg, ELLER med samtykke fra den ansvarlige";
 "NATURE_AUTHORITY_CONSENT" = "Flyvning tilladt med samtykke fra naturmyndigheden, ELLER til ikke-sports-/fritidsformål over 100 m højde med hensyn til beskyttelsesformålet";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Lavflyvningsrute. Droner i kategori A1 eller A2 (under 4 kg) må flyve op til højst 30 meter. Tungere A3-droner er forbudt.";
 "NLD.NOTE.CTR_NO_OPEN" = "Droneflyvning i den åbne kategori er forbudt her. Flyvning er kun tilladt med en særlig driftstilladelse.";
 "NLD.NOTE.NO_OPEN" = "Almindelig droneflyvning i den åbne kategori er forbudt her.";
+"NLD.NOTE.CTR_ZONE_1" = "Droneflyvning i den åbne kategori er forbudt her. Flyvning i den specifikke kategori kræver en flyveplan via GoDrone og klarering fra flyvekontrollen.";
+"NLD.NOTE.CTR_ZONE_2A" = "Droneflyvning i den åbne kategori er forbudt her. Flyvning i den specifikke kategori er tilladt op til 45 m.";
+"NLD.NOTE.CTR_ZONE_2B" = "Droneflyvning i den åbne kategori er forbudt her. Flyvning i den specifikke kategori kræver en flyveplan via GoDrone og klarering fra flyvekontrollen. Inden for 30 m af bygninger og andre hindringer er flyveplanen nok.";
+"NLD.NOTE.CTR_ZONE_3" = "Ydre del af kontrolzonen. Flyvning i den åbne kategori er tilladt op til 120 m uden kontakt til flyvekontrollen. Mister du kontrollen over dronen, skal du straks ringe til politiet (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Denne zone begynder ved eller over 120 m, den maksimale højde i den åbne kategori. Den begrænser ikke flyvning i den åbne kategori under den. Flyvning i den specifikke kategori kræver en flyveplan via GoDrone og klarering fra flyvekontrollen.";
+"NLD.NOTE.ABOVE_OPEN" = "Denne zone begynder ved eller over 120 m, den maksimale højde i den åbne kategori. Den begrænser ikke flyvning i den åbne kategori under den.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

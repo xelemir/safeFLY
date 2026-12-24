@@ -14,6 +14,7 @@ struct DIPULFeatureInfoRecord: ProviderRawRecord {
     let name: String?
     let sourceDeclaredType: String?
     let sourceDeclaredRestriction: String?
+    let typeDetail: String?         // DIPUL `type_code_detail`, e.g. "U_CONTROL_ZONE_2".
     let lowerLimit: AltitudeLimit?
     let upperLimit: AltitudeLimit?
     let legalReference: String?
@@ -211,21 +212,15 @@ final class DIPULProvider: WMSBackedProvider, @unchecked Sendable {
     }
 
     nonisolated private func createRecord(from data: [String: String], layer: String) -> DIPULFeatureInfoRecord {
-        DIPULFeatureInfoRecord(
+        let limits = DIPULAltitude.limits { normalizedValue(data[$0]) }
+        return DIPULFeatureInfoRecord(
             layerName: layer,
             name: normalizedValue(data["name"]),
             sourceDeclaredType: normalizedValue(data["type"] ?? data["type_code"]),
             sourceDeclaredRestriction: normalizedValue(data["restriction"]),
-            lowerLimit: makeAltitudeLimit(
-                value: data["lower_limit_altitude"],
-                unit: data["lower_limit_unit"],
-                reference: data["lower_limit_reference"] ?? data["lower_limit_alt_ref"]
-            ),
-            upperLimit: makeAltitudeLimit(
-                value: data["upper_limit_altitude"],
-                unit: data["upper_limit_unit"],
-                reference: data["upper_limit_reference"] ?? data["upper_limit_alt_ref"]
-            ),
+            typeDetail: normalizedValue(data["type_code_detail"]),
+            lowerLimit: limits.lower,
+            upperLimit: limits.upper,
             legalReference: normalizedValue(data["legal_ref"]),
             startTime: parseTimestamp(data["start_time"]),
             endTime: parseTimestamp(data["end_time"])
@@ -236,18 +231,6 @@ final class DIPULProvider: WMSBackedProvider, @unchecked Sendable {
     nonisolated private func parseTimestamp(_ value: String?) -> Date? {
         guard let value = normalizedValue(value) else { return nil }
         return ISO8601DateFormatter().date(from: value)
-    }
-
-    nonisolated private func makeAltitudeLimit(value: String?, unit: String?, reference: String?) -> AltitudeLimit? {
-        guard let value = normalizedValue(value) else {
-            return nil
-        }
-
-        return AltitudeLimit(
-            value: value,
-            unit: normalizedValue(unit) ?? "m",
-            reference: normalizedValue(reference)
-        )
     }
 
     nonisolated private func normalizedValue(_ value: String?) -> String? {

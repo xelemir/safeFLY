@@ -31,6 +31,9 @@
 "AERODROME_CONDITIONAL" = "Betrieb über und innerhalb eines seitlichen Abstands von 1,5 km von der Begrenzung von Flugplätzen (keine Flughäfen) nur in der Kategorie „speziell“ oder nach ausdrücklicher Zustimmung der Luftaufsicht, der Flugleitung oder des Betreibers.";
 "AIRPORT_PROHIBITED" = "Betrieb über und innerhalb eines seitlichen Abstands von 1000 m von der Begrenzung von Flughäfen sowie innerhalb von <1000 m der um jeweils 5 km in An‑/Abflugrichtung verlängerten Bahnmittellinien nur in der Kategorie „speziell“ und mit entsprechender Risikoabschätzung.";
 "CONTROL_ZONE_CLEARANCE" = "Betrieb in Kontrollzonen nur mit einer Flugverkehrskontrollfreigabe nach § 21.";
+"DE.CTR.ZONE1" = "Innenbereich: Jeder Drohnenflug braucht unabhängig von der Höhe eine individuelle Freigabe. Beantrage sie rechtzeitig.";
+"DE.CTR.ZONE23" = "Bis %d m gilt automatisch eine allgemeine Freigabe, wenn du alle Auflagen der hier genannten Verfügung einhältst. Die Höhe zählt ab Grund oder ab Flugplatzhöhe, der niedrigere Wert gilt. Darüber brauchst du eine individuelle Freigabe.";
+"DE.CTR.ZONE4" = "Bis 100 m über Grund gilt automatisch eine allgemeine Freigabe, wenn du alle Auflagen der hier genannten Verfügung einhältst. Liegt das Gelände höher als der Flugplatz, ist die Grenze niedriger: 100 m über Flugplatzhöhe, mindestens aber 50 m über Grund. Darüber brauchst du eine individuelle Freigabe.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Betrieb über/innerhalb 100 m von Bundesfernstraßen, Bundeswasserstraßen oder Bahn‑anlagen nur zulässig, wenn: a) im „speziellen“ Betrieb mit Risikoabschätzung, b) ausdrückliche Zustimmung der zuständigen Stelle/Betreibers vorliegt, c) die Flughöhe stets kleiner ist als der seitliche Abstand und der seitliche Abstand > 10 m ist, oder d) bei Wasserstraßen Mindesthöhe 100 m, Querung auf kürzestem Weg und keine Überflüge von Schiffen/Schifffahrtsanlagen stattfinden.";
 "WATERWAYS_CONDITIONS" = "Über Wasserstraßen: Betrieb nur ab ≥100 m Höhe, auf kürzestem Weg, Schiffe/Anlagen meiden oder mit ausdrücklicher Zustimmung des Betreibers.";
 "NATURE_AUTHORITY_CONSENT" = "Betrieb über Naturschutzgebieten und Nationalparks nur mit Genehmigung der zuständigen Naturschutzbehörde oder nach landesrechtlicher Regelung. Ausnahmen (mit Ausnahme Nationalparks) gelten für nicht‑sportliche Zwecke, Betrieb >100 m, wenn der Fernpilot den Schutzzweck kennt und die Luftraumnutzung unumgänglich ist.";
@@ -383,6 +386,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Tiefflugkorridor. Drohnen der Klassen A1 oder A2 (unter 4 kg) dürfen bis maximal 30 Meter Höhe fliegen. Schwerere Drohnen (Klasse A3) sind verboten.";
 "NLD.NOTE.CTR_NO_OPEN" = "Drohnenflüge in der offenen Kategorie sind hier verboten. Der Betrieb ist nur mit einer speziellen Betriebsgenehmigung erlaubt.";
 "NLD.NOTE.NO_OPEN" = "Standard-Drohnenflüge sind in diesem Bereich verboten.";
+"NLD.NOTE.CTR_ZONE_1" = "Drohnenflüge in der offenen Kategorie sind hier verboten. Flüge in der speziellen Kategorie brauchen einen Flugplan über GoDrone und eine Freigabe der Flugsicherung.";
+"NLD.NOTE.CTR_ZONE_2A" = "Drohnenflüge in der offenen Kategorie sind hier verboten. Flüge in der speziellen Kategorie sind bis 45 m Höhe erlaubt.";
+"NLD.NOTE.CTR_ZONE_2B" = "Drohnenflüge in der offenen Kategorie sind hier verboten. Flüge in der speziellen Kategorie brauchen einen Flugplan über GoDrone und eine Freigabe der Flugsicherung. Im Umkreis von 30 m um Gebäude und andere Hindernisse genügt der Flugplan.";
+"NLD.NOTE.CTR_ZONE_3" = "Äußerer Teil der Kontrollzone. Flüge in der offenen Kategorie sind bis 120 m Höhe erlaubt, ohne Kontakt zur Flugsicherung. Wenn du die Kontrolle über die Drohne verlierst, ruf sofort die Polizei (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Diese Zone beginnt bei oder über 120 m, der maximalen Höhe in der offenen Kategorie. Flüge der offenen Kategorie darunter schränkt sie nicht ein. Flüge in der speziellen Kategorie brauchen einen Flugplan über GoDrone und eine Freigabe der Flugsicherung.";
+"NLD.NOTE.ABOVE_OPEN" = "Diese Zone beginnt bei oder über 120 m, der maximalen Höhe in der offenen Kategorie. Flüge der offenen Kategorie darunter schränkt sie nicht ein.";
 
 /* Provider names in Settings */
 "DIPUL" = "DIPUL";

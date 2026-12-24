@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Lidojums atļauts īpašajā kategorijā VAI ar gaisa satiksmes vadības, lidojumu vadības vai lidlauka/helikopteru laukuma operatora piekrišanu";
 "AIRPORT_PROHIBITED" = "Lidojums aizliegts: lidostas zona. Atļauts tikai īpašajā kategorijā ar atbilstošu riska novērtējumu";
 "CONTROL_ZONE_CLEARANCE" = "Lidojumam nepieciešama gaisa satiksmes vadības atļauja";
+"DE.CTR.ZONE1" = "Iekšējā zona: katram drona lidojumam vajadzīga individuāla atļauja neatkarīgi no augstuma. Piesakies laikus.";
+"DE.CTR.ZONE23" = "Līdz %d m automātiski ir spēkā vispārēja atļauja, ja izpildi visus šeit norādītā rīkojuma nosacījumus. Augstumu skaita no zemes vai no lidostas augstuma, un spēkā ir zemākā robeža. Augstāk vajadzīga individuāla atļauja.";
+"DE.CTR.ZONE4" = "Līdz 100 m virs zemes automātiski ir spēkā vispārēja atļauja, ja izpildi visus šeit norādītā rīkojuma nosacījumus. Ja zeme ir augstāk par lidostu, robeža ir zemāka: 100 m virs lidostas augstuma, bet vismaz 50 m virs zemes. Augstāk vajadzīga individuāla atļauja.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Lidojums atļauts, ja: tas notiek īpašajā kategorijā ar riska novērtējumu, VAI ar pārvaldītāja piekrišanu, VAI ja augstums < sānu attālums UN sānu attālums > 10 m";
 "WATERWAYS_CONDITIONS" = "Lidojums atļauts, ja: augstums ≥100 m, īsākais maršruts, izvairoties no kuģiem/iekārtām, VAI ar pārvaldītāja piekrišanu";
 "NATURE_AUTHORITY_CONSENT" = "Lidojums atļauts ar dabas aizsardzības iestādes piekrišanu VAI ne sporta/atpūtas nolūkos augstāk par 100 m, ievērojot aizsardzības mērķi";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Zemo lidojumu maršruts. A1 vai A2 kategorijas droni (līdz 4 kg) drīkst lidot ne augstāk par 30 metriem. Smagāki A3 droni ir aizliegti.";
 "NLD.NOTE.CTR_NO_OPEN" = "Dronu lidojumi atklātajā kategorijā šeit ir aizliegti. Lidot atļauts tikai ar īpašu darbības atļauju.";
 "NLD.NOTE.NO_OPEN" = "Parastie dronu lidojumi atklātajā kategorijā šeit ir aizliegti.";
+"NLD.NOTE.CTR_ZONE_1" = "Dronu lidojumi atklātajā kategorijā šeit ir aizliegti. Lidojumiem specifiskajā kategorijā nepieciešams lidojuma plāns, izmantojot GoDrone, un gaisa satiksmes vadības atļauja.";
+"NLD.NOTE.CTR_ZONE_2A" = "Dronu lidojumi atklātajā kategorijā šeit ir aizliegti. Lidojumi specifiskajā kategorijā ir atļauti līdz 45 m augstumam.";
+"NLD.NOTE.CTR_ZONE_2B" = "Dronu lidojumi atklātajā kategorijā šeit ir aizliegti. Lidojumiem specifiskajā kategorijā nepieciešams lidojuma plāns, izmantojot GoDrone, un gaisa satiksmes vadības atļauja. Līdz 30 m attālumā no ēkām un citiem šķēršļiem pietiek ar lidojuma plānu.";
+"NLD.NOTE.CTR_ZONE_3" = "Kontroles zonas ārējā daļa. Lidojumi atklātajā kategorijā ir atļauti līdz 120 m augstumam, nesazinoties ar gaisa satiksmes vadību. Ja zaudē kontroli pār dronu, nekavējoties zvani policijai (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Šī zona sākas 120 m augstumā vai augstāk, kas ir maksimālais augstums atklātajā kategorijā. Zemāk tā neierobežo atklātās kategorijas lidojumus. Lidojumiem specifiskajā kategorijā nepieciešams lidojuma plāns, izmantojot GoDrone, un gaisa satiksmes vadības atļauja.";
+"NLD.NOTE.ABOVE_OPEN" = "Šī zona sākas 120 m augstumā vai augstāk, kas ir maksimālais augstums atklātajā kategorijā. Zemāk tā neierobežo atklātās kategorijas lidojumus.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

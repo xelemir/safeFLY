@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Let dovoljen v kategoriji „posebna“ ALI s soglasjem kontrole zračnega prometa, vodenja letenja ali upravljavca letališča/heliporta";
 "AIRPORT_PROHIBITED" = "Let prepovedan: območje letališča. Dovoljen le v kategoriji „posebna“ z ustrezno oceno tveganja";
 "CONTROL_ZONE_CLEARANCE" = "Let zahteva dovoljenje kontrole zračnega prometa";
+"DE.CTR.ZONE1" = "Notranja cona: vsak let z dronom potrebuje posamično dovoljenje, ne glede na višino. Zaprosi zanj vnaprej.";
+"DE.CTR.ZONE23" = "Do %d m samodejno velja splošno dovoljenje, če izpolnjuješ vse pogoje tukaj navedene odredbe. Višina se šteje od tal ali od nadmorske višine letališča, velja nižja meja. Za višje lete potrebuješ posamično dovoljenje.";
+"DE.CTR.ZONE4" = "Do 100 m nad tlemi samodejno velja splošno dovoljenje, če izpolnjuješ vse pogoje tukaj navedene odredbe. Kjer je teren višji od letališča, je meja nižja: 100 m nad višino letališča, vendar najmanj 50 m nad tlemi. Za višje lete potrebuješ posamično dovoljenje.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Let dovoljen, če: poteka v kategoriji „posebna“ z oceno tveganja, ALI s soglasjem upravljavca, ALI če je višina < bočna razdalja IN bočna razdalja > 10 m";
 "WATERWAYS_CONDITIONS" = "Let dovoljen, če: višina ≥100 m, najkrajša pot, izogibanje plovilom/napravam, ALI s soglasjem upravljavca";
 "NATURE_AUTHORITY_CONSENT" = "Let dovoljen s soglasjem organa za varstvo narave, ALI za namene, ki niso šport/rekreacija, nad 100 m višine ob upoštevanju namena varstva";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Pot nizkih letov. Droni v kategoriji A1 ali A2 (pod 4 kg) smejo leteti največ do 30 metrov. Težji droni A3 so prepovedani.";
 "NLD.NOTE.CTR_NO_OPEN" = "Leti z dronom v odprti kategoriji so tukaj prepovedani. Letenje je dovoljeno le s posebnim operativnim dovoljenjem.";
 "NLD.NOTE.NO_OPEN" = "Običajni leti z dronom v odprti kategoriji so tukaj prepovedani.";
+"NLD.NOTE.CTR_ZONE_1" = "Leti z dronom v odprti kategoriji so tukaj prepovedani. Leti v posebni kategoriji zahtevajo načrt leta prek GoDrone in dovoljenje kontrole zračnega prometa.";
+"NLD.NOTE.CTR_ZONE_2A" = "Leti z dronom v odprti kategoriji so tukaj prepovedani. Leti v posebni kategoriji so dovoljeni do višine 45 m.";
+"NLD.NOTE.CTR_ZONE_2B" = "Leti z dronom v odprti kategoriji so tukaj prepovedani. Leti v posebni kategoriji zahtevajo načrt leta prek GoDrone in dovoljenje kontrole zračnega prometa. Do 30 m od stavb in drugih ovir zadostuje načrt leta.";
+"NLD.NOTE.CTR_ZONE_3" = "Zunanji del kontrolirane cone. Leti v odprti kategoriji so dovoljeni do višine 120 m brez stika s kontrolo zračnega prometa. Če izgubiš nadzor nad dronom, takoj pokliči policijo (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Ta cona se začne pri 120 m ali više, kar je največja višina v odprti kategoriji. Letov v odprti kategoriji pod njo ne omejuje. Leti v posebni kategoriji zahtevajo načrt leta prek GoDrone in dovoljenje kontrole zračnega prometa.";
+"NLD.NOTE.ABOVE_OPEN" = "Ta cona se začne pri 120 m ali više, kar je največja višina v odprti kategoriji. Letov v odprti kategoriji pod njo ne omejuje.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

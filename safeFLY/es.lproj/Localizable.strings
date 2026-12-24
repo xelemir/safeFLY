@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Vuelo permitido si se opera en la categoría 'específica' O con el consentimiento del control de tránsito aéreo, de la gestión de vuelos o del operador del aeródromo o helipuerto";
 "AIRPORT_PROHIBITED" = "Vuelo prohibido: zona de aeropuerto. Solo se permite en la categoría 'específica' con la evaluación de riesgos correspondiente";
 "CONTROL_ZONE_CLEARANCE" = "El vuelo requiere autorización del control de tránsito aéreo";
+"DE.CTR.ZONE1" = "Zona interior: todo vuelo de dron necesita una autorización individual, sea cual sea la altura. Solicítala con antelación.";
+"DE.CTR.ZONE23" = "Hasta %d m se aplica automáticamente una autorización general si cumples todas las condiciones de la resolución indicada aquí. La altura se cuenta desde el suelo o desde la elevación del aeropuerto, y vale el límite más bajo. Por encima necesitas una autorización individual.";
+"DE.CTR.ZONE4" = "Hasta 100 m sobre el suelo se aplica automáticamente una autorización general si cumples todas las condiciones de la resolución indicada aquí. Si el terreno está más alto que el aeropuerto, el límite es menor: 100 m sobre la elevación del aeropuerto, pero al menos 50 m sobre el suelo. Por encima necesitas una autorización individual.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Vuelo permitido si: se opera en la categoría 'específica' con evaluación de riesgos, O con el consentimiento del operador, O si la altura es menor que la distancia lateral Y la distancia lateral es mayor de 10 m";
 "WATERWAYS_CONDITIONS" = "Vuelo permitido si: altura ≥100 m, ruta más corta, evitando barcos e instalaciones, O con el consentimiento del operador";
 "NATURE_AUTHORITY_CONSENT" = "Vuelo permitido con el consentimiento de la autoridad de medio ambiente, O con fines no deportivos ni recreativos a más de 100 m de altura respetando el objetivo de protección";
@@ -382,6 +385,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Ruta de vuelo a baja altura. Los drones de las subcategorías A1 o A2 (menos de 4 kg) pueden volar hasta 30 metros de altura como máximo. Los drones A3, más pesados, están prohibidos.";
 "NLD.NOTE.CTR_NO_OPEN" = "Aquí están prohibidos los vuelos de drones en la categoría abierta. Solo se permite volar con una autorización de operación especial.";
 "NLD.NOTE.NO_OPEN" = "Aquí están prohibidos los vuelos normales de drones en la categoría abierta.";
+"NLD.NOTE.CTR_ZONE_1" = "Aquí están prohibidos los vuelos de drones en la categoría abierta. Los vuelos en la categoría específica necesitan un plan de vuelo a través de GoDrone y autorización del control de tránsito aéreo.";
+"NLD.NOTE.CTR_ZONE_2A" = "Aquí están prohibidos los vuelos de drones en la categoría abierta. Los vuelos en la categoría específica están permitidos hasta 45 m.";
+"NLD.NOTE.CTR_ZONE_2B" = "Aquí están prohibidos los vuelos de drones en la categoría abierta. Los vuelos en la categoría específica necesitan un plan de vuelo a través de GoDrone y autorización del control de tránsito aéreo. A menos de 30 m de edificios y otros obstáculos basta con el plan de vuelo.";
+"NLD.NOTE.CTR_ZONE_3" = "Parte exterior de la zona de control. Los vuelos en la categoría abierta están permitidos hasta 120 m, sin contactar con el control de tránsito aéreo. Si pierdes el control del dron, llama de inmediato a la policía (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Esta zona empieza a 120 m o más, la altura máxima en la categoría abierta. No limita los vuelos en la categoría abierta por debajo. Los vuelos en la categoría específica necesitan un plan de vuelo a través de GoDrone y autorización del control de tránsito aéreo.";
+"NLD.NOTE.ABOVE_OPEN" = "Esta zona empieza a 120 m o más, la altura máxima en la categoría abierta. No limita los vuelos en la categoría abierta por debajo.";
 
 /* Provider names in Settings */
 "DIPUL" = "DIPUL";

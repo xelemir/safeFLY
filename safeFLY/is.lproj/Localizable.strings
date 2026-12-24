@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Flug leyft í „sérstökum“ flokki EÐA með samþykki flugumferðarstjórnar, flugstjórnar eða rekstraraðila flugvallar/þyrluvallar";
 "AIRPORT_PROHIBITED" = "Flug bannað: flugvallarsvæði. Aðeins leyft í „sérstökum“ flokki með viðeigandi áhættumati";
 "CONTROL_ZONE_CLEARANCE" = "Flug krefst heimildar frá flugumferðarstjórn";
+"DE.CTR.ZONE1" = "Innra svæði: hvert drónaflug krefst sérstakrar heimildar, óháð hæð. Sæktu um með fyrirvara.";
+"DE.CTR.ZONE23" = "Upp í %d m gildir almenn heimild sjálfkrafa ef þú uppfyllir öll skilyrði reglnanna sem hér eru nefndar. Hæðin er reiknuð frá jörðu eða frá hæð flugvallarins og lægri mörkin gilda. Fyrir ofan þarf sérstaka heimild.";
+"DE.CTR.ZONE4" = "Upp í 100 m yfir jörðu gildir almenn heimild sjálfkrafa ef þú uppfyllir öll skilyrði reglnanna sem hér eru nefndar. Ef landið er hærra en flugvöllurinn eru mörkin lægri: 100 m yfir hæð flugvallarins, en að minnsta kosti 50 m yfir jörðu. Fyrir ofan þarf sérstaka heimild.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Flug leyft ef: það fer fram í „sérstökum“ flokki með áhættumati, EÐA með samþykki rekstraraðila, EÐA ef hæð < hliðarfjarlægð OG hliðarfjarlægð > 10 m";
 "WATERWAYS_CONDITIONS" = "Flug leyft ef: hæð ≥100 m, stysta leið, skip/mannvirki forðast, EÐA með samþykki rekstraraðila";
 "NATURE_AUTHORITY_CONSENT" = "Flug leyft með samþykki náttúruverndaryfirvalda, EÐA í öðrum tilgangi en íþróttum/tómstundum yfir 100 m hæð að teknu tilliti til verndarmarkmiðs";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Lágflugsleið. Drónar í flokki A1 eða A2 (undir 4 kg) mega fljúga í mest 30 metra hæð. Þyngri A3-drónar eru bannaðir.";
 "NLD.NOTE.CTR_NO_OPEN" = "Drónaflug í opnum flokki er bannað hér. Flug er aðeins leyft með sérstöku rekstrarleyfi.";
 "NLD.NOTE.NO_OPEN" = "Venjulegt drónaflug í opnum flokki er bannað hér.";
+"NLD.NOTE.CTR_ZONE_1" = "Drónaflug í opnum flokki er bannað hér. Flug í sérstökum flokki krefst flugáætlunar í gegnum GoDrone og heimildar frá flugumferðarstjórn.";
+"NLD.NOTE.CTR_ZONE_2A" = "Drónaflug í opnum flokki er bannað hér. Flug í sérstökum flokki er leyft upp í 45 m hæð.";
+"NLD.NOTE.CTR_ZONE_2B" = "Drónaflug í opnum flokki er bannað hér. Flug í sérstökum flokki krefst flugáætlunar í gegnum GoDrone og heimildar frá flugumferðarstjórn. Innan 30 m frá byggingum og öðrum hindrunum nægir flugáætlunin.";
+"NLD.NOTE.CTR_ZONE_3" = "Ytri hluti flugstjórnarsviðsins. Flug í opnum flokki er leyft upp í 120 m hæð án sambands við flugumferðarstjórn. Ef þú missir stjórn á drónanum skaltu hringja strax í lögregluna (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Þetta svæði byrjar í 120 m hæð eða ofar, sem er hámarkshæð í opnum flokki. Það takmarkar ekki flug í opnum flokki fyrir neðan. Flug í sérstökum flokki krefst flugáætlunar í gegnum GoDrone og heimildar frá flugumferðarstjórn.";
+"NLD.NOTE.ABOVE_OPEN" = "Þetta svæði byrjar í 120 m hæð eða ofar, sem er hámarkshæð í opnum flokki. Það takmarkar ekki flug í opnum flokki fyrir neðan.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

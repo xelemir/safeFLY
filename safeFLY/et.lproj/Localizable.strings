@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Lendamine lubatud erikategoorias VÕI lennujuhtimise, lennujuhatuse või lennuvälja/kopteriplatsi käitaja nõusolekul";
 "AIRPORT_PROHIBITED" = "Lendamine keelatud: lennujaama tsoon. Lubatud ainult erikategoorias sobiva riskihinnanguga";
 "CONTROL_ZONE_CLEARANCE" = "Lendamiseks on vaja lennujuhtimise luba";
+"DE.CTR.ZONE1" = "Siseala: iga droonilend vajab eraldi luba, olenemata kõrgusest. Taotle seda aegsasti.";
+"DE.CTR.ZONE23" = "Kuni %d m kõrgusel kehtib üldine luba automaatselt, kui täidad kõik siin nimetatud korralduse tingimused. Kõrgust arvestatakse maapinnast või lennujaama kõrgusest ja kehtib madalam piir. Kõrgemal on vaja eraldi luba.";
+"DE.CTR.ZONE4" = "Kuni 100 m kõrgusel maapinnast kehtib üldine luba automaatselt, kui täidad kõik siin nimetatud korralduse tingimused. Kui maapind on lennujaamast kõrgemal, on piir madalam: 100 m lennujaama kõrgusest, kuid vähemalt 50 m maapinnast. Kõrgemal on vaja eraldi luba.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Lendamine lubatud, kui: lennatakse erikategoorias riskihinnanguga, VÕI haldaja nõusolekul, VÕI kui kõrgus < külgkaugus JA külgkaugus > 10 m";
 "WATERWAYS_CONDITIONS" = "Lendamine lubatud, kui: kõrgus ≥100 m, lühim marsruut, laevadest/rajatistest eemal, VÕI haldaja nõusolekul";
 "NATURE_AUTHORITY_CONSENT" = "Lendamine lubatud looduskaitseasutuse nõusolekul, VÕI muul kui spordi-/vabaajaeesmärgil üle 100 m kõrgusel kaitse-eesmärki arvestades";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Madallennu marsruut. A1- või A2-kategooria droonid (alla 4 kg) võivad lennata kuni 30 meetri kõrgusel. Raskemad A3-droonid on keelatud.";
 "NLD.NOTE.CTR_NO_OPEN" = "Avatud kategooria droonilennud on siin keelatud. Lendamine on lubatud ainult eraldi käitamisloaga.";
 "NLD.NOTE.NO_OPEN" = "Tavalised avatud kategooria droonilennud on siin keelatud.";
+"NLD.NOTE.CTR_ZONE_1" = "Avatud kategooria droonilennud on siin keelatud. Erikategooria lendudeks on vaja lennuplaani GoDrone'i kaudu ja lennujuhtimise luba.";
+"NLD.NOTE.CTR_ZONE_2A" = "Avatud kategooria droonilennud on siin keelatud. Erikategooria lennud on lubatud kuni 45 m kõrgusel.";
+"NLD.NOTE.CTR_ZONE_2B" = "Avatud kategooria droonilennud on siin keelatud. Erikategooria lendudeks on vaja lennuplaani GoDrone'i kaudu ja lennujuhtimise luba. Hoonetest ja muudest takistustest kuni 30 m kaugusel piisab lennuplaanist.";
+"NLD.NOTE.CTR_ZONE_3" = "Lähiala välimine osa. Avatud kategooria lennud on lubatud kuni 120 m kõrgusel ilma lennujuhtimisega ühendust võtmata. Kui kaotad drooni üle kontrolli, helista kohe politseisse (112).";
+"NLD.NOTE.CTR_ZONE_4" = "See ala algab 120 m kõrguselt või kõrgemalt, mis on avatud kategooria suurim kõrgus. Allpool see avatud kategooria lende ei piira. Erikategooria lendudeks on vaja lennuplaani GoDrone'i kaudu ja lennujuhtimise luba.";
+"NLD.NOTE.ABOVE_OPEN" = "See ala algab 120 m kõrguselt või kõrgemalt, mis on avatud kategooria suurim kõrgus. Allpool see avatud kategooria lende ei piira.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

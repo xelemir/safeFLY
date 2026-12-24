@@ -9,6 +9,43 @@
 
 import Foundation
 
+// Reads a DIPUL zone's altitude limits. `field` returns a property as text, nil when absent.
+// DIPUL names these fields differently per layer, and has renamed them before:
+//   lower_limit_m_agl, *_limit_ft_msl, *_limit_fl_pa          most layers since mid-2026
+//   *_limit_altitude + *_limit_unit + *_limit_alt_ref         active temporary restrictions
+//   *_limit_value + *_limit_unit + *_limit_reference          inactive temporary restrictions
+nonisolated enum DIPULAltitude {
+    static func limits(_ field: (String) -> String?) -> (lower: AltitudeLimit?, upper: AltitudeLimit?) {
+        (limit("lower", field), limit("upper", field))
+    }
+
+    private static func limit(_ side: String, _ field: (String) -> String?) -> AltitudeLimit? {
+        // Height above ground comes first and is final even at 0: control zones also carry the
+        // same floor in ft MSL, where "from the ground up" reads like a real lower limit.
+        if let value = field("\(side)_limit_m_agl") {
+            return make(value, unit: "m", reference: "AGL")
+        }
+        if let value = field("\(side)_limit_ft_msl") {
+            return make(value, unit: "ft", reference: "MSL")
+        }
+        if let value = field("\(side)_limit_fl_pa"), let level = Double(value), level > 0 {
+            return AltitudeLimit(value: "FL \(Int(level))", unit: "", reference: nil)
+        }
+        guard let value = field("\(side)_limit_altitude") ?? field("\(side)_limit_value") else { return nil }
+        return make(
+            value,
+            unit: field("\(side)_limit_unit") ?? "m",
+            reference: field("\(side)_limit_alt_ref") ?? field("\(side)_limit_reference")
+        )
+    }
+
+    // A limit of 0 says nothing ("from the ground up"), so it counts as no limit.
+    private static func make(_ value: String, unit: String, reference: String?) -> AltitudeLimit? {
+        guard let number = Double(value), number > 0 else { return nil }
+        return AltitudeLimit(value: value, unit: unit, reference: reference)
+    }
+}
+
 struct DIPULZoneNormalizer: ZoneFeatureNormalizing, Sendable {
     nonisolated func normalize(records: [any ProviderRawRecord]) -> [ZoneFeature] {
         records.compactMap { record in
@@ -72,7 +109,32 @@ struct DIPULZoneNormalizer: ZoneFeatureNormalizing, Sendable {
         if let window = temporaryWindowNote(for: category, start: record.startTime, end: record.endTime) {
             return window
         }
+        if case .controlZone = category {
+            return controlZoneNote(typeDetail: record.typeDetail, lowerLimit: record.lowerLimit)
+        }
         return classNote(for: category, droneClass: droneClass)
+    }
+
+    // Since 6 August 2026 most control zones are divided into zones 1 to 4 (NfL 2026-1-3960 and its
+    // counterparts for other airports). DIPUL publishes the airspace that needs an INDIVIDUAL
+    // clearance, so the lower limit of zones 2 to 4 is where the automatic general clearance ends.
+    // In zone 4 the published 100 m alone would mislead: on ground higher than the airport the real
+    // limit drops to as little as 50 m, hence its own text.
+    nonisolated static func controlZoneNote(typeDetail: String?, lowerLimit: AltitudeLimit?) -> String? {
+        switch typeDetail {
+        case "U_CONTROL_ZONE_1":
+            return NSLocalizedString("DE.CTR.ZONE1", comment: "German control zone 1: individual clearance always needed")
+        case "U_CONTROL_ZONE_2", "U_CONTROL_ZONE_3":
+            guard let lowerLimit, lowerLimit.unit == "m", let meters = Double(lowerLimit.value) else { return nil }
+            return String(
+                format: NSLocalizedString("DE.CTR.ZONE23", comment: "German control zones 2 and 3: general clearance up to a height in metres"),
+                Int(meters)
+            )
+        case "U_CONTROL_ZONE_4":
+            return NSLocalizedString("DE.CTR.ZONE4", comment: "German control zone 4: general clearance up to 100 m, less on high ground")
+        default:
+            return nil
+        }
     }
 
     // The validity window for a temporary restriction (active or scheduled), shown so the pilot

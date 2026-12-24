@@ -22,16 +22,12 @@ struct MapView: View {
     @EnvironmentObject var droneSettings: DroneSettings
     @EnvironmentObject private var locationManager: LocationManager
     @Environment(\.openURL) private var openURL
-    // Both camera states must hold the saved position before the first body evaluation — the
-    // offline MapLibre view reads `region` in makeUIView, which can run ahead of
-    // handleViewAppear — so they bootstrap from UserDefaults directly instead of DroneSettings.
     @State private var region: MKCoordinateRegion = MapView.initialSavedRegion()
     @AppStorage("selectedMapStyle") private var selectedMapStyle: Int = 0
     @State private var cameraPosition: MapCameraPosition = MapView.initialSavedCamera()
     @State private var tappedLocation: CLLocationCoordinate2D?
     @State private var showZoneInfo = false
     @State private var centerOnUser = false
-    // Set when the location button asked for permission, so granting it finishes the tap.
     @State private var centersOnceAuthorized = false
     @State private var currentViewSize: CGSize = .zero
     @State private var updateTask: Task<Void, Never>?

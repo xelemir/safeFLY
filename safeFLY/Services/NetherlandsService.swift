@@ -2,7 +2,10 @@
 //  NetherlandsService.swift
 //  safeFLY
 //
-//  Netherlands drone geo-zones via official ED-269 JSON dataset.
+//  Netherlands drone geo-zones: the ministry's ED-318 file, converted to the ED-269 shape by the
+//  gruettecloud proxy (`?country=NL2`; plain `NL` serves app versions that predate the CTR zones
+//  of November 2026). A copy downloaded by such a version still parses here, just without
+//  `conditions`, until the daily refresh replaces it.
 //  Point queries use ray-casting (polygons) or geodesic checks (circles) offline.
 //  Vector rendering uses MapPolygon payloads.
 //
@@ -25,6 +28,8 @@ nonisolated struct NLDZoneFeature: Codable, Sendable {
     let restriction: String
     let reason: [String]?
     let message: String?
+    // ED-318 restrictionConditions, e.g. "UAS_CATEGORY=[SPECIFIC,CERTIFIED]". Who may fly here.
+    let conditions: String?
     let geometry: [ED269Geometry]
 
     var boundingBox: BoundingBox? { geometry.boundingBox }
@@ -37,6 +42,10 @@ struct NetherlandsFeatureInfoRecord: ProviderRawRecord {
     let sourceText: String?
     let siteName: String?
     let siteCategory: String?
+    let conditions: String?
+    let lowerLimit: AltitudeLimit?
+    let upperLimit: AltitudeLimit?
+    let verdict: FlightAssessmentOutcome
 
     nonisolated var providerID: String { NetherlandsProvider.providerID }
 }
@@ -59,7 +68,7 @@ final class NetherlandsProvider: ED269DownloadableProvider, @unchecked Sendable 
 
     let dataset = ED269DownloadableDataset<NLDZoneFeature>(
         fileName: "nld_uas_zones.json",
-        remoteURL: URL(string: "https://gruettecloud.com/safefly/download-json?country=NL")!,
+        remoteURL: URL(string: "https://gruettecloud.com/safefly/download-json?country=NL2")!,
         parse: NetherlandsProvider.parse
     )
 
@@ -134,7 +143,9 @@ final class NetherlandsProvider: ED269DownloadableProvider, @unchecked Sendable 
                 continue
             }
 
-            let style = NetherlandsProvider.style(for: feature)
+            // Zones without limits for the open category (CTR zone 3, everything starting above
+            // 120 m) have no style and stay off the map; a tap still explains them.
+            guard let style = ED269RenderStyle.forVerdict(NetherlandsZoneNormalizer.verdict(for: feature)) else { continue }
 
             for ring in feature.geometry.renderRings() {
                 payloads.append(.polygon(PolygonRenderPayload(
@@ -173,12 +184,17 @@ final class NetherlandsProvider: ED269DownloadableProvider, @unchecked Sendable 
                 let datasetID = NetherlandsZoneNormalizer.datasetID(
                     for: NetherlandsZoneNormalizer.determineCategory(name: feature.name, message: feature.message ?? "")
                 )
+                let limits = feature.geometry.altitudeLimits()
                 return NetherlandsFeatureInfoRecord(
                     layerName: datasetID == "airspace.landing-sites" ? "landingsite" : "luchtvaartgebieden",
                     localType: feature.restriction,
                     sourceText: feature.message,
                     siteName: feature.name,
-                    siteCategory: feature.type
+                    siteCategory: feature.type,
+                    conditions: feature.conditions,
+                    lowerLimit: limits.lower,
+                    upperLimit: limits.upper,
+                    verdict: NetherlandsZoneNormalizer.verdict(for: feature)
                 )
             }
 
@@ -197,12 +213,6 @@ final class NetherlandsProvider: ED269DownloadableProvider, @unchecked Sendable 
             return selectedDatasetIDs.contains(NetherlandsZoneNormalizer.datasetID(for: category))
         }
     }
-
-    // The Netherlands styles by low-fly vs prohibited rather than by the ED-269 verdict, so it
-    // maps onto the shared palette directly instead of using `ED269RenderStyle.forVerdict`.
-    nonisolated private static func style(for feature: NLDZoneFeature) -> ED269RenderStyle {
-        NetherlandsZoneNormalizer.isLowFlyZone(message: feature.message ?? "") ? .conditional : .prohibited
-    }
 }
 
 struct NetherlandsZoneNormalizer: ZoneFeatureNormalizing, Sendable {
@@ -218,25 +228,29 @@ struct NetherlandsZoneNormalizer: ZoneFeatureNormalizing, Sendable {
     nonisolated private func normalize(_ record: NetherlandsFeatureInfoRecord) -> ZoneFeature {
         let category = NetherlandsZoneNormalizer.determineCategory(name: record.siteName ?? "", message: record.sourceText ?? "")
 
-        let message = record.sourceText ?? ""
-        let restrictionLevel: FlightAssessmentOutcome = NetherlandsZoneNormalizer.isLowFlyZone(message: message) ? .conditional : .prohibited
-
         // Localize the known Dutch advisory messages here so the presentation layer receives
         // ready-to-show text. Unknown messages pass through as raw Dutch and are tagged so
         // they can still be machine-translated downstream.
-        let localized = NetherlandsZoneNormalizer.localizedRestriction(for: message)
+        let localized = NetherlandsZoneNormalizer.localizedRestriction(
+            name: record.siteName ?? "", message: record.sourceText ?? "", conditions: record.conditions
+        )
+        // A zone above the open category's ceiling says just that: its own text opens with "banned
+        // here", which reads as if it applied on the ground.
+        let aboveOpen = NetherlandsZoneNormalizer.startsAboveOpenCategory(record.lowerLimit)
+            ? NetherlandsZoneNormalizer.aboveOpenCategoryText(name: record.siteName ?? "")
+            : nil
 
         return ZoneFeature(
             category: category,
-            restrictionLevel: restrictionLevel,
+            restrictionLevel: record.verdict,
             name: record.siteName,
             sourceDeclaredType: record.siteCategory,
-            sourceDeclaredRestriction: localized.text,
-            lowerLimit: nil,
-            upperLimit: nil,
+            sourceDeclaredRestriction: aboveOpen ?? localized.text,
+            lowerLimit: record.lowerLimit,
+            upperLimit: record.upperLimit,
             legalReference: nil,
             source: SourceProvenance(providerID: record.providerID, sourceLayerID: record.layerName ?? "luchtvaartgebieden"),
-            restrictionSourceLanguage: localized.sourceLanguage
+            restrictionSourceLanguage: aboveOpen == nil ? localized.sourceLanguage : nil
         )
     }
 
@@ -244,16 +258,70 @@ struct NetherlandsZoneNormalizer: ZoneFeatureNormalizing, Sendable {
         message.contains("OPEN A1/2 toegestaan") || message.contains("allowed up to a max height of 30m")
     }
 
+    // The open category ends at 120 m above ground, so a zone starting there or higher (CTR zone 4,
+    // the upper military areas) does not restrict it.
+    nonisolated static func startsAboveOpenCategory(_ lowerLimit: AltitudeLimit?) -> Bool {
+        guard let lowerLimit, lowerLimit.unit == "m", lowerLimit.reference == "AGL",
+              let meters = Double(lowerLimit.value) else { return false }
+        return meters >= 120
+    }
+
+    nonisolated private static func aboveOpenCategoryText(name: String) -> String {
+        ctrZone(name: name) == "4"
+            ? NSLocalizedString("NLD.NOTE.CTR_ZONE_4", comment: "Dutch CTR zone 4, which starts at the open category's 120 m ceiling")
+            : NSLocalizedString("NLD.NOTE.ABOVE_OPEN", comment: "Dutch zone that starts above the open category's 120 m ceiling")
+    }
+
+    // Verdict for open-category flights, from the zone's machine-readable conditions. The message
+    // text is only the fallback for packages without conditions: the authority's texts have been
+    // wrong before (23 military areas were published with the low-flying-route text).
+    nonisolated static func verdict(for feature: NLDZoneFeature) -> FlightAssessmentOutcome {
+        if startsAboveOpenCategory(feature.geometry.altitudeLimits().lower) {
+            return .allowed
+        }
+        guard let conditions = feature.conditions else {
+            return isLowFlyZone(message: feature.message ?? "") ? .conditional : .prohibited
+        }
+        guard conditions.range(of: #"\bOPEN\b"#, options: .regularExpression) != nil else {
+            return .prohibited
+        }
+        // Low-flying routes admit the open category for certain drone classes only.
+        return conditions.contains("UAS_CLASS") ? .conditional : .allowed
+    }
+
+    // "2A" for "CTR Zone 2A Schiphol": the zones the civil CTRs are divided into since
+    // 26 November 2026 (Regeling zonering onbemande luchtvaartuigen, art. 3a).
+    nonisolated static func ctrZone(name: String) -> String? {
+        guard let match = name.range(of: #"^CTR zone (1|2A|2B|3|4)\b"#, options: [.regularExpression, .caseInsensitive]) else {
+            return nil
+        }
+        return name[match].split(separator: " ").last.map { $0.uppercased() }
+    }
+
+    nonisolated private static func ctrNoteKey(name: String, conditions: String?) -> String? {
+        switch ctrZone(name: name) {
+        case "1": return "NLD.NOTE.CTR_ZONE_1"
+        case "2A": return "NLD.NOTE.CTR_ZONE_2A"
+        case "2B": return "NLD.NOTE.CTR_ZONE_2B"
+        // Only promise free access while the data still says so.
+        case "3" where conditions?.range(of: #"\bOPEN\b"#, options: .regularExpression) != nil:
+            return "NLD.NOTE.CTR_ZONE_3"
+        default: return nil
+        }
+    }
+
     // Maps the small, enumerable set of official Dutch advisory strings to localized text.
     // A match returns localized text with a nil source language (already in the user's
     // language); anything else passes through as raw Dutch tagged "nl".
-    nonisolated static func localizedRestriction(for message: String) -> (text: String?, sourceLanguage: String?) {
+    nonisolated static func localizedRestriction(
+        name: String, message: String, conditions: String?
+    ) -> (text: String?, sourceLanguage: String?) {
         let trimmed = message.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
             return (nil, nil)
         }
 
-        if let key = noteKey(for: trimmed) {
+        if let key = ctrNoteKey(name: name, conditions: conditions) ?? noteKey(for: trimmed) {
             return (NSLocalizedString(key, comment: "Curated Netherlands provider note translation"), nil)
         }
 

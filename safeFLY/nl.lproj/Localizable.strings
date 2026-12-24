@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Vliegen toegestaan in de categorie 'specifiek' OF met toestemming van de luchtverkeersleiding, de vluchtleiding of de exploitant van het vliegveld/helikopterplatform";
 "AIRPORT_PROHIBITED" = "Vliegen verboden: luchthavenzone. Alleen toegestaan in de categorie 'specifiek' met een passende risicobeoordeling";
 "CONTROL_ZONE_CLEARANCE" = "Vliegen vereist een klaring van de luchtverkeersleiding";
+"DE.CTR.ZONE1" = "Binnenste zone: elke dronevlucht vereist een individuele klaring, ongeacht de hoogte. Vraag die op tijd aan.";
+"DE.CTR.ZONE23" = "Tot %d m geldt automatisch een algemene klaring als je aan alle voorwaarden van de hier genoemde regeling voldoet. De hoogte telt vanaf de grond of vanaf de hoogte van de luchthaven, de laagste grens geldt. Daarboven heb je een individuele klaring nodig.";
+"DE.CTR.ZONE4" = "Tot 100 m boven de grond geldt automatisch een algemene klaring als je aan alle voorwaarden van de hier genoemde regeling voldoet. Ligt het terrein hoger dan de luchthaven, dan is de grens lager: 100 m boven de hoogte van de luchthaven, maar minstens 50 m boven de grond. Daarboven heb je een individuele klaring nodig.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Vliegen toegestaan als: uitgevoerd in de categorie 'specifiek' met risicobeoordeling, OF met toestemming van de beheerder, OF als de hoogte < de zijdelingse afstand EN de zijdelingse afstand > 10 m";
 "WATERWAYS_CONDITIONS" = "Vliegen toegestaan als: ≥100 m hoogte, kortste route, schepen/installaties vermijden, OF met toestemming van de beheerder";
 "NATURE_AUTHORITY_CONSENT" = "Vliegen toegestaan met toestemming van de natuurbeschermingsinstantie, OF voor niet-sport-/recreatiedoeleinden boven 100 m hoogte met inachtneming van het beschermingsdoel";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Laagvliegroute. Drones in de categorie A1 of A2 (onder 4 kg) mogen tot maximaal 30 meter hoogte vliegen. Zwaardere A3-drones zijn verboden.";
 "NLD.NOTE.CTR_NO_OPEN" = "Dronevluchten in de open categorie zijn hier verboden. Vliegen mag alleen met een speciale operationele vergunning.";
 "NLD.NOTE.NO_OPEN" = "Gewone dronevluchten in de open categorie zijn hier verboden.";
+"NLD.NOTE.CTR_ZONE_1" = "Dronevluchten in de open categorie zijn hier verboden. Vluchten in de specifieke categorie vereisen een vliegplan via GoDrone en een klaring van de luchtverkeersleiding.";
+"NLD.NOTE.CTR_ZONE_2A" = "Dronevluchten in de open categorie zijn hier verboden. Vluchten in de specifieke categorie zijn toegestaan tot 45 m hoogte.";
+"NLD.NOTE.CTR_ZONE_2B" = "Dronevluchten in de open categorie zijn hier verboden. Vluchten in de specifieke categorie vereisen een vliegplan via GoDrone en een klaring van de luchtverkeersleiding. Binnen 30 m van gebouwen en andere obstakels is het vliegplan voldoende.";
+"NLD.NOTE.CTR_ZONE_3" = "Buitenste deel van de CTR. Vluchten in de open categorie zijn toegestaan tot 120 m hoogte, zonder contact met de luchtverkeersleiding. Verlies je de controle over de drone, bel dan direct de politie (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Deze zone begint op of boven 120 m, de maximale hoogte in de open categorie. Vluchten in de open categorie daaronder worden niet beperkt. Vluchten in de specifieke categorie vereisen een vliegplan via GoDrone en een klaring van de luchtverkeersleiding.";
+"NLD.NOTE.ABOVE_OPEN" = "Deze zone begint op of boven 120 m, de maximale hoogte in de open categorie. Vluchten in de open categorie daaronder worden niet beperkt.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

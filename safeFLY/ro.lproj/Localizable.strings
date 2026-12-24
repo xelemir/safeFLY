@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Zbor permis în categoria „specific” SAU cu acordul controlului traficului aerian, al conducerii zborurilor sau al operatorului aerodromului/heliportului";
 "AIRPORT_PROHIBITED" = "Zbor interzis: zonă de aeroport. Permis doar în categoria „specific” cu o evaluare corespunzătoare a riscului";
 "CONTROL_ZONE_CLEARANCE" = "Zborul necesită autorizare de la controlul traficului aerian";
+"DE.CTR.ZONE1" = "Zona interioară: orice zbor cu drona necesită o autorizare individuală, indiferent de înălțime. Solicit-o din timp.";
+"DE.CTR.ZONE23" = "Până la %d m se aplică automat o autorizare generală, dacă respecți toate condițiile ordinului indicat aici. Înălțimea se calculează de la sol sau de la altitudinea aeroportului și se aplică limita mai mică. Mai sus ai nevoie de o autorizare individuală.";
+"DE.CTR.ZONE4" = "Până la 100 m deasupra solului se aplică automat o autorizare generală, dacă respecți toate condițiile ordinului indicat aici. Unde terenul este mai înalt decât aeroportul, limita este mai mică: 100 m deasupra altitudinii aeroportului, dar cel puțin 50 m deasupra solului. Mai sus ai nevoie de o autorizare individuală.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Zbor permis dacă: se efectuează în categoria „specific” cu evaluarea riscului, SAU cu acordul administratorului, SAU dacă înălțimea < distanța laterală ȘI distanța laterală > 10 m";
 "WATERWAYS_CONDITIONS" = "Zbor permis dacă: înălțime ≥100 m, cel mai scurt traseu, evitând navele/instalațiile, SAU cu acordul administratorului";
 "NATURE_AUTHORITY_CONSENT" = "Zbor permis cu acordul autorității de protecție a naturii, SAU în alte scopuri decât sport/agrement la peste 100 m înălțime, respectând scopul protecției";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Rută de zbor la joasă înălțime. Dronele din categoria A1 sau A2 (sub 4 kg) pot zbura până la cel mult 30 de metri. Dronele A3 mai grele sunt interzise.";
 "NLD.NOTE.CTR_NO_OPEN" = "Zborurile cu drona în categoria deschisă sunt interzise aici. Zborul este permis doar cu o autorizație de operare specială.";
 "NLD.NOTE.NO_OPEN" = "Zborurile obișnuite cu drona în categoria deschisă sunt interzise aici.";
+"NLD.NOTE.CTR_ZONE_1" = "Zborurile cu drona în categoria deschisă sunt interzise aici. Zborurile în categoria specifică necesită un plan de zbor prin GoDrone și autorizare de la controlul traficului aerian.";
+"NLD.NOTE.CTR_ZONE_2A" = "Zborurile cu drona în categoria deschisă sunt interzise aici. Zborurile în categoria specifică sunt permise până la 45 m.";
+"NLD.NOTE.CTR_ZONE_2B" = "Zborurile cu drona în categoria deschisă sunt interzise aici. Zborurile în categoria specifică necesită un plan de zbor prin GoDrone și autorizare de la controlul traficului aerian. La cel mult 30 m de clădiri și alte obstacole, planul de zbor este suficient.";
+"NLD.NOTE.CTR_ZONE_3" = "Partea exterioară a zonei de control. Zborurile în categoria deschisă sunt permise până la 120 m, fără a contacta controlul traficului aerian. Dacă pierzi controlul dronei, sună imediat la poliție (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Această zonă începe la 120 m sau mai sus, înălțimea maximă în categoria deschisă. Nu limitează zborurile din categoria deschisă de sub ea. Zborurile în categoria specifică necesită un plan de zbor prin GoDrone și autorizare de la controlul traficului aerian.";
+"NLD.NOTE.ABOVE_OPEN" = "Această zonă începe la 120 m sau mai sus, înălțimea maximă în categoria deschisă. Nu limitează zborurile din categoria deschisă de sub ea.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Flygning tillåten i kategorin 'specific' ELLER med medgivande från flygtrafikledningen, flygledningen eller operatören av flygplatsen/helikopterplatsen";
 "AIRPORT_PROHIBITED" = "Flygning förbjuden: flygplatszon. Endast tillåten i kategorin 'specific' med en lämplig riskbedömning";
 "CONTROL_ZONE_CLEARANCE" = "Flygning kräver klarering från flygtrafikledningen";
+"DE.CTR.ZONE1" = "Inre zon: varje drönarflygning kräver en individuell klarering, oavsett höjd. Ansök i god tid.";
+"DE.CTR.ZONE23" = "Upp till %d m gäller automatiskt en generell klarering om du uppfyller alla villkor i det beslut som anges här. Höjden räknas från marken eller från flygplatsens höjd, och den lägsta gränsen gäller. Högre flygning kräver en individuell klarering.";
+"DE.CTR.ZONE4" = "Upp till 100 m över marken gäller automatiskt en generell klarering om du uppfyller alla villkor i det beslut som anges här. Om marken ligger högre än flygplatsen är gränsen lägre: 100 m över flygplatsens höjd, men minst 50 m över marken. Högre flygning kräver en individuell klarering.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Flygning tillåten om: den sker i kategorin 'specific' med riskbedömning, ELLER med medgivande från ansvarig, ELLER om höjden < sidoavståndet OCH sidoavståndet > 10 m";
 "WATERWAYS_CONDITIONS" = "Flygning tillåten om: höjd ≥100 m, kortaste vägen, undvik fartyg/anläggningar, ELLER med medgivande från ansvarig";
 "NATURE_AUTHORITY_CONSENT" = "Flygning tillåten med medgivande från naturvårdsmyndigheten, ELLER för andra syften än sport/fritid över 100 m höjd med hänsyn till skyddssyftet";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Lågflygningsrutt. Drönare i kategori A1 eller A2 (under 4 kg) får flyga upp till högst 30 meter. Tyngre A3-drönare är förbjudna.";
 "NLD.NOTE.CTR_NO_OPEN" = "Drönarflygning i den öppna kategorin är förbjuden här. Flygning är bara tillåten med ett särskilt operativt tillstånd.";
 "NLD.NOTE.NO_OPEN" = "Vanlig drönarflygning i den öppna kategorin är förbjuden här.";
+"NLD.NOTE.CTR_ZONE_1" = "Drönarflygning i den öppna kategorin är förbjuden här. Flygning i den specifika kategorin kräver en färdplan via GoDrone och klarering från flygtrafikledningen.";
+"NLD.NOTE.CTR_ZONE_2A" = "Drönarflygning i den öppna kategorin är förbjuden här. Flygning i den specifika kategorin är tillåten upp till 45 m.";
+"NLD.NOTE.CTR_ZONE_2B" = "Drönarflygning i den öppna kategorin är förbjuden här. Flygning i den specifika kategorin kräver en färdplan via GoDrone och klarering från flygtrafikledningen. Inom 30 m från byggnader och andra hinder räcker färdplanen.";
+"NLD.NOTE.CTR_ZONE_3" = "Yttre delen av kontrollzonen. Flygning i den öppna kategorin är tillåten upp till 120 m utan kontakt med flygtrafikledningen. Om du tappar kontrollen över drönaren ska du genast ringa polisen (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Den här zonen börjar vid eller över 120 m, den högsta höjden i den öppna kategorin. Den begränsar inte flygning i den öppna kategorin under den. Flygning i den specifika kategorin kräver en färdplan via GoDrone och klarering från flygtrafikledningen.";
+"NLD.NOTE.ABOVE_OPEN" = "Den här zonen börjar vid eller över 120 m, den högsta höjden i den öppna kategorin. Den begränsar inte flygning i den öppna kategorin under den.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

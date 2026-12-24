@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Lentäminen sallittu 'erityisessä' kategoriassa TAI lennonvarmistuksen, lennonjohdon tai lentopaikan/helikopterikentän pitäjän suostumuksella";
 "AIRPORT_PROHIBITED" = "Lentäminen kielletty: lentoaseman vyöhyke. Sallittu vain 'erityisessä' kategoriassa asianmukaisen riskinarvioinnin kanssa";
 "CONTROL_ZONE_CLEARANCE" = "Lentäminen vaatii lennonjohdon selvityksen";
+"DE.CTR.ZONE1" = "Sisempi alue: jokainen droonilento vaatii yksilöllisen selvityksen korkeudesta riippumatta. Hae sitä ajoissa.";
+"DE.CTR.ZONE23" = "Enintään %d metrin korkeudessa yleinen selvitys on voimassa automaattisesti, jos täytät kaikki tässä mainitun määräyksen ehdot. Korkeus lasketaan maanpinnasta tai lentoaseman korkeudesta, ja alempi raja pätee. Korkeammalla tarvitset yksilöllisen selvityksen.";
+"DE.CTR.ZONE4" = "Enintään 100 metrin korkeudessa maanpinnasta yleinen selvitys on voimassa automaattisesti, jos täytät kaikki tässä mainitun määräyksen ehdot. Jos maasto on lentoasemaa korkeammalla, raja on alempi: 100 m lentoaseman korkeudesta, mutta vähintään 50 m maanpinnasta. Korkeammalla tarvitset yksilöllisen selvityksen.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Lentäminen sallittu, jos: lento tehdään 'erityisessä' kategoriassa riskinarvioinnin kanssa, TAI ylläpitäjän suostumuksella, TAI jos korkeus < sivuetäisyys JA sivuetäisyys > 10 m";
 "WATERWAYS_CONDITIONS" = "Lentäminen sallittu, jos: korkeus ≥100 m, lyhin reitti, laivoja/rakennelmia vältetään, TAI ylläpitäjän suostumuksella";
 "NATURE_AUTHORITY_CONSENT" = "Lentäminen sallittu luonnonsuojeluviranomaisen suostumuksella, TAI muuhun kuin urheilu-/vapaa-ajan tarkoitukseen yli 100 m korkeudessa suojelutarkoitus huomioiden";
@@ -345,6 +348,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Matalalentoreitti. A1- tai A2-kategorian droonit (alle 4 kg) saavat lentää enintään 30 metrin korkeudessa. Raskaammat A3-droonit ovat kiellettyjä.";
 "NLD.NOTE.CTR_NO_OPEN" = "Avoimen kategorian droonilennot ovat täällä kiellettyjä. Lentäminen on sallittu vain erityisellä toimintaluvalla.";
 "NLD.NOTE.NO_OPEN" = "Tavalliset avoimen kategorian droonilennot ovat täällä kiellettyjä.";
+"NLD.NOTE.CTR_ZONE_1" = "Avoimen kategorian droonilennot ovat täällä kiellettyjä. Erityisen kategorian lennot vaativat lentosuunnitelman GoDronen kautta ja lennonjohdon selvityksen.";
+"NLD.NOTE.CTR_ZONE_2A" = "Avoimen kategorian droonilennot ovat täällä kiellettyjä. Erityisen kategorian lennot ovat sallittuja 45 metrin korkeuteen asti.";
+"NLD.NOTE.CTR_ZONE_2B" = "Avoimen kategorian droonilennot ovat täällä kiellettyjä. Erityisen kategorian lennot vaativat lentosuunnitelman GoDronen kautta ja lennonjohdon selvityksen. Enintään 30 metrin päässä rakennuksista ja muista esteistä lentosuunnitelma riittää.";
+"NLD.NOTE.CTR_ZONE_3" = "Lähialueen ulompi osa. Avoimen kategorian lennot ovat sallittuja 120 metrin korkeuteen asti ilman yhteyttä lennonjohtoon. Jos menetät droonin hallinnan, soita heti poliisille (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Tämä alue alkaa 120 metristä tai ylempää, eli avoimen kategorian enimmäiskorkeudesta. Se ei rajoita avoimen kategorian lentoja sen alapuolella. Erityisen kategorian lennot vaativat lentosuunnitelman GoDronen kautta ja lennonjohdon selvityksen.";
+"NLD.NOTE.ABOVE_OPEN" = "Tämä alue alkaa 120 metristä tai ylempää, eli avoimen kategorian enimmäiskorkeudesta. Se ei rajoita avoimen kategorian lentoja sen alapuolella.";
 
 "DIPUL" = "DIPUL";
 "LVNL/IenW" = "LVNL/IenW";

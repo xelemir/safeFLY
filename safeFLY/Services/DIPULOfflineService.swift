@@ -23,6 +23,7 @@ nonisolated struct DIPULGeoJSONFeature: Sendable {
     let identifier: String
     let name: String?
     let typeCode: String?           // Exact DIPUL layer code, e.g. "KONTROLLZONE", "POLIZEI".
+    let typeDetail: String?         // `type_code_detail`, e.g. "U_CONTROL_ZONE_2".
     let legalReference: String?     // LuftVO paragraph the zone rests on.
     let lowerLimit: AltitudeLimit?
     let upperLimit: AltitudeLimit?
@@ -35,6 +36,7 @@ nonisolated struct DIPULGeoJSONFeature: Sendable {
 struct DIPULOfflineFeatureInfoRecord: ProviderRawRecord {
     let name: String?
     let typeCode: String?
+    let typeDetail: String?         // `type_code_detail`, e.g. "U_CONTROL_ZONE_2".
     let legalReference: String?
     let lowerLimit: AltitudeLimit?
     let upperLimit: AltitudeLimit?
@@ -169,6 +171,7 @@ final class DIPULOfflineProvider: ED269DownloadableProvider, @unchecked Sendable
                 return DIPULOfflineFeatureInfoRecord(
                     name: feature.name,
                     typeCode: feature.typeCode,
+                    typeDetail: feature.typeDetail,
                     legalReference: feature.legalReference,
                     lowerLimit: feature.lowerLimit,
                     upperLimit: feature.upperLimit
@@ -209,17 +212,18 @@ final class DIPULOfflineProvider: ED269DownloadableProvider, @unchecked Sendable
             let enName = properties["generated_name_EN"] as? String
             let name = (preferGerman ? (deName ?? enName) : (enName ?? deName)) ?? firstOfNameArray(properties["name"])
 
+            let limits = DIPULAltitude.limits { key in
+                (properties[key] as? String) ?? (properties[key] as? NSNumber)?.stringValue
+            }
+
             return DIPULGeoJSONFeature(
                 identifier: (properties["external_reference"] as? String) ?? "dipul.\(index)",
                 name: name,
                 typeCode: properties["type_code"] as? String,
+                typeDetail: properties["type_code_detail"] as? String,
                 legalReference: properties["legal_ref"] as? String,
-                lowerLimit: altitudeLimit(
-                    properties["lower_limit_altitude"], properties["lower_limit_unit"], properties["lower_limit_alt_ref"]
-                ),
-                upperLimit: altitudeLimit(
-                    properties["upper_limit_altitude"], properties["upper_limit_unit"], properties["upper_limit_alt_ref"]
-                ),
+                lowerLimit: limits.lower,
+                upperLimit: limits.upper,
                 geometry: geometry
             )
         }
@@ -231,19 +235,8 @@ final class DIPULOfflineProvider: ED269DownloadableProvider, @unchecked Sendable
         (value as? [Any])?.compactMap { $0 as? String }.first
     }
 
-    // Builds an altitude limit from the feed's numeric value + unit + reference. A 0 m (or
-    // missing) floor carries no useful limit, so it collapses to nil rather than "0 m AGL".
-    nonisolated private static func altitudeLimit(_ value: Any?, _ unit: Any?, _ reference: Any?) -> AltitudeLimit? {
-        guard let meters = (value as? NSNumber)?.doubleValue, meters > 0 else { return nil }
-        return AltitudeLimit(
-            value: String(Int(meters)),
-            unit: (unit as? String) ?? "m",
-            reference: (reference as? String) ?? "AGL"
-        )
-    }
-
-    // Maps a GeoJSON geometry object into the shared ED-269 polygon representation. The DE feed
-    // is all Polygon; MultiPolygon is handled too for resilience. Other types are ignored.
+    // Maps a GeoJSON geometry object (Polygon or MultiPolygon) into the shared ED-269 polygon
+    // representation. Other types are ignored.
     nonisolated private static func convertGeometry(_ geometry: [String: Any]?) -> [ED269Geometry] {
         guard let geometry, let type = geometry["type"] as? String else { return [] }
 
@@ -310,7 +303,9 @@ struct DIPULOfflineZoneNormalizer: ZoneFeatureNormalizing, Sendable {
                 restrictionSourceLanguage: nil,
                 // Same class-aware residential note as the online provider, so offline behaves
                 // identically. Only .residentialProperty gets one (see DIPULZoneNormalizer.classNote).
-                supplementaryNote: DIPULZoneNormalizer.classNote(
+                supplementaryNote: DIPULZoneNormalizer.controlZoneNote(
+                    typeDetail: record.typeDetail, lowerLimit: record.lowerLimit
+                ) ?? DIPULZoneNormalizer.classNote(
                     for: category, droneClass: DIPULZoneNormalizer.currentDroneClass()
                 )
             )

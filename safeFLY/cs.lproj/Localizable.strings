@@ -30,6 +30,9 @@
 "AERODROME_CONDITIONAL" = "Let povolen při provozu ve 'specifické' kategorii NEBO se souhlasem řízení letového provozu, řízení letů nebo provozovatele letiště či heliportu";
 "AIRPORT_PROHIBITED" = "Let zakázán: zóna letiště. Povoleno pouze ve 'specifické' kategorii s odpovídajícím posouzením rizik";
 "CONTROL_ZONE_CLEARANCE" = "Let vyžaduje povolení řízení letového provozu";
+"DE.CTR.ZONE1" = "Vnitřní zóna: každý let dronu vyžaduje individuální povolení bez ohledu na výšku. Požádej o něj předem.";
+"DE.CTR.ZONE23" = "Do %d m platí automaticky obecné povolení, pokud splníš všechny podmínky zde uvedeného opatření. Výška se počítá od země nebo od nadmořské výšky letiště a platí nižší limit. Pro vyšší lety potřebuješ individuální povolení.";
+"DE.CTR.ZONE4" = "Do 100 m nad zemí platí automaticky obecné povolení, pokud splníš všechny podmínky zde uvedeného opatření. Kde je terén výše než letiště, je limit nižší: 100 m nad úrovní letiště, nejméně však 50 m nad zemí. Pro vyšší lety potřebuješ individuální povolení.";
 "MOTORWAY_HIGHWAY_RAILWAY_CONDITIONS" = "Let povolen, pokud: probíhá ve 'specifické' kategorii s posouzením rizik, NEBO se souhlasem provozovatele, NEBO pokud je výška menší než boční vzdálenost A boční vzdálenost je větší než 10 m";
 "WATERWAYS_CONDITIONS" = "Let povolen, pokud: výška ≥100 m, nejkratší trasa, vyhnutí se lodím a zařízením, NEBO se souhlasem provozovatele";
 "NATURE_AUTHORITY_CONSENT" = "Let povolen se souhlasem orgánu ochrany přírody, NEBO pro jiné než sportovní či rekreační účely ve výšce nad 100 m s ohledem na účel ochrany";
@@ -382,6 +385,12 @@
 "NLD.NOTE.LOW_FLY_30M" = "Trasa pro lety v malých výškách. Drony v podkategorii A1 nebo A2 (pod 4 kg) smí létat nejvýše do 30 metrů. Těžší drony A3 jsou zakázány.";
 "NLD.NOTE.CTR_NO_OPEN" = "Lety dronů v otevřené kategorii jsou zde zakázány. Létat lze pouze se zvláštním provozním povolením.";
 "NLD.NOTE.NO_OPEN" = "Běžné lety dronů v otevřené kategorii jsou zde zakázány.";
+"NLD.NOTE.CTR_ZONE_1" = "Lety dronů v otevřené kategorii jsou zde zakázány. Lety ve specifické kategorii vyžadují letový plán přes GoDrone a povolení řízení letového provozu.";
+"NLD.NOTE.CTR_ZONE_2A" = "Lety dronů v otevřené kategorii jsou zde zakázány. Lety ve specifické kategorii jsou povoleny do výšky 45 m.";
+"NLD.NOTE.CTR_ZONE_2B" = "Lety dronů v otevřené kategorii jsou zde zakázány. Lety ve specifické kategorii vyžadují letový plán přes GoDrone a povolení řízení letového provozu. Do 30 m od budov a jiných překážek stačí letový plán.";
+"NLD.NOTE.CTR_ZONE_3" = "Vnější část řízeného okrsku. Lety v otevřené kategorii jsou povoleny do výšky 120 m bez kontaktu s řízením letového provozu. Pokud nad dronem ztratíš kontrolu, okamžitě volej policii (112).";
+"NLD.NOTE.CTR_ZONE_4" = "Tato zóna začíná ve 120 m nebo výše, tedy v maximální výšce otevřené kategorie. Lety v otevřené kategorii pod ní neomezuje. Lety ve specifické kategorii vyžadují letový plán přes GoDrone a povolení řízení letového provozu.";
+"NLD.NOTE.ABOVE_OPEN" = "Tato zóna začíná ve 120 m nebo výše, tedy v maximální výšce otevřené kategorie. Lety v otevřené kategorii pod ní neomezuje.";
 
 /* Provider names in Settings */
 "DIPUL" = "DIPUL";

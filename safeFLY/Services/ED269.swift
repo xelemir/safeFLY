@@ -115,8 +115,7 @@ nonisolated extension Array where Element == ED269Geometry {
 }
 
 // Map style for an ED-269 zone. Most national providers map the standard ED-269 restriction
-// verdict to the same red (prohibited) / amber (conditional) palette; providers with bespoke
-// styling (e.g. the Netherlands' low-fly zones) build their own values directly.
+// verdict to the same red (prohibited) / amber (conditional) palette.
 nonisolated struct ED269RenderStyle {
     let fillColor: String
     let fillOpacity: Double
