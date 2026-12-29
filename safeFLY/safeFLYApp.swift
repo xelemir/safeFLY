@@ -14,5 +14,9 @@ struct safeFLYApp: App {
             // Plain SF Pro everywhere, as in TimeSpent: no app-wide rounded design.
             MainTabView()
         }
+        .backgroundTask(.appRefresh(GoldenHourAlerts.taskID)) {
+            await GoldenHourAlerts.shared.scheduleBackgroundCheck()
+            await GoldenHourAlerts.shared.check(inBackground: true)
+        }
     }
 }

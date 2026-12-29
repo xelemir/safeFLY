@@ -68,6 +68,7 @@ struct SettingsView: View {
                     .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
                 }
                 droneGroup
+                GoldenHourSettingsGroup()
                 countriesGroup
                 mapsGroup
                 resourcesGroup

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AppGroupIdentifier</key>
+	<string>group.$(APP_BUNDLE_ID)</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>nl</string>
+		<string>it</string>
+		<string>da</string>
+		<string>sv</string>
+		<string>nb</string>
+		<string>fi</string>
+		<string>et</string>
+		<string>lv</string>
+		<string>bg</string>
+		<string>ro</string>
+		<string>sk</string>
+		<string>sl</string>
+		<string>is</string>
+		<string>es</string>
+		<string>cs</string>
+		<string>el</string>
+	</array>
+	<key>NSWidgetWantsLocation</key>
+	<true/>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.widgetkit-extension</string>
+	</dict>
+</dict>
+</plist>

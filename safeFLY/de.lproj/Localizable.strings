@@ -873,3 +873,25 @@
 "KP_INFO_SCALE" = "0 bis 3 ist ruhig, 4 ist unruhig, ab 5 spricht man von einem geomagnetischen Sturm.";
 "KP_INFO_FLIGHT" = "Bei einem Sturm kann GPS ungenauer und der Kompass gestört sein, deine Drohne kann dann abdriften. Warte vor dem Start auf ein gutes GPS-Signal und halte mehr Abstand zu Hindernissen.";
 "KP_INFO_SOURCE" = "Werte und Prognose von der NOAA. Ab Kp 6 rät safeFLY zur Vorsicht.";
+
+/* Widget and golden hour */
+"Golden hour" = "Goldene Stunde";
+"Colourful sky possible" = "Farbiger Himmel möglich";
+"Clear golden light" = "Klares goldenes Licht";
+"Too cloudy or wet" = "Zu viele Wolken, Regen oder Dunst";
+"Light unknown" = "Licht unbekannt";
+"Flight weather" = "Flugwetter";
+"Whether the weather is good to fly where you are, and the next golden hour." = "Ob das Wetter bei dir zum Fliegen passt, dazu die nächste goldene Stunde.";
+"No location yet. Open safeFLY and allow access." = "Noch kein Standort. Öffne safeFLY und erlaube den Zugriff.";
+"Forecast outdated. Open safeFLY." = "Vorhersage veraltet. Öffne safeFLY.";
+"Wind %@, gusts %@ m/s" = "Wind %@, Böen %@ m/s";
+"As of %@" = "Stand %@";
+"Golden hour from %@" = "Goldene Stunde ab %@";
+"Weather not suitable for flying: photos from the ground only." = "Wetter nicht zum Fliegen geeignet: nur vom Boden fotografieren.";
+"Flight weather: %@." = "Flugwetter: %@.";
+"Notify in the morning" = "Morgens benachrichtigen";
+"Notify in the evening" = "Abends benachrichtigen";
+"Lead time" = "Vorlauf";
+"Notifications are off. Open Settings" = "Mitteilungen sind aus. Einstellungen öffnen";
+"Only when clouds, rain and visibility promise nice light. Uses your last known position. iOS decides when the forecast is checked in the background." = "Nur wenn Wolken, Regen und Sicht schönes Licht versprechen. Es zählt dein letzter bekannter Standort. Wann im Hintergrund geprüft wird, entscheidet iOS.";
+"Not checked yet" = "Noch nicht geprüft";

@@ -72,6 +72,12 @@ Aeronautical weather tailored to drone operations, with a 24-hour hourly forecas
 General forecast data falls back to Open-Meteo where the DFS coverage area
 doesn't apply.
 
+### 🌅 Widget & golden hour
+- **Widget** (small, medium, Lock Screen): the weather verdict where you are, wind and
+  gusts, and the next golden hour. It covers the weather only, not geozones.
+- **Golden hour notification** (optional, mornings and evenings separately): only when
+  low clouds, rain and visibility promise nice light, together with the flight verdict.
+
 ### 📥 Offline maps & zone packages
 Fly with no connection. Download the base map for any area you draw, and pull
 offline geozone packages for supported countries, then check restrictions
@@ -136,8 +142,8 @@ their respective data.
 2. Set your own signing team: select the **safeFLY** target →
    **Signing & Capabilities** → choose your **Team**. (The committed
    `DEVELOPMENT_TEAM` belongs to the original author and won't work for you.)
-   You may also want to change the bundle identifier
-   (`com.gruettecloud.droneMaps`).
+   Also change the build setting `APP_BUNDLE_ID` (`com.gruettecloud.droneMaps`):
+   the app, the widget and their shared app group are all named after it.
 3. Build and run on a simulator or device.
 
 No API keys are required; all backing services are public and keyless.

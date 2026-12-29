@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 import Combine
 import CoreLocation
 import MapKit
@@ -310,13 +311,23 @@ struct MainTabView: View {
         .onAppear {
             searchManager.updateEnabledCountries(enabledCountryIDs)
             weather.droneClass = droneSettings.droneClass
+            SharedStore.droneClass = droneSettings.droneClass
             updateWeatherIfNeeded()
         }
         // Weather follows the map centre, fetched only while the weather tab is open.
         .onChange(of: droneSettings.lastCameraLatitude) { _, _ in updateWeatherIfNeeded() }
         .onChange(of: droneSettings.lastCameraLongitude) { _, _ in updateWeatherIfNeeded() }
         .onChange(of: droneSettings.activeTab) { _, _ in updateWeatherIfNeeded() }
-        .onChange(of: droneSettings.droneClass) { _, newValue in weather.droneClass = newValue }
+        .onChange(of: droneSettings.droneClass) { _, newValue in
+            weather.droneClass = newValue
+            SharedStore.droneClass = newValue
+            WidgetCenter.shared.reloadAllTimelines()
+        }
+        // The widget and the golden hour check work with the pilot's position, not the map's.
+        .onReceive(locationManager.$lastLocation) { location in
+            guard let location, SharedStore.update(location: location) else { return }
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         #if DEBUG
         .task {
             if ScreenshotMode.opensSettings { droneSettings.activeTab = 2 }
@@ -335,6 +346,9 @@ struct MainTabView: View {
                 // once a day per provider. Fully in the background; invisible to the user.
                 providersStore.refreshDownloadableDatasetsInBackground()
                 weather.refreshIfStale()
+                Task { await GoldenHourAlerts.shared.checkIfStale() }
+            } else if newPhase == .background {
+                GoldenHourAlerts.shared.scheduleBackgroundCheck()
             }
         }
     }
