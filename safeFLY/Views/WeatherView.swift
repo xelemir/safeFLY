@@ -18,24 +18,40 @@ import MapKit
 struct WeatherView: View {
     @EnvironmentObject private var viewModel: WeatherViewModel
     @Environment(\.colorScheme) private var colorScheme
+    @EnvironmentObject private var locationManager: LocationManager
+    @Environment(\.openURL) private var openURL
+    @AppStorage(WeatherPlace.storageKey) private var storedPlace: String?
     @ObservedObject private var network = NetworkMonitor.shared
     @State private var selectedHour = 0
     @State private var showsKpInfo = false
 
     private var timeZone: TimeZone { viewModel.timeZone }
 
-    /// Space above the first line of every weather state, under the empty bar.
+    private var place: WeatherPlace { .chosen(storedPlace, isAuthorized: locationManager.isAuthorized) }
+
+    private var hasLocation: Bool {
+        locationManager.isAuthorized && (locationManager.lastLocation ?? SharedStore.lastLocation) != nil
+    }
+
+    /// Space above the first line of every weather state, under the bar.
     static let topPadding: CGFloat = 8
 
     var body: some View {
-        // An empty bar, like Settings: the page's own header is the title, and the bar stays
-        // for its blur under the status bar when the page scrolls.
+        // The page's own header is the title; the bar holds the choice of the place, at hand in
+        // every state of the page.
         content
             .navigationTitle(NSLocalizedString("Weather", comment: "Weather navigation title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
+                    Picker(NSLocalizedString("Weather for", comment: "Accessibility label of the choice between the pilot's location and the map centre"), selection: Binding(
+                        get: { place },
+                        set: { storedPlace = $0.rawValue }
+                    )) {
+                        ForEach(WeatherPlace.allCases, id: \.self) { Text($0.title).tag($0) }
+                    }
+                    .pickerStyle(.segmented)
+                    .fixedSize()
                 }
             }
             .onChange(of: viewModel.fetchedAt) { _, _ in
@@ -55,7 +71,13 @@ struct WeatherView: View {
 
     @ViewBuilder
     private var content: some View {
-        if let weather = viewModel.currentWeather {
+        if place == .mine, !hasLocation {
+            if locationManager.isAuthorized, !locationManager.hasFailed {
+                WeatherSkeletonView()
+            } else {
+                locationNeededView
+            }
+        } else if let weather = viewModel.currentWeather {
             forecast(weather)
         } else if viewModel.isLoading {
             WeatherSkeletonView()
@@ -78,6 +100,10 @@ struct WeatherView: View {
                 }
 
                 hero(weather, assessment: current, hours: hours)
+
+                if place == .mine, locationManager.lastLocation == nil, locationManager.hasFailed {
+                    InfoNote(text: NSLocalizedString("Your location can't be found right now. This is the weather at your last known one.", comment: "Weather tab: note above weather for an older location"), symbol: "location.slash")
+                }
 
                 if !current.factors.isEmpty {
                     factorsSection(current.factors)
@@ -107,6 +133,10 @@ struct WeatherView: View {
         }
     }
 
+    private var placeName: String {
+        viewModel.locationName ?? NSLocalizedString("Unknown Location", comment: "Unknown location placeholder")
+    }
+
     // MARK: Hero
 
     /// Same shape as the zone sheet: the badge with the place and its current weather, the
@@ -118,7 +148,7 @@ struct WeatherView: View {
                 title: assessment.condition.title,
                 detail: viewModel.windowSummary(hours)
             ) {
-                Text(viewModel.locationName ?? NSLocalizedString("Unknown Location", comment: "Unknown location placeholder"))
+                Text(placeName)
             } trailing: {
                 // A refresh in progress replaces the temperature, where the eye already is.
                 if viewModel.isLoading {
@@ -745,7 +775,8 @@ struct WeatherView: View {
             symbol: error.symbol,
             color: DS.Verdict.caution,
             title: error.title,
-            message: error.message
+            message: error.message,
+            place: placeName
         ) {
             Button {
                 Haptics.tap()
@@ -810,9 +841,41 @@ struct WeatherView: View {
             symbol: "cloud.sun",
             color: DS.Palette.secondaryInk,
             title: NSLocalizedString("No Weather Data", comment: "No weather data title"),
-            message: NSLocalizedString("Move the map to see weather conditions", comment: "Move map instruction")
+            message: NSLocalizedString("Move the map to see weather conditions", comment: "Move map instruction"),
+            place: placeName
         ) {
             EmptyView()
+        }
+    }
+
+    /// "My Location" is chosen, but there is none: not allowed, or not found.
+    private var locationNeededView: some View {
+        statePage(
+            symbol: "location.slash",
+            color: DS.Palette.secondaryInk,
+            title: NSLocalizedString("No Location", comment: "Weather tab: title when the pilot's location is unknown"),
+            message: locationManager.isAuthorized
+                ? NSLocalizedString("Your location can't be found right now. Try again, or choose the map centre above.", comment: "Weather tab: location services gave no location")
+                : NSLocalizedString("Allow access to your location, or choose the map centre above.", comment: "Weather tab: no permission to use the location"),
+            place: nil
+        ) {
+            Button {
+                Haptics.tap()
+                if locationManager.isAuthorized {
+                    locationManager.refresh()
+                } else if locationManager.authorizationStatus == .notDetermined {
+                    locationManager.requestPermission()
+                } else if let settings = URL(string: UIApplication.openSettingsURLString) {
+                    openURL(settings)
+                }
+            } label: {
+                if locationManager.isAuthorized {
+                    Label(NSLocalizedString("Try Again", comment: "Retry loading the weather"), systemImage: "arrow.clockwise")
+                } else {
+                    Label(NSLocalizedString("ONBOARDING.BUTTON.ACTIVATE_LOCATION", comment: "Button that asks for location access"), systemImage: "location")
+                }
+            }
+            .buttonStyle(.pill)
         }
     }
 
@@ -823,6 +886,7 @@ struct WeatherView: View {
         color: Color,
         title: String,
         message: String,
+        place: String?,
         @ViewBuilder actions: () -> Actions
     ) -> some View {
         ScrollView {
@@ -832,7 +896,7 @@ struct WeatherView: View {
                     title: title,
                     message: message
                 ) {
-                    Text(viewModel.locationName ?? NSLocalizedString("Unknown Location", comment: "Unknown location placeholder"))
+                    if let place { Text(place) }
                 } trailing: {
                     EmptyView()
                 }

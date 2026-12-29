@@ -138,7 +138,13 @@ final class WeatherViewModel: ObservableObject {
         // Only trigger auto-fetch if location changed significantly (> 2km) to prevent jitter
         // reloading. lastFetchedCoordinate is only set by a successful fetch, so after a
         // failure moving the map tries again.
-        if isSameSpot(lastFetchedCoordinate, coordinate) {
+        if currentWeather != nil, isSameSpot(lastFetchedCoordinate, coordinate) {
+            // Back to the place on screen while another one is still loading: drop that one.
+            if !isSameSpot(lastCoordinate, coordinate) {
+                fetchTask?.cancel()
+                generation += 1
+                isLoading = false
+            }
             lastCoordinate = coordinate // Allow manual retry to pick up this small change
             return
         }

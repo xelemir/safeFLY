@@ -913,3 +913,12 @@
 "Weather: Open-Meteo, DFS" = "Wetter: Open-Meteo, DFS";
 "Up to %ld m: a zone begins above" = "Bis %ld m, darüber beginnt eine Zone";
 "At your flight height of %ld m" = "In deiner Flughöhe von %ld m";
+
+/* Place of the weather tab */
+"My Location" = "Mein Standort";
+"Map Centre" = "Kartenmitte";
+"Weather for" = "Wetter für";
+"No Location" = "Kein Standort";
+"Your location can't be found right now. This is the weather at your last known one." = "Dein Standort ist gerade nicht verfügbar. Das ist das Wetter an deinem letzten bekannten Standort.";
+"Your location can't be found right now. Try again, or choose the map centre above." = "Dein Standort ist gerade nicht verfügbar. Versuche es erneut oder wähle oben die Kartenmitte.";
+"Allow access to your location, or choose the map centre above." = "Erlaube den Zugriff auf deinen Standort oder wähle oben die Kartenmitte.";

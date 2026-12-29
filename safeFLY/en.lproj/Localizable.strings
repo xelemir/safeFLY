@@ -912,3 +912,12 @@
 "Weather: Open-Meteo, DFS" = "Weather: Open-Meteo, DFS";
 "Up to %ld m: a zone begins above" = "Up to %ld m: a zone begins above";
 "At your flight height of %ld m" = "At your flight height of %ld m";
+
+/* Place of the weather tab */
+"My Location" = "My Location";
+"Map Centre" = "Map Centre";
+"Weather for" = "Weather for";
+"No Location" = "No Location";
+"Your location can't be found right now. This is the weather at your last known one." = "Your location can't be found right now. This is the weather at your last known one.";
+"Your location can't be found right now. Try again, or choose the map centre above." = "Your location can't be found right now. Try again, or choose the map centre above.";
+"Allow access to your location, or choose the map centre above." = "Allow access to your location, or choose the map centre above.";
