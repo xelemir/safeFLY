@@ -676,8 +676,10 @@ struct WeatherView: View {
         let limits = viewModel.limits
         return VStack(alignment: .leading, spacing: 10) {
             Text(WeatherFormat.unbreakableUnits(String(
-                format: NSLocalizedString("Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings.", comment: "Explains how the flight verdict is calculated"),
-                viewModel.droneClass.rawValue,
+                format: viewModel.droneModel == nil
+                    ? NSLocalizedString("Rated for %@ drones: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone class in Settings.", comment: "Explains how the flight verdict is calculated")
+                    : NSLocalizedString("Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings.", comment: "Explains how the flight verdict is calculated for a drone model"),
+                viewModel.droneModel?.name ?? viewModel.droneClass.rawValue,
                 WeatherFormat.speed(limits.windCaution),
                 WeatherFormat.speed(limits.windNoFly)
             )))

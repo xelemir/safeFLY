@@ -29,6 +29,7 @@ final class WeatherViewModel: ObservableObject {
     @Published var fetchedAt: Date?
     @Published private(set) var hourlyForecasts: [HourlyForecast] = []
     @Published var droneClass: DroneClass = .c1
+    @Published var droneModel: DroneModel?
 
     @Published var dailyHigh: Double?
     @Published var dailyLow: Double?
@@ -634,7 +635,7 @@ final class WeatherViewModel: ObservableObject {
 
     // MARK: - Flight assessment
 
-    var limits: FlightLimits { FlightLimits.forClass(droneClass) }
+    var limits: FlightLimits { droneModel.map(FlightLimits.forModel) ?? .forClass(droneClass) }
 
     private var currentInputs: FlightInputs? {
         guard let weather = currentWeather, let wind = currentWind else { return nil }

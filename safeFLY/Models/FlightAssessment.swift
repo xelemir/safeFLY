@@ -57,6 +57,13 @@ struct FlightLimits {
         }
     }
 
+    /// From the maker's wind resistance, with a margin: caution from 57 %, stop from 75 % for
+    /// steady wind, and 75 % and 94 % for gusts. Rounded down to 0.1 m/s.
+    static func forModel(_ model: DroneModel) -> FlightLimits {
+        func share(_ percent: Double) -> Double { (model.windResistance * percent / 10 + 1e-9).rounded(.down) / 10 }
+        return FlightLimits(windCaution: share(57), windNoFly: share(75), gustCaution: share(75), gustNoFly: share(94))
+    }
+
     func windLevel(_ speed: Double) -> FlightCondition {
         speed >= windNoFly ? .poor : speed >= windCaution ? .marginal : .good
     }

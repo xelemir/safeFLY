@@ -895,3 +895,9 @@
 "Notifications are off. Open Settings" = "Mitteilungen sind aus. Einstellungen öffnen";
 "Only when clouds, rain and visibility promise nice light. Uses your last known position. iOS decides when the forecast is checked in the background." = "Nur wenn Wolken, Regen und Sicht schönes Licht versprechen. Es zählt dein letzter bekannter Standort. Wann im Hintergrund geprüft wird, entscheidet iOS.";
 "Not checked yet" = "Noch nicht geprüft";
+
+/* Drone model */
+"Drone model" = "Drohnenmodell";
+"Other model" = "Anderes Modell";
+"The model sets the wind limits, the class the rules. The class is printed on your drone." = "Das Modell bestimmt die Windgrenzen, die Klasse die Regeln. Die Klasse steht auf deiner Drohne.";
+"Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings." = "Bewertet für die %@: Vorsicht ab %@ m/s Wind, nicht empfohlen ab %@ m/s. Die Drohne kannst du in den Einstellungen ändern.";

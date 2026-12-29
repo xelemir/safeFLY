@@ -61,6 +61,34 @@ struct DronePassView: View {
 // MARK: - Rows
 
 /// The drone class as a menu row, shared by Settings and the pass page.
+struct DroneModelMenuRow: View {
+    @EnvironmentObject private var droneSettings: DroneSettings
+
+    private var otherModel: String { NSLocalizedString("Other model", comment: "Drone model not in the list") }
+
+    var body: some View {
+        Menu {
+            Picker(NSLocalizedString("Drone model", comment: "Drone model picker"), selection: $droneSettings.droneModel) {
+                Text(otherModel).tag(DroneModel?.none)
+                ForEach(DroneModel.allCases, id: \.self) { model in
+                    Text(verbatim: model.name).tag(DroneModel?.some(model))
+                }
+            }
+        } label: {
+            SettingsRow(
+                title: NSLocalizedString("Drone model", comment: "Drone model picker"),
+                detail: droneSettings.droneModel?.name ?? otherModel
+            ) {
+                RowSymbol(name: "wind")
+            } trailing: {
+                RowChevron(symbol: "chevron.up.chevron.down")
+            }
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: droneSettings.droneModel)
+    }
+}
+
 struct DroneClassMenuRow: View {
     @EnvironmentObject private var droneSettings: DroneSettings
 

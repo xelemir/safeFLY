@@ -312,6 +312,8 @@ struct MainTabView: View {
             searchManager.updateEnabledCountries(enabledCountryIDs)
             weather.droneClass = droneSettings.droneClass
             SharedStore.droneClass = droneSettings.droneClass
+            weather.droneModel = droneSettings.droneModel
+            SharedStore.droneModel = droneSettings.droneModel
             updateWeatherIfNeeded()
         }
         // Weather follows the map centre, fetched only while the weather tab is open.
@@ -321,7 +323,12 @@ struct MainTabView: View {
         .onChange(of: droneSettings.droneClass) { _, newValue in
             weather.droneClass = newValue
             SharedStore.droneClass = newValue
-            WidgetCenter.shared.reloadAllTimelines()
+            droneChanged()
+        }
+        .onChange(of: droneSettings.droneModel) { _, newValue in
+            weather.droneModel = newValue
+            SharedStore.droneModel = newValue
+            droneChanged()
         }
         // The widget and the golden hour check work with the pilot's position, not the map's.
         .onReceive(locationManager.$lastLocation) { location in
@@ -359,6 +366,12 @@ struct MainTabView: View {
         Set(ProviderCountries.all
             .filter { country in country.providerIDs.contains { providersStore.isProviderActive($0) } }
             .map(\.id))
+    }
+
+    /// The widget and a planned golden hour notification carry a verdict for the old drone.
+    private func droneChanged() {
+        WidgetCenter.shared.reloadAllTimelines()
+        Task { await GoldenHourAlerts.shared.check() }
     }
 
     private func updateWeatherIfNeeded() {

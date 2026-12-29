@@ -101,6 +101,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 10) {
             SheetGroupTitle(text: t("Drone Information"))
             CardGroup {
+                DroneModelMenuRow()
                 DroneClassMenuRow()
 
                 // The e-ID is edited on the drone pass page, which shows it as a pass.
@@ -120,6 +121,7 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.plain)
             }
+            SheetNote(text: t("The model sets the wind limits, the class the rules. The class is printed on your drone.", "Footer under the drone settings"))
         }
     }
 

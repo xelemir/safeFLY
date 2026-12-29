@@ -21,6 +21,11 @@ nonisolated enum SharedStore {
         set { defaults.set(newValue.rawValue, forKey: "droneClass") }
     }
 
+    static var droneModel: DroneModel? {
+        get { defaults.string(forKey: "droneModel").flatMap(DroneModel.init(rawValue:)) }
+        set { defaults.set(newValue?.rawValue, forKey: "droneModel") }
+    }
+
     /// Rounded to two decimals (about 1 km): enough for weather, and no exact position is kept or sent.
     static var lastLocation: CLLocationCoordinate2D? {
         get {

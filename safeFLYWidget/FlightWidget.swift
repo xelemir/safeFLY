@@ -80,6 +80,7 @@ nonisolated struct FlightProvider: TimelineProvider {
 
         let weather = WeatherViewModel()
         weather.droneClass = SharedStore.droneClass
+        weather.droneModel = SharedStore.droneModel
         if await weather.load(for: coordinate), let response = weather.currentWeather {
             let golden = GoldenHour.upcoming(after: .now, coordinate: coordinate, weather: response)
             let hours = weather.hourAssessments

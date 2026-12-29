@@ -40,6 +40,30 @@ enum DroneClass: String, CaseIterable, Codable {
     }
 }
 
+/// Models with the wind resistance their maker states (dji.com, 29 December 2026). Only used
+/// for the weather verdict: which rules apply depends on the class, never on the model.
+enum DroneModel: String, CaseIterable, Codable {
+    case neo = "DJI Neo"
+    case neo2 = "DJI Neo 2"
+    case flip = "DJI Flip"
+    case mini4Pro = "DJI Mini 4 Pro"
+    case mini5Pro = "DJI Mini 5 Pro"
+    case air3S = "DJI Air 3S"
+    case mavic4Pro = "DJI Mavic 4 Pro"
+    case avata2 = "DJI Avata 2"
+
+    var name: String { rawValue }
+
+    /// In m/s.
+    var windResistance: Double {
+        switch self {
+        case .neo: return 8
+        case .neo2, .flip, .mini4Pro, .avata2: return 10.7
+        case .mini5Pro, .air3S, .mavic4Pro: return 12
+        }
+    }
+}
+
 struct CameraUpdate: Equatable {
     let latitude: Double
     let longitude: Double
@@ -56,6 +80,13 @@ class DroneSettings: ObservableObject {
     @Published var droneClass: DroneClass {
         didSet {
             UserDefaults.standard.set(droneClass.rawValue, forKey: "droneClass")
+        }
+    }
+    
+    /// nil: not in the list, the class decides alone.
+    @Published var droneModel: DroneModel? {
+        didSet {
+            UserDefaults.standard.set(droneModel?.rawValue, forKey: "droneModel")
         }
     }
     
@@ -164,6 +195,7 @@ class DroneSettings: ObservableObject {
     init() {
         let savedClass = UserDefaults.standard.string(forKey: "droneClass") ?? DroneClass.c0.rawValue
         self.droneClass = DroneClass(rawValue: savedClass) ?? .c0
+        self.droneModel = UserDefaults.standard.string(forKey: "droneModel").flatMap(DroneModel.init(rawValue:))
         self.operatorID = UserDefaults.standard.string(forKey: "operatorID") ?? ""
 
 
