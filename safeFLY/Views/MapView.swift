@@ -34,6 +34,8 @@ struct MapView: View {
     @State private var isInitialLoad = true
     @State private var hasCompletedInitialSetup = false
     @State private var showSearch = false
+    @AppStorage("showsFlightWeather") private var showsFlightWeather = false
+    @StateObject private var flightWeather = FlightWeatherMap()
     @State private var showDownloadSheet = false
     @State private var downloadAreaName = ""
     @EnvironmentObject var offlineMapStore: OfflineMapStore
@@ -78,6 +80,9 @@ struct MapView: View {
         region.span.latitudeDelta < 90 && region.span.longitudeDelta < 120
     }
 
+    // The tint is a native MapKit overlay, so the offline map goes without it.
+    private var flightWeatherVisible: Bool { showsFlightWeather && selectedMapStyle != 3 }
+
     private var renderPayloads: [WMSRenderPayload] {
         providersStore.renderPayloads.compactMap { payload in
             guard case .wmsImage(let wmsPayload) = payload else {
@@ -118,6 +123,14 @@ struct MapView: View {
         navigationStackView
             .onChange(of: droneSettings.searchedCoordinate) { _, newValue in
                 handleSearchedCoordinate(newValue)
+            }
+            // Reloads now and then while the layer is on, so it never shows old weather.
+            .task(id: flightWeatherVisible) {
+                guard flightWeatherVisible else { return flightWeather.stop() }
+                while !Task.isCancelled {
+                    flightWeather.update(for: region)
+                    try? await Task.sleep(for: .seconds(300))
+                }
             }
             .onChange(of: locationManager.isAuthorized) { _, isAuthorized in
                 guard isAuthorized, centersOnceAuthorized else { return }
@@ -239,6 +252,12 @@ struct MapView: View {
                     .ignoresSafeArea()
                 }
 
+                if flightWeatherVisible {
+                    FlightWeatherLayer(map: flightWeather)
+                    .allowsHitTesting(false)
+                    .ignoresSafeArea()
+                }
+
                 if selectedMapStyle != 3 {
                     WMSNativeOverlay(payloads: shouldShowGeozones ? renderPayloads : [])
                     .allowsHitTesting(false)
@@ -247,6 +266,10 @@ struct MapView: View {
                 
                 if shouldShowGeozones {
                     attributionView
+                }
+
+                if flightWeatherVisible {
+                    FlightWeatherLegend(map: flightWeather)
                 }
 
                 if offlineMapStore.activeDownload != nil {
@@ -455,6 +478,14 @@ struct MapView: View {
             .sensoryFeedback(.selection, trigger: selectedMapStyle)
         }
 
+        if selectedMapStyle != 3 {
+            ToolbarItem(placement: .topBarLeading) {
+                Toggle(isOn: $showsFlightWeather) {
+                    Label(NSLocalizedString("Flight weather", comment: "Map layer that tints the map by the flight weather verdict"), systemImage: "wind")
+                }
+                .sensoryFeedback(.selection, trigger: showsFlightWeather)
+            }
+        }
 
         ToolbarItem(placement: .topBarTrailing) {
             Button {
@@ -572,6 +603,7 @@ struct MapView: View {
     
     private func handleCameraChangeEnd(_ context: MapCameraUpdateContext) {
         region = context.region
+        if flightWeatherVisible { flightWeather.update(for: context.region) }
 
         droneSettings.lastCameraLatitude = context.camera.centerCoordinate.latitude
         droneSettings.lastCameraLongitude = context.camera.centerCoordinate.longitude
@@ -862,11 +894,20 @@ struct ZoneInfoSheet: View {
         }
     }
 
+    private var ceiling: Int? {
+        guard case .matches(let features, _) = result else { return nil }
+        return HeightCeiling.lowest(in: features)
+    }
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DS.Space.section) {
                 if let result {
                     hero(ZoneQueryPresentation.header(for: result), result: result)
+
+                    if let shownCoordinate {
+                        SpotWeatherSection(coordinate: shownCoordinate, ceiling: ceiling)
+                    }
 
                     let note = showsResidentialNote(for: result) ? residentialNote : nil
                     if !sortedFeatures.isEmpty || note != nil {

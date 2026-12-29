@@ -75,6 +75,8 @@ doesn't apply.
 ### 🌅 Widget & golden hour
 - **Widget** (small, medium, Lock Screen): the weather verdict where you are, wind and
   gusts, and the next golden hour. It covers the weather only, not geozones.
+- **Flight weather on the map** (optional): tints the map by the weather verdict. Where a
+  control zone leaves only the lowest 25 or 45 m free, it rates the wind at that height.
 - **Golden hour notification** (optional, mornings and evenings separately): only when
   low clouds, rain and visibility promise nice light, together with the flight verdict.
 

@@ -204,7 +204,7 @@ final class WeatherViewModel: ObservableObject {
 
     /// Best effort and on its own, so a slow NOAA server never holds up the forecast. After a
     /// failure the previous data stays: its predictions reach days ahead.
-    private func updateKpIfNeeded() {
+    func updateKpIfNeeded() {
         if let kpFetchedAt, WeatherClock.now.timeIntervalSince(kpFetchedAt) < 15 * 60 { return }
         guard kpTask == nil else { return }
         kpTask = Task { @MainActor in

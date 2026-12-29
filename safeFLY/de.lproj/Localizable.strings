@@ -903,3 +903,13 @@
 "Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings." = "Bewertet für die %@: Vorsicht ab %@ m/s Wind, nicht empfohlen ab %@ m/s. Die Drohne kannst du in den Einstellungen ändern.";
 "Flight height" = "Flughöhe";
 "Wind %@ m/s at %ld m\nGusts %@ m/s" = "Wind %@ m/s in %ld m\nBöen %@ m/s";
+
+/* Flight weather on the map */
+"Loading weather…" = "Wetter wird geladen …";
+"Weather unavailable here" = "Wetter hier nicht verfügbar";
+"Zoom in to see the flight weather" = "Zoome hinein, um das Flugwetter zu sehen";
+"Map centre: wind at %ld m, %@" = "Kartenmitte: Wind in %ld m, %@";
+"Weather only, not a permission to fly" = "Nur Wetter, keine Flugerlaubnis";
+"Weather: Open-Meteo, DFS" = "Wetter: Open-Meteo, DFS";
+"Up to %ld m: a zone begins above" = "Bis %ld m, darüber beginnt eine Zone";
+"At your flight height of %ld m" = "In deiner Flughöhe von %ld m";

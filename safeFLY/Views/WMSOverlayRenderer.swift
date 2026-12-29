@@ -101,6 +101,9 @@ class MapDelegateProxy: NSObject, MKMapViewDelegate {
             if let maskOverlay = overlay as? CoverageMaskOverlay {
                 return CoverageMaskRenderer(overlay: maskOverlay)
             }
+            if overlay is FlightWeatherMapOverlay {
+                return FlightWeatherRenderer(overlay: overlay)
+            }
             return nil
         }
         mapView.delegate = proxy

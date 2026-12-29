@@ -902,3 +902,13 @@
 "Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings." = "Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings.";
 "Flight height" = "Flight height";
 "Wind %@ m/s at %ld m\nGusts %@ m/s" = "Wind %@ m/s at %ld m\nGusts %@ m/s";
+
+/* Flight weather on the map */
+"Loading weather…" = "Loading weather…";
+"Weather unavailable here" = "Weather unavailable here";
+"Zoom in to see the flight weather" = "Zoom in to see the flight weather";
+"Map centre: wind at %ld m, %@" = "Map centre: wind at %ld m, %@";
+"Weather only, not a permission to fly" = "Weather only, not a permission to fly";
+"Weather: Open-Meteo, DFS" = "Weather: Open-Meteo, DFS";
+"Up to %ld m: a zone begins above" = "Up to %ld m: a zone begins above";
+"At your flight height of %ld m" = "At your flight height of %ld m";
