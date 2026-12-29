@@ -29,6 +29,11 @@ final class FlightHeightTests: XCTestCase {
         XCTAssertEqual(try XCTUnwrap(speed(100, openMeteo)), 9, accuracy: 0.001)
     }
 
+    /// No forecast has 30 m, so it is always worked out: here from DIPUL's 10 and 50 m.
+    func testThirtyMetres() throws {
+        XCTAssertEqual(try XCTUnwrap(speed(30, [10: 5, 50: 9, 100: 11, 150: 12])), 5 + 4 * log(3) / log(5), accuracy: 0.001)
+    }
+
     func testNoValueOutsideTheData() {
         XCTAssertNil(speed(50, [10: 4]))
         XCTAssertNil(speed(100, [10: 4, 80: 8]))

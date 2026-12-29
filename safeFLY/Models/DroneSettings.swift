@@ -96,7 +96,7 @@ class DroneSettings: ObservableObject {
             UserDefaults.standard.set(flightHeight, forKey: "flightHeight")
         }
     }
-    static let flightHeights = [10, 50, 100]
+    static let flightHeights = [10, 30, 50, 100]
     
     @Published var operatorID: String {
         didSet {
