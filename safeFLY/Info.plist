@@ -26,6 +26,16 @@
 		<string>cs</string>
 		<string>el</string>
 	</array>
+	<key>AppGroupIdentifier</key>
+	<string>group.$(APP_BUNDLE_ID)</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.gruettecloud.safefly.goldenhour</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>

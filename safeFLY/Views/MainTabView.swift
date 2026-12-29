@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import WidgetKit
 import Combine
 import CoreLocation
 import MapKit
@@ -228,6 +229,7 @@ struct MainTabView: View {
     // Owned here so the forecast survives tab switches and can refresh on foregrounding.
     @StateObject private var weather = WeatherViewModel()
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage(WeatherPlace.storageKey) private var weatherPlace: String?
     // The launch screen covers the app until the first provider check has answered.
     @State private var isLaunching = Self.showsLaunchScreen
     @Environment(\.colorScheme) private var colorScheme
@@ -310,13 +312,45 @@ struct MainTabView: View {
         .onAppear {
             searchManager.updateEnabledCountries(enabledCountryIDs)
             weather.droneClass = droneSettings.droneClass
+            SharedStore.droneClass = droneSettings.droneClass
+            weather.droneModel = droneSettings.droneModel
+            SharedStore.droneModel = droneSettings.droneModel
+            weather.flightHeight = droneSettings.flightHeight
+            SharedStore.flightHeight = droneSettings.flightHeight
             updateWeatherIfNeeded()
         }
-        // Weather follows the map centre, fetched only while the weather tab is open.
+        // Weather follows the chosen place, fetched only while the weather tab is open.
+        .onChange(of: weatherPlace) { _, _ in updateWeatherIfNeeded() }
+        .onChange(of: locationManager.authorizationStatus) { _, _ in updateWeatherIfNeeded() }
         .onChange(of: droneSettings.lastCameraLatitude) { _, _ in updateWeatherIfNeeded() }
         .onChange(of: droneSettings.lastCameraLongitude) { _, _ in updateWeatherIfNeeded() }
-        .onChange(of: droneSettings.activeTab) { _, _ in updateWeatherIfNeeded() }
-        .onChange(of: droneSettings.droneClass) { _, newValue in weather.droneClass = newValue }
+        .onChange(of: droneSettings.activeTab) { _, newTab in
+            if newTab == 1 { locationManager.refresh() }
+            updateWeatherIfNeeded()
+        }
+        .onChange(of: droneSettings.droneClass) { _, newValue in
+            weather.droneClass = newValue
+            SharedStore.droneClass = newValue
+            droneChanged()
+        }
+        .onChange(of: droneSettings.droneModel) { _, newValue in
+            weather.droneModel = newValue
+            SharedStore.droneModel = newValue
+            droneChanged()
+        }
+        .onChange(of: droneSettings.flightHeight) { _, newValue in
+            weather.flightHeight = newValue
+            SharedStore.flightHeight = newValue
+            droneChanged()
+        }
+        // The widget and the golden hour check work with the pilot's position, not the map's.
+        .onReceive(locationManager.$lastLocation) { location in
+            guard let location else { return }
+            // Handed over: @Published announces a value before the property holds it.
+            updateWeatherIfNeeded(location: location)
+            guard SharedStore.update(location: location) else { return }
+            WidgetCenter.shared.reloadAllTimelines()
+        }
         #if DEBUG
         .task {
             if ScreenshotMode.opensSettings { droneSettings.activeTab = 2 }
@@ -328,6 +362,7 @@ struct MainTabView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
+                locationManager.refresh()
                 Task {
                     await providersStore.refreshAllStatuses(force: true)
                 }
@@ -335,6 +370,9 @@ struct MainTabView: View {
                 // once a day per provider. Fully in the background; invisible to the user.
                 providersStore.refreshDownloadableDatasetsInBackground()
                 weather.refreshIfStale()
+                Task { await GoldenHourAlerts.shared.checkIfStale() }
+            } else if newPhase == .background {
+                GoldenHourAlerts.shared.scheduleBackgroundCheck()
             }
         }
     }
@@ -347,12 +385,22 @@ struct MainTabView: View {
             .map(\.id))
     }
 
-    private func updateWeatherIfNeeded() {
+    /// The widget and a planned golden hour notification carry a verdict for the old settings.
+    private func droneChanged() {
+        WidgetCenter.shared.reloadAllTimelines()
+        Task { await GoldenHourAlerts.shared.check() }
+    }
+
+    private func updateWeatherIfNeeded(location: CLLocationCoordinate2D? = nil) {
         guard droneSettings.activeTab == 1 else { return }
-        weather.update(for: CLLocationCoordinate2D(
-            latitude: droneSettings.lastCameraLatitude,
-            longitude: droneSettings.lastCameraLongitude
-        ))
+        let isAuthorized = locationManager.isAuthorized
+        guard let coordinate = WeatherPlace.chosen(weatherPlace, isAuthorized: isAuthorized).coordinate(
+            isAuthorized: isAuthorized,
+            location: location ?? locationManager.lastLocation,
+            lastKnown: SharedStore.lastLocation,
+            mapCenter: CLLocationCoordinate2D(latitude: droneSettings.lastCameraLatitude, longitude: droneSettings.lastCameraLongitude)
+        ) else { return }
+        weather.update(for: coordinate)
     }
 }
 

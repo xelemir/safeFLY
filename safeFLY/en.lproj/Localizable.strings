@@ -872,3 +872,52 @@
 "KP_INFO_SCALE" = "0 to 3 is calm, 4 is unsettled, and 5 or more is a geomagnetic storm.";
 "KP_INFO_FLIGHT" = "In a storm, GPS can be less accurate and the compass can be disturbed, so your drone may drift. Wait for a good GPS signal before takeoff and keep extra distance from obstacles.";
 "KP_INFO_SOURCE" = "Values and forecast by NOAA. From Kp 6, safeFLY advises caution.";
+
+/* Widget and golden hour */
+"Golden hour" = "Golden hour";
+"Colourful sky possible" = "Colourful sky possible";
+"Clear golden light" = "Clear golden light";
+"Too cloudy or wet" = "Too cloudy or wet";
+"Light unknown" = "Light unknown";
+"Flight weather" = "Flight weather";
+"Whether the weather is good to fly where you are, and the next golden hour." = "Whether the weather is good to fly where you are, and the next golden hour.";
+"No location yet. Open safeFLY and allow access." = "No location yet. Open safeFLY and allow access.";
+"Forecast outdated. Open safeFLY." = "Forecast outdated. Open safeFLY.";
+"Wind %@, gusts %@ m/s" = "Wind %@, gusts %@ m/s";
+"As of %@" = "As of %@";
+"Golden hour from %@" = "Golden hour from %@";
+"Weather not suitable for flying: photos from the ground only." = "Weather not suitable for flying: photos from the ground only.";
+"Flight weather: %@." = "Flight weather: %@.";
+"Notify in the morning" = "Notify in the morning";
+"Notify in the evening" = "Notify in the evening";
+"Lead time" = "Lead time";
+"Notifications are off. Open Settings" = "Notifications are off. Open Settings";
+"Only when clouds, rain and visibility promise nice light. Uses your last known position. iOS decides when the forecast is checked in the background." = "Only when clouds, rain and visibility promise nice light. Uses your last known position. iOS decides when the forecast is checked in the background.";
+"Not checked yet" = "Not checked yet";
+
+/* Drone model */
+"Drone model" = "Drone model";
+"Other model" = "Other model";
+"The model sets the wind limits, the class the rules. The class is printed on your drone. The weather is rated with the wind at your flight height. Gusts are only forecast for 10 m and are often stronger higher up." = "The model sets the wind limits, the class the rules. The class is printed on your drone. The weather is rated with the wind at your flight height. Gusts are only forecast for 10 m and are often stronger higher up.";
+"Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings." = "Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings.";
+"Flight height" = "Flight height";
+"Wind %@ m/s at %ld m\nGusts %@ m/s" = "Wind %@ m/s at %ld m\nGusts %@ m/s";
+
+/* Flight weather on the map */
+"Loading weather…" = "Loading weather…";
+"Weather unavailable here" = "Weather unavailable here";
+"Zoom in to see the flight weather" = "Zoom in to see the flight weather";
+"Map centre: wind at %ld m, %@" = "Map centre: wind at %ld m, %@";
+"Weather only, not a permission to fly" = "Weather only, not a permission to fly";
+"Weather: Open-Meteo, DFS" = "Weather: Open-Meteo, DFS";
+"Up to %ld m: a zone begins above" = "Up to %ld m: a zone begins above";
+"At your flight height of %ld m" = "At your flight height of %ld m";
+
+/* Place of the weather tab */
+"My Location" = "My Location";
+"Map Centre" = "Map Centre";
+"Weather for" = "Weather for";
+"No Location" = "No Location";
+"Your location can't be found right now. This is the weather at your last known one." = "Your location can't be found right now. This is the weather at your last known one.";
+"Your location can't be found right now. Try again, or choose the map centre above." = "Your location can't be found right now. Try again, or choose the map centre above.";
+"Allow access to your location, or choose the map centre above." = "Allow access to your location, or choose the map centre above.";

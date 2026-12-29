@@ -95,13 +95,37 @@ final class DIPULWeatherService {
     /// Central Europe (Germany, Austria, Switzerland, Benelux, Denmark…).
     static func fetchDroneWeather(for coordinate: CLLocationCoordinate2D) async throws -> DIPULWeatherData {
         guard isWithinCoverage(coordinate) else { throw DIPULError.outsideCoverage }
+        guard let weather = try await fetch([coordinate], forecasts: hourlyTimestamps(count: 24)).first else { throw DIPULError.noData }
+        return weather
+    }
 
+    /// The current hour for several places, in the same order. nil outside the coverage and
+    /// where a request fails: callers fall back to Open-Meteo.
+    static func fetchCurrentDroneWeather(for coordinates: [CLLocationCoordinate2D]) async -> [DIPULWeatherData.ForecastData?] {
+        var result = [DIPULWeatherData.ForecastData?](repeating: nil, count: coordinates.count)
+        let covered = coordinates.indices.filter { isWithinCoverage(coordinates[$0]) }
+        let timestamps = hourlyTimestamps(count: 1)
+        // The service takes 10 places per request and answers 20 with an error.
+        let batches = stride(from: 0, to: covered.count, by: 10).map { Array(covered[$0..<min($0 + 10, covered.count)]) }
+        await withTaskGroup(of: ([Int], [DIPULWeatherData]).self) { group in
+            for batch in batches {
+                group.addTask {
+                    (batch, (try? await fetch(batch.map { coordinates[$0] }, forecasts: timestamps)) ?? [])
+                }
+            }
+            for await (batch, weather) in group where weather.count == batch.count {
+                for (index, weather) in zip(batch, weather) { result[index] = weather.current }
+            }
+        }
+        return result
+    }
+
+    private static func fetch(_ coordinates: [CLLocationCoordinate2D], forecasts: [String]) async throws -> [DIPULWeatherData] {
         guard let url = URL(string: "https://utm-service.dfs.de/api/weather/v1/weather") else {
             throw DIPULError.invalidURL
         }
 
-        let timestamps = hourlyTimestamps(count: 24)
-        let body = requestBody(lat: coordinate.latitude, lon: coordinate.longitude, forecasts: timestamps)
+        let body = ["positions": coordinates.map { position(lat: $0.latitude, lon: $0.longitude, forecasts: forecasts) }]
 
         var req = URLRequest(url: url)
         req.httpMethod = "POST"
@@ -113,7 +137,7 @@ final class DIPULWeatherService {
         guard let http = response as? HTTPURLResponse else { throw DIPULError.requestFailed(-1) }
         guard (200...299).contains(http.statusCode) else { throw DIPULError.requestFailed(http.statusCode) }
 
-        return try parseResponse(data: data, lat: coordinate.latitude, lon: coordinate.longitude)
+        return try parseResponse(data: data)
     }
 
     // MARK: - Private Helpers
@@ -134,50 +158,53 @@ final class DIPULWeatherService {
         }
     }
 
-    private static func requestBody(lat: Double, lon: Double, forecasts: [String]) -> [String: Any] {
+    private static func position(lat: Double, lon: Double, forecasts: [String]) -> [String: Any] {
         [
-            "positions": [
-                [
-                    "latitude":  lat,
-                    "longitude": lon,
-                    "forecasts": forecasts,
-                    "qnh":       ["unit": "Pa"],
-                    "temperature": [
-                        "unit":    "C",
-                        "heights": [["reference": "AGL", "unit": "m", "value": 2]]
-                    ],
-                    "wind": [
-                        "unit": "m/s",
-                        "heights": [10, 50, 100, 150].map { h -> [String: Any] in
-                            ["reference": "AGL", "unit": "m", "value": h]
-                        }
-                    ],
-                    "rainPrecipitation": ["unit": "mm"],
-                    "snowPrecipitation": ["unit": "cm"],
-                    "totalCloudCover":   ["unit": "%"],
-                    "airHumidity": [
-                        "unit":    "%",
-                        "heights": [["reference": "AGL", "unit": "m", "value": 50]]
-                    ]
-                ] as [String: Any]
+            "latitude":  lat,
+            "longitude": lon,
+            "forecasts": forecasts,
+            "qnh":       ["unit": "Pa"],
+            "temperature": [
+                "unit":    "C",
+                "heights": [["reference": "AGL", "unit": "m", "value": 2]]
+            ],
+            "wind": [
+                "unit": "m/s",
+                "heights": [10, 50, 100, 150].map { h -> [String: Any] in
+                    ["reference": "AGL", "unit": "m", "value": h]
+                }
+            ],
+            "rainPrecipitation": ["unit": "mm"],
+            "snowPrecipitation": ["unit": "cm"],
+            "totalCloudCover":   ["unit": "%"],
+            "airHumidity": [
+                "unit":    "%",
+                "heights": [["reference": "AGL", "unit": "m", "value": 50]]
             ]
         ]
     }
 
-    private static func parseResponse(data: Data, lat: Double, lon: Double) throws -> DIPULWeatherData {
+    private static func parseResponse(data: Data) throws -> [DIPULWeatherData] {
         guard
-            let json       = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-            let positions  = json["positions"]  as? [[String: Any]],
-            let position   = positions.first,
-            let forecastsJ = position["forecasts"] as? [[String: Any]]
+            let json      = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let positions = json["positions"] as? [[String: Any]]
+        else {
+            throw DIPULError.decodingFailed("Unexpected JSON structure")
+        }
+        let calcTime = (json["calculationTime"] as? String).flatMap { ISO8601DateFormatter().date(from: $0) } ?? Date()
+        return try positions.map { try parsePosition($0, calculationTime: calcTime) }
+    }
+
+    private static func parsePosition(_ position: [String: Any], calculationTime calcTime: Date) throws -> DIPULWeatherData {
+        guard
+            let forecastsJ = position["forecasts"] as? [[String: Any]],
+            let respLat    = position["latitude"]  as? Double,
+            let respLon    = position["longitude"] as? Double
         else {
             throw DIPULError.decodingFailed("Unexpected JSON structure")
         }
 
-        let iso      = ISO8601DateFormatter()
-        let calcTime = (json["calculationTime"] as? String).flatMap { iso.date(from: $0) } ?? Date()
-        let respLat  = position["latitude"]  as? Double ?? lat
-        let respLon  = position["longitude"] as? Double ?? lon
+        let iso = ISO8601DateFormatter()
 
         var forecasts: [DIPULWeatherData.ForecastData] = []
 

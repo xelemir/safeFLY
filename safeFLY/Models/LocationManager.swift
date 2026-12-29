@@ -13,6 +13,8 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     
     @Published var authorizationStatus: CLAuthorizationStatus = .notDetermined
     @Published var lastLocation: CLLocationCoordinate2D?
+    /// The last attempt to find the location failed.
+    @Published private(set) var hasFailed = false
     
     var isAuthorized: Bool {
         authorizationStatus == .authorizedWhenInUse || authorizationStatus == .authorizedAlways
@@ -30,6 +32,12 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
         }
     }
     
+    /// One fix is taken per request, so ask again when the pilot may have moved.
+    func refresh() {
+        guard isAuthorized else { return }
+        locationManager.startUpdatingLocation()
+    }
+
     func requestPermission() {
         locationManager.requestWhenInUseAuthorization()
     }
@@ -44,7 +52,15 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         if let location = locations.last {
             lastLocation = location.coordinate
-            locationManager.stopUpdatingLocation()
+            hasFailed = false
+            // The first answer can be a remembered one, from before the pilot moved.
+            if location.timestamp.timeIntervalSinceNow > -60 {
+                locationManager.stopUpdatingLocation()
+            }
         }
+    }
+
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        hasFailed = true
     }
 }

@@ -81,7 +81,7 @@ struct WeatherResponse: Codable {
     var timezoneIdentifier: String? = nil
     var utcOffsetSeconds: Int? = nil
 
-    var timeZone: TimeZone {
+    nonisolated var timeZone: TimeZone {
         timezoneIdentifier.flatMap(TimeZone.init(identifier:))
             ?? utcOffsetSeconds.flatMap(TimeZone.init(secondsFromGMT:))
             ?? .current

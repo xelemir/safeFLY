@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		AB00000000000000000000F1 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = AB00000000000000000000F2 /* MapLibre */; };
+		C0DE00000000000000000001 /* safeFLYWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000002 /* safeFLYWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -18,11 +19,33 @@
 			remoteGlobalIDString = 0D1D6F032ECB5B12001017DC;
 			remoteInfo = safeFLY;
 		};
+		C0DE00000000000000000003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0D1D6EFC2ECB5B12001017DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0DE00000000000000000004;
+			remoteInfo = safeFLYWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C0DE00000000000000000005 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0DE00000000000000000001 /* safeFLYWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		0D1D6F042ECB5B12001017DC /* safeFLY.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = safeFLY.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AB0000000000000000000001 /* safeFLYTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = safeFLYTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0DE00000000000000000002 /* safeFLYWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = safeFLYWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -33,6 +56,32 @@
 			);
 			target = 0D1D6F032ECB5B12001017DC /* safeFLY */;
 		};
+		C0DE00000000000000000006 /* Exceptions for "safeFLY" folder in "safeFLYWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				"/Localized: Localizable.strings",
+				Models/DroneSettings.swift,
+				Models/FlightAssessment.swift,
+				Models/ZoneQuery.swift,
+				Models/SharedStore.swift,
+				Models/WeatherViewModel.swift,
+				Services/DIPULWeatherService.swift,
+				Services/GoldenHour.swift,
+				Services/KpIndexService.swift,
+				Services/ReverseGeocoder.swift,
+				Services/SolarTime.swift,
+				Services/WeatherService.swift,
+				Views/Components/DesignSystem.swift,
+			);
+			target = C0DE00000000000000000004 /* safeFLYWidget */;
+		};
+		C0DE00000000000000000007 /* Exceptions for "safeFLYWidget" folder in "safeFLYWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = C0DE00000000000000000004 /* safeFLYWidget */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,6 +89,7 @@
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				0D4BBB472ECC5B6100C84E32 /* Exceptions for "safeFLY" folder in "safeFLY" target */,
+				C0DE00000000000000000006 /* Exceptions for "safeFLY" folder in "safeFLYWidget" target */,
 			);
 			path = safeFLY;
 			sourceTree = "<group>";
@@ -47,6 +97,14 @@
 		AB0000000000000000000002 /* safeFLYTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = safeFLYTests;
+			sourceTree = "<group>";
+		};
+		C0DE00000000000000000008 /* safeFLYWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C0DE00000000000000000007 /* Exceptions for "safeFLYWidget" folder in "safeFLYWidget" target */,
+			);
+			path = safeFLYWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -67,6 +125,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0DE00000000000000000010 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -74,6 +139,7 @@
 			isa = PBXGroup;
 			children = (
 				0D1D6F062ECB5B12001017DC /* safeFLY */,
+				C0DE00000000000000000008 /* safeFLYWidget */,
 				AB0000000000000000000002 /* safeFLYTests */,
 				0D1D6F052ECB5B12001017DC /* Products */,
 			);
@@ -84,6 +150,7 @@
 			children = (
 				0D1D6F042ECB5B12001017DC /* safeFLY.app */,
 				AB0000000000000000000001 /* safeFLYTests.xctest */,
+				C0DE00000000000000000002 /* safeFLYWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -98,10 +165,12 @@
 				0D1D6F002ECB5B12001017DC /* Sources */,
 				0D1D6F012ECB5B12001017DC /* Frameworks */,
 				0D1D6F022ECB5B12001017DC /* Resources */,
+				C0DE00000000000000000005 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0DE00000000000000000012 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0D1D6F062ECB5B12001017DC /* safeFLY */,
@@ -136,6 +205,28 @@
 			productName = safeFLYTests;
 			productReference = AB0000000000000000000001 /* safeFLYTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C0DE00000000000000000004 /* safeFLYWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0DE00000000000000000013 /* Build configuration list for PBXNativeTarget "safeFLYWidget" */;
+			buildPhases = (
+				C0DE00000000000000000009 /* Sources */,
+				C0DE00000000000000000010 /* Frameworks */,
+				C0DE00000000000000000011 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0DE00000000000000000008 /* safeFLYWidget */,
+			);
+			name = safeFLYWidget;
+			packageProductDependencies = (
+			);
+			productName = safeFLYWidget;
+			productReference = C0DE00000000000000000002 /* safeFLYWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -193,6 +284,7 @@
 			targets = (
 				0D1D6F032ECB5B12001017DC /* safeFLY */,
 				AB0000000000000000000003 /* safeFLYTests */,
+				C0DE00000000000000000004 /* safeFLYWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -206,6 +298,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AB0000000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0DE00000000000000000011 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -229,6 +328,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0DE00000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -237,6 +343,11 @@
 			target = 0D1D6F032ECB5B12001017DC /* safeFLY */;
 			targetProxy = AB000000000000000000000A /* PBXContainerItemProxy */;
 		};
+		C0DE00000000000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0DE00000000000000000004 /* safeFLYWidget */;
+			targetProxy = C0DE00000000000000000003 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -244,6 +355,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.gruettecloud.droneMaps;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -310,6 +422,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				APP_BUNDLE_ID = com.gruettecloud.droneMaps;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -371,6 +484,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = Drone;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = safeFLY/safeFLY.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9872AGA2NB;
@@ -392,7 +506,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.gruettecloud.droneMaps;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -414,6 +528,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = Drone;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = safeFLY/safeFLY.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 9872AGA2NB;
@@ -435,7 +550,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 3.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = com.gruettecloud.droneMaps;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -493,6 +608,70 @@
 			};
 			name = Release;
 		};
+		C0DE00000000000000000014 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = safeFLYWidget/safeFLYWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9872AGA2NB;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = safeFLYWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = safeFLY;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We need your location to show the flight weather where you are.";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0DE00000000000000000015 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = safeFLYWidget/safeFLYWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 9872AGA2NB;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = safeFLYWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = safeFLY;
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "We need your location to show the flight weather where you are.";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -519,6 +698,15 @@
 			buildConfigurations = (
 				AB0000000000000000000008 /* Debug */,
 				AB0000000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0DE00000000000000000013 /* Build configuration list for PBXNativeTarget "safeFLYWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0DE00000000000000000014 /* Debug */,
+				C0DE00000000000000000015 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
