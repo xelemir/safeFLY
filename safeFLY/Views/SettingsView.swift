@@ -102,6 +102,7 @@ struct SettingsView: View {
             SheetGroupTitle(text: t("Drone Information"))
             CardGroup {
                 DroneModelMenuRow()
+                FlightHeightMenuRow()
                 DroneClassMenuRow()
 
                 // The e-ID is edited on the drone pass page, which shows it as a pass.
@@ -121,7 +122,7 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.plain)
             }
-            SheetNote(text: t("The model sets the wind limits, the class the rules. The class is printed on your drone.", "Footer under the drone settings"))
+            SheetNote(text: t("The model sets the wind limits, the class the rules. The class is printed on your drone. The weather is rated with the wind at your flight height. Gusts are only forecast for 10 m and are often stronger higher up.", "Footer under the drone settings"))
         }
     }
 

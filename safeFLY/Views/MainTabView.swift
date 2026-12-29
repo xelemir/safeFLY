@@ -314,6 +314,8 @@ struct MainTabView: View {
             SharedStore.droneClass = droneSettings.droneClass
             weather.droneModel = droneSettings.droneModel
             SharedStore.droneModel = droneSettings.droneModel
+            weather.flightHeight = droneSettings.flightHeight
+            SharedStore.flightHeight = droneSettings.flightHeight
             updateWeatherIfNeeded()
         }
         // Weather follows the map centre, fetched only while the weather tab is open.
@@ -328,6 +330,11 @@ struct MainTabView: View {
         .onChange(of: droneSettings.droneModel) { _, newValue in
             weather.droneModel = newValue
             SharedStore.droneModel = newValue
+            droneChanged()
+        }
+        .onChange(of: droneSettings.flightHeight) { _, newValue in
+            weather.flightHeight = newValue
+            SharedStore.flightHeight = newValue
             droneChanged()
         }
         // The widget and the golden hour check work with the pilot's position, not the map's.
@@ -368,7 +375,7 @@ struct MainTabView: View {
             .map(\.id))
     }
 
-    /// The widget and a planned golden hour notification carry a verdict for the old drone.
+    /// The widget and a planned golden hour notification carry a verdict for the old settings.
     private func droneChanged() {
         WidgetCenter.shared.reloadAllTimelines()
         Task { await GoldenHourAlerts.shared.check() }

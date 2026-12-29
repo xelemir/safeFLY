@@ -79,7 +79,7 @@ struct FlightLimits {
 
 struct FlightInputs {
     var wind: Double
-    /// Height above ground the wind value applies to: 100 m with DIPUL data, 10 m otherwise.
+    /// Height above ground the wind value applies to: the chosen flight height, or 10 m without wind aloft.
     var windHeight: Int
     var gust: Double
     var visibility: Double

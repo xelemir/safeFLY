@@ -899,5 +899,7 @@
 /* Drone model */
 "Drone model" = "Drohnenmodell";
 "Other model" = "Anderes Modell";
-"The model sets the wind limits, the class the rules. The class is printed on your drone." = "Das Modell bestimmt die Windgrenzen, die Klasse die Regeln. Die Klasse steht auf deiner Drohne.";
+"The model sets the wind limits, the class the rules. The class is printed on your drone. The weather is rated with the wind at your flight height. Gusts are only forecast for 10 m and are often stronger higher up." = "Das Modell bestimmt die Windgrenzen, die Klasse die Regeln. Die Klasse steht auf deiner Drohne. Bewertet wird der Wind in deiner Flughöhe. Böen gibt es nur für 10 m Höhe, weiter oben sind sie oft stärker.";
 "Rated for the %@: caution from %@ m/s wind, not recommended from %@ m/s. Change your drone in Settings." = "Bewertet für die %@: Vorsicht ab %@ m/s Wind, nicht empfohlen ab %@ m/s. Die Drohne kannst du in den Einstellungen ändern.";
+"Flight height" = "Flughöhe";
+"Wind %@ m/s at %ld m\nGusts %@ m/s" = "Wind %@ m/s in %ld m\nBöen %@ m/s";

@@ -31,6 +31,8 @@ nonisolated struct FlightHour: Codable {
     let condition: Int
     let summary: String?
     let wind: String
+    /// nil in an hour saved before the flight height existed.
+    let windHeight: Int?
     let gust: String
     let place: String?
     let golden: GoldenHour?
@@ -81,6 +83,7 @@ nonisolated struct FlightProvider: TimelineProvider {
         let weather = WeatherViewModel()
         weather.droneClass = SharedStore.droneClass
         weather.droneModel = SharedStore.droneModel
+        weather.flightHeight = SharedStore.flightHeight
         if await weather.load(for: coordinate), let response = weather.currentWeather {
             let golden = GoldenHour.upcoming(after: .now, coordinate: coordinate, weather: response)
             let hours = weather.hourAssessments
@@ -93,7 +96,8 @@ nonisolated struct FlightProvider: TimelineProvider {
                     date: date,
                     condition: hour.assessment.condition.rawValue,
                     summary: weather.windowSummary(Array(hours.dropFirst(index)), at: date),
-                    wind: speed(first ? weather.currentWind?.speed : hour.forecast.wind100mSpeed ?? hour.forecast.windspeed),
+                    wind: speed(first ? weather.currentWind?.speed : weather.ratedWind(for: hour.forecast)?.speed),
+                    windHeight: first ? weather.currentWind?.heightMeters : weather.ratedWind(for: hour.forecast)?.heightMeters,
                     gust: speed(first ? weather.currentGust : hour.forecast.windgust),
                     place: weather.locationName?.components(separatedBy: ",").first,
                     golden: golden.first { $0.end > date },
@@ -126,7 +130,7 @@ extension FlightEntry {
     nonisolated static var sample: FlightEntry {
         let now = Date.now
         return FlightEntry(date: now, content: .hour(FlightHour(
-            date: now, condition: 0, summary: nil, wind: (3.4).formatted(), gust: (5.1).formatted(), place: "Berlin",
+            date: now, condition: 0, summary: nil, wind: (3.4).formatted(), windHeight: 50, gust: (5.1).formatted(), place: "Berlin",
             golden: GoldenHour(kind: .evening, start: now.addingTimeInterval(7200), end: now.addingTimeInterval(11_400), light: .colorful),
             timeZoneID: TimeZone.current.identifier, fetchedAt: now
         )))
@@ -176,7 +180,7 @@ struct FlightWidgetView: View {
                 Text(summary).font(.caption).foregroundStyle(DS.Palette.secondaryInk).lineLimit(2)
             }
             Spacer(minLength: 0)
-            Text(String(format: NSLocalizedString("Wind %@, gusts %@ m/s", comment: "Widget: wind and gust speed"), hour.wind, hour.gust))
+            Text(windText(hour))
                 .font(.caption)
                 .foregroundStyle(DS.Palette.ink)
                 .lineLimit(2)
@@ -187,6 +191,13 @@ struct FlightWidgetView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
+    }
+
+    private func windText(_ hour: FlightHour) -> String {
+        guard let height = hour.windHeight else {
+            return String(format: NSLocalizedString("Wind %@, gusts %@ m/s", comment: "Widget: wind and gust speed"), hour.wind, hour.gust)
+        }
+        return String(format: NSLocalizedString("Wind %@ m/s at %ld m\nGusts %@ m/s", comment: "Widget: wind speed at a height above ground, and gust speed"), hour.wind, height, hour.gust)
     }
 
     private func golden(_ hour: FlightHour) -> some View {

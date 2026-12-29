@@ -30,6 +30,8 @@ final class WeatherViewModel: ObservableObject {
     @Published private(set) var hourlyForecasts: [HourlyForecast] = []
     @Published var droneClass: DroneClass = .c1
     @Published var droneModel: DroneModel?
+    /// Metres above ground the wind is rated at.
+    @Published var flightHeight = 100
 
     @Published var dailyHigh: Double?
     @Published var dailyLow: Double?
@@ -338,8 +340,8 @@ final class WeatherViewModel: ObservableObject {
         let dewpoint: Double?
         let weathercode: Int?
         // DIPUL-specific fields (nil when outside coverage)
-        let wind100mSpeed: Double?
-        let wind100mDirection: Double?
+        /// Wind at every height the forecast has for this hour, DIPUL's or Open-Meteo's.
+        let winds: [DIPULWeatherData.WindAtHeight]
         let dipulRain: Double?
         let dipulSnow: Double?
     }
@@ -381,8 +383,7 @@ final class WeatherViewModel: ObservableObject {
                 visibility: h.visibility?.element(at: index),
                 dewpoint: h.dewpoint2m?.element(at: index),
                 weathercode: h.weathercode?.element(at: index),
-                wind100mSpeed: dipulSlot?.wind100m?.speed,
-                wind100mDirection: dipulSlot?.wind100m?.directionDegrees,
+                winds: dipulSlot?.winds.isEmpty == false ? dipulSlot!.winds : openMeteoWinds(h, at: index),
                 dipulRain: dipulSlot?.rainMmPerHour,
                 dipulSnow: dipulSlot?.snowCmPerHour
             ))
@@ -444,7 +445,12 @@ final class WeatherViewModel: ObservableObject {
             index = currentIndex
         }
         guard let index else { return [] }
+        let winds = openMeteoWinds(h, at: index)
+        // A ladder with one rung says nothing the hero doesn't already.
+        return winds.count > 1 ? winds : []
+    }
 
+    private func openMeteoWinds(_ h: WeatherResponse.Hourly, at index: Int) -> [DIPULWeatherData.WindAtHeight] {
         var winds: [DIPULWeatherData.WindAtHeight] = []
         func add(_ height: Int, _ speeds: [Double]?, _ directions: [Double]?, gust: Double? = nil) {
             guard let speed = speeds?.element(at: index), let direction = directions?.element(at: index) else { return }
@@ -453,14 +459,40 @@ final class WeatherViewModel: ObservableObject {
         add(10, h.windspeed10m, h.winddirection10m, gust: h.windgusts10m?.element(at: index))
         add(80, h.windspeed80m, h.winddirection80m)
         add(120, h.windspeed120m, h.winddirection120m)
-        // A ladder with one rung says nothing the hero doesn't already.
-        return winds.count > 1 ? winds : []
+        return winds
     }
 
-    /// Wind at the most representative height for drone ops: DIPUL 100 m AGL when available,
-    /// then DIPUL 10 m, then Open-Meteo 10 m.
+    /// The wind at `height`: the forecast's own value, or one worked out between the heights
+    /// around it. Wind grows with the logarithm of the height near the ground, so that is how
+    /// the gap from 10 m up to 80 m is filled; above, in a straight line. nil outside the data.
+    nonisolated static func wind(at height: Int, in winds: [DIPULWeatherData.WindAtHeight]) -> DIPULWeatherData.WindAtHeight? {
+        if let exact = winds.first(where: { $0.heightMeters == height }) { return exact }
+        guard let below = winds.filter({ $0.heightMeters < height }).max(by: { $0.heightMeters < $1.heightMeters }),
+              let above = winds.filter({ $0.heightMeters > height }).min(by: { $0.heightMeters < $1.heightMeters }),
+              below.heightMeters > 0 else { return nil }
+        let (h, low, high) = (Double(height), Double(below.heightMeters), Double(above.heightMeters))
+        let share = high <= 80 ? log(h / low) / log(high / low) : (h - low) / (high - low)
+        return DIPULWeatherData.WindAtHeight(
+            heightMeters: height,
+            speed: below.speed + (above.speed - below.speed) * share,
+            directionDegrees: share < 0.5 ? below.directionDegrees : above.directionDegrees,
+            gust: nil
+        )
+    }
+
+    /// The wind the verdict is based on: at the flight height, or at 10 m when the forecast has
+    /// nothing aloft.
+    func ratedWind(for hour: HourlyForecast) -> DIPULWeatherData.WindAtHeight? {
+        if let wind = Self.wind(at: flightHeight, in: hour.winds) { return wind }
+        guard let speed = hour.windspeed else { return nil }
+        return DIPULWeatherData.WindAtHeight(heightMeters: 10, speed: speed, directionDegrees: hour.winddirection ?? 0, gust: nil)
+    }
+
     var currentWind: (speed: Double, direction: Double, heightMeters: Int)? {
-        if let w = dipulWeather?.current?.wind100m { return (w.speed, w.directionDegrees, 100) }
+        let winds = dipulWeather?.current?.winds ?? []
+        if let w = Self.wind(at: flightHeight, in: winds.isEmpty ? openMeteoWindProfile(at: nil) : winds) {
+            return (w.speed, w.directionDegrees, w.heightMeters)
+        }
         if let w = dipulWeather?.current?.wind10m { return (w.speed, w.directionDegrees, 10) }
         guard let current = currentWeather?.currentWeather else { return nil }
         return (current.windspeed, current.winddirection, 10)
@@ -658,8 +690,8 @@ final class WeatherViewModel: ObservableObject {
 
     private func inputs(for hour: HourlyForecast) -> FlightInputs {
         FlightInputs(
-            wind: hour.wind100mSpeed ?? hour.windspeed ?? 0,
-            windHeight: hour.wind100mSpeed != nil ? 100 : 10,
+            wind: ratedWind(for: hour)?.speed ?? 0,
+            windHeight: ratedWind(for: hour)?.heightMeters ?? 10,
             gust: hour.windgust ?? 0,
             visibility: hour.visibility ?? 10000,
             rain: hour.dipulRain ?? hour.precipitation ?? 0,

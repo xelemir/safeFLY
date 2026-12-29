@@ -311,10 +311,11 @@ struct WeatherView: View {
             isNight: viewModel.isNightTime(at: forecast.time),
             colorScheme: colorScheme
         )
-        let wind = forecast.wind100mSpeed ?? forecast.windspeed
-        let windTitle = forecast.wind100mSpeed != nil
-            ? String(format: NSLocalizedString("Wind (%ld m)", comment: "Wind speed at a height above ground, short"), 100)
-            : NSLocalizedString("Wind", comment: "Wind metric")
+        let ratedWind = viewModel.ratedWind(for: forecast)
+        let wind = ratedWind?.speed
+        let windTitle = ratedWind.map {
+            String(format: NSLocalizedString("Wind (%ld m)", comment: "Wind speed at a height above ground, short"), $0.heightMeters)
+        } ?? NSLocalizedString("Wind", comment: "Wind metric")
         let condition = hour.assessment.condition
 
         return VStack(alignment: .leading, spacing: 16) {

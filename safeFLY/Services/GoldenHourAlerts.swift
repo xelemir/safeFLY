@@ -75,6 +75,7 @@ final class GoldenHourAlerts: ObservableObject {
         let weather = WeatherViewModel()
         weather.droneClass = SharedStore.droneClass
         weather.droneModel = SharedStore.droneModel
+        weather.flightHeight = SharedStore.flightHeight
         // Without a new forecast, what is planned stays.
         guard await weather.load(for: coordinate), let response = weather.currentWeather else { return }
 

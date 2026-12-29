@@ -89,6 +89,29 @@ struct DroneModelMenuRow: View {
     }
 }
 
+struct FlightHeightMenuRow: View {
+    @EnvironmentObject private var droneSettings: DroneSettings
+
+    var body: some View {
+        Menu {
+            Picker(NSLocalizedString("Flight height", comment: "Height the wind is rated at"), selection: $droneSettings.flightHeight) {
+                ForEach(DroneSettings.flightHeights, id: \.self) { Text(verbatim: "\($0) m").tag($0) }
+            }
+        } label: {
+            SettingsRow(
+                title: NSLocalizedString("Flight height", comment: "Height the wind is rated at"),
+                detail: "\(droneSettings.flightHeight) m"
+            ) {
+                RowSymbol(name: "arrow.up.and.down")
+            } trailing: {
+                RowChevron(symbol: "chevron.up.chevron.down")
+            }
+        }
+        .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: droneSettings.flightHeight)
+    }
+}
+
 struct DroneClassMenuRow: View {
     @EnvironmentObject private var droneSettings: DroneSettings
 

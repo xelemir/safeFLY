@@ -90,6 +90,14 @@ class DroneSettings: ObservableObject {
         }
     }
     
+    /// Metres above ground the wind is rated at.
+    @Published var flightHeight: Int {
+        didSet {
+            UserDefaults.standard.set(flightHeight, forKey: "flightHeight")
+        }
+    }
+    static let flightHeights = [10, 50, 100]
+    
     @Published var operatorID: String {
         didSet {
             UserDefaults.standard.set(operatorID, forKey: "operatorID")
@@ -196,6 +204,7 @@ class DroneSettings: ObservableObject {
         let savedClass = UserDefaults.standard.string(forKey: "droneClass") ?? DroneClass.c0.rawValue
         self.droneClass = DroneClass(rawValue: savedClass) ?? .c0
         self.droneModel = UserDefaults.standard.string(forKey: "droneModel").flatMap(DroneModel.init(rawValue:))
+        self.flightHeight = UserDefaults.standard.object(forKey: "flightHeight") as? Int ?? 100
         self.operatorID = UserDefaults.standard.string(forKey: "operatorID") ?? ""
 
 
